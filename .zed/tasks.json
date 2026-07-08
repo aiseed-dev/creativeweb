@@ -10,5 +10,11 @@
     "command": "python3",
     "args": ["-m", "http.server", "5091", "--directory", "public"],
     "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "deploy (Cloudflare Pages)",
+    "command": "cf-publish",
+    "args": ["public", "--project", "creativeweb"],
+    "cwd": "$ZED_WORKTREE_ROOT"
   }
 ]
