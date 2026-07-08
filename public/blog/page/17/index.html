@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/4378/"><h1 class="titulo-articulo">フリーになって5ヶ月が過ぎました</h1></a>
+    <small class="fecha">2013年9月1日</small>
+    <div class="texto"><p>現在作成中の<a href="http://ecitizen.jp/">統計メモ帳</a>のアクセスの状況を紹介したいと思います。8月は下の図のようになっていて、ユーザー数4,227、訪問数4,953、ページビュー数12,591でした。7月がユーザー数 1,918、訪問数2,467、ページビュー数8,049だったので、7月と比べると訪問数では倍増していますが、ページビュー数では1.5倍程度の伸びになっています。サイトの制作の方が進んでいないため、もう一度見にいきたい思ってくれるコンテンツがないので、再訪問が少なくあまり数字は伸びていません。</p>
+<p><a href="/img/m/35364/Windows-Live-Writer_4805dff979c4_12F9D_image_2.png"><img width="424" height="431" src="/img/m/35369/Windows-Live-Writer_4805dff979c4_12F9D_image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a></p>
+<p>今後統計メモ帳をどうしていくかを考えるとデータビジュアライゼーションを強化する方向に持っていった方がいいと思っています。それで、地図の可視化ができる D3.js を試用中です。</p>
+<p>統計メモ帳の作業はかなり遅れていますが、事業全体としては取りあえず生活ができる収入にはなりました。今後、awoni.net の方も GitHub 等のコラボレーションのツールについても紹介するようにしようと思っています。OSS、クラウドコンピューティング、GitHubやクラウドワークス等のクラウドアプリケーションを使えば Webサービスを効率的に作ることができるようになっています。プログラミングができる人間であれば、このチャンスを逃がす手はないと思います。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/4371/"><h1 class="titulo-articulo">「長時間労働大国」と「テクノロジーが人間から仕事を奪う国」</h1></a>
+    <small class="fecha">2013年8月21日</small>
+    <div class="texto"><p>日本は長時間労働大国で残業ありきの国だ。一方で、<a href="http://gigazine.net/">Gigazine</a> の8月9日の記事「<a href="http://gigazine.net/news/20130809-how-tech-destroys-job/">急速に進化し続けるテクノロジーは人間から仕事を奪ってしまうのか</a>」では、マサチューセッツ工科大学スローンマネジメントスクールのErik Brynjolfsson教授および彼の共同執筆者であるAndrew McAfee氏の「<a href="http://www.technologyreview.com/featuredstory/515926/how-technology-is-destroying-jobs/">How Technology is Destoroying Jobs</a>」という記事を紹介しているが、日本の現状と対比してみると面白い。</p>
+<blockquote>
+<p>近年全世界で問題になりつつある就業率低下の背景に、産業ロボット工学から自動翻訳サービスまで幅広い分野において進歩し続けるコンピューター技術があると主張しています。次々と新しくなるテクノロジーを受け入れる産業は、製造・小売り・事務業だけにとどまらず、金融・法律に関する業種や医療・教育などのサービスにおいても最新技術を積極的に採用しています。</p>
+</blockquote>
+<p>アメリカでは、確かに2000年初頭から生産性は上昇し続けているものの、雇用の方は成長をやめて低下し始めているという状態になっている。ただし、テクノロジーの進化が雇用の低下の原因になっていることについては、否定的な意見も多いようで、機械によって労働者が仕事を失っているという証拠を見つけるのはとても困難だそうだ。</p>
+<p>2012年にAmazonに買収されたスタートアップ企業のKiva Systems はロボットの開発をする会社で、そのロボットを使えば通常の工場の4倍の量の注文を処理可能になるそうだ。そのKivaではロボットの販売好調に伴い、人員を増加させているが、そのほとんどがロボットのアルゴリズムを担当するソフトウェア・エンジニアだそうだ。</p>
+<p><a href="http://www.technologyreview.com/sites/default/files/images/destroying.jobs_.chart2x910.jpg"><img width="211" height="353" src="/img/m/35353/Windows-Live-Writer_6cc660bf24c5_107B3_image_6.png" alt="image" border="0" style="background-image: none; float: left; padding-top: 0px; padding-left: 0px; margin: 0px 10px 0px 0px; display: inline; padding-right: 0px; border: 0px;" align="left"/></a></p>
+<p>このような結果、アメリカでは左の図のように2000年から2010年で最も大きく伸びた職業はソフトウェアエンジニアだった。そして、以前の記事で紹介したようにソフトウェアエンジニアは、2010年から2020年にかけても大きく成長する職業だといわれている。</p>
+<p>一方、日本では、今でも プロジェクトマネージャー &gt; システムエンジニア &gt; プログラマー という身分制度があって、プログラミングは下賤な作業と思われている。そういうことで、設計もプログラムもするソフトウェアエンジニアという言葉自体が普及していない。そして、さらにはIT技術者は3Kの職業で将来絶滅するとまでいわれている。</p>
+<p>結局、アメリカが、コンピュータ技術を取り入れることで生産性をあげたが、そういう欧米の企業に対して日本の企業では長時間労働をさせることによって競争力を維持しようとしているようだ。欧米では失業が問題になり、日本では長時間労働や過労死が問題になっているのは、そういう理由だろう。世界中どこでも労働者には厳しい時代だ。</p>
+<p>ただし、特殊合計出生率が、アメリカ2.1、イギリス1.94に対して日本は1.39で、長期的にみると日本は子供を育てられなくなっている社会だからこのまままだと敗戦は確実だ。コンピュータ技術に対して長時間労働という禁じ手の武器で対抗しようとするのは、第2次世界大戦での戦いを思い出させる。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/4368/"><h1 class="titulo-articulo">「SEにとって百年に一度のチャンスが来た」と「なれる ! SE」</h1></a>
+    <small class="fecha">2013年8月18日</small>
+    <div class="texto"><p>「<a href="http://itpro.nikkeibp.co.jp/article/COLUMN/20130617/485506/">SEにとって百年に一度のチャンスが来た</a>」は、ITpro の6月21日の情報サービス産業協会（JISA）副会長横塚裕志氏へのインタービュー記事のタイトルだ。情報サービス産業協会（JISA）の副会長でSE一筋40年の人だけあって、SEに対する思い入れが強い。次のようにSEに檄を飛ばしている。</p>
+<blockquote>
+<p>「日頃からシステムの開発に取り組んできたSEは論理的な思考力が鍛えられている。しかも、SEは研究、製造、営業、経理、人事といった様々な組織のシステムを開発し、運用してきたから、組織間の関連や全社の業務の流れを俯瞰できる」。</p>
+</blockquote>
+<p>自分は、どちらかというとSE不要論の方なので、それとは全く正反対のこのを書いてあった記事なので頭の片隅に残っていた。</p>
+<p>お盆休みに、「<a href="http://nareru-se.dengeki.com/">なれる ! SE</a>」というライトノベルが結構人気になっているということで「なれる!SE (8) 案件防衛?ハンドブック」を読んでみた。作者の夏海公司氏は元SEということで、日本のIT業界の実情がかなりリアルに描かれている。今回読んだ巻のテーマは既存顧客案件の攻防というよくある案件でスリリングなこともあるので面白く読むことができた。</p>
+<p>このライトノベルを読んでいて、頭をかすめたのが横塚氏の記事である。確かに日本のIT産業を牽引してきたのはSEだったということは間違いない。大手SIerを中心にITゼネコンと呼ばれる世界、すなわち、SEというプロジェクト管理能力、顧客折衝能力がある人間を中心にして、下請けのSEやPGを使ってシステムを作っていくという構造を作った功績は大きい。</p>
+<p>一方世界では、こういう日本のIT企業とは全く別世界にあるIT企業も多い。例えば、37シグナルの創始者の２人が書いた「小さなチーム、大きな仕事 - 37シグナルズ成功の法則」では、小さなソフトウェア会社が成功するための一つの手法が書かれているが、全くビジネスモデルが違う。</p>
+<blockquote>
+<p>僕たちはまだみずからに制約を課している。一度にサービスに携わる人間は、一人もしくは二人だけにしているのだ。そして、つねにサービスの機能は最小限にとどめている。このように自身に制約を課すことで、あいまいな形のサービスを生み出さないようにしているのだ。</p>
+<p>あれがない、これがないと嘆く前に、今自分ができることは何なのかを考えてみよう。</p>
+</blockquote>
+<p>こういうやり方ってシンプルだけど余分なものがないから非常に効率がいい。確かに大規模なシステム構築の案件ではSEは必要だと思う。でも、それ以外の場合に本当にSEという調整役の人間が必要なのかはもう少し考えた方がいいと思う。自分もWebサービスを作ったり運営したりしているけど、今はクラウドサービスや OSS のソフトウェアがあるから、一人で数百万ページビューぐらいのWebサービスを作成して運営するのは可能だと思っている。</p>
+<p>日本は会社人間が多い国だと思っている人が多いが、実は下のグラフのように、もともとは自営業の多い国だったということだ。1980年代に日本が成功した裏には、多様な技術を持った自営業者がいたということを本当は忘れてはいけないことなのだ。</p>
+<p><a href="/img/m/35261/Windows-Live-Writer_668d9d23ecd9_8976_image_thumb3_thumb_2.png"><img width="582" height="363" src="/img/m/35266/Windows-Live-Writer_668d9d23ecd9_8976_image_thumb3_thumb_thumb.png" alt="image_thumb3_thumb" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a> <br />平成23年度  年次経済財政報告</p>
+<p>日本は、高度成長気に労働集約サービスを有効に活用して世界のナンバー２になった。その成功体験から、会社という組織で普通に優秀といわれている人を中心にして、コミュニケーション能力や協調性のある人間を多く集めて仕事をするのがベストだという意識が身についてしまったようだ。</p>
+<p>でも、1人や2人でも Webサービスが作れる時代だし、他方では、中国やインドには日本のエンジニアの半分以下の給料で働くエンジニアがいるという時代だ。大きな組織をつくれば身軽さや柔軟さを失ってしまう。5人で2人分の仕事しかできなければ、会社としては長時間のサービス残業をさせるしか生き残る道はない。それが日本の多くのIT企業やWeb制作会社の実態だろう。高度成長期の成功体験を忘れて、どうしたらいいか自分の頭で考えてみることが必要なのではないかと思う。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/4365/"><h1 class="titulo-articulo">日本からやっとシステム・エンジニア、プログラマーという職業がなくなった！</h1></a>
+    <small class="fecha">2013年8月3日</small>
+    <div class="texto"><p>日本標準職業分類での話ですが、システム・エンジニア、プログラマーという職業がなくなっています。平成21年12月に改訂される以前の<a href="http://www.stat.go.jp/index/seido/shokgyou/5naiyou.htm">日本標準職業分類（平成12年12月改定）</a>では、情報処理技術者は、061 システム・エンジニア、062 プログラマー の二つに分類されていました。その職業の説明は次のようになっていました。</p>
+<blockquote>
+<p><strong>システム・エンジニア</strong></p>
+<p>電子計算機による情報の整理・加工・蓄積・検索等に関する機械化された業務システムの分析・設計及びプログラムの設計についての技術的な仕事に従事するものをいう。</p>
+<p><strong>プログラマー</strong></p>
+<p>システム設計書に基づいて、各種プログラム及びコンピュータ処理に必要な操作手引書等を作成するものをいう。</p>
+</blockquote>
+<p>この分類は、IBMが主導していたメインフレームの時代の産物です。日本では今でもシステム・エンジニア、プログラマーという職種に分けて仕事をいる会社も多いようですが、世界的にみれば一人で設計もプログラムもするのが常識です。</p>
+<p>やっと平成21年12月に改訂されていて、情報処理・通信技術者は、以下のように分類されるようになっています（詳細は総務省政策統括官（統計基準担当）<a href="http://www.stat.go.jp/index/seido/shokgyou/21index.htm">日本標準職業分類（平成21年12月統計基準設定）</a>）。</p>
+<blockquote>
+<ul>
+<li>101システムコンサルタント</li>
+<li>102 システム設計者</li>
+<li>103 情報処理プロジェクトマネージャ</li>
+<li>104 ソフトウェア作成者</li>
+<li>105 システム運用管理</li>
+<li>106 通信ネットワーク技術者</li>
+<li>109 その他の情報処理・通信技術者</li>
+</ul>
+</blockquote>
+<p>そのうちシステム設計者とソフトウェア作成者について、説明と内容例示を抜粋すると以下のようになる。</p>
+<blockquote>
+<p><strong>システム設計者</strong></p>
+<p>顧客又は自己の問題の解決のため、ハードウェア、ソフトウェア双方を含め、主として必要なシステム全体の構成を企画する仕事に従事するものをいう。パッケージソフトウェアの開発企画、企業等でシステムの導入に関する企画や導入時の監督の仕事に従事するものも含まれる。ただし、個々のソフトウェアの開発の仕事に従事するものは小分類〔103〕に分類される。 <br />○システムアーキテクト；システムアナリスト；情報処理アーキテクト；ＩＳアーキテクト <br />×情報処理プロジェクトマネージャ〔103〕；プログラマー〔104〕</p>
+<p><strong>ソフトウェア作成者</strong></p>
+<p>ソフトウェア作成（基本ソフトウェア及びアプリケーションソフトウェア双方の開発を含む。）のための仕様決定、設計及びプログラミングの仕事に従事するものをいう。ただし、主としてシステム全体の構成を企画する仕事に従事するものは小分類〔102〕に分類される。 <br />○テクニカルスペシャリスト;プログラマー；ゲームプログラマー；ＣＧプログラマー；社内システムエンジニア；クリエータ（情報通信産業に関するもの） <br />×システムアーキテクト〔102〕；情報処理プロジェクトマネージャ〔103〕</p>
+</blockquote>
+<p>かなり国際標準に近くなっています。システム・エンジニアに配慮してか、システムアナリストという職種が確立できていないためかはわかりませんが、本来はシステムアナリストとすべきところをシステム設計者としている点はありますが、以前と比較すればかなり進歩しています。</p>
+<p>厚生労働省編の職業分類の方も平成23年に改正されています。総務省と微妙に違っていて、ソフトウェア作成者をソフトウェア開発者を呼んでいます。（詳細は<a href="https://www.hellowork.go.jp/info/mhlw_job_dictionary_02.html#10">ハローワークの労働省編職業分類</a>）</p>
+<p>職業分類は改正されたものの、ハローワークインターネットサービスの求人をみても、こちらの職種名だと依然としてシステムエンジニア、プログラマーという名前が使われているし、平成24年賃金構造基本統計調査の結果もシステムエンジニア、プログラマーの分類で公表されています。参考までに、平成24年賃金構造基本統計調査の結果をメモしておきます。</p>
+<p>システムエンジニア 281,250人 年収5,376,200円</p>
+<p>プログラマー 110,450人 年収4,192,600円</p>
+<p>なぜ、日本の職業分類がこのように変更されたかというと、国際標準職業分類（ISCO <a href="http://www.stat.go.jp/index/seido/shokgyou/">参考</a>）が2008年に改訂されたためということのようです。参考までに<a href="http://www.ilo.org/public/english/bureau/stat/isco/isco08/index.htm">ISCO-08</a>での情報処理・通信技術者の分類は以下にメモしておきます。</p>
+<blockquote>
+<ul>
+<li>25 Information and communications technology professionals（情報通信技術専門職）</li>
+<li>251 Software and applications developers and analysts（ソフトウェア・アプリケーション開発者、アナリスト）</li>
+<li>2511 Systems analysts（システムアナリスト）</li>
+<li>2512 Software developers（ソフトウェア開発者）</li>
+<li>2513 Web and multimedia developers（ウェブ・マルチメディア開発者）</li>
+<li>2514 Applications programmers（アプリケーションプログラマー）</li>
+<li>2519 Software and applications developers and analysts not elsewhere classified（他に分類されないソフトウェア・アプリケーション開発者、アナリスト）</li>
+<li>252 Database and network professionals（データベース・ネットワークの専門職）</li>
+<li>以下略</li>
+</ul>
+</blockquote>
+<p>ISCO-08の前のバージョンである ISCO-88 では、<a href="http://www.ilo.org/public/english/bureau/stat/isco/isco88/2131.htm">2131 COMPUTER SYSTEMS DESIGNERS AND ANALYSTS</a> 、<a href="http://www.ilo.org/public/english/bureau/stat/isco/isco88/2132.htm">2132 COMPUTER PROGRAMMERS</a> に分類されていて基本的には日本のシステム・エンジニアとプログラマーの分類と同じです。確かに 1988年当時は、コンピュータのコストが無茶苦茶高い時代でした。設計やプログラミングをコンピューターにアシストさせるということができなかったので、プログラム部分に人を大量に動員する必要があったので、設計とプログラムを分けるのは合理的な方法だったように思います。</p>
+<p>ISCO-08 と 日本標準職業分類との違いを見てみると、日本では情報処理プロジェクトマネージャが入っていることです。ISCO-08では管理的職業従事者の 1330Information and communications technology service managers が該当すると思われます。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/4364/"><h1 class="titulo-articulo">フリーになって4ヶ月が過ぎました</h1></a>
+    <small class="fecha">2013年8月2日</small>
+    <div class="texto"><p>前回のブログでは、ソフトウェア・ディベロッパーが人気職種だということをかきましたが、もう少し詳しく <a href="http://money.cnn.com/pf/best-jobs/2012/snapshots/9.html">BEST JOBS IN AMERICA</a> をみるとソフトウェア・ディベロッパーの場合ストレス度がBと比較的ストレスの少ない仕事ということになっています。日本では、プログラマーやシステムエンジニアは、ストレスが多い職種だといわれています。そのような差がどうして発生するかというと、日本ではプログラマーやシステムエンジニアが日本独自でガラパゴス化して単なるIT土方になってしまったことにあると思っています。自分はフリーになってプログラミングはクリエイティブな仕事だとますます思えるようになっています。</p>
+<p>現在作成中の<a href="http://ecitizen.jp/">統計メモ帳</a>のアクセスの状況を紹介したいと思います。7月は下の図のようになっていて、訪問数2,467、ユーザー数1,918、ページビュー数8,049でした。かなり少ないですが、6月が訪問数1,155、ユーザー数909、ページビュー数2,450だったので、6月と比べると倍増しています。</p>
+<p><a href="/img/m/35179/Windows-Live-Writer_3127a391e502_15006_image_2.png"><img width="466" height="446" src="/img/m/35184/Windows-Live-Writer_3127a391e502_15006_image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a></p>
+<p>ブロガーで有名なちきりんさんがブログ開設以来のアクセス数を「<a href="http://d.hatena.ne.jp/Chikirin/20130430">2013-04-30 「Chikirinの日記」 月間 200万PV 時代へ！</a>」で公開していますが、2005年の3月に始めて3年間はゼロに近い状態だったということがわかります。この Webサイトも2008年12月に始めて月間1万ページビューになったのが2010年の4月なので1年半かかりました。個人でWebサービスを作る場合には案外一番難しいのは最初に1万ページビューぐらいのアクセスを集めることではないかなと思います。</p>
+<p>こういう点から考えると<a href="http://ecitizen.jp/">統計メモ帳</a>は結構順調に進んでいると思っています。でも、問題なのは一度来た人がもう一度アクセスしたいというようなコンテンツがまだできていないということです。結局ソフトウェア・ディベロッパー（日本だとプログラマーというのが普通だろうけどしている仕事のイメージが違うよね）は魅力のあるソフトウェアを作るというクリエイティブな仕事で、それができるかどうかでWebサービスが成功するかどうかが決まるということだと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/16/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 17 of 50 </span>
+    <a class="older-posts" href="/blog/page/18/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

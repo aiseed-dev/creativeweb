@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>SQL Server 2008 R2 Express Edition のインストール - クリエイティブWeb</title>
+    <meta name="description" content="SQL Server 2008 R2 Express Edition には以下の4つのエディションがあるので、用途に応じてインストールするエディションを選択します。 ※ 2008 R2 SP1が公開されていますので、 こちら からダウンロー">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>SQL Server 2008 R2 Express Edition のインストール</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/fc/sql-server-2008-express&amp;via=creativewebjp&amp;text=SQL Server 2008 R2 Express Edition のインストール" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/fc/sql-server-2008-express&amp;title=SQL Server 2008 R2 Express Edition のインストール" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/fc/sql-server-2008-express" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>SQL Server 2008 R2 Express Edition には以下の4つのエディションがあるので、用途に応じてインストールするエディションを選択します。</p>
+<p>※ <span>2008 R2 SP1が公開されていますので、 <a href="http://www.microsoft.com/downloads/ja-jp/details.aspx?familyid=ff38db3d-b0fb-4dad-bcd4-e9a4c509b017&amp;displaylang=ja-nec"> こちら</a>からダウンロードしてください。なお、以下の「ダウンロードページ」は、2008 R2がダウンロードされますが、R2 をインストール後 Windows Update で 2008 R2 SP1 に更新することができます。</span></p>
+<ul>
+<li>Express ： SQL Server のデーターベースエンジンのみをインストールします。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=8b3695d9-415e-41f0-a079-25ab0412424b"> ダウンロードページ</a>）</li>
+<li>Express with Management Tools ： Express に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=967225eb-207b-4950-91df-eeb5f35a80ee"> ダウンロードページ</a>）</li>
+<li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services 、管理ツール SSMSE が付属したものです。（ <a href="http://www.microsoft.com/downloads/details.aspx?familyid=E08766CE-FC9D-448F-9E98-FE84AD61F135&amp;displaylang=ja"> ダウンロードページ</a>）</li>
+<li>Management Studio Express ： 管理ツール SSMSE のみをインストールします。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=56ad557c-03e6-4369-9c1d-e81b33d8026b"> ダウンロードページ</a>）</li>
+</ul>
+<p>以下は、Express with Management Tools または Express with Advanced Services をインストールする場合のメモです。Express をインストールする場合は、<a href="/fc/2008-r2/">こちらにメモ</a>をしてあります。Express Edition の<a href="/fc/#fc2">対応機種</a>、<a href="/fc/#fc3">機能制限</a>、<a href="/fc/#fc5">Editon の選択</a>等については、<a href="/fc/">SQL Server Express を活用しよう</a>にメモをしてあります。2008 R2 Express Edition をインストールする場合、Express with Advanced Services の必要がなければ、Web PI を使用すると簡単にインストールすることができます（インストールの手順は、<a href="/fc/web-pi/">SQL Server Express を Web PI でインストール</a>にメモをしています）。</p>
+<p>※ Express をインストールした後で、SQL Server Management Studio Express をインストールすることが必要になった場合は、<a href="/fc/ssmse/">SQL Server Management Studio Express の追加インストール</a>にメモをしました。Web Platform Installer でインストールすることもできます。フルテキスト検索や Reporting Services の機能が必要になった場合は、<a href="/sql-server/ssrs/">Reporting Services の追加インストール</a>にメモをしましたが、R2 では追加のインストールができず、新規インストールする必要があるようです。</p>
+<p>旧の 2008 Express Edition をインストールしたい場合は、<a href="/fc/2008-express/">SQL Server 2008 Express Edition のインストール</a>にメモをしてあります。2008 R2 Express Edition は、基本的な機能に差はなく、インストーラ等が改善されているので、通常は 2008 R2 Express Edition をインストールした方がいいと思います。</p>
+<h4><strong>1．インストールの準備</strong></h4>
+<p>Windows 7 の場合は、標準でインストール済なのですが、Vista や XP　の場合は、まず最初に以下のものをインストールしておく必要があります。また、ほとんどの場合が適用していると思いますが、XP の場合は、サービスパックを適用して SP3 に、Vista の場合は SP2 にしておく必要があります。</p>
+<div>
+<ul>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?familyid=AB99342F-5D1A-413D-8319-81DA479AB0D7&amp;displaylang=ja"> .NET Framework 3.5 SP1</a> <a href="http://www.microsoft.com/downloads/details.aspx?FamilyId=8489ED13-B831-4855-96F7-DD35E4C02A20&amp;displaylang=ja"> </a>または <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=9cfb2d51-5ff4-4491-b0e5-b386f32c0992"> .NET Framework 4</a></li>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=5a58b56f-60b6-4412-95b9-54d056d6f9f4"> Windows インストーラ 4.5</a></li>
+<li><a href="http://www.microsoft.com/japan/technet/scriptcenter/hubs/msh.mspx"> Windows PowerShell 1.0</a> （SSMSE のインストールに必要になります。Windows PowerShell 2.0 がWindows Management Framework Core の一部として公開されていますので、そちらをインストールします。ダウンロード先 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=F2FA1227-9A34-4E29-AA03-62F5C00E16F2&amp;displaylang=ja"> Vista</a> <a href="http://www.microsoft.com/downloads/details.aspx?familyid=60CB5B6C-6532-45E0-AB0F-A94AE9ABABF5&amp;displaylang=ja"> Xp</a>）</li>
+</ul>
+</div>
+<h5><strong><strong>2．SQL Server 2008 R2 Express のインストールの手順</strong></strong></h5>
+<p><strong>2－１．ソフトのダウンロード</strong><br /> SQL Server 2008 R2 Express Edition を Microsoft のダウンロードセンターからダウンロードします。<br /> Express with Management Tools の <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=967225eb-207b-4950-91df-eeb5f35a80ee"> ダウンロードページ</a><br /> Express with Advanced Services の <a href="http://www.microsoft.com/downloads/details.aspx?familyid=E08766CE-FC9D-448F-9E98-FE84AD61F135&amp;displaylang=ja"> ダウンロードページ</a></p>
+<p><strong>2－２．インストールセンターの起動</strong><br /> インストーラを起動して、インストールセンターを立ち上げます。「インストール」フォルダーを選択して（2008 R2 では、「インストール」フォルダーを選択しなくても起動後「インストール」画面が表示される）、「新規インストールを実行するか、既存のインストールに機能を追加します。」を選択します。<br /> <img src="/img/m/10988/as01_650x428.jpg" alt="as01" width="650" height="428" /></p>
+<div id="ctl01_mainContent_ctl00_divSingleItem"><strong>2－３．ライセンス条項</strong><br /> セットアップサポートルールが表示されますが、エラーがなければ自動的にライセンス条項の画面に移動します。エラーがあればあれば修正して再実行します。ライセンス条項が表示されるので、「ライセンス条項に同意する」にチェックして「次へ」をクリックします。<br /> <img src="/img/m/10993/as02_649x487.jpg" alt="as02" width="649" height="487" /><br /> <br /> 2－4．次に、セットアップサポートファイルの画面が表示されますが、エラーがなければ、「機能の選択」の画面に自動的に移動します。<br /> <img src="/img/m/10998/as03_649x487.jpg" alt="as03" width="649" height="487" /></div>
+<p><strong>2－５．「機能の選択」</strong><br /> 「機能の選択」では、必要な機能を選択します。選択が終わると「次へ」をクリックします。<br /> <img src="/img/m/11003/as04_649x487.jpg" alt="as04" width="649" height="487" /></p>
+<p><strong>2－６．インスタンスの構成</strong></p>
+<div>次に、「インスタンスの構成」の画面が表示されます。インスタンスは、「既定のインスタンス」か「名前付きインスタンス」を選択することができます。デフォルトは「名前付きインスタンス」で、インスタンス名が「SQLExpress」となっています。「名前付きインスタンス」を使うか、「既定のインスタ ンス」を使うかの違いは、SQL サーバーに接続する場合のサーバー名が、「既定のインスタンス」に設定した場合はサーバー名のみですが、「名前付きインスタンス」に設定した場合は、サー バー名\インスタンス名となるので、「既定のインスタンス」を使った方が短い記述で接続することができます。ただし、既定のインスタンスに設定した場合 で、ローカルデータベースファイル（*.mdf）を使用する場合には、IIS マネージャーで接続文字列の設定の変更（<a href="/fc/2008-r2/#ref1">※1</a>）をしておく必要があります。Web PI でインストールした場合にどうなっているかというと、共有メモリ接続では名前付きインスタンスでインスタンス名が「SQLExpress」 、TCP/IP 接続では既定のインスタンスとなっており、実務的なおもしろい設定になります。なお、1台のマシンでExpress の場合は16個のインスタンスをインストールすることができます。</div>
+<p><img src="/img/m/11008/as05_649x487.jpg" alt="as05" width="649" height="487" /></p>
+<p><strong>2－７．サーバーの構成</strong><br /> 各 SQL Server サービスのアカウントは、デフォルトで Databse Engine と Reporting Service が NETWORK SERVICE、フルテキスト フィルター デーモン ランチャー と Server Browser が LOCAL SERVICE に設定されているので特に変更する必要がなければそのままにします。「照合順序」は、デフォルトのままで支障ありませんが、気になる場合は、<a href="/sql-server/sort-order/">照合順序のメモ</a>を参考にしてください。<br /> <img src="/img/m/11013/as06_649x487.jpg" alt="as06" width="649" height="487" /></p>
+<p><strong>2－８．データベース エンジンの構成<br /> </strong> アプリケーションでは SQL Server 認証を使用するのが簡単な場合があるので、認証モードは混合モードにしておきす。アプリケーションの設定でデータベースの管理者の入力を求められる場合がありますが、ユーザ名が sa で、パスワードはここで設定したパスワードとなりますので忘れないようにしてください。 「SQL Server 管理者の指定」は、「現在のユーザー」がデフォルトで入力されているのでそのままにしておきます。ローカルのマシンからアクセスする場合は、「現在のユーザー」であれば管理者権限を持つようになります。設定が終わると「次へ」ボタンをクリックします。 <img src="/img/m/11018/as07_649x487.jpg" alt="as07" width="649" height="487" /></p>
+<p><strong>2－９．Reporting Services の構成</strong><br /> Reporting Services の構成モードについては、「ネイティブモードの既存の構成をインストールする。」が選択されているので、そのままにしておきます。<br /> <img src="/img/m/11023/as08_651x488.jpg" alt="as08" width="651" height="488" /></p>
+<p><strong>2－１０．エラーリポート</strong><br /> エラーリポートが表示されます。「次へ」をクリックすると、インストールが始まります。<br /> <img src="/img/m/11028/as09_649x487.jpg" alt="as09" width="649" height="487" /></p>
+<p><strong>2－１１．インストールの完了</strong><br /> インストールが完了すると以下のような画面が表示されます。この時点で、SQL Server のデータベースは動作しています。実際にインストールした時に、エラーが発生してSSMSE がインストールできなかったことがありましたが、機能の追加でインストールするとインストールすることができました。<br /> <img src="/img/m/11038/as12_649x487.jpg" alt="as12" width="649" height="487" /></p>
+<h5><strong>3．レポートサーバーの設定</strong></h5>
+<p>レポートサーバーを利用する場合の設定については、<a href="/sql-server/2008r2rs/">レポートサーバーの設定</a>にメモをしました。</p>
+<h5>4．<strong>SQL Server の設定</strong></h5>
+<p>データベース及びログインアカウントを SQL Server Management Studio Express (SSMSE) を使用して作成する手順については、<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a>にメモをしました。なお、2008 と 2008 R2 では、設定に関しては違いはありません。</p>
+<div><strong><a id="ref1" name="ref1"></a>注1.</strong> SQL Server Express を既定のインスタンスでインストールした場合には、IIS マネージャーで接続文字列の変更をしておくようにします。設定の手順は、以下の通りです。</div>
+<div>IIS マネージャーを起動すると下の図のような画面が表示されるので、サーバーを選択してから、中央の「ASP.NET」 に「接続文字列」があるのでそれをダブルクリックします。</div>
+<div>接続文字列の機能の画面が表示されるので、LocalSqlServer の接続文字列は、以下のようになっているので、\SQLEXPRESS （赤字部分）を削除します。</div>
+<div>data source=.<span class="red">\SQLEXPRESS</span>;Integrated Security=SSPI;AttachDBFilename=|DataDirectory|aspnetdb.mdf;User Instance=true</div>
+<div><img src="/img/m/17544/2008r2_12_650x434.jpg" alt="2008r2_12" width="650" height="434" /></div>
+<p> </p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/fc/sql-server-2008-express&amp;via=creativewebjp&amp;text=SQL Server 2008 R2 Express Edition のインストール" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/fc/sql-server-2008-express&amp;title=SQL Server 2008 R2 Express Edition のインストール" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/fc/sql-server-2008-express" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

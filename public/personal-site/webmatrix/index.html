@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>WebMatrix (IIS Express)で公開サーバー - クリエイティブWeb</title>
+    <meta name="description" content="WebMatrix を公開サーバーとして利用できるかどうか検討してみました。WebMatrix の方が名前が知られているので WebMatrix と書きましたが、実際に Web サーバーとして機能しているのは IIS Express の方な">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>WebMatrix (IIS Express)で公開サーバー</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/webmatrix&amp;via=creativewebjp&amp;text=WebMatrix (IIS Express)で公開サーバー" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/webmatrix&amp;title=WebMatrix (IIS Express)で公開サーバー" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/webmatrix" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>WebMatrix を公開サーバーとして利用できるかどうか検討してみました。WebMatrix の方が名前が知られているので WebMatrix と書きましたが、実際に Web サーバーとして機能しているのは IIS Express の方なので、以下では IIS Express ということでメモします。</p>
+<p>IIS Express は、開発用の Web サーバーであり、設定も簡単で手軽に利用することができます。IIS の方は公開用の Web サーバーなので、サービスとして動作し、セキュリティを考慮して権限の低いユーザーで実行しています。一方、IIS Express は、ユーザーが起動することにより起動したユーザーの権限で動作するので、開発時にはアクセス権限のことを気にせずに使用できて便利なのですが、公開用としては適していません。</p>
+<p>しかし、Windows XP や Vista Home Basic のパソコンが余っているというケースは多いので、公開サーバーとして利用できるか調べて見ました。結果は、サーバーとして本格的に使用するのは無理であっても、小規模なイントラネットでの使用には問題がないし、インターネットでもテスト用等には利用できることがわかりました。古いパソコンを有効活用することができると思います。</p>
+<p>以下に、IIS Express を公開する場合の設定をメモしてみました。なお、Windows XP Profesional の場合、IIS 5.1 が付属していますが、バージョンが古く制限が多いので、IIS Express を利用した方がいい場合が多いと考えられます。</p>
+<h5>1. リモートの PC から接続できるように設定</h5>
+<p>IIS Express は、初期設定では、URLが localhost になっているので、他の PC からアクセスすることができません。IIS Express は、URL が localhost でポート番号が1024を超えるものに設定した場合のみ、管理者権限がなくても起動させることができます。それ以外の場合には、もし管理者権限がなければ、「次のサイトは停止しました」というメッセージが出て起動しません。</p>
+<p><strong>注意！　管理者権限で動作させていて攻撃を受けた場合には、容易に管理者権限を奪われてしまうことになります。公開する場合は、必ず標準ユーザー（XPの場合は制限ユーザー）で起動するようにしてください。</strong></p>
+<h6>1-1. 管理者権限なしで外部から接続できるようにする</h6>
+<p>まず、URL が localhost 以外でも、管理者権限なしでも起動するように設定します。IIS Express は、IIS と同じく HTTP の処理に HTTP.SYS を利用しているので、HTTP.SYS は既定の設定では標準ユーザーが起動したアプリケーションからのアクセスを許可しませんが、HTTP.SYS を設定してやることにより、標準ユーザーが起動したアプリケーションからのアクセスが可能になります。設定は、以下のとおりで、URL を 192.168.1.11 、ポート番号を8080に設定する場合の例で説明していますので、設定したい URL とポート番号に変更してください。HTTP の標準ポート番号である 80 に設定することも問題なく可能です。</p>
+<p>Windows 7/Vista の場合</p>
+<p style="padding-left: 30px;">コマンド プロンプトを「管理者として実行」して、以下のコマンドを実行します。</p>
+<p style="padding-left: 30px;">netsh http add urlacl url=http://192.168.1.11:8080/ user=everyone</p>
+<p>Windows XP の場合</p>
+<p style="padding-left: 30px;">まず、Microsoft のダウンロードセンターから <a href="http://www.microsoft.com/download/en/details.aspx?amp;displaylang=en&amp;displaylang=en&amp;id=18546"> Windows XP Service Pack 2 Support Tools</a> をダウンロードしてインストールします。注意点は、日本語版はないので英語版をダウンロードし、Installation Type の選択では、「Typical」ではなく、「Complete」を選択するようにします。<br /> 次に、管理者で、コマンド プロンプトを立ち上げて、以下のコマンドを実行します。なお、/a 以下の記述は、Security Descriptor Definition Language (SDDL) というものだそうです。</p>
+<p style="padding-left: 30px;">httpcfg set urlacl /u http://192.168.1.11:8080/ /a D:(A;;GX;;;WD)</p>
+<p>設定した内容を削除する場合は、以下のコマンドを実行します。不要になったら削除しておきましょう。</p>
+<p>Windows 7/Vista の場合</p>
+<p style="padding-left: 30px;">netsh http delete urlacl url=http://192.168.1.11:8080/</p>
+<p>Windows XP の場合</p>
+<p style="padding-left: 30px;">httpcfg delete urlacl /u http://192.168.1.11:8080/</p>
+<h6>1-2. サイトにドメイン又はIPアドレスをバインドする</h6>
+<p>WebMatrix で、「サイト」の「設定」を選択すると以下の図のような画面になるので、http://以下に、ドメイン名又はIPアドレスとポート番号を入力してやりま す。例えば、IPアドレスが、192.168.1.11 で、ポート番号を8080に設定する場合は、192.168.1.11:8080 と入力します。それだけで、ドメイン名とポート番号の設定ができてしまいます。Web サイトを選択するとドメイン名とポート番号が変更されているはずです。</p>
+<p><strong><img width="700" height="466" src="/img/m/19380/webmatrix01_700x466.jpg" alt="webmatrix01"/><br /> </strong></p>
+<h6>1-3. ファイアーウォールの開放</h6>
+<p>Windows XP SP2 以降の Windows では、ファイアウォールがデフォルトでは有効に設定されています。したがって、他のパソコンからアクセスできるようにするためには、ファイアウォールで設定したポート番号のTCPの受信を許可する必要があります。</p>
+<p>Windows XP の場合は、「スタート」-&gt;「コントロールパネル」-&gt;「ネットワークとインターネット接続」-&gt;「Windows ファイアウォール」の順でクリックして「Windows ファイアウォール」を起動します。次に「例外」タブをクリックして、「ポートの追加」ボタンをクリックします。以下の図のようなログが表示されます。名前の欄には適当にわかりやすい名前をつけて、ポート番号の欄には、1-1. の WebMatrix で設定したポート番号を入力して、「OK」ボタンをクリックします。<br /> <img width="458" height="269" src="/img/m/19392/webmatrix02.png" alt="webmatrix02"/></p>
+<p>Windows 7/Vista の場合は、<a href="/tips/firewall-sql-server/">こちら</a>を参考にして、「セキュリティが強化された Windows ファイアウォール」でWebMatrix で設定した IIS Express のポート番号の受信の規則を作成して接続を許可するようにしてください。</p>
+<h5>2. PC の起動時に自動的に IIS Express を立ち上げる設定</h5>
+<p>公開用サーバーの場合は、起動のたびにWebMatrix を手動で起動させるのは不便です。IIS Express は、コマンドラインから iisexpress /site:SiteName で起動できるので、タスクスケジューラーに登録して起動時に自動で起動させることができます。IIS Express のインストールフォルダーが既定で、サイト名が WebSite1 の場合は、以下のようなコマンドで起動させることができます。（詳しくは earn.iis.net の 「 <a href="http://learn.iis.net/page.aspx/870/running-iis-express-from-the-command-line/"> Running IIS Express from the Command Line</a>」を参照）</p>
+<p>32ビットの場合 "C:\Program Files\IIS Express\iisexpress" /site:WebSite1<br /> 64ビットの場合 "C:\Program Files (x86)\IIS Express\iisexpress" /site:WebSite1</p>
+<p>タスクスケジューラへの登録は、Windows 7/Vista の場合は、「タスクスケジューラ」を、Windows XP では、「タスク」を起動して、タスクの開始（実行）については「コンピュータの起動時」に、プログラムの設定については以下の図を参考にして設定してください。なお、実行時に使用するユーザーについては、必ず標準ユーザーを使用するようにし、「ユーザーがログオンしているかどうかにかかわらず実行する」設定にしておきます。</p>
+<p>Window 7/Vista<br /> <img width="601" height="390" src="/img/m/19397/webmatrix03.png" alt="webmatrix03"/></p>
+<p>Windows XP<br /> <img width="471" height="423" src="/img/m/19402/webmatrix04.png" alt="webmatrix04"/></p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/webmatrix&amp;via=creativewebjp&amp;text=WebMatrix (IIS Express)で公開サーバー" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/webmatrix&amp;title=WebMatrix (IIS Express)で公開サーバー" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/webmatrix" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

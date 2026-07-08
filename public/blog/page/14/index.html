@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/8635/"><h1 class="titulo-articulo">Intel D510MO + AOpen S110 自宅サーバー ハードディスクが故障</h1></a>
+    <small class="fecha">2014年2月9日</small>
+    <div class="texto"><p>2010年4月から使ってきた自宅サーバーが起動しなくなった。ハードディスクの故障と思われるけど、HDDは、2.5インチ SATA 250GB HTS545025B9A300 なので、24時間稼働で4年近くも故障せずによく動いてくれたと思っている。Intel NUC D54250WYK を購入して自宅サーバーを立ち上げたばかりなので、しばらくは Intel NUC の方だけで作業しようと思っている。Intel NUC の方は今のところ快調に動作しているし、データも基本的にはそちらに移していたので故障してもあまり問題はなかったのはよかった。故障した Intel D510MO の自宅サーバーは、しばらくして時間ができたらハードディスクの交換をしてみようと思っている。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/8633/"><h1 class="titulo-articulo">Web アプリをスマフォのホーム画面に登録してもらうためのメモ 1</h1></a>
+    <small class="fecha">2014年2月6日</small>
+    <div class="texto"><p>Web アプリでもネイティブアプリのように iPhone や Android のホーム画面に登録できるし、オフラインで動作させることもできるということなので、実際にやってみて、まとめてみました。</p>
+<p>まず、一番最初に準備するのがホーム画面に登録するためのアイコンで、そのサイズは以下のとおりです。</p>
+<ul>
+<li>iPhone (iOS7) 120px × 120px</li>
+<li>iPhone（iPhone 4以降でiOS6まで）114px × 114px</li>
+<li>iPhone（iPhone 3 まで）57px × 57px</li>
+<li>iPad （iOS7）152px × 152px </li>
+<li>iPad （iOS6までのRetina）144px × 144px</li>
+<li>iPad （iOS6までの普通）72px × 72px</li>
+<li>Android 48dp × 48dp</li>
+</ul>
+<p>Android の場合は、Developers の <a href="http://developer.android.com/design/style/iconography.html">Iconography</a> をみると1x、1.5x、2x、3x、4x の機種があるので、48px, 72px, 96px, 144px, 192px のものになりますが、4x の XXXHDPi の機種は現実にはまだ殆ど存在しないはずで、3x と 2x が主流です。</p>
+<p>これだけたくさんの解像度のアイコンを作るのは大変なので、取りあえずは152pxのアイコンを作っておけば、スマートフォン側で自動的に縮小、拡大してくれるので、それで対応することにしました。</p>
+<p>作成したアイコンを表示させるためには、iPhone の場合は、それをPNG画像にして apple-touch-icon.png というファイル名でサイトのルートディレクトリに置いておけばいいだけです。apple-touch-icon-precomposed.png という名前で保存してもいいのですが、この場合は iPhone が自動でハイライト/シャドウを付けなくなります。iOS7からはフラットデザインになってiOS6以前のようなハイライト/シャドウはなくなったので、apple-touch-icon-precomposed.png を使う意味はあまりないと思います。</p>
+<p>サイズを複数設置する場合は以下のようにアイコンのサイズを指定して設置すると、iPhone側で自動的に適当なサイズのものを選択してくれます。</p>
+<p>apple-touch-icon-120x120.png</p>
+<p>Android の場合は、ファイルを設置しただけでは認識してくれないので、以下のように link ダグで指定してやります。この指定の方法は、iOSの場合と同じです。</p>
+<p>&lt;link rel="apple-touch-icon" href="apple-touch-icon.png"&gt;</p>
+<p>アイコンのサイズを指定したい場合は、以下のように sizes プロパティで指定することができます。この指定の方法も、iOSの場合と同じです。</p>
+<p>&lt;link rel="apple-touch-icon-precomposed" sizes="120x120" href="apple-touch-icon-120x120.png"&gt;</p>
+<p>以上で、スマートフォンのホーム画面にアイコンを貼り付けることができるようになります。スマートフォン側でホーム画面にアイコンを貼り付ける操作をどうするかについては省略します。</p>
+<h4>Safari のスタンドアローンモード（フルスクリーンモード）について</h4>
+<p>Safari では、スタンドアローンモード（フルスクリーンモード、Webアプリモード）と呼ばれているモードがあります。このモードに設定して、ホーム画面から起動するとURLバーが無くなってネイティブアプリに近くなります。</p>
+<p>設定は、metaタグを使って以下のようにします。</p>
+<p>&lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;</p>
+<p>また、以下の設定をすると下側にある Safari のステイタスバーの色を自分のアプリの色に合わせて変更することができます。</p>
+<p>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black"&gt;</p>
+<p>しかし、このモードを実際に使ってみて、注意が必要だと思われる点がありました。具体的には以下のとおりです。</p>
+<p>1. localStorage が mobile Safari とは別になってしまう。</p>
+<p>mobile Safari で設定した内容が使えなくなるので、結構不便だと思いました。</p>
+<p>2. 普通のリンクだと mobile Safari が起動してしまう</p>
+<p>普通にリンクすると mobile Safari が起動して、mobile Safari の該当のページが表示されます。だから、最早スタンドアローンモードはなくなってしまって、簡単に戻ることもできなくなります。これを防ぐためには、リンクをページ内リンクにするか、JavaScript での移動にします。</p>
+<p>下の参考に記載した stackoverflow の Q&amp;A によると下のようなスクリプトを書いてやればいいようです。</p>
+<pre>var a=document.getElementsByTagName("a");
+for(var i=0;i&lt;a.length;i++)<br />{<br />  a[i].onclick=function()<br />  {<br />    window.location='this.getAttribute("href");<br />    return false<br />  }<br />}</pre>
+<p><a href="http://d.hatena.ne.jp/izit_kosuke/20110219/1298073430" title="http://d.hatena.ne.jp/izit_kosuke/20110219/1298073430">http://d.hatena.ne.jp/izit_kosuke/20110219/1298073430</a></p>
+<p><a href="http://stackoverflow.com/questions/2898740/iphone-safari-web-app-opens-links-in-new-window" title="http://stackoverflow.com/questions/2898740/iphone-safari-web-app-opens-links-in-new-window">http://stackoverflow.com/questions/2898740/iphone-safari-web-app-opens-links-in-new-window</a></p>
+<p>3. 処理速度が遅くなる</p>
+<p>スタンドアローンモードにすると、どうも起動時間が遅くなるように感じます。stackoverflow の Q&amp;A にもあって、セキュリティの関係で Nitro という高速のJavaScriptエンジンが使えなくなるためのようです。</p>
+<p><a href="http://stackoverflow.com/questions/13413984/slow-initial-loadingscreen-ios-web-app" title="http://stackoverflow.com/questions/13413984/slow-initial-loadingscreen-ios-web-app">http://stackoverflow.com/questions/13413984/slow-initial-loadingscreen-ios-web-app</a></p>
+<p>Android の場合にどうなるかを Nexus 5 で試してみました。Nexus 5 の場合は、localStorage は同じものを使います。普通のリンクにしておいてもモードが変わることはありません。その代わり、普通のリンクでは外部リンクであっても全画面表示のままになってしまいます。そして、ホーム画面のアイコンから立ち上げた場合、登録したページが表示されるのではなく、直近に表示されていたページがそのまま表示されます。</p>
+<p>スタンドアローンモードを使うと見かけはアプリらしくなるのですが、採用するのがいいのかどうかは結構微妙です。localStorage が mobile Safari とは別になってしまうというのは、利用者にとっては結構戸惑うと思います。自分の場合は、アプリとしての完成度が低いので、当面はスタンドアローンモードを使わないことにしました。</p>
+<p>次回は、Web アプリをオフラインで動作させることに挑戦したいと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/8631/"><h1 class="titulo-articulo">Haswell版Core i5を搭載したIntel NUC D54250WYK を自宅サーバーにしました</h1></a>
+    <small class="fecha">2014年2月3日</small>
+    <div class="texto"><p>NUC の本命といわれている Haswell版Core i5 4250U を搭載した Intel NUC D54250WYK を購入して自宅サーバーにしました。Haswell版CPUは低消費電力で発熱を押さえることができるので小さな筐体のNUCでも問題は少ないのではないかと思って購入しました。</p>
+<p>どの程度の期間故障せずに使えるかは運の要素が強いのですが、2010年4月に購入した Intel D510MO＋ケースAOpen S110 の自宅サーバーは3年半を経過しても利用できています。このことからNUCもある程度の実用性はあると思っています。</p>
+<p>自宅サーバーの D54250WYK の構成は以下の通りです。</p>
+<p>本体 D54250WYB 46,980円 <br />mSATA SSD 240GB プレクスター PX-256M5M 22,980円 <br />メモリー 8GB Kingston DDR3-1600 SODIMM 1.35V  8,655円 <br />FILCO 直角ケーブル3号 482円 <br />PLANEX Mini Displayport - DVI端子変換アダプタ 1,318円 <br />Microsoft Windows 8.1 Pro (DSP版) 64bit 15,981円</p>
+<p>メモリーはノート用で、1.35V のものしか動作しないので注意が必要です。また、ディスプレイへの接続は、miniHDMI と miniDisplayPort の端子が装備されているので、Mac用の変換ケーブルを購入しました。</p>
+<p>合計で96,396円でした。結構な値段になりますが、Mac Book Air 及び Surface Pro 2 とほぼ同じスペックで、ディスプレイがない分やや安価になっているので、まあ妥当な価格だと思っています。実際のところ、安価なノートパソコンよりはずっと早く動作します。</p>
+<p>性能がどれぐらい向上しているかということで <a href="http://cpuboss.com/cpus/Intel-Core-i5-4250U-vs-Intel-Atom-D510">cpuboss</a> を見てみると、PassMark スコアで旧の D510 の約5倍早くなっています。</p>
+<p>写真の上側が D54250WYK で、下側が 2010年4月に購入した Intel D510MO＋AOpen S110 ケースのものです。写真を見るとD54250WYK の小ささがよく分かると思います。</p>
+<p><a href="/img/m/40894/WindowsLiveWriter_HaswellCorei5IntelNUCD54250WYK_73B_IntelNuc_2.jpg"><img width="184" height="244" src="/img/m/40899/WindowsLiveWriter_HaswellCorei5IntelNUCD54250WYK_73B_IntelNuc_thumb.jpg" alt="IntelNuc" border="0" style="display: inline; border: 0px;"/></a> </p>
+<p>Webサーバーについては、Windows Azure と AWS にすべて移したため、自宅サーバーは、現在はWebサーバーとしては利用していません。しかし、次世代統計利用システムの統計データAPIのようなオープンデータを利用する場合、処理が複雑で非常に重くなるものがあります。そういう処理を自宅サーバーでさせようと思っています。D54250WYK であれば、自宅でも 10台ぐらい動作させても消費電力や設置場所の問題はありません。そういう意味では、個人でもものすごい計算能力が簡単に使える時代になったなと実感します。</p>
+<p>なお、D54250WYK は、実際には11月末に購入して、12月の中旬には動作させていたのですが、忙しくてメモをするのが遅れてしまいました。また、D54250WYK は結構人気で品薄のようです。</p>
+<p> </p>
+<p><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=awoni-22&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=ss_til&amp;asins=B00F3F38O2" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=awoni-22&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=ss_til&amp;asins=B00F3F381A" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe><iframe style="height: 240px; width: 120px;" marginheight="0" src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B00HVKLSVC&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" marginwidth="0" frameborder="0" scrolling="no"></iframe><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=awoni-22&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=ss_til&amp;asins=B00I7CFHH4" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=awoni-22&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=ss_til&amp;asins=B00I548WV2" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/8628/"><h1 class="titulo-articulo">Linked Open Data を使って自治体コード表を作ってみた</h1></a>
+    <small class="fecha">2014年1月28日</small>
+    <div class="texto"><p>前回のブログでは、次世代統計利用システムで都道府県・市区町村コード情報が LOD（Linked Open Data）で提供されるようになったので、実際に使ってみてその使い方をメモした。今回は、その LOD を使って、実際に自治体コード表（地方公共団体コード表）を作ってみた。（公開している場所 <a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a>）</p>
+<p>自治体コード表をLODを使って作ってみて感じたことは、LODはプログラマーにとっては確かに便利だと思う。でも、現在の政府統計窓口では、市町村コード表や廃置分合等情報がダウンロードできるようになっている。それを使ってプログラムする場合とLODを使ってプログラムをする場合の差はあまりないと思う。結局は、LODを使ってもデータの内容を把握しないとプログラムはつくれない。オープンデータの５つ星がいわれているが、自分の経験からいえば、星が０と１の間はものすごく大きいが、星1つと星5つの差はそれと比べるとかなり小さく、星5つというよりは星1.5だというのが正直な感想である。</p>
+<p>以下は具体的にどうしたかをメモしておく。まず、自治体コード表を作るため、前回作成した埼玉県の市町村一覧を選択するクエリーを変更して、SELECT に「ふりがな表記」と「自治体コードの6桁目であるチェックディジットコード」を追加し、FILTERに「特別区」及び「政令指定都市の区」を追加して表示されるようにした。変更後のクエリーは以下のとおりである。</p>
+<pre class="prettyprint">SELECT ?s ?name ?kana ?cd WHERE { 
+  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{
+      ?o dcterms:isPartOf sac:C11000-19700401.
+    }UNION{
+      ?o dcterms:isPartOf ?district.
+      ?district dcterms:isPartOf sac:C11000-19700401.
+    }}
+    ?o sacs:administrativeClass ?ad.
+    ?o rdfs:label ?name.
+    ?o rdfs:label ?kana.
+    ?o sacs:checkDigit ?cd.
+  }
+  FILTER( lang(?name) = "ja")<br />  FILTER( lang(?kana) = "ja-hrkt")
+  FILTER(?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity ||
+   ?ad = sacs:SpecialCity || ?ad = sacs:SpecialWard || ?ad = sacs:Ward ||
+   ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village)
+}</pre>
+<p>そのクエリーをベースにして、JavaScript を使ってWebブラウザーで自治体コードが表示されるようにしてみた。期限付きの都道府県コードは、CXX000-19700401で調べた範囲ではすべての都道府県が大丈夫のようだ。沖縄県の場合は1970年4月1日現在では琉球政府の時代で日本復帰は1972年5月15日であるが、C47000-19700401 となっていた。なお、沖縄県にある市町村の方の期限付き標準地域コードは1972年5月15日以降の分しかない。</p>
+<p>このクエリーを処理する JavaScript のルーティンを書くことはそれほど難しいことはない。注意する点は、ブラウザーでの処理には、クロスドメインの制限があるということである。そのため、使うプロトコルは JSONP になるので、データとして jsonp/callback を送信する必要がある。また、その値がコールバックルーティンの名前なので、jQuery の場合であれば jsonpCallback にその名前を設定してやる必要がある。</p>
+<p>なお、ソートは本来はクエリー側ですべきで、ORDER BY ?s をクエリーの最後につけてやればコード順のソートが出来るはずなのだが、理由はよくわからないが動作させられなかったので、JavaScript 側の方でソートをしている。</p>
+<pre class="prettyprint">function makeTable(sacQuery){
+  $.ajax({  <br />        url: <a href="http://statdb.nstac.go.jp/lod/sparql">http://statdb.nstac.go.jp/lod/sparql?</a>,<br />        data: {<br />            query: sacQuery,<br />            output: "json",<br />            jsonp: "sacsac"<br />        },  <br />        jsonpCallback: 'sacsac',<br />        dataType: "jsonp"  <br />    })<br />    .done(function (data) {  <br />        var mn = data.results.bindings;<br />        mn.sort(function (a, b) {  <br />            if (a.s.value &lt; b.s.value)<br />                return -1  <br />            else<br />                return 1;  <br />        });
+<br />        var html = "&lt;table class=\"sactable\"&gt;";  <br />        html += "&lt;tr&gt;&lt;th&gt;団体コード&lt;/th&gt;&lt;th&gt;団体名&lt;/th&gt;&lt;th&gt;ふりがな&lt;/th&gt;&lt;/tr&gt;";<br />        for (var n = 0; n &lt; mn.length; n++) {  <br />            html += "&lt;tr&gt;&lt;td&gt;" + mn[n].s.value.substring(mn[n].s.value.length - 5) + mn[n].cd.value + "&lt;/td&gt;&lt;td&gt;" +<br />              mn[n].name.value + "&lt;/td&gt;&lt;td&gt;" + mn[n].kana.value + "&lt;/td&gt;&lt;/tr&gt;";<br />        }  <br />        html += "&lt;/table&gt;";<br />        return html;<br />    });  <br />} </pre>
+<p>これで動作させてみると、下の図のように政令指定都市の区が二重になった。なぜか調べると、政令指定都市の区は dcterms:isPartOf で複数の期限付きの政令指定都市のコードを持つ場合があるということのためのようだ。</p>
+<p><a href="/img/m/40830/WindowsLiveWriter_LinkedOpenData_EE0E_image_2.png"><img width="287" height="387" src="/img/m/40835/WindowsLiveWriter_LinkedOpenData_EE0E_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>それで、期限付きの政令指定都市コードのうち現在の政令指定都市コードを選択してやらないといけないということで、ここでは、少し処理を簡単にするため、廃止年月日のない政令指定都市コードを選択することにした。</p>
+<p>SPARQL 1.1 だと、dcterms:valid 値がないレコードを取得するののは NOT EXISTS を使えば簡単に記述できるが、NOT EXISTS は動作しなかった。それで、以下のように SPARQL 1.0 で記述してみると動作した。</p>
+<pre class="prettyprint">SELECT ?s ?name ?kana ?cd WHERE { 
+  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{
+      ?o dcterms:isPartOf sac:C11000-19700401.
+    }UNION{
+      ?o dcterms:isPartOf ?district.
+      ?district dcterms:isPartOf sac:C11000-19700401.
+      OPTIONAL {?district dcterms:valid ?valid.}
+    }}
+    ?o sacs:administrativeClass ?ad.
+    ?o rdfs:label ?name.<br />    ?o rdfs:label ?kana.
+    ?o sacs:checkDigit ?cd.<br />  }<br />  FILTER( lang(?name) = "ja")<br />  FILTER( lang(?kana) = "ja-hrkt")
+  FILTER(?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity ||
+   ?ad = sacs:SpecialCity || ?ad = sacs:SpecialWard || ?ad = sacs:Ward ||
+   ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village)<br />  FILTER (!BOUND(?valid))<br />}</pre>
+<p>次世代統計利用システムの都道府県・市区町村コード情報は、SPARQL 1.0 で動作しているように思われる。これから使うシステムなので、NOT EXISTS や MINUS が使える SPARQL 1.1 で動作させて欲しいと思う。</p>
+<p>今回作った Webページは、統計メモ帳の以下にアドレスに公開しておきます。</p>
+<p><a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a></p>
+<p>もう少し手間をかければ、e-stat の「標準地域コードを探す」というページに近いものが作れると思っている。しかし、レスポンスや次世代統計利用システムのサーバー側の負荷を考えると、SPARQL を直接使うのはどうかなと思っていて、自分のサーバーで、データのキャッシュ等をして負荷の軽減をすべきだと思っている。それで、次はサーバー側での SPARQL の処理を試してみようと思っている。C#には、dotNetRDF というオープンスースの RDF 関連のライブラリーもあるので、そのライブラリーも試してみたいと思っている。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
+<article>
+    <a class="title" href="/archive/8624/"><h1 class="titulo-articulo">市区町村コード情報がLODで公開されたので使ってみた</h1></a>
+    <small class="fecha">2014年1月25日</small>
+    <div class="texto"><p>次世代統計利用システムで、<a href="http://statdb.nstac.go.jp/system-info/api/api-spec/" target="_blank">都道府県・市区町村コード情報</a>が LOD（Linked Open Data）で提供されるようになったので使ってみた。使い方を少しメモしておく。</p>
+<p>まず、<a href="http://statdb.nstac.go.jp/lod/sparql" target="_blank">SPARQLエンドポイント</a>が用意されているので、そのページに行くと下の図のように画面でも検索できるようになっているので、この画面でSPARQLを試してみた。</p>
+<p><a href="/img/m/40744/WindowsLiveWriter_LOD_1422D_image_6.png"><img width="659" height="664" src="/img/m/40749/WindowsLiveWriter_LOD_1422D_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>?s ?p ?o というのは、?s（Subject 主語）、?p（Property 述語）、?o（Object 目的語）で、tuple ステートメントというようです。そのままで、Show results inline: にチェックをして、「Send Query」ボタンをクリックすると以下のように情報が表示される。</p>
+<p><a href="/img/m/40754/WindowsLiveWriter_LOD_1422D_image_8.png"><img width="631" height="649" src="/img/m/40759/WindowsLiveWriter_LOD_1422D_image_thumb_3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>次に市区町村コードから市町村名等が表示されるか試してみた。?s を埼玉県川越市の市区町村コード11201に以下のように置き換えてクエリーしてみた。なお、sac:C11201は、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;の省略形であり、Prefex が登録されているので簡単に記述可能である。sac:C11201 の代わりに、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;と入力しても同じ結果になる。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o . } <br />}</pre>
+<p>クエリーの結果は、プロパティとしては、rdf:type と owl:sameAs のみを持つていて、owl:sameAs プロパティの結果として期間付き標準地域コード sac:C11201-20030401 が返されるだけで、市町村名等は取得できない。ここで取得した期間付き標準地域コードのプロパティを取得する必要がある。そこでクエリーを次のように変更して実行してみた。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o .
+    ?o ?a ?b.
+  } <br />}</pre>
+<p>こうするとマニュアルにある期限付き標準地域コード・クラスのプリパティの一覧が表示され、その中に川越市という名前も表示される。プロパティのうち、dcterms:valid は廃止年月日のプロパティなので、現時点では値がない。その場合には、RDBのようにNULLとかが表示されるのではなく、プロパティには何も表示されない。それでは市町村名だけを表示するのはどうしたらいいかというとプロパティを以下のように市町村の日本語表記である rdfs:label@js 等に指定すればよい。</p>
+<pre class="prettyprint">SELECT ?b WHERE { <br />  GRAPH ?g { sac:C11201 owl:sameAs ?o .
+    ?o rdfs:label ?b.
+  }
+  FILTER( lang(?b) = "ja") <br />}</pre>
+<p>なお、マニュアルでは、日本語表記のプロパティは、rdfs:label@ja となっているが、そのままでは動作せずFILTER を使う必要があるようだ。</p>
+<p>次に、埼玉県川越市の市区町村コードを取得してみる。一番簡単なクエリーは以下になる。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p "川越市" . } <br />}</pre>
+<p>これで、?s に川越市の期間付き標準地域コードの一覧が表示されるので、一応 11201 ということがわかる。もう少し厳密に現在の川越市の市区町村コードをクエリーで得る例は以下のとおり。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    ?o rdfs:label "川越市".
+  } <br />}</pre>
+<p>次に埼玉県の現在の市町村の一覧を取得してみる。そのコード例は以下のとおり。</p>
+<pre class="prettyprint">SELECT ?s ?name WHERE { <br />  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{<br />      ?o dcterms:isPartOf sac:C11000-19700401.<br />    }UNION{<br />      ?o dcterms:isPartOf ?district.<br />      ?district dcterms:isPartOf sac:C11000-19700401.<br />    }}
+    ?o sacs:administrativeClass ?ad.<br />    ?o rdfs:label ?name.
+  }
+  FILTER( lang(?name) = "ja")<br />  FILTER( ?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity || ?ad = sacs:SpecialCity ||
+    ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village )<br />}</pre>
+<p>埼玉県の1970年4月1日以降のどの日の市町村一覧とか市町村がどのように合併をしてきたか等をSPARQLを使えば取得可能である。そういう点では、LODは非常に便利である。自分の場合は、市町村の合併等を考慮して統計数字を比較したいと思っているので、都道府県・市区町村コード情報の LODを使いたいと思っている。</p>
+<p>しかし、普通の人がSPARQLを使うのは、はっきりいって難しすぎるし、少し複雑なことをしようと思えばSPARQLがどんどん複雑になってしまう。今のSPARQLだとオープンデータの専門家のおもちゃにすぎないと思う。オープンデータでLODの評価が非常に高くなっているが、それは一部の専門家の評価であって、普通の人が使えるようなソフトウェアを作らなければLODの評価は過大評価だと思う。</p>
+<p> </p>
+<p><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B00DR0DZCK&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B009KC1YM2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B002L4EXE2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B004PYDTE6&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=4764904276&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/13/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 14 of 50 </span>
+    <a class="older-posts" href="/blog/page/15/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

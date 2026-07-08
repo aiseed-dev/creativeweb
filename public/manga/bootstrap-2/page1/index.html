@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１） - マンガでなれる？WEBデザイナー講座</title>
+    <meta name="description" content="前回のBootstrap編では基本的なWebコンポーネントとSass導入方法を説明しました。 今回は実践的なBootstrapサイトを効率よく制作するための手順として スケルトンサイトからWebデザイン制作する方法を紹介したいと思います。 ">
+    <link href="/css/comictheme.min.css" rel="stylesheet">
+    <link href="/css/comicstyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>マンガでなれる？WEBデザイナー講座<span><div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/bootstrap-2/page1/&amp;via=mangaWebDesign&amp;text=Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１）" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/bootstrap-2/page1/&amp;title=Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１）" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/bootstrap-2/page1/" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div></span></h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１）</h3>
+                </div>
+<div class="panel-body">
+  <img src="/img/manga/bootstrap-2/manga-bootstrap-2-1.png" alt="Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+      <!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>前回のBootstrap編では基本的なWebコンポーネントとSass導入方法を説明しました。<br>
+今回は実践的なBootstrapサイトを効率よく制作するための手順として
+スケルトンサイトからWebデザイン制作する方法を紹介したいと思います。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko01.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>えーと、スケルトンサイトってなんですかぁ？</p>
+    </div>
+</div>
+      </div>
+    </div>
+     
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>正しい言い方は人や会社によってそれぞれなんだけどデザインを作り込む前にHTMLで骨格を作成するのがスケルトンサイトだと思っています。</p>
+        </div>
+</div>
+      </div>
+    </div>
+    
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko03.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>えっ！？HTMLだけでできるんですか。<br>
+私はインブラウザでコーディングするとデザインイメージ湧かないから苦手なんですよ〜。
+逆に遅くなっちゃいますよ。<br><br>
+
+クライアントだっていろいろ修正変更とか言ってきそうじゃないですか。
+<br><br>
+デザインとコーディングを同時に修正するなんて大変すぎます。
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>クライアントと案件内容にもよりますがスケルトンサイト（ワイヤーHTML）から見せながら制作した方がデザインが通りやすく納得されやすい事が多かったです。
+<br><br>
+初期の段階でサイトの骨格がすでに決まっているのでコーディング時間を大幅に短縮する事も可能です。
+<br><br>
+デザイナーはデザイン作業に集中できます。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+<br>
+<p>（※全ての案件に対応できるわけではないので案件によってはワークフローを変更する必要もあります）
+</p>
+     
+<blockquote>
+  <p class="text-warning"><i class="right10 fa fa-folder-open"></i>今回紹介するワークフロー</p>
+<p>
+（１）スケルトン（骨格）サイト制作
+</p>
+<small>Bootstrap3のジェネレーターを使って作成する
+</small>
+<br>
+<p>
+（２）デザイン作業
+</p>
+<small>基本的な書式、タイポグラフィー、サイトカラーを作成する
+</small>
+<br>
+<p>
+（３）デザイン作業
+</p>
+<small>デザインソフトでデザインの作り込む
+</small>
+<br>
+<p>
+（４）コーディング作業
+</p>
+<small>（２）と（３）で作成したデザインからCSSを抽出し、<br>
+スケルトンサイトにオリジナルCSSコードとして新規追加する。<br>
+デザインカンプに合わせてBootstrapの仕様に沿ってSassでサイトカラーを変更する。
+</small>
+</blockquote>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">スケルトン（骨格）サイト制作の手順
+</h4>
+<h5><u><i class="fa fa-arrow-right"></i>Bootstrap3のジェネレーターを使って作成する</u></h5>
+
+最初にデザインは極力作らずに仮のイメージ画像を入れます。<br>
+制作するコンテンツ内容（写真素材、文章）、レイアウトの配置はこの時点でクライアントと話し合いながら決めます。<br><br>
+スケルトンサイトを自分でHTMLから直接作成するのも良いですが<br>
+コーディング時間の短縮のためにはBootstrapコード生成ツールやジェネレーターを使用した方が良いでしょう。<br><br>
+     
+ワイヤーフレームHTMLの作成には私は<a href="http://demo.bootstraptor.com/blocks.html" target="_blank">BLOCKS</a>というコーディングツールを使っています。
+     <br><br>
+     <hr>
+<h5><u><i class="fa fa-arrow-right"></i>BLOCKSとは</u></h5>
+ドラッグ＆ドロップでBootstrapをベースにしたサイト制作が可能です。
+パララックスにも対応しています。<br>
+よくサイトで使用されている定番的なWebのパーツが揃っています。
+<br>
+有料ですがこちらのサイトで購入すると安く購入する事も可能です。
+<br><br>
+<img src="/img/manga/bootstrap-2/blocks.png" alt="BLOCKS" class="img-responsive">
+     <a href="http://www.mightydeals.com/deal/blocks.html?ref=widget＆refID=3fb4d0c9">http://www.mightydeals.com/deal/blocks.html?ref=widget＆refID=3fb4d0c9</a>
+
+     <hr>
+<h5><u><i class="fa fa-arrow-right"></i>その他のBootstrap3コード生成ジェネレーターサイト</u></h5>
+<br>
+Bootstrapは人気のCSSフレームワークなので無料の便利なジェネレーターサイトやツールが豊富にあります。
+<br><br>
+layout
+<a href="http://www.layoutit.com/" target="_blank">http://www.layoutit.com/</a>
+<br><br>
+jetstrap
+<a href="https://jetstrap.com/" target="_blank">https://jetstrap.com/</a>
+<br><br>
+今回は無料ジェネレーターサイトのjetstrapでスケルトンサイトを作成します。
+
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.Jetstrapのサイトへ行きログインする
+</h4>
+<img src="/img/manga/bootstrap-2/jetstrap1-1.png" alt="jetstrapのサイトへ行きログインする" class="img-responsive">
+     <br>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ログイン後に「+」アイコンをクリックすると下記のように新しいプロジェクトの名前をつけて
+Bootstrapのバージョンを選ぶことができます。
+<br><br>
+レスポンシブに対応したいので3にします。
+<br><br>
+今回は趣味の素材サイトを構築する予定があるので
+素材サイトのスケルトンサイトをこのjetstrapを使って作成します。</p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+<img src="/img/manga/bootstrap-2/jetstrap1-2.png" alt="jetstrapのサイトへ行きログインする" class="img-responsive">
+     <br>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.Jetstrapで左のCOMPONENTSからパーツを選びドラッグ＆ドロップでレイアウトを作成する
+</h4>
+     <img src="/img/manga/bootstrap-2/jetstrap1.png" alt="jetstrapで左のCOMPONENTSからパーツを選びドラッグ＆ドロップでレイアウトを作成する" class="img-responsive">
+     <br>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>左のパネルからどんどん入れたいパーツを追加していきます。<br>BootstrapのWebコンポーネントをよく知らない人でも読めば大体わかる内容になっています。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.文章を追加変更する
+</h4>
+     <img src="/img/manga/bootstrap-2/jetstrap2.png" alt="jetstrapで左のCOMPONENTSからパーツを選びドラッグ＆ドロップでレイアウトを作成する" class="img-responsive">
+     <br>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ナビや見出しの文章を変更します。<br>
+パーツをクリックしてテキストの変更も可能ですが
+下部にあるCodeをクリックしてHTMLソースから追加、編集する方が入力はしやすいです。
+
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+     <img src="/img/manga/bootstrap-2/jetstrap3.png" alt="テストプレビュー画面の切り替え" class="img-responsive">
+     <br>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>BUILDをTESTに切り替えてPC、スマホのアイコンをクリックすると画面がブラウザで見た時のように変化します。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+     <img src="/img/manga/bootstrap-2/jetstrap4.png" alt="HTMLダウンロード" class="img-responsive">
+     <br>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">4.JetstrapからHTMLをダウンロードする
+</h4>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>テキストの入力とレイアウトが完成したら、上部メニューのダウンロードアイコンをクリックし、Download ProjectをクリックするとHTMLがダウンロードされます。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+     <img src="/img/manga/bootstrap-2/jetstrap5.png" alt="HTMLダウンロード" class="img-responsive">
+     <br>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>上記はJetstrapからダウンロードしたHTMLサイトです。</p>
+        </div>
+</div>
+      </div>
+    </div>
+    
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>うわぁ、本当にドラッグ＆ドロップだけである程度のサイトの骨組みが完成してしまいましたね！！</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>スケルトンサイトの段階では画像はアテで入れるようにしましょう。<br>
+カラーやデザインも極力手を入れずにレイアウトまでにしておきます。
+<br><br>
+このようにワイヤーフレームの段階でHTML化されていると後々のデザイン・コーディング時間を大幅に短縮することができます。
+<br><br>
+来週は<b>「（２）デザイン作業 -基本的な書式、タイポグラフィー、サイトカラーを作成する」</b>を説明します。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+      </div>
+</div>
+            </div>
+            <div class="text-center">
+<ul class="pagination pagination-lg"><li class="disabled"><a href="#">«</a></li><li class="active"><a href="#">1</a></li><li><a href="/manga/bootstrap-2/page2/">2</a></li><li><a href="/manga/bootstrap-2/page3/">3</a></li><li><a href="/manga/bootstrap-2/page4/">4</a></li><li><a href="/manga/bootstrap-2/page4/">»</a></li></ul>
+            </div>
+            <div class="text-center">
+<div class="btn-group" role="group"><a href="/manga/cms-risk/page1/" class="btn btn-info"> WordPressの危険性編</a><a href="/manga/webdesigner/page1/" class="btn btn-info"> ベクターで作るWebデザイン編</a><a href="/manga/bootstrap/page1/" class="btn btn-info"> Bootstrap3サイト制作編</a><a href="/manga/bootstrap-2/page1/" class="btn btn-info disabled"> Bootstrap実践編</a><a href="/manga/graphics/page1/" class="btn btn-info"> グラフィック編</a><a href="/manga/tumblr/page1/" class="btn btn-info"> Tumblr編</a><a href="/manga/special/page1/" class="btn btn-info"> 番外編</a></div>
+            </div>
+            <br />
+            <div class="text-center">
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/bootstrap-2/page1/&amp;via=mangaWebDesign&amp;text=Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１）" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/bootstrap-2/page1/&amp;title=Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１）" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/bootstrap-2/page1/" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            var topBtn = $('#pagetopBtn');
+            topBtn.hide();
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) { topBtn.fadeIn(); } else { topBtn.fadeOut(); }
+            });
+            topBtn.click(function () {
+                $('body,html').animate({ scrollTop: 0 }, 500);
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>

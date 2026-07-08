@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Amazon EC2 で Windows サーバーを構築 - クリエイティブWeb</title>
+    <meta name="description" content="価格は2014年7月現在のものです。現在 Amazon EC2 を利用しているので、コストのチェックを兼ねてこのページを時々更新しています。 Amazon EC2 は、クラウドの先駆者であり IaaS （Infrastructure as ">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Amazon EC2 で Windows サーバーを構築</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/amazon-ec2&amp;via=creativewebjp&amp;text=Amazon EC2 で Windows サーバーを構築" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/amazon-ec2&amp;title=Amazon EC2 で Windows サーバーを構築" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/amazon-ec2" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>価格は2014年7月現在のものです。現在 <a href="http://aws.amazon.com/jp/ec2/">Amazon EC2</a> を利用しているので、コストのチェックを兼ねてこのページを時々更新しています。</p>
+<p>Amazon EC2 は、クラウドの先駆者であり IaaS （Infrastructure as a Service) のサービスを提供しているので、自宅サーバーとほぼ同じ使い方をすることができる自由度の高いサービスです。Windows OS を利用する場合はリモートデスクトップを使って EC2 のサーバーの管理をおこないます。もちろん、DVD や USB を直接差し込んで使うことはできませんが、違いといえばそれぐらいで、自宅サーバーでの経験をそのまま生かすことができます。</p>
+<p>Amazon EC2 の正式名は、Amazon Elastic Compute Cloud といいます。Elastic というのは弾力的に使えるというような意味です。好きなときに利用する事ができ1時間単位での課金なので、状況に応じた柔軟な利用が可能です。</p>
+<h4>1. 利用しての感想</h4>
+<p>Amazon EC2 を利用して感じたことは、Amazon EC2 は、VPS ではあるが単なる VPS ではなく、スケーラビリティや時間単位の課金という付加価値をつけているところが評価できると思いました。今までのようにサーバーを購入したりレンタルしたりする場合は、1台で100日のコストと100台で1日のコストでは大幅に違いましたが、Amazon EC2 ではコストが同じになります。100台を一度に使用するようなケースはそう多くはないと思いますが、そういう利用をしたい場合のコストが大幅に低くなりました。Amazon EC2 の素晴らしさは、そのような新しいビジネスチャンスを提供していることだと思います。</p>
+<p>EC2 のデーターセンターは東京にもあります。東京リージョンは他のリージョンと比較するとやや割高ですが、伝送遅延の問題があるので、主として国内向けのWeb サーバーとして利用する場合には、<a href="/wp/archives/812">海外サーバーは遅い？表示速度を測定してみた</a>にメモをしたように東京リージョンを使用した方がいいと思っています。</p>
+<p>「クラウド破産」というような言葉があって、日本ではクラウドの従量制が嫌われていますが、「3.コストについて」で計算しているので見ていただければわかるのですが、通常の使い方であればユーザーからのアクセスにより変動するデータ転送量等のコストはそれほど高くありません。自分が使っているケースだと1ヶ月で30万ページビューで約30GBの転送量なので500円程度です。これが10倍や100倍になれば、普通に管理していればすぐに気がつくと思うし、インスタンスには転送量等にアラームを設定することができるのでメールで知らせてくれるようにすることができます。転送量が増えた原因がユーザーからのアクセスの増加であれ喜ばしいことだし、原因によって、転送データの圧縮、Web サイトの停止、特定の IP アドレスからのアクセスの禁止等の対策を取るようにすればいいだけだと思います。</p>
+<p>Amazon EC2 を利用する場合に最もメリットがあるのは、名前のとおり短期間の利用や時間、季節によって必要なリソースが大きく変動する場合です。例えば、平日のみ1日10時間しか使わない場合であれば、m3.large インスタンスが中度使用リザーブドインスタンスを利用して年1000ドルほどで利用できます。</p>
+<h4>2. Windows サーバーの構築について</h4>
+<p>Amazon EC2 で Windows サーバーを構築する場合、かなりの部分が自宅サーバーの場合と同じ操作で構築することができます。以下は、ASP.NET で Web サーバーを構築する場合の手順です。PHP、MySQL をインストールして動作させることも可能ですが、その場合は、自宅サーバーの方の <a href="/personal-site/php/">PHP</a>、<a href="/personal-site/mysql/">MySQL</a> のページを参考にしてください。</p>
+<ol>
+<li>Amazon Web Service への登録</li>
+<li><a href="/hosting/ec2-setup/">EC2 で Windows 環境の構築 その1 リモートデスクトップで接続</a></li>
+<li><a href="/hosting/ec2-japanese/">EC2 で Windows 環境の構築 その2 日本語 Windows、AMI の作成</a></li>
+<li><a href="/hosting/iis/">IIS のインストール</a></li>
+<li><a href="/personal-site/ftp/">FTP サーバーのインストール</a></li>
+<li>IIS マネージャーのリモート管理の設定</li>
+<li><a href="/fc/2008-r2/" title="sql server 2008">SQL Server 2008 R2 Express のインストール</a></li>
+</ol>
+<h4>3. コストについて</h4>
+<h5>3-1. 短時間利用について</h5>
+<p>ここでは、t2-small インスタンスを 東京リージョンで利用するとして計算しています。使用料が１時間あたり0.05ドル、EBC ボリューム使用料が1ヶ月1GBあたり0.08 ドル、EBS へのリクエスト使用料が１00万回あたり0.08 ドル、帯域幅が1GBあたり発信で 0.201 ドル、受信は無料です。なお、EBS で SSD を利用することもでき、その場合は、1ヶ月1GBあたり0.12 ドルでEBS へのリクエスト使用料は不要です。</p>
+<p>Windows Server を利用する場合は、既定では30GB のEBS ボリュームを利用するようになっています。ただし、システムディスクが 30GB の容量ではかなり厳しいので、起動の際に容量を拡張する場合が多いと思います。なお、t2-small インスタンスでは、メモリも厳しいいので、コストを節約しようと思えば Windows Server 2008 の32bit 版を利用した方がいいケースもあると思います。</p>
+<p>1時間あたりの料金は6.8円ぐらいで、スポットインスタンスを利用するともっと安くなります。8時間借りても50円ぐらいで借りることができるので、クラウドは、Windows Server の短期間利用には最適です。</p>
+<table border="0" class="article">
+<tbody>
+<tr>
+<td width="160" align="center" valign="top">項目</td>
+<td width="90" align="center" valign="top">東京<br /> 価格（ドル）</td>
+<td width="359" align="center" valign="top">備考</td>
+</tr>
+<tr>
+<td valign="top" style="width: 82px;">インスタンス（small） 使用料</td>
+<td class="artright">0.0500</td>
+<td valign="top" style="width: 82px;"> </td>
+</tr>
+<tr>
+<td width="159" valign="top">EBS ボリューム使用料</td>
+<td width="82" align="right" valign="top">0.0067</td>
+<td width="359" valign="top">60GB×0.08ドル/GB月/30日/24時間</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBS リクエスト分</td>
+<td width="82" align="right" valign="top">0.0080</td>
+<td width="359" valign="top">0.08ドル/100万回 10万リクエストと仮定</td>
+</tr>
+<tr>
+<td width="159" valign="top">帯域幅（発信）</td>
+<td width="82" align="right" valign="top">0.0000</td>
+<td width="359" valign="top">0.201ドル/GB</td>
+</tr>
+<tr>
+<td width="158" valign="top">帯域幅（受信）</td>
+<td width="82" align="right" valign="top">0.0000</td>
+<td width="359" valign="top">0ドル</td>
+</tr>
+<tr>
+<td width="157" align="center" valign="top">計</td>
+<td width="82" align="right" valign="top">0.0647</td>
+<td width="359" valign="top">1$=105円として約6.8円（日本人が東京リージョンを使った場合は消費税が追加されます）</td>
+</tr>
+</tbody>
+</table>
+<p>※上記以外に、OS を AMI 化（イメージ化）して保存するために、EBSスナップショット使用料が必要になりますが、圧縮されて保存されるので、データが特に多くなければ、１個につき1ヶ月で 1$ 以下です。</p>
+<h5>3-2. 長期間利用について</h5>
+<p>Web サーバーとして使用する場合のように長期間利用する場合は、一括払いをすれば、使用料が割引になるリザーブドインスタンスが利用できます。リザーブドインスタンスには、軽度、中度、重度という3種類の使用タイプがあり、軽度使用は一括払いの料金が安いが時間単価が高いため利用時間が短い場合に有利で、一方重度使用については一括払いの料金は高いが時間単価が安いため24時間常時稼働させているサーバー用に向いています。以下は、Web サーバーとして24時間動作させるので重度使用で計算しています。もし、昼間のみ2台で運用するのであれば、2台目では軽度使用や中度使用を利用することになります。</p>
+<p>※重度使用の場合は、インスタンスを使用しなくても課金されるので注意が必要です。特に、t2 インスタンスの場合にはコスト差が少ないので重度使用を選択するかどうかは慎重に検討した方がいいと思います。</p>
+<p>t2.small インスタンスの場合、1年で 192 ドルを前払いすると、使用料は、１時間あたり0.015 ドルになります。</p>
+<p>以下では、Web サーバーとして利用すると仮定し、月100万ページビュー（micro インスタンスでは 50万ページビュー）、1ページビューで10リクエスト、帯域幅の発信側が30GB、受信側がその20 % と仮定して計算しています。</p>
+<p>どの程度のコストになるかというと、1ヶ月にオンデマンドインスタンスで 5,200円、リザーブドインスタンス（一括払い）で約4,200円です。ページビューは100万ページビューで、帯域幅を30GBと仮定していますが、画像等が多いと帯域幅の消費が大きくなります。画像等の転送量が多くインスタンスを安定的に使用する場合には、通常の Windows VPS やさくらのクラウドを使用した方がコストが算出しやすく価格的にも有利になってきます。</p>
+<p>小規模な Web サイトであれば micro インスタンスが利用できます。それだと月額使用料がリザーブドインスタンス（一括払い）で、2,250円程度なので、小規模なWebサイトでもリーズナブルなコストで利用できるのではないかと思います。なお、小規模といっても月に数十万ページビューぐらいまで対応できると思いますが、複雑なサイトになるとメモリが不足すると思います。</p>
+<p>t2.small インスタンスの試算</p>
+<table border="0" class="article" style="width: 746px; height: 186px;">
+<tbody>
+<tr>
+<td width="160" align="center" valign="top">項目</td>
+<td width="100" align="center" valign="top">東京<br /> 価格（通常 $）</td>
+<td width="100" align="center" valign="top">東京<br /> 価格（一括 $）</td>
+<td width="359" align="center" valign="top">備考<br /> ()内が東京</td>
+</tr>
+<tr>
+<td valign="top" style="width: 82px;">インスタンス（small） 使用料</td>
+<td class="artright">37.20</td>
+<td class="artright">11.16</td>
+<td valign="top" style="width: 82px;">通常 $0.05×744時間<br /> 一括払 $0.015×744時間</td>
+</tr>
+<tr>
+<td width="159" valign="top">〃一括払い1年</td>
+<td width="82" align="right" valign="top"> </td>
+<td width="82" align="right" valign="top">16.00</td>
+<td width="359" valign="top">一括払 年192$÷12ヶ月</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBS ボリューム使用料</td>
+<td width="82" align="right" valign="top">4.80</td>
+<td width="82" align="right" valign="top">4.80</td>
+<td width="359" valign="top">60GB×0.8ドル/GB月</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBS リクエスト分</td>
+<td width="82" align="right" valign="top">0.80</td>
+<td width="82" align="right" valign="top">0.80</td>
+<td width="359" valign="top">100万×10回×0.08ドル/100万回<br /> 1ページビューで10リクエストが必要と仮定</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBSスナップショット使用料</td>
+<td width="82" align="right" valign="top">0.95</td>
+<td width="82" align="right" valign="top">0.95</td>
+<td width="359" valign="top">10GB×0.095(0.1)ドル/GB月</td>
+</tr>
+<tr>
+<td width="159" valign="top">帯域幅（発信）</td>
+<td width="82" align="right" valign="top">6.03</td>
+<td width="82" align="right" valign="top">6.03</td>
+<td width="359" valign="top">1GB×30日×0.12(0.201)ドル/GB</td>
+</tr>
+<tr>
+<td width="158" valign="top">帯域幅（受信）</td>
+<td width="82" align="right" valign="top">0.00</td>
+<td width="82" align="right" valign="top">0.00</td>
+<td width="359" valign="top">0.2GB×30日×0ドル/GB<br /> 発信帯域幅の20%と仮定</td>
+</tr>
+<tr>
+<td width="157" align="center" valign="top">計</td>
+<td width="82" align="right" valign="top">49.78</td>
+<td width="82" align="right" valign="top">39.74</td>
+<td width="359" valign="top">
+<p>1$=105円として、通常約5,227円、<br /> 一括払約4,173円</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>t2.micro インスタンスの試算</p>
+<table border="0" class="article" style="width: 748px; height: 188px;">
+<tbody>
+<tr>
+<td width="160" align="center" valign="top">項目</td>
+<td width="100" align="center" valign="top">東京<br /> 価格（通常 $）</td>
+<td width="100" align="center" valign="top">東京<br /> 価格（一括 $）</td>
+<td width="359" align="center" valign="top">備考<br /> ()内が東京</td>
+</tr>
+<tr>
+<td valign="top" style="width: 82px;">インスタンス（micro） 使用料</td>
+<td class="artright">18.60</td>
+<td class="artright">5.04</td>
+<td valign="top" style="width: 82px;">通常 $0.025×744時間<br /> 一括払 $0.018×744時間</td>
+</tr>
+<tr>
+<td width="159" valign="top">〃 一括払い1年</td>
+<td width="82" align="right" valign="top"> </td>
+<td width="82" align="right" valign="top">7.67</td>
+<td width="359" valign="top">一括払 年92$÷12ヶ月</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBS ボリューム使用料</td>
+<td width="82" align="right" valign="top">4.00</td>
+<td width="82" align="right" valign="top">4.00</td>
+<td width="359" valign="top">50GB×0.08ドル/GB月</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBS リクエスト分</td>
+<td width="82" align="right" valign="top">0.40</td>
+<td width="82" align="right" valign="top">0.40</td>
+<td width="359" valign="top">50万×10回×0.08ドル/100万回<br /> 1ページビューで10リクエストが必要と仮定</td>
+</tr>
+<tr>
+<td width="159" valign="top">EBSスナップショット使用料</td>
+<td width="82" align="right" valign="top">0.95</td>
+<td width="82" align="right" valign="top">0.95</td>
+<td width="359" valign="top">10GB×0.095ドル/GB月</td>
+</tr>
+<tr>
+<td width="159" valign="top">帯域幅（発信）</td>
+<td width="82" align="right" valign="top">1.81</td>
+<td width="82" align="right" valign="top">1.81</td>
+<td width="359" valign="top">0.3GB×30日×0.201ドル/GB</td>
+</tr>
+<tr>
+<td width="158" valign="top">帯域幅（受信）</td>
+<td width="82" align="right" valign="top">0.00</td>
+<td width="82" align="right" valign="top">0.00</td>
+<td width="359" valign="top">0.06GB×30日×0ドル/GB<br /> 発信帯域幅の20%と仮定</td>
+</tr>
+<tr>
+<td width="157" align="center" valign="top">計</td>
+<td width="82" align="right" valign="top">26.76</td>
+<td width="82" align="right" valign="top">19.87</td>
+<td width="359" valign="top">1$=105円として、通常約2,705円<br /> 一括払 約2,253円</td>
+</tr>
+</tbody>
+</table>
+<h4>4. 処理能力について</h4>
+<p>Amazon EC2 のsmall インスタンス及び micro インスタンスで Web サーバーとしてどの程度の処理ができるのかを調べてみました。まず、Apache に付属するベンチマークソフト ab を使って、実際に IIS の処理速度を計測してみました。ASP.NET+SQL Server 2008 R2 Express で作成したものを利用していますが、データベースへのアクセスは、1ページビューで3回程度です。結果の概要は、以下の「ab によるテスト結果の概要」のようになりました。</p>
+<p>この結果で、おもしろいのは、small インスタンスよりも、micro インスタンスの方がいい結果になったということです。原因としては micro の方でCPU のバースト機能が有効に働いたということと、同一マシンを使っているユーザーの利用が少なかったということが考えられます。自宅サーバーの結果からみると、伝送に遅延があるため CPU がフルに動作することは少なく、CPU のバースト機能が有効に働いていると考えられますが、混雑時にどの程度の性能がでるのかは、長期間使ってみる必要があります。（注意：このテストは旧世代のc1-smallを使っています。現在はt2-smallを使えばバースト機能が利用できるようになっています。低価格帯では、CPUの能力を固定で提供されるよりも共用して能力が必要なときにバースト機能のような機能が使える方が処理能力は高くなります。）</p>
+<p>以下の結果では、1秒間に約5件の処理ができますが、5 件の処理ができれば、どの程度のページビューのサイトに対応できるのかを計算すると、Web ページのアクセスは、ポアソン分布に従うと考えられるので、1秒間の処理が5件以内になる確率が99%以上になるようにするためには、1秒間に平均約 1.75 回のアクセスまでは大丈夫ということになります。それであれば、1時間で最大6000ページビューまで対応できるということになります。このサイトのアクセスの状況（早朝、土日祝祭日はアクセスが少ない）と同じような状態だとすると月間で約100万ページビューとなります。</p>
+<h5>4-１. small インスタンスについて</h5>
+<p>Windows ではありませんが、<a href="http://www.moongift.jp/">MOONGIFT</a> がかって EC2 の small インスタンスを使用していたそうです（ <a href="http://journal.mycom.co.jp/articles/2009/11/02/ec2_moongift/index.html"> マイコミジャーナルの記事</a>）。MOONGIFT は、月間80万ページビューで、その程度であれば small で十分対応できるということなので、テストの結果ともあっています。MOONGIFT は、<a href="http://www.alexa.com/siteinfo/moongift.jp">Alexa ランキング</a>では、日本で約1000位となっていることを考えれば、重い処理をするのでなければ small インスタンスで、ほとんどすべての Web サーバーは対応できるということになります。</p>
+<h5>4-2. micro インスタンスについて</h5>
+<p>micro インスタンスについては、1分間に数十リクエスト程度のWebアプリのホスティングなどに向くとされており、テストの結果（1分間で100リクエスト）とほぼ一致しています。それであれば、月間数十万ページビューの Web サイトを処理できるのですが、micro インスタンスの場合には、CPU に負荷がかかるような処理だとその分処理できるページビューが減ってくると考えられます。例えば WordPress の場合であれば、キャッシュを使わない場合は 10分の1以下になると思います。また、メモリが 613 MB というのもかなり厳しい制約です。micro インスタンスを使用する場合は、できるだけスリムにするということが大事です。そうすれば、かなり安価に Windows VPS を利用することができます。また、CMS を利用したい場合は、<a href="/umb/">Umbraco</a> の利用をお奨めします。<a href="/umb/">Umbraco</a> は、シンプルで使いやすい画面のページを作成でき、キャッシュも良くできているので、CPU への負荷が少ないソフトです。</p>
+<p>参考　Amazon EC2 ユーザーガイド　 <a href="http://docs.amazonwebservices.com/AWSEC2/latest/UserGuide/index.html?concepts_micro_instances.html"> Micro Instance Concept</a></p>
+<h6>※ab によるテスト結果の概要</h6>
+<p><strong>small インスタンス</strong></p>
+<p style="padding-left: 30px;">Requests per second:    5.40 [#/sec] (mean)<br /> Time per request:       1851.406 [ms] (mean)<br /> Time per request:       185.141 [ms] (mean, across all concurrent requests)<br /> Transfer rate:          114.76 [Kbytes/sec] received<br /> <br /> Connection Times (ms)<br />               min  mean[+/-sd] median   max<br /> Connect:      137  178  90.8    153     640<br /> Processing:   585 1563 508.1   1401    2713<br /> Waiting:      584 1164 510.2   1067    2688<br /> Total:        745 1741 529.9   1552    2864</p>
+<p><strong>micro インスタンス</strong></p>
+<p style="padding-left: 30px;">Requests per second:    6.18 [#/sec] (mean)<br /> Time per request:       1617.093 [ms] (mean)<br /> Time per request:       161.709 [ms] (mean, across all concurrent requests)<br /> Transfer rate:          131.38 [Kbytes/sec] received<br /> <br /> Connection Times (ms)<br />               min  mean[+/-sd] median   max<br /> Connect:      128  155  61.2    141     587<br /> Processing:   530 1358 408.8   1289    2683<br /> Waiting:      529 1019 373.0    995    2543<br /> Total:        669 1514 429.6   1430    2826</p>
+<p><strong>自宅サーバー</strong></p>
+<p style="padding-left: 30px;">Requests per second:    29.28 [#/sec] (mean)<br /> Time per request:       341.520 [ms] (mean)<br /> Time per request:       34.152 [ms] (mean, across all concurrent requests)<br /> Transfer rate:          622.10 [Kbytes/sec] received<br /> <br /> Connection Times (ms)<br />               min  mean[+/-sd] median   max<br /> Connect:        9   32  12.1     29      75<br /> Processing:   105  293  58.4    298     452<br /> Waiting:       96  218  66.1    213     450<br /> Total:        133  325  60.2    328     461</p>
+<p style="padding-left: 30px;">※ CPU は、Intel Atom の D510 を使用しています。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/amazon-ec2&amp;via=creativewebjp&amp;text=Amazon EC2 で Windows サーバーを構築" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/amazon-ec2&amp;title=Amazon EC2 で Windows サーバーを構築" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/amazon-ec2" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

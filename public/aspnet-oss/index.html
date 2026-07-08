@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>C# のオープンソース・ソフトウェアを使おう - クリエイティブWeb</title>
+    <meta name="description" content="主な C# のオープンソース・ソフトウエア ライブラリー C#のオープンソースのライブラリーがずいぶん増えてきました。そういえば ASP.NET MVC も OSS です。ソースコードは、CodePlex の ASP.NET のページに A">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>C# のオープンソース・ソフトウェアを使おう</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/aspnet-oss&amp;via=creativewebjp&amp;text=C# のオープンソース・ソフトウェアを使おう" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/aspnet-oss&amp;title=C# のオープンソース・ソフトウェアを使おう" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/aspnet-oss" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<h4><span>主な C# のオープンソース・ソフトウエア</span></h4>
+<h4><span>ライブラリー</span></h4>
+<p><span>C#のオープンソースのライブラリーがずいぶん増えてきました。そういえば ASP.NET MVC も OSS です。ソースコードは、CodePlex の <a href="http://aspnetwebstack.codeplex.com/">ASP.NET</a> のページに Apache License 2.0 で公開されています。</span></p>
+<p><span>以前は、オープンソースのライブラリーといえば、Java で作られたものが圧倒的に多くて、Java も勉強した方がいいのかもと思った時期もあるのですが、最近は C# のライブラリーもずいぶん充実してきました。今後は、ライブラリーの方も紹介していきたいと思っています。</span></p>
+<table border="0" class="table table-bordered">
+    <tbody>
+        <tr>
+            <th>ソフト名<br /> ホームページ</th>
+            <th>概 要</th>
+        </tr>
+        <tr>
+            <td>
+                <p><span>NHibernate<br /><a href="http://nhforge.org/" target="_blank">http://nhforge.org/</a></span></p>
+            </td>
+            <td>NHibernateは、Java向けの代表的なO/Rマッピング・ツールであるHibernateの.NET Framework環境への移植版である。SQLを書かなくともテーブルのデータとクラスをシームレスに変換させるO/Rマッピングを実現できる。</td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>Glimpse<br /><a href="http://getglimpse.com/">http://getglimpse.com</a>/<br /></span></p>
+            </td>
+            <td>ASP.NET のアプリケーションをリモート診断できるソフトウェアです。</td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>NLog<br /><a href="http://nlog-project.org/">http://nlog-project.org/</a></span></p>
+            </td>
+            <td>
+                <p>.NET環境でログ出力ツール。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>DotNetOpenAuth<br /><a href="http://dotnetopenauth.net/">http://dotnetopenauth.net/</a><br /></span></p>
+            </td>
+            <td>
+                <p>OpenID, OAuth 等のユーザー認証用のツール。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>Excel-DNA<br /><a href="http://exceldna.codeplex.com/">http://exceldna.codeplex.com/</a><br /></span></p>
+            </td>
+            <td>
+                <p>ExcelのワークシートやセルをC#で操作できるツール。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>dotNetRDF<br /><a href="http://www.dotnetrdf.org/">http://www.dotnetrdf.org/</a><br /></span></p>
+            </td>
+            <td>
+                <p>オープンデータ関係でよく使われるRDF（Resource Description Framework）を処理するツール。RDFをメモリー上で処理をしたり、Virtuoso 等の RDF 対応のデーターベースエンジンにも対応しています。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>TestStack.White<br /><a href="https://github.com/TestStack/White">https://github.com/TestStack/White</a></span></p>
+            </td>
+            <td>
+                <p>クライエントアプリケーションをオートメーションで操作するためのフレームワーク。GUIテストを作成するのに利用できる。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>Math.NET<br /><a href="http://www.mathdotnet.com/">http://www.mathdotnet.com/</a></span></p>
+            </td>
+            <td>
+                <p>.NET Framework向けの数値計算用のライブラリ。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>The Open Toolkit library<br /><a href="http://www.opentk.com/">http://www.opentk.com/</a><br /></span></p>
+            </td>
+            <td>
+                <p>C#から OpenGL, OpenCL and OpenAにアクセスするラッパー。3Dグラフィック等を必要とするゲームや科学的なアプリケーションを作るためのライブラリである。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>PetaPoco<br /><a href="http://www.toptensoftware.com/petapoco/">http://www.toptensoftware.com/petapoco/</a><br /></span></p>
+            </td>
+            <td>
+                <p>.NET 及び Mono 用の Micro-ORM。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>ImageProcessor<br /><a href="http://jimbobsquarepants.github.io/ImageProcessor/">http://jimbobsquarepants.github.io/ImageProcessor/</a><br /></span></p>
+            </td>
+            <td>
+                <p>.NET のイメージ操作ライブラリー。</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <p><span>IKVM.NET<br />http://www.ikvm.net/</span></p>
+            </td>
+            <td>
+                <p>.NET上での Java 仮想マシンの実装。Java のライブラリーを ,NET から利用できるようにするライブラリーも付属している。</p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div>
+    <h4>ASP.NET のソフトウェア</h4>
+    <p>ASP.NET 環境は、開発生産性、保守性、運用性のどの面からみても、優れた開発環境であると思います。ASP.NET のオープンソース・ソフトウェアは、LAMPの世界ほど数は多くはありませんが、優秀なソフトウェアが多く作られています。しかし、ASP.NET のオープンソース・ソフトウエアについては、日本語のページがあまりないようなので、紹介をしていきたいと思います。</p>
+    <table border="0" class="table table-bordered">
+        <tbody>
+            <tr>
+                <th>ソフト名<br /> ホームページ</th>
+                <th>データ<br /> ベース</th>
+                <th>概 要</th>
+                <th>Microsoft Web App Gallery</th>
+            </tr>
+            <tr>
+                <td>Umbraco<br /> <span><span><a href="http://umbraco.org/">http://umbraco.org/</a></span></span></td>
+                <td><span><span>SQL Server</span></span><span><span><br /> MySQL<br /> SQL CE 4</span></span></td>
+                <td>C#で書かれた特徴のあるオープンソースのCMS。デンマークのNiels Hartvig氏によって2000年に最初のバージョンが作られ、2004年にオープンソースのソフトウェアになった。<a href="/umb/">Umbracoの紹介のページ</a>を作成しました。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/Umbraco.aspx"><span><span> リンク</span></span></a></span></td>
+            </tr>
+            <tr>
+                <td><span>Orchard CMS<br /> </span> <a href="http://www.orchardproject.net/">http://www.orchardproject.net/</a></td>
+                <td><span><span>SQL Server</span></span><span><span><br /> SQL CE 4<br /> </span></span></td>
+                <td>Microsoft のチームにより開発された。ASP.NET MVC 3 + C# で開発されており、通常のホームページやブログを容易に作成することができる。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/OrchardCMS.aspx"><span><span> リンク</span></span></a></span></td>
+            </tr>
+            <tr>
+                <td><span>mojoPortal</span><br /> <span><span><a href="http://www.mojoportal.com/">http://www.mojoportal.com/</a></span></span></td>
+                <td><span><span>SQL Server</span></span><span><span><br /> </span></span> <span><span>SQL CE 4</span></span><br /> <span><span>MySQL</span></span><br /> <span><span>PostgreSQL<br /> SQLite<br /> Firebird</span></span></td>
+                <td>mojoPortalは、多くのデータペースに対応し、Mono/Apacheでも動作するマルチプラットフォームなCMSです。インストールの方法等について、 <span><a href="http://cp.pp22.net/">mojoPortalの紹介のページ</a></span>を作成しました。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/mojoPortal.aspx"><span><span> リンク</span></span></a></span></td>
+            </tr>
+            <tr>
+                <td valign="middle">DotNetNuke<br /> <a href="http://www.dotnetnuke.com/">http://www.dotnetnuke.com/</a></td>
+                <td>SQL Server</td>
+                <td>オープンソースのCMSで、Microsoft ASP.NET ベースのソフトとして最も有名で多くのサイトで利用されている。DotNetNuke 6 から開発言語が、VB.NET ベースからから C# ベースに変更されている。日本語のコミュニティ・サイト（<a href="http://dotnetnuke.jp/">DotNetNuke.jp</a>）があるが、最近は更新がなされていない。</td>
+                <td><a href="http://www.microsoft.com/web/gallery/DotNetNuke.aspx">リンク</a></td>
+            </tr>
+            <tr>
+                <td valign="middle">N2 CMS<br /> <a href="http://n2cms.com/">http://n2cms.com/</a></td>
+                <td><span><span>SQL Server</span></span><span><span><br /> MySQL<br /> </span></span> <span><span>SQLite</span></span></td>
+                <td>スウェーデンで開発された軽量のCMS。WebForm だけでなく ASP.NET MVC にも対応しており、独自のフレームワーク用のベースとなるシステムとして使用するのに最適な CMS です。</td>
+                <td><a href="http://www.microsoft.com/web/gallery/N2CMS.aspx">リンク</a></td>
+            </tr>
+            <tr>
+                <td>Kooboo<br /> <a href="http://www.kooboo.com/">http://www.kooboo.com/</a></td>
+                <td><span>SQL Server</span><br /> <span>SQLite</span></td>
+                <td>ASP.NET MVC 上で動作するCMS。エンタープライズ向けのCMSを目指している。</td>
+                <td><a href="http://www.microsoft.com/web/gallery/KoobooCMS.aspx">リンク</a></td>
+            </tr>
+            <tr>
+                <td><span>BlogEngine.NET</span><br /> <span><span><a href="http://www.dotnetblogengine.net/">http://www.dotnetblogengine.net/</a></span></span></td>
+                <td><span><span>SQL Server<br /> XML</span></span></td>
+                <td>データベースにSQL Server とXMLを選択することができ、XMLを選択すればセットアップが容易なBlogエンジン。日本ではDotNetNukeに次いで有名で <span><span><a href="http://blogengine.dotnetclips.com/"><span>BlogEngine.NET情報サイト</span></a></span></span>等のサイトがある。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/blogengine.net.aspx/ja-jp"> リンク</a></span></td>
+            </tr>
+            <tr>
+                <td><span>DasBlog</span><br /> <span><span><a href="http://www.dasblog.info/">http://www.dasblog.info/</a></span></span></td>
+                <td><span>XML</span></td>
+                <td>データベースが不要のblogエンジン。設置は簡単である。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/DasBlog.aspx"><span><span> リンク</span></span></a></span></td>
+            </tr>
+            <tr>
+                <td><span>Subtext</span><br /> <span><span><a href="http://www.subtextproject.com/">http://www.subtextproject.com/</a></span></span></td>
+                <td>
+                    <p>SQL Server</p>
+                </td>
+                <td>個人用のblogエンジン。設置は簡単である。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/Subtext.aspx">リンク</a></span></td>
+            </tr>
+            <tr>
+                <td><span>nopCommerce</span><br /> <span><span><a href="http://www.nopcommerce.com/">http://www.nopcommerce.com/</a></span></span></td>
+                <td><span><span>SQL Server</span></span></td>
+                <td>ASP.NET上で動くオープンソースのe-commerceソフトウェア。v2.00 以降は、ASP.NET MVC 3.0 Razor ベースとなっています。Umbraco と並んで世界的にはよく利用されているソフトであり、日本語化もされている。<a href="http://www.digipub-net.com/40nopc/boards/f/14/nopcommerce.aspx" target="_blank">NopCommerce日本ユーザグループのフォーラム</a> もある。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/nopCommerce.aspx">リンク</a></span></td>
+            </tr>
+            <tr>
+                <td><span>ScrewTurn Wiki</span><br /> <a href="http://stw.codeplex.com">http://stw.codeplex.com/</a></td>
+                <td>File<br /> SQL Server<br /> MySQL</td>
+                <td>C#で作成されている Wiki エンジン。データベースがなくても設置可能。</td>
+                <td><span><a href="http://www.microsoft.com/web/gallery/ScrewTurnWiki.aspx"><span> <span>リンク</span></span></a></span></td>
+            </tr>
+            <tr>
+                <td>Yet Another Forum<br /> <a href="http://www.yetanotherforum.net/">http://www.yetanotherforum.net/</a></td>
+                <td>SQL Server</td>
+                <td><span>C#で作成されている掲示板ソフト。</span></td>
+                <td><a href="http://www.microsoft.com/web/gallery/YetAnotherForumNET.aspx"> リンク</a></td>
+            </tr>
+            <tr>
+                <td><span>Gallery Server Pro</span><br /> <span><span><a href="http://www.galleryserverpro.com/">http://www.galleryserverpro.com/</a></span></span></td>
+                <td>File<br /> SQLite<br /> SQL Server</td>
+                <td><span>C#で作成されているギャラリーソフト。通常の ドキュメントファイルも扱える</span></td>
+                <td><a href="http://www.microsoft.com/web/gallery/GalleryServerPro.aspx"><span> <span>リンク</span></span></a></td>
+            </tr>
+        </tbody>
+    </table>
+    <p> </p>
+</div>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/aspnet-oss&amp;via=creativewebjp&amp;text=C# のオープンソース・ソフトウェアを使おう" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/aspnet-oss&amp;title=C# のオープンソース・ソフトウェアを使おう" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/aspnet-oss" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

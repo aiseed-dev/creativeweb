@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/987/"><h1 class="titulo-articulo">国内CMS市場シェアについて</h1></a>
+    <small class="fecha">2012年12月6日</small>
+    <div class="texto"><p>前回、国内のCMSのシェアの資料はないと書きましたが、アイ・ティ・アールが出荷金額のシェアを公開していました（<a href="http://www.itr.co.jp/company_outline/press_release/120626PR/index.html">ITR Market View：コンテンツ管理市場2012</a>）。それによると、国内WCM（Web content management）市場の2011年度の出荷金額は32億円で前年度比14.3％増の高い伸びを示しているとのことです。会社別のシェアでは、シックス・アパート（MovableType）12.4%、ミックスネットワーク（SITE PUBLIS）11.9%、オートノミー（TeamSite）11.0%、I-ON Comunications（国内販売元：アシスト NOREN）7.9%、パナソニックソリューションテクノロジー（DBPS）5.0% の順となっているそうです。</p>
+<p>日本では、まだまだ Movable Type には根強い需要があるようで小差で1位をキープしており、9月には新バージョンの5.2が公開されています。ミックスネットワーク社以下は、1本が数百万円台する商用のCMSです。売り上げの本数で言えば、1社で100本にもならないので、購入しているのは大企業ということになると思います。</p>
+<p>この調査は出荷金額の調査なので、OSSのCMSは対象外になってしまいます。前回と合わせると、日本では、商用の数百万するような CMS を導入するだけの金がない会社の場合に、かなりの改造が必要なWebページを作成したいときに、Web会社がかなり無理をして受注してきて WordPress や Movable Type で無理矢理に改造しているという姿が浮かんできます。こういうことも、日本のWeb業界は残業の多い会社が珍しくないという一つの原因になっているのではないでしょうか。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/983/"><h1 class="titulo-articulo">CMS の日本でのシェアは WordPress が一人勝ちになっている件</h1></a>
+    <small class="fecha">2012年11月18日</small>
+    <div class="texto"><p>CMS のシェアについて調べてました。<a href="http://w3techs.com/technologies/overview/content_management/all">W3Techs</a> によると、世界のシェアは、2012年11月現在で WordPress 54.8%、Joomla 8.8%、Drupal 7.1% の順であす。日本のシェアについてのデータは、見あたらなかったので、シェアとしては正確ではないかもしれませんが傾向はわかるので Google トレンドで見てみることにしました。以下が、すべての国と日本の2004年からの人気度の推移です。</p>
+<p>すべての国</p>
+<p><a href="/img/w/2012/11/image.png"><img width="806" height="258" src="/img/w/2012/11/image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p>日本</p>
+<p><a href="/img/w/2012/11/image1.png"><img width="804" height="261" src="/img/w/2012/11/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p>すべての国で見ると、日本と同様にWordPress が一番人気です。Joomla は使いやすさやプラグインの豊富さで過去には一番人気でしたが、WordPress との競争に敗れて現在は人気度を落としています。一方、Drupal については、カスタマイズが容易で大規模なシステムを構築することができることから開発者に人気があり、人気度では WordPress や Joomla ほどは上昇はしませんでしたが、安定した人気があります。</p>
+<p>日本をすべての国と比較してみると、XOOPS と Movable Type という過去に人気があった CMS の人気がかなり最近まで続いたこと、現在では、WordPress の一人勝ちで、それ以外に人気のある CMS が存在しないことの二点が大きな特徴になっています。XOOPS や Movable Type はカスタマイズのとても難しい CMS なので、かっては一生懸命カスタマイズに努力していたプログラマーやデザイナーが多数いたはずです。彼（彼女）らは、今どうしているのでしょうか。一部は WordPress に移行したと思うのですが、本来なら一部は大規模なシステムが作れてカスタマイズのしやすい Drupal に移行していてもいいように思うのですが、Drupal は全く人気がない状態です。アメリカ、イギリス、ドイツ等をどの国をみても少なくとも10ぐらいの人気度はあるのですが日本だけは2なのです。</p>
+<p>CMS の数はやたらに多いのですべては試していませんが、日本で人気度2位のCMSは、どうやら Jimdo のようです。確かに、Web サイトには記事を WordPress のように時系列で管理するのではなく、Jimdo のように構造的に管理した方がいいものがあります。また、日本のパートナーが KDDI Web Communications なので日本語のサポートがしっかりしているという面もあるでしょう。あと、CMS ではありませんがホームページビルダーも依然としてそれなりの人気があります。</p>
+<p>しかし、Jimdo もホームページビルダーも簡易に Web ページを作りたいという人向けの CMS です。<a href="http://w3techs.com/technologies/market/content_management">W3Techs</a> では、下の図のように市場での位置というデータも公表していますが、Drupal は、比較的規模の大きなサイトで使われています。世界での Drupal の市場位置には当然日本でも需要があるはずだと思うので、日本ではどうしているのだろうかという疑問がわきます。日本の企業はIE6 を使い続けているところが多いので、CMS も昔のものを使い続けているということが考えられます。他には、商用の CMS を使っているとか、無理矢理 WordPress を使っているとかいうことが考えられます。</p>
+<p><a href="/img/w/2012/11/image2.png"><img width="482" height="482" src="/img/w/2012/11/image_thumb2.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p>それでは、Drupal 又はそれに代わる構造型でカスタマイズが容易な CMS が、日本で一定のシェアを取れるかどうかですが、そもそも日本人は人の真似をすることが多いので、特定のものにシェアが偏りやすい傾向があるのですが、その上に日本語の壁があり日本語の情報がある程度はないといけないという厳しさがあります。</p>
+<p>Umbraco も、Drupal の代用になるカスタマイズが容易で大規模なサイトを構築できる CMS です。それでは、Umbraco が日本で離陸できるかといわれると相当困難だといわざるを得ないと思います。WordPress のように日本語で簡単に情報が得られる状態にするのは不可能に近いと思っています。ただ、Umbraco や Drupal のようなタイプの CMS が殆ど使われていない現状もかなり異常な状態であると思っています。それに、Umbraco は、使ってみて気に入っている CMS なので、これからも可能な範囲で長期的にサポートしていこうと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/973/"><h1 class="titulo-articulo">タイトルを「Webサービス作成日記」に変更しました</h1></a>
+    <small class="fecha">2012年11月10日</small>
+    <div class="texto"><p>このブログを、「Windows 7 / Vista で Web サイトを構築」というタイトルで技術的なことを中心に書いてきて、もう4年になりました。その間に、Web の世界は大きく変わったと思います。AWS や Azure のクラウドが普及して、簡単にネットサービスを始めることができるようになったし、自分の方でも Web サイトの構築ではいろいろと経験を積むことができたし、興味の中心もWebの技術を学びたいということから、自分でネットサービスを開発・運営したいということに変わってきました。そこで、Windows 8 も発売されたので、この機会にタイトルを「Webサービス作成日記」に変更してみました。</p>
+<p>最近は書くネタが少なくなって、ブログや本体の方の更新も少なくなってきました。そこで、少し方向を変更して、Webを開発・運営するためのノウハウについても書くことにしようと思っています。当面は、作りたいと思っていたけど放置していた Web サイトを Umbraco で作る経過をネタにしようかなと思っています。Umbraco は、自分が作りたいと思っている手書きの記事とプログラムで作成する記事とが入り交じるようなサイトにはぴったりな CMS です。自分でも Web サービスを作ろうと思う背景には、クラウドと Umbraco の存在が大きく、クラウドを使えば手間をかけずにハードウェアを準備できます。ただ、参入しやすくなった分 Web サービスの競争が激しくなっているかなと思います。</p>
+<p>起業するにあたって、まず、大切なのはビジョンだといわれています。自分の場合、メリットはプログラムができることと数学が得意なこと、デメリットは面白いことが考えられないことだと思っているので、面白くなくても使ってくれるものを地道に作っていくことかなと思っています。あまり面白くはないんだけど作ってみたいサービスは結構思いついているので、最初の目標は、単純に役に立つWeb サービスを作ることにしようと思っています。ただし、最終目標は面白いWebサービスをつくるということにしよう。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/971/"><h1 class="titulo-articulo">Umbraco 4.10.0 が公開されました</h1></a>
+    <small class="fecha">2012年11月9日</small>
+    <div class="texto"><p>Umbraco 4.10.0 がついに公開されました。Umbraco 4.10 では ASP.NET MVC テクノロジーが導入され、WebForms と MVC のハイブリッドになりました。そのため、従来からの XSLT やユーザーコントロールがそのまま継続して利用でき、軽快な動作はそのままで、その上に、ASP.NET MVC の機能も利用できるという素晴らしいCMSになりました。</p>
+<p>ASP.NET MVC の機能のうち、4.10.0 でインプリメントされなかった機能は、以下の機能で 4.11.0 で利用できるようになります。</p>
+<ul>
+<li>部分ビュー（Partial View）マクロ</li>
+<li>子アクション（Child Action）マクロ</li>
+<li>プレビュー機能</li>
+</ul>
+<p>ASP.NET MVC の機能についてのマニュアルは、<a href="http://our.umbraco.org/">Our Umbraco</a> の ドキュメントの <a href="http://our.umbraco.org/documentation/Reference/Mvc/">Working with MVC in Umbraco</a> にありますが、それに対応する日本語版を <a href="http://wiki.awoni.net/Umbraco-MVC.ashx">Umbraco MVC について</a> に作成しました。一部作成中のページもありますが、ほぼ網羅しています。わかりにくい点がありましたら、気軽に修正していただけたらと思います。</p>
+<p>Umbraco の<a href="http://our.umbraco.org/contribute/roadmap">ロードマップ</a>を見ると、6.0.0で追加される予定の New Public API は、既に完了済みになっているので、今後は、スムーズにバージョンアップができていくと思われます。現在のコアチームのメンバーは Shannon を筆頭に本当に優秀で、将来が期待ができると思っています。ダブルバイト文字のURLが使えないという問題も Stéphane がすぐに修正してくれました。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/962/"><h1 class="titulo-articulo">Umbraco 4.10 で MVC を始めよう</h1></a>
+    <small class="fecha">2012年10月30日</small>
+    <div class="texto"><p>Umbraco 4.10.0 Beta が公開されています。4.10 の新機能のメインは、MVCがサポートされることです。Umbraco 4.9 までは、小規模な機能拡張であれば、Razor を使ってテンプレートにコードを書くことでスマートに機能拡張を行うことができました。しかし、本格的に機能拡張しようと思えば、UserControl を利用する必要がありました。Umbraco 自体が ASP.NET MVC とよく似た機能を実現させていて、なぜ Umbraco を使うのかという問いに対して、Html + CSS + Javascript でサイトを自由にデザインできるからだと答える人は非常に多いと思われます。それなのに、Html 、CSS 、Javascript が使いづらいユーザーコントロールでしか機能拡張ができないというのは非常に残念なことでした。</p>
+<p>4.10 では、MVC がサポートされたことにより Razor をテンプレートの中で自由に利用できるようになり、Patial Views も利用することもできます。MVC とのハイブリッド・アプリケーションにした場合には、@Html.Action、@Html.RendarAction を利用することができるようになったので、Umbraco の Razor から MVC 側のアクションを呼び出し、その結果を ビューに描画することも簡単にできるようになりました。なお、@Html.Action、@Html.RendarAction を使用するためには MVC 側のルーティングを設定しておく必要があります。設定については <a href="http://wiki.awoni.net/Umbraco-4-MVC-Add-Routing.ashx">Umbraco 4 MVC でのルーティングの追加</a> にメモしています。</p>
+<p>このようなことから、Umbraco では、Razor や ASP.NET MVC についての経験があれば容易に機能拡張をすることができます。また、Razor や ASP.NET MVC が初めての場合であっても、Razor や ASP.NET MVC を学ぶということは 広くソフトウェア開発で利用できる技術を学ぶということです。他の CMS のように、機能拡張をするためには、その CMS の独自部分をいろいろと学ばなければいけないというのと比較すれば、はるかに将来のために効率的な開発作業になります。WordPress 等の CMS の機能に満足していない場合には、ぜひ Umbraco を試してみてください。Umbraco のインストール・設定等については、Wiki の <a href="http://wiki.awoni.net/Umbraco-MVC.ashx">Umbraco MVC について</a> をご覧ください。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/21/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 22 of 50 </span>
+    <a class="older-posts" href="/blog/page/23/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

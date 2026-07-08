@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム - マンガでなれる？WEBデザイナー講座</title>
+    <meta name="description" content="IllustratorでレスポンシブWebデザインをするポイント Illustratorは1つのドキュメントで各デバイス向けのデザインを一覧しながら作業できるのでRWDと親和性は高いツールです。 ワイヤーフレームの段階でもIllustrat">
+    <link href="/css/comictheme.min.css" rel="stylesheet">
+    <link href="/css/comicstyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>マンガでなれる？WEBデザイナー講座<span><div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/webdesigner/page3/&amp;via=mangaWebDesign&amp;text=第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/webdesigner/page3/&amp;title=第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/webdesigner/page3/" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div></span></h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム</h3>
+                </div>
+<div class="panel-body">
+  <img src="/img/manga/comic03top.jpg" alt="第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム" class="img-thumbnail">
+
+<div class="col-md-10 col-md-offset-1">
+<h4 class="text-danger"><i class="right10 fa fa-comments"></i>IllustratorでレスポンシブWebデザインをするポイント</h4>
+
+<blockquote>
+  <p>Illustratorは1つのドキュメントで各デバイス向けのデザインを一覧しながら作業できるのでRWDと親和性は高いツールです。</p>
+</blockquote>
+
+<blockquote>
+  <p>ワイヤーフレームの段階でもIllustratorで制作する方がExcelやPowerPointで作成するより早い段階でデザインを落とし込む事ができるので作業の短縮化につながります。</p>
+</blockquote>
+
+      </div>  
+     <div class="col-md-10 col-md-offset-1">
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+        RWDの原則はブラウザサイズに合わせてCSSでレイアウトデザインを調整し、各デバイスに最適化した形で同じ内容をコンテンツをHTMLで見やすくできるという点です。<br><br>
+
+今回はIllustratorでワイヤーフレームからデザインカンプ制作を行う手順を説明します。
+<br><br>
+
+ただし、制作ではHTMLベースのモックアップで先行する場合もあるのでワークフローが異なる時もあります。
+<br><br>
+私も最近1人で制作するRWD案件ではBootstrapでワイヤーフレームHTMLを作ってサイトを制作する事も多いです。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+デザインソフトだけじゃなくて
+HTMLでもワイヤーフレーム作れるんですね！<br><br>
+
+ちなみにブートなんとかって何ですか？？
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+BootstrapはTwitter社が開発した世界で人気のあるCSSフレームワークの事で完全RWD対応のCSS、JSのテンプレート集です。
+<br><br>
+
+フレームワーク別の機会にお話しします。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+<div class="text-center">
+Bootstrapのサイト<br>
+<a href="http://getbootstrap.com/" target="_blank">http://getbootstrap.com/</a>
+         </div>
+
+<h4 class="alert alert-dismissible alert-warning">Illustratorでワイヤーフレームを作る前の基本設定</h4>
+
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>前回の2話から引き続いての設定になります。
+   </p>
+    </div>
+</div>
+      </div>
+    </div>
+ <div class="text-center">
+  第2話 ベクターデータで作るメリットとIllustratorの基本設定<br>
+<a href="http://creativeweb.jp/manga/webdesigner/page2/">http://creativeweb.jp/manga/webdesigner/page2/</a>
+        </div>
+
+<h4 class="alert alert-dismissible alert-info">1.新規ドキュメントの整理</h4>
+<img src="/img/manga/webdesigner/newdocument.png" alt="新規ドキュメントの整理の図" class="img-responsive">
+
+
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>Webデザインの際は「プロファイル」から「Web」を選択します。<br>
+サイズを好みの大きさに変更して「新規オブジェクトをピクセルグリットに整合」のチェックマークを外して、「OK」をクリックします。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<h4 class="alert alert-dismissible alert-info">2.スウォッチのカラーパターン、グラフィックスタイル、シンボル、ブラシの初期設定を削除する</h4>
+<img src="/img/manga/webdesigner/delete.png" alt="スウォッチのカラーパターン、グラフィックスタイル、シンボル、ブラシの初期設定を削除するの図" class="img-responsive">
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>初期設定のカラーやパターンは邪魔になるのでゴミ箱へ捨て削除しておきます。</p>
+    </div>
+</div>
+      </div>
+    </div>
+<h4 class="alert alert-dismissible alert-info">3.レイヤーは簡単に「comments」「parts」「back」「artboards」と4つ程度に分ける</h4>
+<img src="/img/manga/webdesigner/layer4.png" alt="レイヤーの図" class="img-responsive">
+    
+ <table class="table table-striped">
+
+      <tbody>
+        <tr>
+          <th scope="row">comments</th>
+          <td>注意書きや説明書きをするためのコメント用</td>
+        </tr>
+        <tr>
+          <th scope="row">parts</th>
+          <td>写真やさまざまなオブジェクト用</td>
+        </tr>        <tr>
+          <th scope="row">back</th>
+          <td>背景画像用</td>
+        </tr>
+        <tr>
+          <th scope="row">artboards</th>
+          <td>アートボード管理用</td>
+        </tr>
+      </tbody>
+    </table>
+         <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+へぇ、Photoshopみたいにレイヤーが多くないんですね。
+シンプルで見やすいです。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>初期設定はこれで終わりです。
+次はワイヤーフレーム制作に入ります。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+ 
+
+
+<h4 class="alert alert-dismissible alert-info">1.アートボードを準備しよう</h4>
+<img src="/img/manga/webdesigner/artboard3.png" alt="アートボードを3つ用意した図" class="img-responsive">
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>画面サイズごとにアートボードを作成します。<br><br>
+
+作成するアートボードは下記の3つです。<br>
+<br>
+
+高さはデザインとコンテンツの量によって後で調節しますので仮に2000pxと決めておきます。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<table class="table table-striped">
+      <thead>
+        <tr>
+          <th></th>
+          <th>スマートフォン</th>
+          <th>タブレット</th>
+          <th>デスクトップ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">アートボード幅</th>
+          <td>320または360px <br>
+（指定の機種によって変更）</td>
+          <td>768px</td>
+                    <td>1024px</td>
+        </tr>
+        <tr>
+          <th scope="row">アートボード高さ</th>
+          <td>2000px</td>
+          <td>2000px</td>
+          <td>2000px</td>
+                </tr>
+        <tr>
+          <th scope="row">アートボード名</th>
+          <td>smartphone</td>
+          <td>tablet</td>
+          <td>desktop</td>
+        </tr>
+      </tbody>
+    </table>
+          
+<h4 class="alert alert-dismissible alert-info">2.レイアウトしよう</h4>
+
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>（１）写真、ロゴ画像、ボタンのパーツを作ってシンボル化します。<br>
+ワイヤーの段階でシンボル化しておけば後々のデザインを落とし込む際にシンボル化されたパーツにデザインが適用されるので便利です。<br><br>
+   今回はシンプルなシングルページデザインのワイヤーを作る作業ということで進めていきます。</p>
+    </div>
+</div>
+      </div>
+    </div>
+<br>
+<img src="/img/manga/webdesigner/symbol.png" alt="（シンボル化されたパーツを配置した図）" class="img-responsive">
+
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>（２）まず、各アートボードに矩形パス、テキスト、ページ構成要素をレイアウトしていきます。
+<br><br>
+順序としては1.スマートフォン、2.タブレット、3.デスクトップの順序が一般的です。
+<br><br>
+プロジェクトの進め方によって優先する順番は変わります。</p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+<br>
+  <img src="/img/manga/webdesigner/layout3.png" alt="（1.スマートフォン、2.タブレット、3.デスクトップのレイアウトの図）" class="img-responsive">
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>（３）ガイドグリッドを作成します。
+<br><br>
+例としてデスクトップ用の960px基準のグリッドを設置してみます。
+<br><br>
+
+ガイド用に専用レイヤー「guide」を作成します。
+<br><br>
+
+幅940px、高さ2000pxグレーの長方形を作成します。
+<br><br>
+
+この長方形を選択し「オブジェクト」→「パス」→「段組設定」をクリックしてダイアログボックスを出します。
+<br><br>
+列の設定を下記のようにします。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<br>
+    <img src="/img/manga/webdesigner/guide.png" alt="（段組設定の図）" class="img-responsive">
+    
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>（４）繰り返し使うレイアウトパーツは変形効果を使う
+<br><br>
+サムネイル写真、見出しタイトル、詳細テキストなど、セット単位で規則的に繰り返すパーツには変形効果を利用します。
+<br><br>
+図のように横に繰り返す時は「垂直方向」に移動距離を入力して「コピー」の数量を入力して「OK」をクリックするとパパッとオブジェクトの複製ができちゃいます！
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<br>
+    <img src="/img/manga/webdesigner/henkei.png" alt="（変形効果の図）" class="img-responsive">
+    
+            <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+うわぁ！便利ですね。「変形効果」！！<br>
+早速使ってみよう。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+ 
+    <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+<p>‥とまぁ、大まかに説明しましたがワイヤーフレームの完成図は下記のようになります。<br><br>
+細かいIllustratorの操作方法は書籍などで参照してください。<br><br>
+次回はこのワイヤーフレームからWebデザインする方法を紹介したいと思います。
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<br>
+    <img src="/img/manga/webdesigner/waiya3.png" alt="（ワイヤー完成図）" class="img-responsive">
+
+  </div>
+</div>
+            </div>
+            <div class="text-center">
+<ul class="pagination pagination-lg"><li><a href="/manga/webdesigner/page1/">«</a></li><li><a href="/manga/webdesigner/page1/">1</a></li><li><a href="/manga/webdesigner/page2/">2</a></li><li class="active"><a href="#">3</a></li><li><a href="/manga/webdesigner/page4/">4</a></li><li><a href="/manga/webdesigner/page5/">5</a></li><li><a href="/manga/webdesigner/page5/">»</a></li></ul>
+            </div>
+            <div class="text-center">
+<div class="btn-group" role="group"><a href="/manga/cms-risk/page1/" class="btn btn-info"> WordPressの危険性編</a><a href="/manga/webdesigner/page1/" class="btn btn-info disabled"> ベクターで作るWebデザイン編</a><a href="/manga/bootstrap/page1/" class="btn btn-info"> Bootstrap3サイト制作編</a><a href="/manga/bootstrap-2/page1/" class="btn btn-info"> Bootstrap実践編</a><a href="/manga/graphics/page1/" class="btn btn-info"> グラフィック編</a><a href="/manga/tumblr/page1/" class="btn btn-info"> Tumblr編</a><a href="/manga/special/page1/" class="btn btn-info"> 番外編</a></div>
+            </div>
+            <br />
+            <div class="text-center">
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/webdesigner/page3/&amp;via=mangaWebDesign&amp;text=第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/webdesigner/page3/&amp;title=第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/webdesigner/page3/" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            var topBtn = $('#pagetopBtn');
+            topBtn.hide();
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) { topBtn.fadeIn(); } else { topBtn.fadeOut(); }
+            });
+            topBtn.click(function () {
+                $('body,html').animate({ scrollTop: 0 }, 500);
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>

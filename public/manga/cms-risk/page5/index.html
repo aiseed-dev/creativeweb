@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>第5話 このサイトの20年 - マンガでなれる？WEBデザイナー講座</title>
+    <meta name="description" content="最終回は実話です。2008年に開設された、 あるWeb技術サイトの話。 20年近く前!? スマホもまだ普及してない頃だ。 最初はレンタルサーバーに WordPress を入れて始まりました。 当時はそれが手軽で最先端だったんです。 その後、">
+    <link href="/css/comictheme.min.css" rel="stylesheet">
+    <link href="/css/comicstyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>マンガでなれる？WEBデザイナー講座<span><div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/cms-risk/page5/&amp;via=mangaWebDesign&amp;text=第5話 このサイトの20年" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/cms-risk/page5/&amp;title=第5話 このサイトの20年" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/cms-risk/page5/" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div></span></h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">第5話 このサイトの20年 <span class='badge'>New!</span></h3>
+                </div>
+<div class="panel-body"><img class="img-thumbnail" src="/img/manga/cms-risk/ep5.svg" alt="第5話 このサイトの20年" />
+<p>&nbsp;</p>
+<div class="col-md-10 col-md-offset-1">
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>最終回は実話です。2008年に開設された、<br />あるWeb技術サイトの話。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/takumi01.png" alt="タクミ" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>20年近く前!?　スマホもまだ普及してない頃だ。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>最初はレンタルサーバーに WordPress を入れて始まりました。<br />当時はそれが手軽で最先端だったんです。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>その後、Umbraco という CMS に引っ越して、<br />さらに ASP.NET という仕組みで自作のサイトプログラムに作り替えました。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/takumi01.png" alt="タクミ" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>どんどん本格的になっていったんですね。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi03.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>ただ、振り返ると大変だったのはサイトの中身より「器」の維持でした。<br />サーバーの引っ越し、OS やフレームワークのバージョンアップ…。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>器を維持する作業は、読者には何の価値も生みません。<br />記事は何も変わっていないのに、直さないとサイトが動かなくなる。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/takumi03.png" alt="タクミ" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>うっ、耳が痛い話です。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>そして運営者は気づきました。<br />このサイト、コメント欄もフォームも実質使っていない。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>つまり動的な機能が何も要らない。<br />全ページを HTML に書き出して、置いておくだけでいいと。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/takumi02.png" alt="タクミ" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>静的サイト化ですね！</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi02.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>そうです。2026年、全ページを静的な HTML に変換して、<br />プログラムもデータベースもないサイトに生まれ変わりました。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi02.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>そして…今あなたが読んでいるこのページが、<br />まさにそのサイトです。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/takumi04.png" alt="タクミ" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>ええっ!?　このサイトのことだったんですか!?</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi02.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>昔の記事も全部そのまま残っています。<br />IIS や SQL Server の記事は、いわば地層みたいなものですね。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi01.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>WordPress も CMS も、必要な人には良い道具です。<br />ただ「保守し続ける覚悟」とセットであることを忘れないでください。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/aoi02.png" alt="アオイ先生" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>動的な機能が要らないなら、静的サイトへ。<br />それがこのサイトが20年かけてたどり着いた結論です。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="media">
+<div class="media-left"><img class="media-object img-circle" src="/img/manga/cms-risk/takumi02.png" alt="タクミ" /></div>
+<div class="media-body">
+<div class="popover right show" style="position: relative;">
+<div class="arrow"></div>
+<div class="popover-content">
+<p>僕も今日からサイトの引っ越し、始めます！<br />先生、ありがとうございました！</p>
+</div>
+</div>
+</div>
+</div>
+<p class="lead">おしまい ―― あなたのサイトは、本当に「動く器」が必要ですか?</p>
+</div>
+</div>
+            </div>
+            <div class="text-center">
+<ul class="pagination pagination-lg"><li><a href="/manga/cms-risk/page1/">«</a></li><li><a href="/manga/cms-risk/page1/">1</a></li><li><a href="/manga/cms-risk/page2/">2</a></li><li><a href="/manga/cms-risk/page3/">3</a></li><li><a href="/manga/cms-risk/page4/">4</a></li><li class="active"><a href="#">5</a></li><li class="disabled"><a href="#">»</a></li></ul>
+            </div>
+            <div class="text-center">
+<div class="btn-group" role="group"><a href="/manga/cms-risk/page1/" class="btn btn-info disabled"> WordPressの危険性編</a><a href="/manga/webdesigner/page1/" class="btn btn-info"> ベクターで作るWebデザイン編</a><a href="/manga/bootstrap/page1/" class="btn btn-info"> Bootstrap3サイト制作編</a><a href="/manga/bootstrap-2/page1/" class="btn btn-info"> Bootstrap実践編</a><a href="/manga/graphics/page1/" class="btn btn-info"> グラフィック編</a><a href="/manga/tumblr/page1/" class="btn btn-info"> Tumblr編</a><a href="/manga/special/page1/" class="btn btn-info"> 番外編</a></div>
+            </div>
+            <br />
+            <div class="text-center">
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/cms-risk/page5/&amp;via=mangaWebDesign&amp;text=第5話 このサイトの20年" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/cms-risk/page5/&amp;title=第5話 このサイトの20年" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/cms-risk/page5/" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            var topBtn = $('#pagetopBtn');
+            topBtn.hide();
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) { topBtn.fadeIn(); } else { topBtn.fadeOut(); }
+            });
+            topBtn.click(function () {
+                $('body,html').animate({ scrollTop: 0 }, 500);
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/20160817/"><h1 class="titulo-articulo">AdSense と個人事業税</h1></a>
+    <small class="fecha">2016年8月17日</small>
+    <div class="texto"><p>
+    自分の所にも個人事業税の納税通知書が届きました。自分の場合は Webサイト等を運営して収入は Google AdSense から得ていますが、その場合は個人事業税は非課税と思うので、ネットで少し調べて県税事務所に行ってきました。
+</p>
+<p>ネットを調べていると、<a href="http://iwayan.cocolog-nifty.com/blog/2011/10/post-d443.html">税理士の方がブログ</a>で次のように書いています。こういうことを書かかれると職務熱心な公務員諸氏としては課税せざるを得なくなりますよね。</p>
+<blockquote>
+    <p>そこでアフィリエイトなのですが、都道府県によって課税されている地域と課税されていない地域があるようです。</p>
+    <p>中略</p>
+    <p>以前、課税で統一している東京都に問い合わせたところ、「具体的な業務内容を確認して」と前置きした上で、「電気通信事業、仲立業、広告業、請負業などに該当するものとして課税を行っています。」という回答でした。</p>
+    <p>難しいところではありますが、同じことをしているのに、○○県から東京都に引っ越すと課税されて、東京都から△△県に引っ越すと課税されなくなるというのは、やはり問題じゃないかと思います。</p>
+    <p>全国の都道府県で統一した見解を出して、同様の処理をしてほしいものです。</p>
+</blockquote>
+<p>そのブログの税理士は、同じアフェリエイトをしているから、同じ業種になると思っているのだろうけど、東京都の担当者がいうように業務内容によって違う業種になるので、統一した見解は出しようがないというのが事実だと思います。同様の処理をしてほしいというのは最もらしい意見のように見えるけど実際は暴論です。</p>
+<p>業務内容によって判断する必要があるので、グレーゾーンがかなりあるというのが現実なので、都道府県によって差がで出てくるのもやむを得ないところです。税理士として差が大きすぎると思うのだったら当局の見解を聞くだけではなく課税される側に立って当局と真剣に交渉して実例を作っていくべきで、そうやって都道府県間の差を少なくしていくべきものです。</p>
+<p>東京に住んでいる人で課税されたときに、「電気通信事業、仲立業、広告業、請負業等」だと言われることに納得できないのであれば、都税事務所に交渉にいった方がいいと思うし、税理士はそれを助けるのが仕事です。</p>
+<p>自分の場合まだ結論は出ていませんが、個人事業税は、下の業種に該当した場合のみ課税になります。</p>
+<p>ソフトウェア関係は該当業種には全く含まれていません。個人事業税は道路等の公共サービスの経費の一部負担という性格を持っているようで、ソフトウェア関係は公共サービスを全く使わないので非課税というのは自然なことだと思います。</p>
+<p>ソフトウェア関係は非課税なのに、当局が勝手に自分の業種を「電気通信事業、仲立業、広告業、請負業等」の該当業種に決めてしまうというのは納得できないです。</p>
+<p>
+    第1種事業（37業種） 物品販売業、運送取扱業、料理店業、遊覧所業、保険業、船舶ていけい場業、飲食店業、商品取引業、金銭貸付業、倉庫業、周旋業、不動産売買業、物品貸付業、駐車場業、代理業、広告業、不動産貸付業	請負業、仲立業、興信所業、製造業、印刷業、問屋業、案内業、電気供給業、出版業、両替業、冠婚葬祭業、土石採取業、写真業、公衆浴場業（むし風呂等）、電気通信事業、席貸業、演劇興行業、運送業、旅館業、遊技場業<br />
+    第2種事業（3業種）	畜産業、水産業、薪炭製造業<br />
+    第3種事業（30業種）医業、公証人業、設計監督者業、公衆浴場業（銭湯）、歯科医業、弁理士業、不動産鑑定業、歯科衛生士業、薬剤師業、税理士業、デザイン業、歯科技工士業、獣医業、公認会計士業、諸芸師匠業、測量士業、弁護士業、計理士業、理容業、土地家屋調査士業、司法書士業、社会保険労務士業、美容業、海事代理士業、行政書士業、コンサルタント業、クリーニング業、印刷製版業、あんま・マッサージ又は指圧・はり・きゅう・柔道整復、装蹄師業、その他の医業に類する事業<br />
+    なお、デザイン業は対価を得てデザインする場合のみが対象です。
+</p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/20160722/"><h1 class="titulo-articulo">アメリカではプロジェクトマネージャーの割合が37.8%?</h1></a>
+    <small class="fecha">2016年7月22日</small>
+    <div class="texto"><p>
+    経産省の「<a href="http://www.meti.go.jp/policy/it_policy/jinzai/27FY_report.html">IT人材の最新動向と将来推計に関する調査結果</a>」の
+    「<a href="http://www.meti.go.jp/policy/it_policy/jinzai/27FY/ITjinzai_global.pdf">IT人材に関する各国比較調査報告書(PDF形式)</a>」の20ページを見て笑ってしまいました。
+</p>
+<p>「IT企業の回答者の職種」で、日本は「SE・プログラマ」が36.6%で一番多く、アメリカでは「プロジェクトマネージャ」が37.8%と一番多くなっています。いくら何でも、プロジェクトマネージャーがそんなに多くいる訳はないですよね。</p>
+<p><a href="/img/blog/20160722/20160701.png"><img src="/img/blog/20160722/20160701.png" /></a></p>
+<p>それで、アメリカの労働省が後援している「<a href="http://www.onetonline.org/">O*NET</a>」で調べてみました。</p>
+<p>
+    IT 関係の職種は、「<a href="http://www.onetonline.org/find/family?f=15&amp;s=0">コンピュータと数学</a>」に分類されています。職種別に平均年収と従業者数を拾ってみました。
+</p>
+<table class="table">
+    <thead>
+        <tr><th></th><th>職種</th><th>平均年収<br />（ドル）</th><th>従業者数<br />（人）</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>15-1111.00</td>
+            <td>
+                コンピューター及び情報科学者<br />
+                Computer and Information Research Scientists
+            </td>
+            <td align="right">110,620</td>
+            <td align="right">26,000</td>
+        </tr>
+        <tr>
+            <td>15-1121.00</td>
+            <td>
+                システムアナリスト<br />
+                Computer Systems Analysts
+            </td>
+            <td align="right">85,800</td>
+            <td align="right">191,600</td>
+        </tr>
+        <tr>
+            <td>15-1121.01</td>
+            <td>
+                運用スペシャリスト<br />
+                Informatics Nurse Specialists
+            </td>
+            <td align="right">85,800</td>
+            <td align="right">568,000</td>
+        </tr>
+        <tr>
+            <td>15-1122.00</td>
+            <td>
+                情報セキュリティアナリスト<br />
+                Information Security Analysts
+            </td>
+            <td align="right">90,120</td>
+            <td align="right">83.000</td>
+        </tr>
+        <tr>
+            <td>15-1131.00</td>
+            <td>
+                プログラマー<br />
+                Computer Programmers
+            </td>
+            <td align="right">79,530</td>
+            <td align="right">329,000</td>
+        </tr>
+        <tr>
+            <td>15-1132.00</td>
+            <td>
+                ソフトウェア開発者（アプリケーション）<br />
+                Software Developers, Applications
+            </td>
+            <td align="right">98,260</td>
+            <td align="right">718,000</td>
+        </tr>
+        <tr>
+            <td>15-1133.00</td>
+            <td>
+                ソフトウェア開発者（システムソフト）<br />
+                Software Developers, Systems Software
+            </td>
+            <td align="right">105,570</td>
+            <td align="right">396,000</td>
+        </tr>
+        <tr>
+            <td>15-1134.00</td>
+            <td>
+                Web開発者<br />
+                Web Developers
+            </td>
+            <td align="right">64,970</td>
+            <td align="right">149,000</td>
+        </tr>
+        <tr>
+            <td>15-1141.00</td>
+            <td>
+                データベース管理者<br />
+                Database Administrators
+            </td>
+            <td align="right">81,710</td>
+            <td align="right">120,000</td>
+        </tr>
+        <tr>
+            <td>15-1142.00</td>
+            <td>
+                ネットワーク及びコンピュータシステム管理者<br />
+                Network and Computer Systems Administrators
+            </td>
+            <td align="right">77,810</td>
+            <td align="right">383,000</td>
+        </tr>
+        <tr>
+            <td>15-1143.00</td>
+            <td>
+                コンピュータネットワークアーキテクト<br />
+                Computer Network Architects
+            </td>
+            <td align="right">100,240</td>
+            <td align="right">146,000</td>
+        </tr>
+        <tr>
+            <td>15-1143.01</td>
+            <td>
+                通信技術スペシャリスト<br />
+                Telecommunications Engineering Specialists
+            </td>
+            <td align="right">100,240</td>
+            <td align="right">146,000</td>
+        </tr>
+        <tr>
+            <td>15-1151.00</td>
+            <td>
+                ユーザーサポートスペシャリスト<br />
+                Computer User Support Specialists
+            </td>
+            <td align="right">48,620</td>
+            <td align="right">586,000</td>
+        </tr>
+        <tr>
+            <td>15-1152.00</td>
+            <td>
+                ネットワークサポートスペシャリスト<br />
+                Computer Network Support Specialists
+            </td>
+            <td align="right">62,250</td>
+            <td align="right">181,000</td>
+        </tr>
+        <tr>
+            <td>15-1199.00</td>
+            <td>
+                その他のコンピュータ関係職<br />
+                Computer Occupations, All Other
+            </td>
+            <td align="right">85,240</td>
+            <td align="right">233,000</td>
+        </tr>
+        <tr>
+            <td>11-3021.00</td>
+            <td>
+                コンピューター及び情報システム経営者<br />
+                Computer and Information Systems Managers
+            </td>
+            <td align="right">131,600</td>
+            <td align="right">349,000</td>
+        </tr>
+    </tbody>
+</table>
+<p>これを見るとソフトウェア開発者とWeb開発者が「プロジェクトマネージャ」に入っているようです。ソフトウェア開発者の給料は高いですが開発メインでマネージャ職ではないから、プロジェクトマネージャーに分類するのはあっていないと思いますが、どういう発想からそうしたのか考えると面白いかもしれません。</p>
+<p>これに関連して、最近話題になっているちょまどさんの「あるSIerに、システムエンジニアとして新卒入社。Excel(表計算機能を使わない)を使うお仕事が続く」という話が思い浮かびました。</p>
+<p>
+    報告書の14ページには「ITスキル標準レベル」の比較表があるのですが、やはり最低レベルです。エンジニアにプログラムをさせないでスクショをさせていたのでは技術レベルはあがらないのは無理ないです。
+    <a href="/img/blog/20160722/20160702.png"><img src="/img/blog/20160722/20160702.png" /></a>
+</p>
+<p>ちょまどさんは、3ヶ月でその SIer を退職して、今ではマイクロソフトのエバンジェリストになっているのでさすがです。でも、ちょまどさんのケースは例外ではないようで、O&#39;Reilly の「<a href="https://www.oreilly.com/ideas/2016-software-development-salary-survey-report">ソフトウェア開発者の収入調査</a>」では、日本のソフトウェア開発者の年収は高いという結果が出ています。</p>
+<p>日本のIT業界は労働環境が劣悪なので若い人がIT業界離れをしているようですが、能力があればちょまどさんのように好待遇の仕事に就くことは難しいことではありません。そのためには、待っていたのではダメで、自分のキャリアは自分でマネジメントするという姿勢が大切になってくると思います。</p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/20160301/"><h1 class="titulo-articulo">統計メモ帳のアクセス数が月10万PVを超えました</h1></a>
+    <small class="fecha">2016年3月1日</small>
+    <div class="texto"><p><a href="https://ecitizen.jp">統計メモ帳</a>の2016年2月のPV数がやっと10万PVを超えました。まだまだアクセス数は少ないですが、10万PVを超えたというのは一つの区切りだと思うし、Webサイトのひよこの仲間入りはできたように思います。それで、このサイトは作りかけの部分が結構あるので手間暇をかけて改善していこうと思っています。
+<img src="/img/blog/20160301/analytics.png" alt="アナリティクス" /></p>
+<p>Webサイトの場合は、有名人や資金力のある企業でなければ一気にアクセス数を稼ぐのは難しいと思います。個人でWebサイトを運営しようと思う場合は、粘り強くサイトを改善していくのがいいように思います。</p>
+<p>このサイトは、表やグラフが多いので、スマートフォン対応をどうしようかと思っていたのですが、先日、MicrosoftがXamarinを買収したというニュースが流れました。それだったら、スマートフォン対応に Xamarin.Forms を使ってみるのも一つの手だと思いつきました。これから Xamarin.Forms でどれぐらいのことができるかテストしてみようと思っています。</p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/20160223/"><h1 class="titulo-articulo">サイトを ASP.NET Core + .NET Core で作り直しました</h1></a>
+    <small class="fecha">2016年2月23日</small>
+    <div class="texto"><p>この Webサイトは、Umbracoで作っていましたが、ASP.NET Core（ASP.NET 5）+ .NET Core で作成し直してみました。Umbracoも拡張性が高くて悪くはないのですが、自分でプログラムを書きたい場合には自由度が小さくなるのとデバックの時には重くなるのが欠点でした。それで思い切って、作り直すことにしました。選択肢としては、ASP.NET MVC 5、ASP.NET Core + .NET Framework 4.6、ASP.NET Core + .NET Core の三つでしたが、思い切って NET Core + .NET Core にしてみました。</p>
+<p>ASP.NET 5 については、スケジュールが変更され、名称も ASP.NET Core に変更になるということで、RC2 が出る直前になってドタバタしているようですが、実際使っていると問題点があることはわかります。でも、基本的なところはそれほど変わっていないし安定しているので使えないことはないです。</p>
+<p>運用を始めたばかりで、切り替えの時に少し失敗してサーバーを止めてしまったこともありましたが、取りあえずは普通に動いています。Ubuntuサーバーの方でもテストしていますが、そちらも大きな問題はなく動作しています。</p>
+<p>ASP.NET Core、.NET Core については、最近マイクロソフトから以下のブログが出て、方向性がよくわかるようになったと思います。</p>
+<p><a href="http://www.hanselman.com/blog/ASPNET5IsDeadIntroducingASPNETCore10AndNETCore10.aspx">ASP.NET 5 is dead - Introducing ASP.NET Core 1.0 and .NET Core 1.0</a></p>
+<p><a href="https://blogs.msdn.microsoft.com/webdev/2016/02/01/an-update-on-asp-net-core-and-net-core/">An Update on ASP.NET Core and .NET Core</a></p>
+<p><a href="https://blogs.msdn.microsoft.com/dotnet/2016/02/10/porting-to-net-core/">Porting to .NET Core</a></p>
+<p><a href="https://blogs.msdn.microsoft.com/webdev/2016/02/17/asp-net-community-standup-february-16-2016/">ASP.NET Community Standup – February 16, 2016</a></p>
+<p><a href="https://blogs.msdn.microsoft.com/dotnet/2016/02/23/porting-msbuild-to-net-core">Porting MSBuild to .NET Core</a></p>
+<p>コンパイラーが DNX から CLI に変更になるというのは賛成です。このサイトの発行時のファイルサイズは、約300MBぐらいで、その内runtimesが106MB、packagesが190MBです。runtimesの分は、ホストのOSにインストールされたランタイムを使う必要がなくなった代わりに必要になるもので、どんな小さなアプリにでも必要になります。packagesの分が大きくなっているのは、.NET Core だけでなく下の図のように Windows Phone 8 や Xamarin のものまで含まれているためです。Webサーバに関していえば、これぐらいのファイルサイズでも我慢できなくはないのですが、コンソールアプリケーションで 100MBというのはちょっと大きすぎだと思います。AOT（事前コンパイラ）をしてファイルサイズも減らして欲しいし、最初の起動時間も短縮して欲しいと思うし、コンソールアプリケーションだと、ネイティブコードにコンパイルして欲しいところです。
+<img src="/img/blog/20160223/packages.png" alt="packages" /></p>
+<p>.NET Core を使う上での支障は、ライブラリーの対応があまり進んでいないことです。「Porting to .NET Core」に書いてあるように、.NET Core でも System.Data、System.DirectoryServices、System.Drawing、System.Transactions、System.Xml.Xsl、System.Xml.Schema、System.Net.Mail、System.IO.Ports、System.Workflow、System.Xaml で、時間がなくて移行があまりできていないそうです。 そういう状況なので、サードパーティ製のライブラリーの対応状況は悪いです。</p>
+<p>現状では、ASP.NET だと、ASP.NET Core + .NET Framework 4.6 という選択肢が現実的だし、UWP の方も windows 10 mobile が殆ど普及していないことや、デスクトップPCでも依然として主力は Windows 7 であることを考えれば、.NET Core を急ぐ必要はないと思います。</p>
+<p>しかし、5年後を考えると .NET Core が必要というのは間違いないと思います。また、下の図は、Azure の VM の Linux と Windows の価格です。個人だとこれだけ価格に差が出てくると Linux の方を使いたいと思ってしまいます。それで、これからは、 Linux のことも書いていきたいと思っています。
+<img src="/img/blog/20160223/azure.png" alt="azure" /></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a> | <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div>
+<article>
+    <a class="title" href="/archive/20160205/"><h1 class="titulo-articulo">Web をするなら PHP だけでなく JavaScript を使ってみよう</h1></a>
+    <small class="fecha">2016年2月5日</small>
+    <div class="texto"><p>JavaScript は、Webデザイナーのための簡易言語だと言われたり、まつもとゆきひろ氏には「人類のためにJavaScriptは何とかしたほうがいい（出典：<a href="http://el.jibun.atmarkit.co.jp/rails/2013/03/20ruby20-ba0f.html">エンジニアライフ</a>）」と言われたりしたプログラム言語ですが、ECMAScript 2015 が承認されたことでモダンな言語に変身しつつあります。</p>
+<p>2ヶ月ほど前の話ですが、PHP Advent Calendar 2015 の「<a href="http://qiita.com/nori0620/items/08bba8649fa5b608f695">PHPを使いもせずDISってる君達へ</a>」という記事をみて、JavaScript は、PHP より遙かにモダンな言語になると思ったのでメモしておきます。</p>
+<p>その記事では例を、Ruby で書いてありますが、JavaScript の場合はどうなるかというと、ECMAScript 5.1（ES5）では以下のように記述できます。IE8 は対応していませんが、それ以外の普通に使っているブラウザーは対応しています。</p>
+<pre><code>var a = [2,4,6,8,10]
+    .filter(function(num){return num &lt;= 8})
+    .map(function(num){return num * num})
+    .filter(function(num){return num &gt;= 20})  
+    .reduce(function(previous, current, index, array){return previous * current});  
+</code></pre>
+<p>また、ECMAScript 2015（ES6）では、アロー関数式が使えるので、Ruby と同様に以下のように簡潔に記述できます。</p>
+<pre><code>var a = [2,4,6,8,10]
+    .filter((num) =&gt; num &lt;= 8)    
+    .map((num) =&gt; num * num)    
+    .filter((num) =&gt; num &gt;= 20)    
+    .reduce((previous, current) =&gt; previous * current);      
+</code></pre>
+<p>やはり、PHP の配列処理はやはり不便です。PHP も配列などのコレクションの処理をするときには、高階関数を使って処理できるようになってほしいと思います。</p>
+<p>JavaScript の ECMAScript 2015 への対応状況ですが、<a href="https://kangax.github.io/compat-table/es6/">ECMAScript Compatibility Table</a>というサイトで調べると、Edge13 83%、Firefox45 85%、Chrome49 91%、Safari9 54% という状況で対応が進んできていますす。</p>
+<p><img src="/img/blog/20160205/es6-compat-table.png" alt="ECMAScript Compatibility Table" /></p>
+<p>ブラウザーではIE11が全く対応していないので、直接使うことは厳しい状況ですが、TypeScript を使えば、ソースコードとして使えるし、Node.jsだと、近いうちに直接書くことができるようになると思います。</p>
+<p>JavaScript は Node.js を使えばサーバー側でも動くし、PHP では動かないブラウザー上でも動作します。これからは、Webをしたいのであれば、PHP だけでなく JavaScript を使った方がいいと思っています。</p>
+<p>参考までに、C#の場合は、LINQを使って以下のように書けます。C#は、以前は Ruby の方が効率的にプログラムが書けると思っていましたが、C# 3.0 で LINQが使えるようになり、C# 5.0では async/await で非同期処理ができるようになって Ruby に追いついたと思います。配列処理のことについては、<a href="http://yohshiy.blog.fc2.com/blog-entry-274.html">C# やるなら LINQ を使おう</a>に詳しい解説があるので、ここでは説明を省略します。</p>
+<pre><code>var a = new int[] { 2, 4, 6, 8, 10 }
+    .Where((num) =&gt; num &lt;= 8)    
+    .Select((num) =&gt; num * num)    
+    .Where((num) =&gt; num &gt;= 20)    
+    .Aggregate((previous, current) =&gt; previous * current);  
+</code></pre>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/4/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 5 of 50 </span>
+    <a class="older-posts" href="/blog/page/6/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,5 +1,52 @@
 [
   {
+    "Name": "cms-risk",
+    "Title": "WordPressの危険性編",
+    "Menu": "WordPressの危険性編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "第1話 放置されたWordPressサイトに何が起きるか",
+        "ImageUrl": "cms-risk/ep1.svg",
+        "New": true,
+        "PublishDate": "2026-07-08T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "第2話 プラグイン脆弱性と改ざんの実態",
+        "ImageUrl": "cms-risk/ep2.svg",
+        "New": true,
+        "PublishDate": "2026-07-08T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "第3話 終わらないアップデートと維持費",
+        "ImageUrl": "cms-risk/ep3.svg",
+        "New": true,
+        "PublishDate": "2026-07-08T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page4",
+        "Title": "第4話 静的サイトという解決策",
+        "ImageUrl": "cms-risk/ep4.svg",
+        "New": true,
+        "PublishDate": "2026-07-08T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page5",
+        "Title": "第5話 このサイトの20年",
+        "ImageUrl": "cms-risk/ep5.svg",
+        "New": true,
+        "PublishDate": "2026-07-08T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  },
+  {
     "Name": "webdesigner",
     "Title": "ベクターで作るWebデザイン編",
     "Menu": "ベクターで作るWebデザイン編",

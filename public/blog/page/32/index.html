@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/637/"><h1 class="titulo-articulo">ASP.NET で CKEditor を導入</h1></a>
+    <small class="fecha">2010年9月8日</small>
+    <div class="texto"><p>CKEditor については、個人的には FCKEditor の時代に mojoPortal で使っていたこともあり結構気に入っていました。CKEditor になってからは日本語の入力でトラブルが発生するので使うのを止めていましたが、現時点では改善され使用上の問題はなくなっているので、CKEditor の組み込みに挑戦してみました。設定は簡単で動作も良好だったので、インストールの手順を紹介しておきます。TinyMCE と比較して、以下の点が優れていると思うので、今後は CKEditor をできるだけ使おうと思っています。</p>
+<ul>
+<li>TinyMCE では行の先頭にある全角の空白が削除されてしまう。</li>
+<li>テーブルの列幅をマウスで変更できる（Ver 3.4からで設定が必要）。</li>
+</ul>
+<p>なお、CKEditor は、以前の FCKEditor とは異なり TinyMCE と同様に Javascript だけで作成されているため、ASP.NETのページでも、PHPのページでもインストールの方法は基本的に同じです。</p>
+<h6>１．CKEditor の取得等</h6>
+<p>(1) CKEditor の<a href="http://ckeditor.com/download">ダウンロードのページ</a>から、CKEditor の zip 版 をダウンロードします。</p>
+<p>(2) ダウンロードした zip ファイルを解凍します。</p>
+<p>(3) Visual Studio または Visual Web Developer Express を起動します。</p>
+<p>(4) 新規でWeb アプリケーションかWeb サイトを作成します。既存のがあればそれを利用することもできます。</p>
+<p>(5) (2) で解凍したファイルの ckeditor フォルダー以下を作成した Web アプリケーションのルートフ<a href="/img/w/2010/09/image1.png"><img width="161" height="359" src="/img/w/2010/09/image_thumb1.png" alt="image" border="0" style="margin: 0px 10px 0px 0px; display: inline; border-width: 0px;" align="left"/></a>ォルダーにコピーします。フォルダー名やフォルダーの位置は変更しても支障はありませんが、その場合は、以下を適宜読み替えてください。ソリューション エクスプローラで、「すべてのファイルを表示」ボタンをクリックすると左の図のように表示されると思います。なお、左の図では、php 等ASP.NET では、不要なファイルは削除しています。もし、必要であれば、ckeditor フォルダーを選択し、右クリックして、「プロジェクトに含める」をクリックして、公開に必要なファイルをプロジェクトに含めるため出力ディレクトリにコピーをする設定にします。 <br /> </p>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6> </h6>
+<h6>２．インストール</h6>
+<p>最初は、基本の設定をして、CKEditor を動作させてみます。head 要素に、以下の赤字の部分を追加します。上の一行は、TinyMCE の Javascript ファイルである tiny_mce.js を使用するという宣言をします。</p>
+<p>&lt;head runat=”server”&gt; <br />&lt;title&gt;CKEditor の導入&lt;/title&gt; <br />&lt;script type="text/javascript" src="./ckeditor/ckeditor.js"&gt;&lt;/script&gt; <br />&lt;/head&gt;</p>
+<p>head 要素の設定が終わったら、TinyMCE を実際に動作させるテキストボックスを作成してやります。ツールボックスで TextBox を選択して適当な場所にドラッグ・ドロップし、プロパティで TextMode を MultiLine に変更します。ソースモードでは、以下のような一行が追加されます。</p>
+<p>&lt;asp:TextBox ID="TextBox1" runat="server" TextMode="MultiLine"&gt; <br />&lt;/asp:TextBox&gt;</p>
+<p>その行より下に以下の CKEditor の初期化スクリプトを追加します。</p>
+<p>&lt;script type="text/javascript"&gt; <br />    CKEDITOR.replace("TextBox1"); <br />&lt;/script&gt;</p>
+<p>以上で、Web アプリケーションを開始すると、以下の図のように、テキストボックスに CKEditor のパネルが表示されれば CKEditor 設定は成功です。CKEditor では設定なしで、すべてのツールバーが表示されます。</p>
+<p><a href="/img/w/2010/09/image2.png"><img width="580" height="216" src="/img/w/2010/09/image_thumb2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>３．HttpRequestValidationException への対応</h6>
+<p>画面に送信ボタンを追加すれば、TinyMCE で編集した結果は、TextBox1.Text で簡単に取得できるのですが、実際に実行してみると以下の図のように、「<strong>説明: </strong>要求の検証により、危険性のあるクライアント入力値が検出されました。要求の処理は中止されました。この値は、クロス サイト スクリプト攻撃などのアプリケーションのセキュリティ問題を引き起こす可能性があります。ページ ディレクティブか、 構成セクションの validateRequest=false を設定することによって要求の検証を無効にできます。しかしこの場合、アプリケーションですべての入力を明示的に確認することをお勧めします。 」というエラーが発生します。 <br /><a href="/img/w/2010/09/image3.png"><img width="591" height="141" src="/img/w/2010/09/image_thumb3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>この解決策は、以下の二通りの方法があるので、好みの方法を選択してください。</p>
+<h6>(1) 要求の検証を無効にする</h6>
+<p>エラーの説明にあるように、ディレクティブに ValidateRequest=”false” を追加します。具体的には、aspx ファイルの先頭にある</p>
+<p>&lt;%@ Page Language=”C#” AutoEventWireup=”true” CodeFile=”Default.aspx.cs” Inherits=”_Default” %&gt;</p>
+<p>を以下のように変更します。</p>
+<p>&lt;%@ Page Language=”C#” AutoEventWireup=”true” CodeFile=”Default.aspx.cs” Inherits=”_Default” ValidateRequest=”false” %&gt;</p>
+<p>ASP.NET 4.0 では、さらに Web.config ファイルの system.web セクションに以下の一行を追加します。</p>
+<p>&lt;system.web&gt; <br />… <br />&lt;httpRuntime requestValidationMode=”2.0″ /&gt; <br />&lt;/system.web&gt;</p>
+<h6>(2) HTML エンコードしたものを送信する</h6>
+<p>出力を HTML エンコードして出力するためには、CKEditor の初期化スクリプトで以下のように、htmlEncodeOutput を true に変更します。なお、config.js ファイルを使った方法でも変更できます。</p>
+<p>&lt;script type="text/javascript"&gt; <br />    CKEDITOR.replace("MainContent_TextBox1", <br />    { <br />        htmlEncodeOutput: true <br />    }); <br />&lt;/script&gt;</p>
+<p>サーバー側で以下のように、HtmlDecode すると元のHTMLソースに戻すことができるので、そのデータを使って保存等の処理をします。なお、テキストボックスにデータを代入する場合にはエンコードせずに代入ます。</p>
+<p>protected void Button1_Click(object sender, EventArgs e) <br />{ <br />    string s = HttpUtility.HtmlDecode(TextBox1.Text); <br />    ……… <br />}</p>
+<h6>５．設定の変更</h6>
+<p>ここでは、簡単に CKEditor の設定の変更をメモしておきます。詳しくは、英文ですが本家の <a href="http://docs.cksource.com/CKEditor_3.x/Developers_Guide">CKEditor 3.x – Developer’s Guide</a> を参考にしてください。設定の変更については、については、CKEditor の初期化スクリプトで設定する方法と config.js ファイルで設定する方法の二通りがあり、両者を併用することも可能です。</p>
+<p><strong>(1) 初期化スクリプトで設定</strong></p>
+<p>初期化スクリプトで設定する例です。以下は、HTMLエンコードして出力する、テーブルの列幅をマウスで変更できるようにする、ツールバーでフォームを表示しないようにする設定をおこなっています。 <br />&lt;script type="text/javascript"&gt; <br />    CKEDITOR.replace("MainContent_TextBox1", <br />    { <br />        htmlEncodeOutput: true,       //HTMLエンコードして出力する <br />        extraPlugins: ‘tableresize’,  //テーブルの列幅をマウスで変更できるようにする <br />        toolbar:                      //ツールバー <br />        [ <br />            ['Source', '-', 'Save', 'NewPage', 'Preview', '-', 'Templates'], <br />            ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Print', 'SpellChecker', 'Scayt'], <br />            ['Undo', 'Redo', '-', 'Find', 'Replace', '-', 'SelectAll', 'RemoveFormat'], <br />            ['BidiLtr', 'BidiRtl'], <br />            ‘/’, <br />            ['Bold', 'Italic', 'Underline', 'Strike', '-', 'Subscript', 'Superscript'], <br />            ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', 'Blockquote', 'CreateDiv'], <br />            ['JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'], <br />            ['Link', 'Unlink', 'Anchor'], <br />            ['Image', 'Flash', 'Table', 'HorizontalRule', 'Smiley', 'SpecialChar', 'PageBreak'], <br />            ‘/’, <br />            ['Styles', 'Format', 'Font', 'FontSize'], <br />            ['TextColor', 'BGColor'], <br />            ['Maximize', 'ShowBlocks', '-', 'About'] <br />        ] <br />    }); <br />&lt;/script&gt;</p>
+<p><strong>(2) config.js で設定</strong></p>
+<p>(1) と同じ内容をconfig.js で設定する例です。config.js については、既定の設定ファイルなので、config.js に設定内容を書き込むだけで設定することができます。config.js とは別の名前を使うこともできますが、その場合は初期化スクリプトに、customConfig : ‘スクリプトのurl’ の項目を追加する必要があります。</p>
+<p>config.htmlEncodeOutput = true;       //HTMLエンコードして出力する <br />config.extraPlugins = ‘tableresize’;     //テーブルの列幅をマウスで変更できるようにする <br />config.toolbar = ‘MyToolbar’;             //ツールバー <br />config.toolbar_MyToolbar = <br /> [ <br />     ['Source', '-', 'Save', 'NewPage', 'Preview', '-', 'Templates'], <br />     ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Print', 'SpellChecker', 'Scayt'], <br />     ['Undo', 'Redo', '-', 'Find', 'Replace', '-', 'SelectAll', 'RemoveFormat'], <br />     ['BidiLtr', 'BidiRtl'], <br />     ‘/’, <br />     ['Bold', 'Italic', 'Underline', 'Strike', '-', 'Subscript', 'Superscript'], <br />     ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', 'Blockquote', 'CreateDiv'], <br />     ['JustifyLeft', 'JustifyCenter', 'JustifyRight', 'JustifyBlock'], <br />     ['Link', 'Unlink', 'Anchor'], <br />     ['Image', 'Flash', 'Table', 'HorizontalRule', 'Smiley', 'SpecialChar', 'PageBreak'], <br />     ‘/’, <br />     ['Styles', 'Format', 'Font', 'FontSize'], <br />     ['TextColor', 'BGColor'], <br />     ['Maximize', 'ShowBlocks', '-', 'About'] <br /> ];</p>
+<h6>6. 編集領域の CSS の設定</h6>
+<p>編集領域については ckeditor フォルダにある contents.css がデフォルトの CSS ファイルになっているので、contents.css に記述すれば CSS を設定ができます。また、config.contentsCss で Url を設定することにより、任意の css ファイルを設定することができます。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div>
+<article>
+    <a class="title" href="/archive/625/"><h1 class="titulo-articulo">Umbraco 4.5.2 が公開されています</h1></a>
+    <small class="fecha">2010年8月28日</small>
+    <div class="texto"><p>ASP.NET のオープンソースのCMSである <a href="http://umbraco.org/">Umbraco</a> の バージョン 4.5.2 が公開され、<a href="http://umbraco.codeplex.com/releases/">CodePlex のページ</a>からダウンロードできるようになっています。先月に公開された 4.5.1 のバグフィックス版で、50 のバグが解消されたそうです。4.5 と 4.5.1 では、Web Platform Installer に対応していなかったのですが、今回のバージョンでは、Web Platform Installer（Web PI） に対応するそうです。Web PI の対応版は既に完成しているのですが、<a href="http://www.microsoft.com/web/gallery/Umbraco.aspx">Microsoft Web Application Gallery</a> への登録にもうし少し時間がかかるそうです（2010/9/8確認 Web PI で4.5.2 がインストールできるようになっています）。<span style="text-decoration: line-through;">今すぐに Web PI で Umbraco 4.5.2 をインストールしたい場合は、Umbraco の公式ブログの <a href="http://umbraco.org/blog/2010/8/28/umbraco-web-platform-installer-feed-with-umbraco-452">Umbraco Web Platform Installer Feed with Umbraco 4.5.2</a> に設定方法が記載されています。</span>これで、Umbraco 4.5 も本格的に活用できるようになると思います。</p>
+<p>4.5 が 6月末に公開されてから、1ヶ月おきにバグフィックス版である 4.5.1 と 4.5.2 が公開されたことについては、<a href="http://umbraco.org/blog">Umbraco の公式ブログ</a>の<a href="http://umbraco.org/blog/2010/8/24/umbraco-452-beta-is-out">4.5.2 Beta の公開</a>の記事の中の「回顧 4.5 の公開が早すぎでは？」というところで触れられています。Umbraco も、利用者が多くなり、サードパーティのモジュールも増加しているため、テストにかかる時間が膨大になってきたということが原因で、ソフトウェアの成長過程での悩みというところだと思います。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/624/"><h1 class="titulo-articulo">mojoPortal が 2.3.5.1 にバージョンアップ</h1></a>
+    <small class="fecha">2010年8月15日</small>
+    <div class="texto"><p>mojoPortal が 2.3.5.1 にバージョンアップしています。バージョンアップの概要については以下のようなものです。</p>
+<h5>ｊQuery UI スキンの追加</h5>
+<p>jQuery UI で作成されたスキンが追加されています。 <br /><a href="/img/w/2010/08/image1.png"><img width="340" height="280" src="/img/w/2010/08/image_thumb1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<h5>機能設定をグループ化</h5>
+<p>機能の設定画面で、設定項目が多くなってきたので、設定をグループ化してグループ毎に表示されるようになっています。 <br /><a href="/img/w/2010/08/image2.png"><img width="341" height="281" src="/img/w/2010/08/image_thumb2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<h5>ブログの改善</h5>
+<p>ブログのサイドバーに HTML コンテンツを入力できるようになっています。</p>
+<h5>ロールによって追加可能な機能を制限</h5>
+<p>ロールによって追加可能な機能が制限できるようになっています。「管理メニュー &gt; 高度なツール &gt; 機能のインストール／設定」の画面で各機能の「Permissions」をクリックすると設定することができます。</p>
+<h5>その他</h5>
+<p>TinyMCE が 3.3.7 から 3.3.8 に、CKEditor が 3.3.1 から 3.3.2 にバージョンアップされています。CKeditor も日本語で問題なく動作するようになっていました。FireFox の場合には、TinyMCE を使うと先頭のスペースが削除されてしまうという問題があるので、これからは、CKEditor も使おうと思っています。最近、気がついたのですが、FireFox の場合には、TinyMCE でも CKEditor でも Excel の表をコピーすると以下の図のようにきれいにコピーができるようになっています。 <br /><a href="/img/w/2010/08/image3.png"><img width="288" height="124" src="/img/w/2010/08/image_thumb3.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/612/"><h1 class="titulo-articulo">Orchard CMS 0.5 が公開されています</h1></a>
+    <small class="fecha">2010年8月7日</small>
+    <div class="texto"><p>Microsoft のチームが開発している  <a href="http://orchardproject.net/">Orchard</a> のバージョン 0.5 が公開され、<a href="http://orchard.codeplex.com/">CodePlex</a> の<a href="http://orchard.codeplex.com/releases/">ダウンロードのページ</a>からダウンロードできるようになっています。Orchard 0.5 はベーター版で、モジュール開発者を主なターゲットとしているそうです。動作環境は、ASP.NET 4.0、ASP.NET MVC 2.0 です。データベースについては、MS SQL Server の他に最近ベータ版が公開された SQL Server Compact 4.0 に対応しています。SQL Server Compact 4.0 を使えば、データベースのインストールや設定の作業がないので、インストールが非常に簡単になります。</p>
+<p>Microsoft が自ら CMS を開発することについては、他の CMS を潰してしまうのではないかという否定的な意見もあります。駆逐されてしまう CMS がないとはいえませんが、Umbraco のように特徴のある CMS は今後も生き残ると思うし、Orchard が New BSD Licence で公開されていることから、Orchard を土台にすることによりレベルの高い独自の CMS を容易に作れるようになると思います。</p>
+<p>Orchard 0.5 は、Web Platform Installer (Web PI) を使ってインストールすることができます。まだベータ版なので、デフォルトでは Web PI の画面には表示されず、URL を追加してやる必要があります（<a href="http://orchardproject.net/docs/Default.aspx?Page=Installing-Orchard">操作のマニュアル（英語）</a>）。バイナリーファイルを使ったインストールも、IIS、.NET 4.0、MVC 2.0 がインストールできていれば、簡単にできます。少ししか触っていませんがベータ版になってかなり使える状態になっていると思うので興味のある方は実際に使ってみてください。</p>
+<p><a href="/img/w/2010/08/image.png"><img width="441" height="341" src="/img/w/2010/08/image_thumb.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/609/"><h1 class="titulo-articulo">Umbraco 4.5.1 にバージョンアップしました</h1></a>
+    <small class="fecha">2010年8月6日</small>
+    <div class="texto"><p><a href="http://umbraco.org/">Umbraco</a> 4.5.1 が公開されたので、このサイトも 4.0.4.2 から 4.5.1 にバージョンアップの作業をしました。アップグレードの作業は xslt を 4.5.x 用のものに書き換えたので少し時間がかかりましたが、レスポンスがよくなったので満足しています。</p>
+<p>個人用のメモなのですが、アップグレードの手順及び注意点を、<a href="/umb/v40to45">Umbraco 4.0.x から 4.5.x へのアップグレード</a>にメモしておきました。アップグレード作業で、このサイトの内容を見直していると、不十分な点がかなりあることに気づきました。とりあえず、<a href="/fc">SQL Server Express</a> を独立したメニューにして構成をわかりやすくしてみました。個々の内容については、これから少しづつ改善していこうと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/31/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 32 of 50 </span>
+    <a class="older-posts" href="/blog/page/33/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>SQL Azure を使ってみる - 😊クリエイティブWeb</title>
+    <meta name="description" content="SQL Azure のCTP版の提供が8月18日から開始されていましたが、SQL Azure CTP のinvitation code が送られてきたので、 Windows Azure とSQL Azureを試しています。ストレージとして、">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
+<div class="mainContent">
+<div class="post xfolkentry">
+    <h1><span class="postheader taggedlink">SQL Azure を使ってみる</span></h1>
+    <div class="descr">2009年8月26日</div>
+    <div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/archive/316&amp;via=creativewebjp&amp;text=SQL Azure を使ってみる" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/archive/316&amp;title=SQL Azure を使ってみる" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/archive/316" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+    <div class="postcontent"><p><a href="http://www.microsoft.com/azure/sql.mspx">SQL Azure</a> のCTP版の提供が8月18日から開始されていましたが、SQL Azure CTP のinvitation code が送られてきたので、<a href="http://www.microsoft.com/azure/">Windows Azure</a> とSQL Azureを試しています。ストレージとして、SQL Sever のみを使っているアプリケーションの場合は容易に Windows Azure 用にに変換して公開することが可能です。</p>
+<p>SQL Azure は、SQL Server 2008 をベースにしていますが、SQL Server Management Studio（SSMS） のオブジェクト エクスプローラ等のGUIツールは、まだ利用できないということで、クエリのみが利用できるという状況です。今後のツール類の整備に期待したいと思います。</p>
+<p>マニュアルは、現状では <a href="http://www.microsoft.com/azure/trainingkit.mspx">Windows Azure Platform Training Kit（August 2009 Update）</a> を見ろということのようです。SQL Azure の使い方について少しメモ書きをしておきます。</p>
+<h5>1.SQL Azure への接続</h5>
+<p>1-1.SSMS を起動します。サーバーへの接続画面が表示されますがキャンセルボタンをクリックします。 <br />1-2.「 新しいクエリ」ボタンをクリックします。SQL Azure へ接続する場合は、常にクエリからになります。 <br /><a href="/img/w/2009/08/image8.png"><img width="342" height="132" src="/img/w/2009/08/image_thumb8.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> <br />1-3 サーバーへの接続画面が表示されるので、管理者でサーバーに接続します。 <br />サーバー名は、server_name.ctp.database.windows.net server_nameは、管理画面のServer Name: で表示されるサーバー名です。 <br />認証は、SQL Server 認証 を選択します。 <br />ログインは、管理画面のServer Admin: に表示される管理者を入力します。 <br />パスワードは、登録したパスワードを使用します。管理画面には「Reset Password」ボタンがあるのでいつでも変更ができます。 <br /><a href="/img/w/2009/08/image9.png"><img width="357" height="270" src="/img/w/2009/08/image_thumb9.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a>  <br />1-4 接続できると以下のエラーメッセージが表示されますが無視します。 <br /><a href="/img/w/2009/08/image10.png"><img width="516" height="117" src="/img/w/2009/08/image_thumb10.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> </p>
+<h5>2. データベースとユーザーの作成</h5>
+<p>SSMSで使えるのは、クエリの画面だけなので、作業はすべてコマンドベースで行います。 <br />2-1. データベースの作成 <br />CREATE DATABASE データベース名 <br />2-2. データベースの一覧の表示 <br />SELECT * FROM sys.databases <br />2-3. ユーザーの作成 <br />CREATE LOGIN ユーザー名 WITH PASSWORD=’パスワード’</p>
+<h5>3. データベースへのユーザー権限の設定</h5>
+<p>Azure SQL では、USE コマンドを使ったデータベースの移動ができません。別のデータベースにアクセスしたい場合は、接続をし直す必要があります。サーバーへの接続画面で、オプションボタンをクリックして、「接続プロパティ」タブを選択して、「データベースへの接続」の項目にユーザー権限の設定をしたいデータベースの名前を入力します。 <br /><a href="/img/w/2009/08/image11.png"><img width="347" height="408" src="/img/w/2009/08/image_thumb11.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>3-1. データベースへのログインを可能にする <br />CREATE USER ユーザー名 FOR LOGIN ユーザー名 <br />3-2. データベースに所有者権限を付与する。 <br />EXEC sp_addrolemember ‘db_owner’, ‘ユーザー名’ <br />以上で作成したユーザーで、新規データベースにログインして、作業ができるようになります。</p>
+<h5>4. データベースの移行</h5>
+<p>既存のデータベースをSQL Azure にインポートしたい場合は、SSMS でエクスポートしたいデータベースのスクリプトを作成して、それでSQL Azure にインポートします。 <br />4-1. スクリプトの作成 <br />SSMSでエクスポートしたいデータベースを選択して、右クリックをして、「タスク」の「スクリプトの生成」を選択します。 <br /><a href="/img/w/2009/08/image12.png"><img width="453" height="374" src="/img/w/2009/08/image_thumb12.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> <br />スクリプト作成ウィザードが起動されます。ウィザードにしたがって入力しますが、スクリプトオプションの設定では次の設定を変更します。 <br />データのスクリプトを作成 True （データもエクスポートしたいため） <br />UDDTs を基本データ型に変換 True （SQL Azure では、ユーザー定義型は利用できない） <br />USE DATABASE のスクリプトを作成 False （SQL Azure では、USE は利用できない） <br />拡張プロパティのスクリプトを作成 False （SQL Azure では、拡張プロパティは利用できない）</p>
+<p>4-2 スクリプトを SQL Azure 用に修正 <br />SQL Azure は、SQL Server 2008 のサブセットであるため、SQL Azure で定義されていない機能を削除していきます。作成したスクリプトファイルをSSMS に読み込んで、以下の変更を行います。</p>
+<ul>
+<ul>
+<li>スクリプトの最初にあるユーザー定義の削除 <br />/****** Object:  User [NT SERVICE]    Script Date: 08/26/2009 19:53:45 ******/ <br />CREATE USER [NT SERVICE] FOR LOGIN [NT SERVICE\MSSQL$SQLEXPRESS] <br />GO</li>
+<li>CREATE TYPE の削除</li>
+<li>ON [PRIMARY] の削除</li>
+<li>NOT FOR REPLICATON の削除</li>
+<li>WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) を <br />WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF) で置き換える</li>
+<li>XML SCHEMA COLLECTION 文の削除</li>
+<li>CREATE PRIMARY XML INDEXPress 文の削除</li>
+<li>ROWGUIDCOL の削除</li>
+<li>SET ANSI_NULLS の削除</li>
+</ul>
+</ul>
+<p>  </p>
+<p>上記以外にも定義されていない機能があるので、SQL Azure に接続して、「解析」ボタンをクリックして、結果を確認してスクリプトを修正していきます。なお、「解析」を実行してもデータベースの更新はおこなわれません。  <a href="/img/w/2009/08/image13.png"><img width="524" height="203" src="/img/w/2009/08/image_thumb13.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>4-3. SQL Azure にインポート</p>
+<p>SQL Azure に接続して、スクリプトを実行すれば、SQL Azure のデータベースにテーブル等がインポートされます。</p>
+<ol>
+<li>テーブル一覧の取得 SELECT * FROM sys.objects</li>
+<li>照合順序の変更（ALTER DATABASE は使用できないため、列単位で指定） <br />ALTER TABLE テーブル名 ALTER COLUMN 列名 列型 COLLATE Japanese_CI_AS</li>
+</ol>
+<h5>5. SQL Azure を使ったアプリケーションの作成</h5>
+<p>ローカルのSQL Server を使ってアプリケションを作成後、Web.config の接続文字列を修正する。Web.config の修正をする場合は以下の接続文字列を参考にして修正します。アプリケーションでの接続は、簡単でした。</p>
+<p>&lt;add name="AdventureWorksLT2008ConnectionString" connectionString="Initial Catalog=HoLTestDB;Data Source=REPLACE_SERVER_NAME.ctp.database.windows.net;encrypt=true;User ID=HoLTestUser;Password=REPLACE_HoLTestUser_PASSWORD;TrustServerCertificate=true;" providerName="System.Data.SqlClient" /&gt;</p></div>
+    <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+</div>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

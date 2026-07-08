@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Windows 10/8/7/Vista に IIS をインストール - クリエイティブWeb</title>
+    <meta name="description" content="IIS のバージョンは、Windows 10 が IIS 10.0、Windows 8.1 が IIS 8.5、Windows 8 が IIS 8.0、Windows 7 が IIS 7.5、Vista が IIS 7.0 となっており、接">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Windows 10/8/7/Vista に IIS をインストール</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/iis&amp;via=creativewebjp&amp;text=Windows 10/8/7/Vista に IIS をインストール" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/iis&amp;title=Windows 10/8/7/Vista に IIS をインストール" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/iis" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<div id="ctl01_mainContent_ctl00_divSingleItem">
+    <p>IIS のバージョンは、Windows 10 が IIS 10.0、Windows 8.1 が IIS 8.5、Windows 8 が IIS 8.0、Windows 7 が IIS 7.5、Vista が　IIS 7.0 となっており、接続制限はあるものの機能的には、それぞれ Windows Server 2016、Windows Server 2012 R2 、Windows Server 2012 、Windows Server 2008 R2 、Windows Server 2008 のものと同等であり、小規模なサイトであれば十分に実用に耐えられる HTTP サーバーを立ち上げることができます（<a href="/personal-site/#pageview">こちらを参照</a>）。機能面では、Windows 10 で、HTTP/2 に対応し、Windows 8 で、WebSocket に対応しました。</p>
+    <p>Windows 7/Vista では、IIS は Home Premium 以上に添付されているので、Home Premium 以上がインストールされたパソコンを必要になります。接続制限は以下のとおりで、XP Pro の場合では最大接続数の10を超えるとエラーが返されていたのが、Vista 以降では同時処理数の制限は残っているものの処理が遅れるだけになりました。また、サイトも複数作成できるようになり、アクセス数の少ないサイトであれば運用上の支障はありません。</p>
+    <table border="0" class="table table-bordered">
+        <tbody>
+            <tr>
+                <th valign="top" style="text-align: center;">OS</th>
+                <th valign="top" style="text-align: center;">IIS</th>
+                <th valign="top" style="text-align: center;">接続制限</th>
+                <th valign="top" style="text-align: center;">その他の主要な制限</th>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Windows 10 Pro</td>
+                <td align="left" valign="top">10.0</td>
+                <td align="left" valign="top">同時処理数10</td>
+                <td align="left" valign="top">HTTP/2 対応</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Windows 10</td>
+                <td align="left" valign="top">10.0</td>
+                <td align="left" valign="top">同時処理数3</td>
+                <td align="left" valign="top">HTTP/2 対応</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Windows 8.1 Pro</td>
+                <td align="left" valign="top">8.5</td>
+                <td align="left" valign="top">同時処理数10</td>
+                <td align="left" valign="top">WebSocket対応</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Windows 8.1</td>
+                <td align="left" valign="top">8.5</td>
+                <td align="left" valign="top">同時処理数3</td>
+                <td align="left" valign="top">WebSocket対応</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Windows 7 Pro 以上</td>
+                <td align="left" valign="top">7.5</td>
+                <td align="left" valign="top">同時処理数10</td>
+                <td align="left" valign="top">- </td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Windows 7 Home Premium</td>
+                <td align="left" valign="top">7.5</td>
+                <td align="left" valign="top">同時処理数3</td>
+                <td align="left" valign="top">※2</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Vista Business 以上</td>
+                <td align="left" valign="top">7.0</td>
+                <td align="left" valign="top">同時処理数10</td>
+                <td align="left" valign="top">※1</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">Vista Home Premium</td>
+                <td align="left" valign="top">7.0</td>
+                <td align="left" valign="top">同時処理数3</td>
+                <td align="left" valign="top">※1</td>
+            </tr>
+            <tr>
+                <td align="left" valign="top">XP Pro</td>
+                <td align="left" valign="top">5.1</td>
+                <td align="left" valign="top">最大接続数10</td>
+                <td align="left" valign="top">単一のWebサイトのみ作成可能<br />HTTP圧縮機能がない</td>
+            </tr>
+        </tbody>
+    </table>
+    <div id="ctl01_mainContent_ctl00_divSingleItem">各バージョンの機能制限の詳細は、マイクロソフトの <a href="http://technet.microsoft.com/ja-jp/library/cc753198%28WS.10%29.aspx"> Vistaの機能制限</a>、 <a href="http://technet.microsoft.com/ja-jp/library/cc753473%28WS.10%29.aspx"> Windows 7 の機能制限</a> を見てください。また、Windows 8 の接続制限については、<a href="http://weblogs.asp.net/owscott/archive/2012/11/13/windows-8-iis-8-concurrent-requests-limit.aspx">Scott Forsyth's Blog</a> を参考にしました。</div>
+    <div>※1. Vista の場合、WebDav、FTPサーバーの機能は使用不可になっていますが、WevDav 7.5（ <a href="http://www.microsoft.com/downloads/details.aspx?familyid=8A47D609-8D95-4E1A-B2F2-2303E7E10EDC&amp;displaylang=ja"> x86版</a>、 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=EF237A40-9D06-4A6C-830C-31653624CF79&amp;displaylang=ja"> x64版</a>）、FTP 7.5（ <a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=b7f5b652-8c5c-447a-88b8-8cfc5c13f571&amp;displaylang=ja"> x86版</a>、 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=FFB7C167-279E-48D3-8169-DEA85784C4D1&amp;displaylang=ja"> x64版</a>） をインストールことができます。また、WevDav、FTPのインストールには、<a href="http://www.microsoft.com/web/downloads/platform.aspx">Web PI</a> を使用することもできます。<br /> ※2. Windows 7 Home Premium の WebDav、FTPサーバーの機能は、マイクロソフトのページでは、使用不可になっていますが、実際は使用できます。</div>
+    <h4>IIS のインストール</h4>
+    <p>IIS は標準では無効になっているので、以下の操作をして有効化します。なお、この操作には管理者ユーザーでログオンしている必要があります。</p>
+    <div id="ctl01_mainContent_ctl00_divSingleItem">１．「スタートボタン」をクリックし、「コントロールパネル」をクリックします。</div>
+    <div>２．「コントロールパネル」が開いたら、「プログラム」をクリックします。</div>
+    <img src="/img/m/1992/iis01_500x345.jpg" alt="iis01.png" width="500" height="345" /><br /> <br /> ３．「Windows の機能の有効化または無効化」をクリックします。ユーザーアカウント制御の画面が表示されるので「続行」をクリックします。<br /> <img src="/img/m/1998/iis02_500x345.jpg" alt="iis02.png" width="500" height="345" /><br /> <br /> ４．インターネット インフォメーションサービスのチェックボックスをクリックします。塗りつぶされて、機能が一部有効になります。<br /> <img src="/img/m/2003/iis03_500x375.jpg" alt="iis03.png" width="500" height="375" /><br /> <br /> ５．Internet Information Services の左側の＋ボタンをクリックして展開して、必要な機能のチェックボックスをオンにします。「アプリケーション開発機能」で、ASP.NETをオンにします。PHPをインストールしたい場合は、CGIもオンにします。また、サーバ機へのファイルのアップロード等でFTPを利用する場合は、「FTPサーバー」のFTPサービスをオンにします（Vista の場合は、<a href="/personal-site/ftp/">FTP 7.5 を別途インストールする必要がある</a>のでオンにしないように）。HTTP ダイレクトについては、ページの場所を移動させた時などに新しいURLにアクセスできるようにできる機能があるので、できれば ON にしておきます。動的なコンテンツの圧縮については、<span class="st">圧縮のためにサーバーのCPUに負担がかかるという欠点はありますが、帯域幅の使用量が減少し特に遅いインターネット回線を使っているPCのレスポンス時間を短縮できるので、状況に応じて ON にしてください</span>。必要な機能にチェックができたら、OKボタンをクリックします。<br /> <img src="/img/m/2009/iis04_498x579.jpg" alt="iis04.png" width="498" height="579" /><br /> <br /> ６．インストールが終了するとIIS 7 が動作を開始しています。確認のためには、<a href="http://localhost/">http://localhost/</a> にアクセスします。以下のような画面が表示されれば、IIS 7 が動作していることが確認できます。IISの既定のルート・フォルダは、デフォルトでは、C:\inetpub\wwwroot です。C:\inetpub\wwwroot 以下に HTML 等のファイルを配置して、表示できるかどうか確認しておきます。
+</div>
+<div><img src="/img/m/2176/iis05_500x403.jpg" alt="iis05.png" width="500" height="403" /></div>
+<p><strong>7. .NET Framework 4.5 等のインストール</strong></p>
+<p>Windows 10 では、.NET Framework 4.6 が、Windows 8 では、.NET Framework 4.5 が標準でインストールされています。Windows 7 では、ASP.NET 3.5 が標準でインストールされていますが、最近は ASP.NET 4 以上が必要になるケースが多いので、最新の.NET Framework をインストールしておきましょう。もし、インストールしていない場合は、Microsoft のダウンロードセンターから <a href="https://www.microsoft.com/ja-jp/download/details.aspx?id=53345"> Microsoft .NET Framework 4.6.2 (Web インストーラー)</a> 又は <a href="https://www.microsoft.com/ja-jp/download/details.aspx?id=53344">Microsoft .NET Framework 4.6.2(オフライン インストーラー)</a>をダウンロードしてインストールします。なお、.NET Framework 4～4.6 はどれか一つしかインストールできまませんが上位互換性があるので最新のバージョンをインストールして問題になることはありません。</p>
+<p>
+    また、実際に公開用として運用する場合には、ホスト名をリライトしたい場合がよくあるので、URL Rewrite をインストールしておく方がいいと思います。Microsoft の <a href="https://www.iis.net/">IIS のサイト</a>の　<a href="https://www.iis.net/downloads/microsoft/url-rewrite">URL Rewrite ページ</a>からダウンロードできます。
+</p>
+<p><strong>8. IIS マネージャーの起動</strong></p>
+<p>IIS の操作については、インターネット インフォメーション サービス（IIS）マネージャーを使用します。IIS マネージャーの起動については、「スタート」-&gt; 「プログラムとファイルの検索」に 「IIS」 と入力、すると「プログラム」に「インターネット インフォメーション サービス（IIS）マネージャ」が表示されるので、それをクリックすると起動します。</p>
+<p>PC を 自宅サーバーで利用する場合には、IIS マネージャーやタスク スケジューラー等のシステム管理ツールをよく利用するので[スタート]メニューに[管理ツール]を表示させておくと便利です。[管理ツール]を[スタート]メニューに表示させたい場合は、「スタート」をクリックして、スタートメニューを表示させて、そこで右クリックをし、メニューに「プロパティ」が表示されるのでそれをクリックします。「タスクバーと [スタート」 メニューのプロパティ」のダイアログが表示されるので、そこで「[スタート]メニュー」タブをクリックすると以下の図の画面が表示されるので、「カスタマイズ」ボタンをクリックします。<br /> <img src="/img/m/1953/iis21.png" alt="iis21.png" width="469" height="417" /></p>
+<p>以下の図の画面が表示されるので、システム管理ツールで「 [すべてのプログラム] メニューと [スタート] メニューに表示する」を選択します。そして「OK」ボタンをクリックすると、スタートメニューに [管理ツール] が表示されるようになるので、「管理ツール」をクリックして、IIS マネージャを選択して起動させることができるようになります。<br /> <img src="/img/m/1954/iis22.png" alt="iis22.png" width="445" height="436" /></p>
+<p><a id="application" name="application"></a><strong>9．サイト、アプリケーション、仮想ディレクトリについて</strong></p>
+<p>Windows 8/7/Vista では、１台のマシンで複数の Web サイトを構築することができます。ウェブサイトの追加の手順は、<a href="/personal-site/web-site/">IIS で Web サイトの追加</a> にメモをしています。<br /> また、サイトにはアプリケーションを追加でき、アプリケーションには仮想ディレクトリを追加することができます。こうすることで、物理的に任意の位置にあるディレクトリをWebページで公開できるようになります。アプリケーション（仮想ディレクトリ）の追加の手順は、<a href="/personal-site/application/">アプリケーション（仮想ディレクトリ）の追加</a> にメモをしました。</p>
+<table border="0" class="table table-bordered">
+    <tbody>
+        <tr>
+            <td>場所の種類</td>
+            <td>特徴</td>
+        </tr>
+        <tr>
+            <td>Web サイト</td>
+            <td>IP アドレス、ドメイン名、プロトコルとバインドされ外部から接続することができます。サイトは、1つ以上のアプリケーション及び仮想ディレクトリを含み、サイトを作成するとルートアプリケーションが作成されます。</td>
+        </tr>
+        <tr>
+            <td class="artnowrap">アプリケーション</td>
+            <td>アプリケーションプールを指定し、そこでプログラムを動作させます。アプリケーションは、1つ以上の仮想ディレクトリを含みます。</td>
+        </tr>
+        <tr>
+            <td class="artnowrap">仮想ディレクトリ</td>
+            <td>Web サイト内でディレクトリとなります。物理的なディレクトリを指定することにより、サイトのディレクトリを物理的ディレクトリにマップします。</td>
+        </tr>
+    </tbody>
+</table>
+<p><strong>10. アクセス許可の編集</strong></p>
+<p>Wordpress、Umbraco、自分で作成した ASP.NET のアプリケーション等をインストールする時に、Webサイトやアプリケションののフォルダーのアクセス許可をどのように設定したらいいかというと、大抵の場合は設定をしなくても動作すると思います。それは、大抵の場合は、既定で Users 又は Authenticated Users に「読み取りと実行」の権限が与えられているためです。もし、権限が与えられていなくて、エラーになる場合は、Users 又は Authenticated Users に「読み取りと実行」の権限を与えるようにします。</p>
+<p>一方で、ファイルのアップロード等でファイルへの書き込みをする動作がある場合には、大抵の場合はエラーになったり、書き込みができないままだったりします。それは、大抵の場合は、Users 又は Authenticated Users に「変更の」の権限が与えられていないためです。書き込みする必要ファイルやフォルダーに対して、Users 又は Authenticated Users に「変更」の許可を与えれば正常に動作するようになります。</p>
+<p>以上の説明の操作でアプリケーションは動作するようになりますが、単純化しすぎているので、詳細については、<a href="/tips/iis_acl/">IIS 7 のアクセス許可</a>にメモをしました。</p>
+<p><strong>11. ファイアウォールの開放</strong><br /> 既定の設定では、他のパソコンからはアクセスができないように Windows ファイアウォールが設定されています。アプリケーションの準備できたら、ファイアウォールでHTTP（ポート番号80）の受信を許可するように設定します。手順については、<a href="/tips/firewall/">Web ページを公開するには - ファイアウォールの設定</a>にメモをしておきました。</p>
+<p><strong>12. FTP サービスのインストール（補足）</strong><br /> FTP サービスのインストールについては、<a href="/personal-site/ftp/">Windows 7/Vista に FTP 7.5 をインストール</a>にメモをしておきました。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/iis&amp;via=creativewebjp&amp;text=Windows 10/8/7/Vista に IIS をインストール" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/iis&amp;title=Windows 10/8/7/Vista に IIS をインストール" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/iis" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

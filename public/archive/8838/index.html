@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Amazon EC2 が値下げされるので、Azure と比較してみた - 😊クリエイティブWeb</title>
+    <meta name="description" content="予想通り Azure の VM に基本ができて実質値下げされます。その比較表を「 Microsoft Azure も値下げされるので、Amazon EC2 との比較表を修正した 」に書きました。（2014/4/4追加） Amazon EC2">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
+<div class="mainContent">
+<div class="post xfolkentry">
+    <h1><span class="postheader taggedlink">Amazon EC2 が値下げされるので、Azure と比較してみた</span></h1>
+    <div class="descr">2014年3月28日</div>
+    <div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/archive/8838&amp;via=creativewebjp&amp;text=Amazon EC2 が値下げされるので、Azure と比較してみた" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/archive/8838&amp;title=Amazon EC2 が値下げされるので、Azure と比較してみた" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/archive/8838" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+    <div class="postcontent"><p>予想通り Azure の VM に基本ができて実質値下げされます。その比較表を「<a href="/blog/2014/04/8873">Microsoft Azure も値下げされるので、Amazon EC2 との比較表を修正した</a>」に書きました。（2014/4/4追加）</p>
+<p>Amazon EC2 の4月1日からの<a href="http://aws.typepad.com/aws_japan/2014/03/aws-price-reduction-42-ec2-s3-rds-elasticache-and-elastic-mapreduce.html">値下げが発表</a>されたので、Windows Azure の仮想マシン（VM）と価格を比較をしてみた。Amazon は東京リージョンで、Azure は東日本リージョンで計算している。Azure の西日本リージョンだと東日本リージョンより約10％安くなる。</p>
+<table border="0" cellspacing="0" cellpadding="0" class="table" style="height: 376px; width: 607px;">
+<tbody>
+<tr>
+<td>サーバー種別</td>
+<td colspan="2">
+<p align="center">Windows Server</p>
+</td>
+<td colspan="2">
+<p align="center">Linux</p>
+</td>
+</tr>
+<tr>
+<td>短期・長期</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+</tr>
+<tr>
+<td valign="top">EC2 t1.Micro</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.039)\4.10</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\2,326</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.031)\3.26</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\1,624</span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="left">Azure VM XS</p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2.71</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,012</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2.76</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,049</span></p>
+</td>
+</tr>
+<tr>
+<td>EC2 m1.Small</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">($0.093)\9.77</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\4,747</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">($0.061)\6.41</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,509</span></p>
+</td>
+</tr>
+<tr>
+<td valign="top">Azure VM S</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\10.82</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\8,044</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\8.27</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\6,147</span></p>
+</td>
+</tr>
+<tr>
+<td valign="top">EC2 m3.medium</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.161)\16.91</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\8,528</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.111)\11.66</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\4,857</span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="left">Azure VM M</p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\21.63</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\16,088</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\16.53</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\12,294</span></p>
+</td>
+</tr>
+<tr>
+<td valign="top">EC2 c3.large</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.241)\25.31</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\13,146</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.138)\14.49</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\7,551</span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>※1ドル=105円とした。EC2の長期は重度使用リザーブドインスタンスを利用の場合。 <br />EC2 ではEBSが必要になるのでt1.Microとm1.Smallには30GB、m3.mediumとc3.largeには60GBを追加。</p>
+<p>この表をみると、Azureの価格の方が安価なのは XS です。初心者が最初に使うサーバーの価格を抑えて Azure の利用者を増やしたいという Microsoft の意図ははっきりしている。しかし、それ以外では、Amazon の今回の値下げにより Amazon の方が価格的に有利になったと思う。</p>
+<p>送信データ転送等の料金については、以下のとおりで Azure の方が若干安価である。</p>
+<p>Azure ¥19.38/GB  Amazon EC2 ($0.201)¥21.11/GB</p>
+<p>ストレージ料金についても、Azure の BLOB の方が EC2 の EBS より以下のとおり安価である上にプロビジョンした容量ではなく実際に使っている分しか請求されないのでが Azure の方が相当に有利であった。しかし、今回 S3 の価格が大幅に値下げされ($0.033/GB)\3.47/GB になったので、運用次第ではどちらが安いとはいえなくなったと思う。</p>
+<p>Azure BLOB/ディスク¥9.69/GB  Amazon EC2 EBS Standard ($0.12/GB)¥12.6/GB</p>
+<p>今回のAmazon の値下げは、<a href="http://jp.techcrunch.com/2014/03/26/20140325googles-cloud-platform-goes-on-the-offensive/">Google のクラウドサービスの値下げ</a>に対抗するためのものであり、以上のことから考えると、Azure の価格もこのままにしておくというのは考えづらい思われる。</p>
+<p>これからもクラウドのコストはどんどん下がっていくと思うので、アプリケーションを積極的に作っていきたいと思っている。</p></div>
+    <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+</div>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

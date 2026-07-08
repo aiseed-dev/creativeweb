@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/1084/"><h1 class="titulo-articulo">ワタミズムによってしか維持されない日本の豊かさでは悲しい</h1></a>
+    <small class="fecha">2013年6月10日</small>
+    <div class="texto"><p><a href="http://blogos.com">BLOGOS</a>で大石哲之氏が「<a href="http://blogos.com/article/63761/">ワタミズムによって維持されてきた日本の豊かさ</a>」という記事を書いている。</p>
+<blockquote>日本人は、米国と比べて同じような賃金水準を保っているのではないか。一人あたりGDPでは負けて無いのではないか？生産性がこれほど違うのに、なぜ同じような生産（GDP）を維持できるのか。</blockquote>
+<blockquote>生産 ＝ 生産性 ｘ 労働投入時間 <br />とすれば、調整できる変数は一つしか無い。そう、労働投入量（労働時間）である。 <br />つまり、１２時間の労働投入があれば、７割の生産性でも、１００のアウトプットがえられる。</blockquote>
+<p>大石哲之氏は「アメリカにGDPで負けていない」といっているが、実際は一人あたりGDPでも大きく負けている。World Bank の 「<a href="http://data.worldbank.org/indicator/NY.GDP.PCAP.PP.CD">GDP per capita, PPP</a>」によるとOECD諸国の2011年の一人当たりGDP（単位：国際ドル）は以下のようになる。</p>
+<table border="0" cellspacing="0" cellpadding="0" style="width: 321px;">
+<tbody>
+<tr>
+<td width="45">1</td>
+<td width="152">ルクセンブルグ</td>
+<td width="122">88,797</td>
+</tr>
+<tr>
+<td width="45">2</td>
+<td width="152">ノルウェー</td>
+<td width="122">60,392</td>
+</tr>
+<tr>
+<td width="45">3</td>
+<td width="152">スイス</td>
+<td width="122">51,227</td>
+</tr>
+<tr>
+<td width="45">4</td>
+<td width="152">米国</td>
+<td width="122">48,112</td>
+</tr>
+<tr>
+<td width="45">5</td>
+<td width="152">オランダ</td>
+<td width="122">42,779</td>
+</tr>
+<tr>
+<td width="45">6</td>
+<td width="152">オーストリア</td>
+<td width="122">42,172</td>
+</tr>
+<tr>
+<td width="45">7</td>
+<td width="152">オーストラリア</td>
+<td width="122">41,974</td>
+</tr>
+<tr>
+<td width="45">8</td>
+<td width="152">スウェーデン</td>
+<td width="122">41,484</td>
+</tr>
+<tr>
+<td width="45">9</td>
+<td width="152">デンマーク</td>
+<td width="122">40,933</td>
+</tr>
+<tr>
+<td width="45">10</td>
+<td width="152">アイルランド</td>
+<td width="122">40,868</td>
+</tr>
+<tr>
+<td width="45">11</td>
+<td width="152">カナダ</td>
+<td width="122">40,420</td>
+</tr>
+<tr>
+<td width="45">12</td>
+<td width="152">ドイツ</td>
+<td width="122">39,456</td>
+</tr>
+<tr>
+<td width="45">13</td>
+<td width="152">ベルギー</td>
+<td width="122">38,723</td>
+</tr>
+<tr>
+<td width="45">14</td>
+<td width="152">フィンランド</td>
+<td width="122">37,455</td>
+</tr>
+<tr>
+<td width="45">15</td>
+<td width="152">アイスランド</td>
+<td width="122">36,483</td>
+</tr>
+<tr>
+<td width="45">16</td>
+<td width="152">イギリス</td>
+<td width="122">35,598</td>
+</tr>
+<tr>
+<td width="45">17</td>
+<td width="152">フランス</td>
+<td width="122">35,247</td>
+</tr>
+<tr>
+<td width="45">18</td>
+<td width="152">日本</td>
+<td width="122">33,668</td>
+</tr>
+<tr>
+<td width="45">19</td>
+<td width="152">イタリア</td>
+<td width="122">32,672</td>
+</tr>
+<tr>
+<td width="45">20</td>
+<td width="152">スペイン</td>
+<td width="122">32,087</td>
+</tr>
+<tr>
+<td width="45">21</td>
+<td width="152">ニュージーランド</td>
+<td width="122">31,082</td>
+</tr>
+<tr>
+<td width="45">22</td>
+<td width="152">韓国</td>
+<td width="122">29,834</td>
+</tr>
+<tr>
+<td width="45">23</td>
+<td width="152">イスラエル</td>
+<td width="122">28,809</td>
+</tr>
+</tbody>
+</table>
+<p>米国を１００として考えると、日本の一人当たりGDPはおよそ７０％であり、労働生産性とほぼ同じだ。</p>
+<p>大石哲之氏の翌日の記事「<a href="http://blogos.com/article/63804/">ワタミズムと生産性 日本が取りうる３つの改善シナリオ</a>」 で次のように書いている。</p>
+<blockquote>
+<p>一人あたりGDPでたとえ３割へっても、イタリアと同じくらい。彼らは豊かにくらしているではないか。</p>
+</blockquote>
+<p>これは明らかに間違いであって、日本はサービス残業をしてやっとイタリアと同じくらいのGDPになっているのであって、サービス残業をやめてGDPが3割減れば東欧やトルコ並の生活になってしまうのである。</p>
+<p>労働生産性の計算からすれば、生産額にはサービス残業をした分が含まれるが、労働時間にはサービス残業の分は考慮されていないので、サービス残業をしてやっとアメリカの70%の生産性を維持していることになる。もし、3割サービス残業のしているのであれば、日本の実質的な労働生産性はアメリカの50%ということになる。これもGDPと同じことだ。</p>
+<p>以下の表が、日本の得意分野である製造業の労働生産性の推移である。1995年には日本は世界一であった。しかし、その後アメリカが大きく伸びて現在ではアメリカの7割程度になっている。アップル社のようにアメリカ国内には高付加価値なソフト部門だけを残し、労働集約的な部分は中国等の外国に移転させたことによるものであろう。</p>
+<p> <a href="/img/w/2013/06/image1.png"><img width="599" height="285" src="/img/w/2013/06/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; padding-right: 0px; border-width: 0px;"/></a></p>
+<p>日本生産性本部「日本の生産性の動向 2012年版」31Pを抜粋</p>
+<p>それでは、20年前のように製造業で日本が労働生産性を再度世界一にすることはできるのだろうか。20年前の世界一になったのは、日本人の勤勉さと器用さによるものだと思う。でも、現在は中国にも東南アジアにも勤勉で器用な労働者が大量にいる。そして賃金は日本の10分の1ぐらいだ。そういう状況では、世界から優秀な人間を集めているアメリカに負けてしまうのは仕方がないことである。</p>
+<p>日本の労働生産性の低下というのは、本当に深刻な問題である。サービス残業によってやっと新興国レベルに落ちないようにしている状態である。最早、日本の企業は強くなくなっているから、会社に不満がある優秀な人はぜひ起業して生産性の高い企業を作ってほしい。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/1081/"><h1 class="titulo-articulo">ロギングライブラリ NLog を使ってみる</h1></a>
+    <small class="fecha">2013年6月8日</small>
+    <div class="texto"><p>プログラムの実行状態をログで記録したいという場合には、ログの数が少ないうちは StreamWriter を使って自作してもそれほど手間はかからないのですが、Web サイトでアクセス数が多くなってくると、少なくとも次の２点を考慮する必要がでてきます。</p>
+<ul>
+<li>ファイルが大きくなり過ぎないように、ログファイルのローテートをする。</li>
+<li>同時アクセスがあった場合の対応が必要である。</li>
+</ul>
+<p>それではということで、ロギングライブラリーを探してみたら、C#用には、<a href="http://www.nlog-project.org/">NLog</a> と <a href="http://logging.apache.org/log4net/">Log4Net</a> というライブラリーがありました。比較すると <a href="http://www.nlog-project.org/">NLog</a> の方が活動が活発で使い方も簡単そうだったので、<a href="http://www.nlog-project.org/">NLog</a> を使うことにしました。</p>
+<p>ソースコードとマニュアルは、<a href="https://github.com/NLog/NLog">GitHub</a> にホストされています。マニュアルによると、ログの出力先にはファイルだけでなく、データベースやメールやWebサービスが選択できます。重大な障害が発生したときには、メールで通知できるのは便利ですね。</p>
+<p>Visual Studio へのインストールには NuGet が利用できます。NuGet パッケージの管理で NLog で検索すると以下のようなパッケージが表示されます。NLog には多くの拡張パッケージがあって多くのところで利用されているのがわかります。NuGet では NLog だけでなく、NLog Configuration もインストールします。</p>
+<p><a href="/img/w/2013/06/image.png"><img width="634" height="401" src="/img/w/2013/06/image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a></p>
+<p>インストールが完了すると、NLog.config という設定ファイルのひな形が以下のように作成されています。ひな形をみれば、NLog.config では、ターゲット（targets）とルール（rules）を設定をしたらいいということのようです。</p>
+<p>&lt;?xml version="1.0" encoding="utf-8" ?&gt; <br />&lt;nlog xmlns="<a href="http://www.nlog-project.org/schemas/NLog.xsd&quot;">http://www.nlog-project.org/schemas/NLog.xsd"</a> <br />      xmlns:xsi="<a href="http://www.w3.org/2001/XMLSchema-instance&quot;">http://www.w3.org/2001/XMLSchema-instance"</a>&gt;</p>
+<p>  &lt;!– <br />  See <a href="http://nlog-project.org/wiki/Configuration_file">http://nlog-project.org/wiki/Configuration_file</a> <br />  for information on customizing logging rules and outputs. <br />   –&gt; <br />  &lt;targets&gt; <br />    &lt;!– add your targets here –&gt; <br />    <br />    &lt;!– <br />    &lt;target xsi:type="File" name="f" fileName="${basedir}/logs/${shortdate}.log" <br />            layout="${longdate} ${uppercase:${level}} ${message}" /&gt; <br />    –&gt; <br />  &lt;/targets&gt;</p>
+<p>  &lt;rules&gt; <br />    &lt;!– add your logging rules here –&gt; <br />    <br />    &lt;!– <br />    &lt;logger name="*" minlevel="Trace" writeTo="f" /&gt; <br />    –&gt; <br />  &lt;/rules&gt; <br />&lt;/nlog&gt;</p>
+<p>通常のログファイルだったらひな形がそのまま使えます。ターゲットが複数利用できるので、メール用のターゲットとルールを以下のように追加すると致命的エラーの時にメールを送るようにすることができます。</p>
+<p>ターゲットの追加</p>
+<p>&lt;target xsi:type="Mail" name="m" <br />    subject="エラーの発生" <br />    from=<a href="mailto:admin@example.com">admin@example.com</a> <br />    to="niji@yniji.net" <br />    header="エラーが発生しました。${newline}" <br />    body="${message}" <br />    smtpServer="mail.example.com" <br />    smtpPort="587" <br />    smtpUserName=<a href="mailto:smtpUserName=admin@example.com">admin@example.com</a>  <br />    enableSsl=”False”  <br />    smtpPassword="password" <br />    smtpAuthentication=”Basic” /&gt;</p>
+<p>ルールの追加</p>
+<p>&lt;logger name="*" minlevel="Fatal" writeTo="m" /&gt;</p>
+<p>ログを出力するコードを書くのは比較的簡単で、ASP.NET MVC の場合であれば、モデルに次のようなルーチンを作っておけば、他のモデルやコントローラーから呼び出して使えます。</p>
+<p>using NLog;</p>
+<p>public class LoggerClass <br />{ <br />    private static Logger Logger = LogManager.GetCurrentClassLogger();</p>
+<p>    public static void NLogInfo(string message) <br />    { <br />        Logger.Info(message); <br />    }</p>
+<p>    public static void NLogFatal(string message) <br />    { <br />        Logger.Fatal(message); <br />    } <br />}</p>
+<p>NLogを使うことで簡単にログを出力できるようになるので、現状のログに不満がある人は試してみてください。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div>
+<article>
+    <a class="title" href="/archive/1078/"><h1 class="titulo-articulo">フリーになって2ヶ月が経過しました</h1></a>
+    <small class="fecha">2013年6月7日</small>
+    <div class="texto"><p>フリーになって2ヶ月が過ぎました。</p>
+<p>4月から本格的に作ろうと思っていた新Webサイトですが、作業の方は遅れています。Webサイトを作るのは結構エネルギーがいるんですよね。でも、自分なりに方向性は決まってきたので、これからは作業も進んでいくと思います。</p>
+<p>収入の面では、4月から Google アドセンスの最適化の作業をしてきたので、かなり安定した収入になってきました。アドセンスの収入のいい面は、時間を拘束されないことです。新Webサイトの制作に集中できる環境なので、これからしばらくは、他のことにあまり手をださないようにします。</p>
+<p>このブログの方は、見に来てくれる人はあまりいません。ライティングの方は得意でないからしかたないけど。でも、これからもブログは続けていこうと思っています。ライティングは年を取ってもできる作業なので、今のうちにライティングの技術を少しでもアップさせておいた方がいいと思っているからです。このWebサイトはあまり更新ができていなかったけど、Webサービスの作り方を少しづつ書いて行く予定です。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/1075/"><h1 class="titulo-articulo">日本型SEOの終焉</h1></a>
+    <small class="fecha">2013年5月26日</small>
+    <div class="texto"><p>昨日「<a href="/wp/archives/1069">アフィリエイトで勘違い</a>」の元増田氏のことを書いたので、それに関連してSEOのことについて書いてみました。その元増田氏がホームページを作り始めた2007年というのは、日本型SEOの最盛期の時期であり、また実際に「日本型SEO」が有効な時代でもありました。なお、SEO とは、日本語では検索エンジン最適化といい、特定の検索エンジンを対象として検索結果でより上位に現れるようにする技術のことです。</p>
+<p>Google トレンドを使って、SEO の人気度を表示したのが下の図です。少し前に「CakePHPに飛びついた日本のITエンジニア」というブログを書いたけど、CakePHP とよく似た動きをしています。日本では、当時はSEO といって騒いでいましたが、2010年にYahoo Japan がGoogleの検索エンジンの採用し、2011年にはGoogleがパンダアップデートやペンギンアップデートと呼ばれる検索エンジンのアップデートをおこなったので、SEO対策だけで価値のないサイトは大きく検索順位を下げることになりました。それとともにSEOの人気度も急降下しています。</p>
+<h5><a href="http://www.google.com/trends/explore?hl=ja#q=WordPress%2C%20SEO%2C%20Struts%2B%22Ruby%20on%20Rails%22%2B%22ASP.NET%20MVC%22%2BCakePHP%2BGrails%2BCodeIgniter%2BLaravel%2C%20%2C%20&amp;cmpt=q">すべての国</a></h5>
+<p><a href="/img/w/2013/05/image8.png"><img width="610" height="193" src="/img/w/2013/05/image_thumb8.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<h5><a href="http://www.google.com/trends/explore?hl=ja#q=WordPress%2C%20SEO%2C%20Struts%2B%22Ruby%20on%20Rails%22%2B%22ASP.NET%20MVC%22%2BCakePHP%2BGrails%2BCodeIgniter%2BLaravel&amp;geo=JP&amp;cmpt=q">日本</a></h5>
+<p><a href="/img/w/2013/05/image9.png"><img width="613" height="197" src="/img/w/2013/05/image_thumb9.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p>Google トレンドの図では、SEOの人気度の相対的な位置がよくわかるように、CMSとして最も有名なWordPress と Web アプリケーション フレームワークの Struts, Ruby on Rails, ASP.NET MVC, CakePHP, Grails, CodeIgniter, Laravel を合計したしたものを表示しています。日本の場合、Webページを作るためのツールであるWordPressよりSEOの方が人気があったというのはどう考えても過熱しすぎですよね。グラフを見るとSEOの人気度が急落して、日本も世界と同じような位置になったようにも見えます。</p>
+<p>すべての国でみると、SEO は安定した動きをしているキーワードです。Web アプリケーション フレームワークも、個々のツールに関しては人気度が大きく動いていますが、それらを合計すれば安定した動きをしています。Web サイトに機能を追加しようと思えば、Web アプリケーション フレームワークを使った方が効率がいいから、根強い人気があるし、将来的にも Web 自体は重要な位置を占め続けると思うので、どのツールが人気を集めるかは別にして、根強い人気を持ち続けると思います。</p>
+<p>SEO も Web アプリケーション フレームワークと同じようなものです。Web の世界では検索エンジンに拾ってもらわなければ、誰にも知られない存在です。だから、検索エンジンを理解して、検索結果をより上位に現れるように努力することは Web に携わるエンジニアであれば当然のことです。Google 自身がウェブマスターツールを作成し、SEO の解説をしていることからもわかるでしょう。最後に、SEO の未来について、「「SEOは終わった」のではなく、進化した」という記事を紹介しておきます。</p>
+<p><a href="http://www.seojapan.com/blog/future-of-seo" title="http://www.seojapan.com/blog/future-of-seo">http://www.seojapan.com/blog/future-of-seo</a></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/1069/"><h1 class="titulo-articulo">アフィリエイトで勘違い</h1></a>
+    <small class="fecha">2013年5月25日</small>
+    <div class="texto"><p>はてな匿名ダイアリーにあった「<a href="http://anond.hatelabo.jp/20130517213002">アフィリエイトで勘違いした大学生の末路</a>」の記事を読んだときに気になったのですが、イケダハヤト氏も<a href="http://www.ikedahayato.com/index.php/archives/23935">「「ブログで稼ぐ」「アフィリエイトで稼ぐ」なんて夢は見ない方がいいですよ</a>」という記事を書いていたので少し自分の感じたことを書いてみた。</p>
+<p>元増田氏は、趣味で作成したホームページが、多い時で1日12万PVもあるサイトになり多いときで月80万円も収入があった。しかし、べた書きで作っていて、MVC は理解できなかったから、できることに限界があった。昨年の11月にグーグルのアルゴリズムが代わり検索順位が大きく下がった。多い時で80万円あった収入は20万円台にまで落ちた。</p>
+<p>それで元増田氏は、「ゲームオーバー」したとして、「僕は公務員を目指すことを考え始めた。」そうだ。そして次のようにいっている。</p>
+<blockquote>
+<p>勉強したあげく面接に落ちたらどうなるだろう。 <br />27歳にもなるのに職歴がなく、独学でphpとSQLを囓った程度ではWEB制作会社は雇ってはくれないだろう。 <br />詰んだかな、これ。 <br />もっと外に出て、みんなと同じ大学生活を送って、みんなと同じ就職活動をして、みんなと同じように働いていれば。</p>
+</blockquote>
+<p>イケダハヤト氏は、ブログの中で「コンテンツ制作のスキルはかなりありそうなので、公務員よりふさわしいキャリアはありそうな気もしますが…。」と言っているし、トラックバックでもスキルあるからと同情的なものが多い。でも、自分は元増田氏にスキルがあるとは思っていない。</p>
+<p>なぜかというと、昨年の11月に検索の順位が大きく下がったということは、Google のいわゆるパンダアップデート呼ばれる検索アルゴリズムの変更によるものだと思われる。パンダアップデートは、質が低いとみなされるサイト、例えばコピーサイトや重複サイトのようにユーザにとって価値のないサイトの順位を下げてGoogle 検索の品質を高めようとするものだ。要するに元増田氏が作っていたサイトというのは、価値のないサイトだった可能性が大だ。そら技術力ないから、「ゲームオーバー」するしかなかったのだと思う。</p>
+<p>多分元増田氏は要領がいい人間だったのだと思う。それで一時的には相当な儲けができた。でも理念のない人間だったので価値のないサイトを作ってしまった。最近、そういう要領はいいけど理念のない人間が幅をきかせているような気がする。彼らは口ではうまいことを言うが、創造性はないからどんどん内向きになって仕事をつまらなくしてしまう。</p>
+<p>元増田氏が「みんなと同じように働いていれば」というのは過去の成功体験だろう。日本の高度成長期には真面目に働く労働者がいるのは日本だけだったので、真面目に働けばそれだけで成功した時代だった。しかし、現在では真面目に働く労働者は、中国にもインドにも東南アジアにも日本の数倍の労働者がいる。そして、彼らの給料は日本人の1割や2割である。だから、みんなと同じように働くだけでは、給料に下降圧力がかかるのは無理がないことである。だから最後の結論が「みんなと同じように働いていれば」というのは本当に寂しい。</p>
+<p>イケダハヤト氏は、自分がブロガーであることについて次のように書いている。</p>
+<blockquote>
+<p>でも、ぼくはプロブロガーを辞めることは当面ありません。限界までこの仕事で稼ぎつづけるつもりです。 <br />なぜか？それはぼくが「書くことが大好き」だからです。もう、これ以上の理由はありませんね。どれだけ厳しくても、稼げなくても、この道は諦めたくないのです。</p>
+</blockquote>
+<p>プロとして生きるというのはそういうことだよね。自分も価値のあるWebサービスを作りたいと思う。</p>
+<p>最後に Google の理念ということで、<a href="https://www.google.co.jp/intl/ja/about/company/philosophy/">Google が掲げる10の事実</a>のタイトルのみだけど記載しておく。</p>
+<ol>
+<li>ユーザーに焦点を絞れば、他のものはみな後からついてくる。</li>
+<li>1 つのことをとことん極めてうまくやるのが一番。</li>
+<li>遅いより速いほうがいい。</li>
+<li>ウェブでも民主主義は機能する。</li>
+<li>情報を探したくなるのはパソコンの前にいるときだけではない。</li>
+<li>悪事を働かなくてもお金は稼げる。</li>
+<li>世の中にはまだまだ情報があふれている。</li>
+<li>情報のニーズはすべての国境を越える。</li>
+<li>スーツがなくても真剣に仕事はできる。</li>
+<li>「すばらしい」では足りない。</li>
+</ol></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/18/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 19 of 50 </span>
+    <a class="older-posts" href="/blog/page/20/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

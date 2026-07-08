@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る - マンガでなれる？WEBデザイナー講座</title>
+    <meta name="description" content="Tumblrテーマの作るには先にサイトの完成に近いHTMLサイトを作ります。 Tumblrの独自タグを組み込む前に、HTML/CSSコーディングは先に全て完成させておくのが理想です。 すでにTumblrのアカウントは作成済みという設定で説明">
+    <link href="/css/comictheme.min.css" rel="stylesheet">
+    <link href="/css/comicstyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="active dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>マンガでなれる？WEBデザイナー講座<span><div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/tumblr/page2/&amp;via=mangaWebDesign&amp;text=第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/tumblr/page2/&amp;title=第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/tumblr/page2/" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div></span></h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る</h3>
+                </div>
+<div class="panel-body">
+  <img src="/img/manga/tumblr-2/tumblr-manga-2-1.png" alt="Tumblrでポートフォリオを作ろう（HTMLの構成〜Tumblrカスタマイズ環境を作る）（２） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>Tumblrテーマの作るには先にサイトの完成に近いHTMLサイトを作ります。<br>
+Tumblrの独自タグを組み込む前に、HTML/CSSコーディングは先に全て完成させておくのが理想です。
+<br><br>
+すでにTumblrのアカウントは作成済みという設定で説明します。
+<br><br>
+先にTumblrの特徴をつかまないとテーマ作りもできないので
+試しに記事を投稿して運用してみるのもオススメです。
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>先週Tumblr使ってみました。<br>
+Tumblrはポートフォリオ以外にもブログとして思いついたことのメモやスクラッチができる点がいいですね。
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　まずは静的HTMLサイトを用意する
+</h4>
+ <div class="col-md-12">
+
+<p>ポートフォリオサイトの場合でもパソコンで閲覧するとは限らないので<br>
+PC・スマホにも対応したレスポンシブサイトで構築する方が良いと思います。<br>
+HTMLもCSSも1ソースで管理できるのでテーマの管理や修正もしやすいです。
+<br><br>
+CSSフレームワーク（Bootstrap、Foundation等）を使用する方法がコーディングを短縮できます。
+<br><br>
+今回はシンプルなシングルページサイトの構成で制作するので<br>
+デザインカンプは作成せずにデザイニング・イン・ブラウザでHTMLサイトを制作するようにしました。
+<br><br>
+サイト構成を考えながらHTML,CSS作成をした方が効率が良いので<br>
+Bootstrap3のHTMLがドラッグ＆ドロップで作成できる「Pingendo」というWebサイトの<br>
+プロトタイプ作成ツールを使用しました。<br><br>
+<a href="http://pingendo.com/" target="_blank">
+  <img src="/img/manga/tumblr-2/tumblr-2-1.png" alt="1.Tumblrとは？" class="img-responsive">http://pingendo.com/</a><br><br>
+「Pingendo」はLESS対応なのでSassで編集できるように自分で後から設定し直しました。<br>
+後からマークアップとデザインのCSSは自分で修正しました。
+</p>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　ポートフォリオとして必要な構成を考える
+</h4>
+
+<p>Tumblrは新しい記事が上に出てくる仕組みになっています。
+<br><br>
+ブログのような縦スクロールのレイアウトは1番上の記事しか目立たないため<br>
+複数の制作実績を見てほしい場合には適していないと考えられます。
+<br><br>
+ポートフォリオのように写真、画像メインのサイトである場合は<br>
+    可変グリッドで記事がグリッド上に並ぶレイアウトが適しています。</p>
+<img src="/img/manga/tumblr-2/tumblr-manga-2-2.png" alt="1.Tumblrとは？" class="img-responsive">
+<br><br>
+<p>人事担当者は忙しいため一人一人のポートフォリオサイトをじっくり見る事は少ないので<br>
+わかりやすい、見やすいレイアウト構成にする必要があります。
+<br><br>
+ポートフォリオサイトは1ページの記事が一覧で並んで表示される可変グリッドが多いです。
+<br><br>
+
+下記は私が作成したポートフォリオ完成図です。
+<br><br>
+文章は長すぎると読むのに疲れますので短くまとめるようにします。<br>
+説明したい内容はアイコン、イラストで表現する工夫をしてみます。
+<br><br>
+（※ポートフォリオに関しては個人の考えで書いていますので絶対ではありません。<br>
+ネットから色々なポートフォリオサイトを見て参考に作ってみてください。）</p>
+<b>■今回作成したポートフォリオサイト</b>
+<div class="row">
+<div class="col-md-4 col-sm-4">
+<a href="http://design-labo-mika-portfolio.tumblr.com/" target="_blank">
+  <img src="/img/manga/tumblr-2/tumblr-2-2.png" alt="1.Tumblrとは？" class="img-responsive">http://design-labo-mika-portfolio.tumblr.com/</a>
+     </div>
+<div class="well col-md-8 col-sm-8">
+    <b>（１）ヘッダー‥</b>
+簡単な自己紹介文章を書きます。<br>
+背景画像はインパクトを出すためCSSでサイト幅いっぱいに表示させています。
+<br><br>
+    <b>（２）メニュー‥</b><br>
+メニューをクリックするとスクロールしてスムーズにコンテンツに移動するようにします。<br>
+（jQueryプラグイン：<a href="https://github.com/inc2734/jquery.smoothScroll" target="_blank">jquery.smooth-scroll</a>）
+<br><br>
+    <b>（３）制作実績‥</b><br>
+一覧で投稿記事が表示されるようにします。<br>（サイト画像はテスト投稿です）
+<br><br>
+投稿記事によって記事の長さが変わるのでカラム落ちさせないためにjQueryで調整しました。<br>
+（jQueryプラグイン：<a href="http://brm.io/jquery-match-height/" target="_blank">jquery-match-height</a>）
+<br><br>
+Tumblrでは無限スクロールを下記のJavaScriptで実装する方法が多いです。<br>
+（jQueryプラグイン：<a href="http://www.infinite-scroll.com/" target="_blank">indinite-scroll</a>）
+<br><br>
+無限スクロールに関しては次回以降に詳しく説明します。
+<br><br>
+
+    <b>（４）サービス内容</b>‥<br>どんな案件を主に受託しているのか、自分が得意としていることを書きます。<br><br>
+Webデザイナーでも説明図にイラスト描いた方がスキルのアピールになると思います。<br>
+多くても4つ〜6つ程度にまとめておきます。<br>
+<br>
+
+    <b>（５）プロフィール‥</b><br><br>
+名前、年齢、職業、出身在住（活動拠点）は基本として書きます。
+<br><br>
+自宅を事務所にしている人はネットで悪用されないために住所、電話番号は書かない方が良いでしょう。<br>
+私は案件を受託した後に住所、電話番号を開示するようにしています。<br>
+<br><br>
+プロフィールには職歴や経歴を書くのも良いと思います。
+<br><br>
+私は内容は最小限にしてフッターに連絡先としてSNS,メールアドレスのリンクを設置しました。
+     </div>
+</div>
+<hr>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.　Tumblrテーマの編集保存をする
+</h4>
+<p>テーマの編集保存の仕方は<br>
+Tumblrの管理画面で1.サイトのテーマのテーマの編集→2.HTMLを編集→3.保存をクリックして保存します。
+</p>
+<img src="/img/manga/tumblr-2/tumblr-2-3.png" alt="1.サイトのテーマのテーマの編集" class="img-responsive"><br>
+<img src="/img/manga/tumblr-2/tumblr-2-4.png" alt="2.HTMLを編集" class="img-responsive"><br>
+<img src="/img/manga/tumblr-2/tumblr-2-5.png" alt="3.保存をクリックして保存" class="img-responsive"><br>
+
+<div class="well">
+<h4 class="text-warning"><i class="fa fa-exclamation-circle"></i>Tumblrテーマカスタマイズ時は仮サーバーへアップする方が効率的！</h4>
+TumblrはWebのデザインカスタマイズ画面からしかテーマの編集ができません。<br>
+テーマのカスタマイズはHTMLをデザインカスタマイズ画面へ貼り付けて保存する、という作業を繰り返し行います。
+<br><br>
+カスタマイズ時はテーマのデザイン画像/CSS/JSファイルは自分が借りている仮サーバーへアップする方が効率的です。
+<br><br>
+Tumblr自体にも静的アップローダーは存在しますが<br>
+テンプレートに使用するファイル以外をアップロードすると規約でアカウントを凍結されることもあります。<br>
+1日15MBという制約もありますので、テーマ作成途中では使用しないほうが良いでしょう。<br><br>
+
+<h4 class="text-warning"><i class="fa fa-exclamation-circle"></i>Tumblrテーマ完成後はテーマアセットからアップする</h4>
+テーマの完成後はTumblrのテーマアセットからファイルのアップロードします。<br>
+ファイルへアクセスするためのURLが発行されます。
+</div>
+<img src="/img/manga/tumblr-2/tumblr-2-6.png" alt="テーマアセットからファイルのアップロード" class="img-responsive"><br>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">4.　独自タグの基本を理解する
+</h4>
+<p>静的HTMLサイトが完成したらTumblrの独自タグを追加していきます。<br>
+独自タグとは{block:Posts}{/block:Posts}のようなタグを指します。<br><br>
+
+詳しくはTumblrの公式ドキュメントでカスタマイズ方法の確認ができます。<br>
+<a href="https://www.tumblr.com/docs/en/custom_themes" target="_blank">https://www.tumblr.com/docs/en/custom_themes</a>
+
+<br><br>
+簡単な基本の独自タグから紹介します。
+</p>
+
+<b>▼タイトルは{Title}を追加</b>
+<pre>
+ <code>&lt;title&gt;</code>Design Labo Mika | フリーランスWebデザイナーMikaのポートフォリオサイトです<code>&lt;/title&gt;</code>
+
+↓
+ <code>&lt;title&gt;</code>{Title}<code>&lt;/title&gt;</code>
+</pre>
+
+<b>▼フッターのコピーライトも{Title}を追加</b>
+<pre>
+ <code>&lt;p class="text-center"&gt;</code>©2015 Design Labo Mika-フリーランスWebデザイナーMikaのポートフォリオサイト <code>&lt;/p&gt;</code>
+
+↓
+
+ <code>&lt;p class="text-center""&gt;</code>©2015 {Title}<code>&lt;/p&gt;</code>
+</pre>
+
+<b>▼ヘッダーのアイコン（ロゴ）</b>
+<p>{PortraitURL-128}はプロフィールアイコンを表示する変数です。</p>
+<pre>
+<code>&lt;a href="/" class="navbar-brand brand-name"&gt;</code><code>&lt;img alt="Design Labo Mika" src="images/siteicon.svg"&gt;</code><code>&lt;/a&gt;</code>
+
+↓
+<code>&lt;a href="/" class="navbar-brand brand-name"&gt;</code><code>&lt;img src="{PortraitURL-128}" alt="{Title}"&gt;</code><code>&lt;/a&gt;</code>
+
+</pre>
+
+<b>▼ヘッダー内のサイト説明文</b>
+
+<pre>
+<code>&lt;header class="container" id="nav1"&gt;</code>
+<code>&lt;div class="row"&gt;</code>
+<code>&lt;div class="col-md-12 text-center wow bounceInDown animated" data-wow-duration="0.5s"&gt;</code>
+<code>&lt;h1&gt;</code>Design Labo Mika<code>&lt;/h1&gt;</code>
+<code>&lt;p&gt;</code>フリーランスWebデザイナーMikaのポートフォリオサイトです。<code>&lt;/p&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/header&gt;</code>
+
+↓
+
+<code>&lt;header class="container" id="nav1"&gt;</code>
+<code>&lt;div class="row"&gt;</code>
+<code>&lt;div class="col-md-12 text-center wow bounceInDown animated" data-wow-duration="0.5s"&gt;</code>
+<code>&lt;h1&gt;</code>{Title}<code>&lt;/h1&gt;</code>
+<code>&lt;p&gt;</code>{Description}<code>&lt;/p&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/header&gt;</code>
+</pre>
+
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>Tumblrの組み込みはWordPressより簡単ですね。<br>
+独自タグも名前で大体意味がわかりますし、初めてでもテーマ作成が難しくないような気がしてきました。
+
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika03.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ふっふっふっ！単純に考えてたら後で痛い目見るわよ。<br>
+これはまだテキストやアイコンを独自タグに変えただけなんだから。
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+<p class="lead text-warning">【次回予告】次回は静的サイトを独自タグで本格的にカスタマイズする方法を紹介します。</p>
+      </div>
+</div>
+</div>
+            </div>
+            <div class="text-center">
+<ul class="pagination pagination-lg"><li><a href="/manga/tumblr/page1/">«</a></li><li><a href="/manga/tumblr/page1/">1</a></li><li class="active"><a href="#">2</a></li><li><a href="/manga/tumblr/page3/">3</a></li><li><a href="/manga/tumblr/page4/">4</a></li><li><a href="/manga/tumblr/page5/">5</a></li><li><a href="/manga/tumblr/page6/">6</a></li><li><a href="/manga/tumblr/page6/">»</a></li></ul>
+            </div>
+            <div class="text-center">
+<div class="btn-group" role="group"><a href="/manga/cms-risk/page1/" class="btn btn-info"> WordPressの危険性編</a><a href="/manga/webdesigner/page1/" class="btn btn-info"> ベクターで作るWebデザイン編</a><a href="/manga/bootstrap/page1/" class="btn btn-info"> Bootstrap3サイト制作編</a><a href="/manga/bootstrap-2/page1/" class="btn btn-info"> Bootstrap実践編</a><a href="/manga/graphics/page1/" class="btn btn-info"> グラフィック編</a><a href="/manga/tumblr/page1/" class="btn btn-info disabled"> Tumblr編</a><a href="/manga/special/page1/" class="btn btn-info"> 番外編</a></div>
+            </div>
+            <br />
+            <div class="text-center">
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/manga/tumblr/page2/&amp;via=mangaWebDesign&amp;text=第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/manga/tumblr/page2/&amp;title=第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/manga/tumblr/page2/" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            var topBtn = $('#pagetopBtn');
+            topBtn.hide();
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) { topBtn.fadeIn(); } else { topBtn.fadeOut(); }
+            });
+            topBtn.click(function () {
+                $('body,html').animate({ scrollTop: 0 }, 500);
+                return false;
+            });
+        });
+    </script>
+</body>
+</html>

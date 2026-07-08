@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Umbraco の WebMtrix からの発行 - クリエイティブWeb</title>
+    <meta name="description" content="WebMatrix を使ってウェブページが完成したら、次は作成したウェブページの公開です。5分間インストールで紹介したデータベースとして SQL CE 4.0 を使用した場合は、データベースとの接続パラメータを考慮する必要がないので公開も簡">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Umbraco の WebMtrix からの発行</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/publish&amp;via=creativewebjp&amp;text=Umbraco の WebMtrix からの発行" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/publish&amp;title=Umbraco の WebMtrix からの発行" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/publish" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>WebMatrix を使ってウェブページが完成したら、次は作成したウェブページの公開です。5分間インストールで紹介したデータベースとして SQL CE 4.0 を使用した場合は、データベースとの接続パラメータを考慮する必要がないので公開も簡単にできます。</p>
+<p>Umbraco を公開するには、Windows サーバーが必要になります。公開用のサーバーとしては、自分でサーバーを立てるほかに、共用サーバー、VPS、専用サーバーをレンタルする、Windows Aure や Amazon EC2 等のクラウドサービスを利用するという選択肢があります。Linux サーバーの場合と比較すれば選択肢は限られますが、選択に困るということはありません。</p>
+<p>初心者に一番おすすめなのは、共用レンタルサーバーの <a href="http://www.epw.jp/">ExpressWeb</a> です。3,150円で1年間利用できるので、自宅サーバーの電気代よりも安いと思います。</p>
+<p>共用サーバーを利用していて不満になってきた時には、自分でサーバーを立てることやクラウドサービス、VPS に乗り換えることを検討したらいいでしょう。サーバーの構築方法については、このホームページの <a href="/personal-site/">Windows 7/Vista で自宅サーバー</a>にメモしています。また、Microsoft の <a href="http://technet.microsoft.com/ja-jp/iis">IIS TechCenter</a> には、<a href="http://technet.microsoft.com/ja-jp/iis/ff625168.aspx">インターネット Web サーバー構築ガイドライン</a>が公開されていて、ウェブサーバーの構築についてわかりやすく書かれています。共用サーバーを使っている場合でも、ウェブサーバーの構築について学習しておくとウェブシステムについての理解が深まるので、早めに学習しておくのがいいでしょう。</p>
+<h4>1. ExpressWeb への発行</h4>
+<h6>1-1. ExpressWeb への発行の準備</h6>
+<p>WebMatrix で作成したウェブページを ExpressWeb に発行する前に以下の作業をします。</p>
+<ol>
+<li>ExpresWrb で作成したウェブページを動作させる Webサイトを用意します。仮想ディレクトリでも動作しますが、WebMatrix での環境とは、絶対パスが異なるようになるので css 等への参照を変更する必要が出てくる場合があります。Web サイトのルートディレクトリにインストールすることをお勧めします。はじめて利用するのであれば、初期設定で作成されている Web サイトを利用してもいいし、Webサイトは無制限に追加することができるので新たにWebサイトを作成することもできます。追加する場合の具体的な操作については、ExpressWeb の<a href="http://www.epw.jp/tabid/250/">操作マニュアル</a>を参照してください。</li>
+<li>ExpressWeb の Webサイトは初期状態では ASP.NET 3.5 に設定されているので、用意したWebサイトの ASP.NET を「Webサイトプロパティ」の「エクステンシャン」で 3.5 から 4.0 に変更します。<br /> <img width="600" height="330" src="/img/m/1770/publish07_699x385.jpg" alt="publish07"/></li>
+<li>WebMatrix のファイルのエディタを使って、web.config ファイルを修正<br /> （詳細は <a href="/wp/archives/592">ExpressWeb でASP.NET アプリのインストールに注意！</a>の方に記載）<br /> 修正内容については、&lt;system.web&gt; タグに、&lt;machineKey&gt;タグを以下のように追加します。<br /> &lt;machineKey&gt;タグは、<a href="http://aspnetresources.com/tools/keycreator.aspx">http://aspnetresources.com/tools/keycreator.aspx</a> で作成することができます。<br /> <img width="600" height="359" src="/img/m/1769/publish05_700x419.jpg" alt="publish05"/></li>
+</ol>
+<h6>1-2. ExpressWeb への発行</h6>
+<p>準備ができたら、ExpressWeb への発行を行います。発行の方法については、以下の3通り方法があります。Web 配置は、フォルダーやファイルのアクセス許可の設定が自動でできるので便利です。</p>
+<ol>
+<li>WebMatrix の発行で Web 配置を利用する<br /> 詳細については、ExpressWeb のサポートの <a href="http://www.epw.jp/tabid/308/Default.aspx">WebMatrix での接続方法</a> を参考にしてください。<br /> まず、ExpressWeb 側で<span class="GreenContainerTitleLetter">「Web展開の有効化」を行います。</span><span>WebMatrixでWeb展開を行いたいWebサイトのプロパティを開き、「管理」タブをクリックします。</span> <span>ユーザ名、パスワードを入力して「有効」ボタンをクリックします。</span>「リモート管理は有効です」が表示されたらコントロールパネルでの設定は完了です。WebMatrix での発行の設定を簡単にするため、このサイト用のProfile.xml を生成することもできます。<br /> <img src="/img/m/18535/publish01_596x450.jpg"  width="596"  height="450" src="/img/m/18535/publish01.png" alt="publish01"/><br /> 次に、WebMatrix で、サイトの発行の設定を行います。発行したいサイトを起動し、「サイト」-&gt;「発行」の下にあるドロップダウンボタン-&gt;「設定」の順でクリックすると以下の設定画面が表示されます。サイトのURLが umb.pp22.net の場合には以下のように入力します。先に Profile.xml を生成しておいた場合は、「発行の設定のインポート」をクリックして読み込みます。「接続の検証」ボタンをクリックして、「正常に接続しました」と表示されることを確認します。確認ができたら、「保存」ボタンをクリックします。<br /> <img src="/img/m/19870/publish02_600x432.jpg"  width="600"  height="432" src="/img/m/19870/publish02.png" alt="publish02"/><br /> 発行の準備ができたので、WebMatrix で、「発行」ボタンをクリックします。下の図のように発行のプレビューが表示されます。データベース Umbraco.sdf は、発行する必要があるのでチェックを入れます。「続行」ボタンをクリックします。<br /> <img width="600" height="433" src="/img/m/1867/publish03_698x504.jpg" alt="publish03"/><br /> 以上で、http://umb.pp22.net にアクセスすると、WebMatrix で作成したウェブページが表示されます。</li>
+<li>WebMatrix の発行で FTP を利用する<br /> WebMatrix は、FTP を利用した発行も可能で、サイトが umb.pp22.net の場合で、初期設定のままの状態のルートディレクトリに発行する場合の設定は下の図のようになります。ユーザー名とパスワードは、コントロールパネルの FTP アカウントで設定したユーザー名とパスワードを使用してください。FTP の場合は、サーバー側のアクセス許可の設定ができないので、発行後に設定を行う必要があります。以下の※FTP で発行する場合の注意事項をみてください。<br /> <img src="/img/m/19880/publish04_598x432.jpg"  width="598"  height="432" src="/img/m/19880/publish04.png" alt="publish11"/></li>
+<li>FTP クライアントを利用する<br /> WebMatrix で FTP を利用するのであれば、<a href="http://filezilla-project.org/">FileZilla Client</a> や <a href="http://www2.biglobe.ne.jp/~sota/ffftp.html">FFFTP</a> 等の FTP クライアントを使って、アップロードしても同じことになります。WebMatrix にパスが表示されているので、そのフォルダー内のすべてのファイルをアップロードします。なお、FTP の場合は、サーバー側のアクセス許可の設定ができないので、発行後に設定を行う必要があるのは 2. の場合と同じです。</li>
+</ol>
+<h6>※ FTP で発行する場合の注意事項</h6>
+<p>Windows サーバーでは、FTP クライアントを使ってアクセス許可の設定ができません。コントロールパネルのファイルマネージャを使ってフォルダーのアクセス権の設定をおこなうようにします。<br /> アクセス権の設定をせずにサイトにアクセスした場合には、サーバー エラーが発生します。変更の権限を設定する必要があるフォルダーは、まず App_Data フォルダーで、このフォルダーに変更権限を設定しないとUmbracoの動作に必要なデータが保存されている場所なのでサーバーエラーになります。次に、CSS、masterpages、media、macroScripts、scripts、usercontrols、xslt は、それぞれの対応するデータを保存する時に変更権限が必要になるので、変更権限を設定するようにします。また、umbraco、bin フォルダーは、パッケージのインストールをする時に変更権限が必要になる場合があります。</p>
+<p>アクセス権の設定の操作は、コントロールパネルのファイルマネージャを使っておこなます。ファイルマネージャの該当のフォルダーを表示後、フォルダー名の右側に表示される鍵のマークをクリックします。<br /> <img width="600" height="412" src="/img/m/1768/publish04_700x481.jpg" alt="publish04"/></p>
+<p>アクセス権の設定の画面が表示されるので、インストールしようとするサイト名の「変更」にチェックをして、「アクセス権を設定」のボタンをクリックします。<br /> <img width="452" height="302" src="/img/m/1771/publish08.png" alt="publish08"/></p>
+<h4>2. 自宅サーバー、VPS 等の場合</h4>
+<p>個人的には、FTP クライアントの <a href="http://filezilla-project.org/">FileZilla Client</a> を利用してアップロードしています。FTP クライアントを使用する場合には、Linux サーバーと違って、Windows サーバーでは、FTP クライアントでアクセス許可の設定ができないことに注意してください。</p>
+<p>※ Web 配置について<br /> WebDAV による接続については、Windows 認証の場合は問題なく接続できるようなのですが、Windows 7 だけの環境だとローカル以外では使えません。そこで基本認証を使う必要がありますが、基本認証だと SSL 接続を使用する必要があり（Microsoft iis.net の <a href="http://learn.iis.net/page.aspx/350/installing-and-configuring-webdav-on-iis-7"> Installing and Configuring WebDAV on IIS</a> を参照）、SSL 接続の場合には SSL の証明書が自己証明書だとうまく接続できないようです。そういうことで、Web 配置によるアップロードはできていません。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/publish&amp;via=creativewebjp&amp;text=Umbraco の WebMtrix からの発行" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/publish&amp;title=Umbraco の WebMtrix からの発行" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/publish" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

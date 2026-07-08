@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>ルータ、サーバ、回線、ドメイン等の用意 - クリエイティブWeb</title>
+    <meta name="description" content="以下は、自宅（自社）サーバを構築するためのメモ書きです。ホスティングサーバ使用した場合には、何かと制約を受けますが、そのような制約を受けずにかつ低コストでウェブサイトを作りたいというのが動機なのでサーバの構築の基本方針は、以下のとおりとしま">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>ルータ、サーバ、回線、ドメイン等の用意</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/server&amp;via=creativewebjp&amp;text=ルータ、サーバ、回線、ドメイン等の用意" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/server&amp;title=ルータ、サーバ、回線、ドメイン等の用意" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/server" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>以下は、自宅（自社）サーバを構築するためのメモ書きです。ホスティングサーバ使用した場合には、何かと制約を受けますが、そのような制約を受けずにかつ低コストでウェブサイトを作りたいというのが動機なのでサーバの構築の基本方針は、以下のとおりとしました。以下のようにしておけば、将来的に、Amazon EC2 への移行も容易だと思います。</p>
+<ol>
+<li>サーバは専用機とし、サーバには、IIS、SQL Server Express、PHP、MySQL等のウェブサイト作成のために必要なソフトのみをインストールする。DNSサーバーはレジストラーのものを利用し、メールはGMail、HotMail 等を利用する。なお、参考までに、Windows 用のOSSのメールサーバーソフトとしては、<a href="http://www.hmailserver.com/">hMailServer</a>があります。<span class="next_content_title"> </span></li>
+<li>サーバ機の操作は、インストール時を除きリモートデスクトップでおこなう。（これはサーバーの設置スペースを少なくするためで、直接操作しても問題はありません）</li>
+<li>サーバ機とのファイルのやりとりはFTPでもできるようにする。</li>
+</ol>
+<h2>１ ネットワーク構成（ルーターの用意）</h2>
+<p>自宅サーバを構築する場合、ブロードバンドルーターはセキュリティを確保するため必ず用意します。サーバーを公開することによって予期しない不正アクセスや攻撃を受ける可能性があります。ルータを用意することで、不正アクセスの芽を摘み取っておくことが、セキュリティを確保する上で非常に重要なことです。ルーターの機能については<a href="/personal-site/router/">ルータの設定</a>にメモをしています。詳しくは、別のホームページや書物を参考にしてください。今回は、ルーターが2台あったので、二重にして、サーバーが乗っ取られても、パソコンの方はすぐには乗っ取られないような構成にしてみました。外部からのアクセスは、「ポートフォワーディング」を使って、ポート番号80(http)、443(https)のみを開放するようにしました。</p>
+<p>|　(グローバルアドレス)<br /> <strong>ルータ１</strong><br /> |  (192.168.0.1)<br /> |<br /> |―――自宅サーバ(192.168.0.3)<br /> |<br /> |  (192.168.0.2)<br /> <strong>ルータ２</strong><br /> |  (192.168.1.1)<br /> |  <br /> |―――パソコン（DHCP:192.168.1.11～）<br /> |   <br /> |―――パソコン（DHCP:192.168.1.11～）</p>
+<h2>２　サーバーの用意</h2>
+<p>Windows 10 8、7 又は Vista が動作する PC を用意します。Windows 10 / 8 / 7 / Vista の推奨システム要件は、CPU 1GHz 以上、32ビットOSがメモリ 1GB以上 64ビットOSがメモリ2GB以上、HDDの空き容量15GB以上（64ビットOSの場合20GB）となっています。最近では保有しているパソコンのほとんどがこの要件を満足するようになっているので、IIS も気軽に使える Web サーバーになっています。</p>
+<p>Windows 7/Vista では IIS は、Home Premium 以上に標準で添付されているので、Home Premium 以上のパソコンを用意します。できれば、同時接続台数、同時処理数が多くリモートデスクトップが利用できる Windows 7 Pro 以上が望ましいのですが、Home Premium でも特に支障はありません。</p>
+<table border="0" class="table table-bordered">
+<tbody>
+<tr>
+<td align="center">エディション</td>
+<td>同時接続台数※1</td>
+<td>同時処理数※2</td>
+<td>リモートデスクトップ</td>
+</tr>
+<tr>
+<td>Windows 10 Pro</td>
+<td align="right">20</td>
+<td align="right">10?</td>
+<td>対応</td>
+</tr>
+<tr>
+<td>Windows 10</td>
+<td align="right">20</td>
+<td align="right">10?</td>
+<td>×？</td>
+</tr>
+<tr>
+<td>Windows 8.1 Pro</td>
+<td align="right">20</td>
+<td align="right">10</td>
+<td>対応</td>
+</tr>
+<tr>
+<td>Windows 8.1</td>
+<td align="right">20</td>
+<td align="right">3</td>
+<td>×</td>
+</tr>
+<tr>
+<td>Win 7 Profesional 以上</td>
+<td align="right">20</td>
+<td align="right">10</td>
+<td>対応</td>
+</tr>
+<tr>
+<td>Win 7 Home Premium</td>
+<td align="right">20</td>
+<td align="right">3</td>
+<td>×</td>
+</tr>
+<tr>
+<td>Vista Business 以上</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td>対応</td>
+</tr>
+<tr>
+<td>Vista Home Premium</td>
+<td align="right">10</td>
+<td align="right">3</td>
+<td>×</td>
+</tr>
+</tbody>
+</table>
+<p>※1 Windows のライセンス契約上の制限です。<br /> ※2 IIS の機能制限です。</p>
+<p>現在の私の新自宅サーバーの構成は、以下のとおりです（詳しくは、<a href="/blog/2014/02/8631">ブログ</a>にメモをしています）。</p>
+<ul>
+<li>ベアボーン：Intel D54250WYB (Core i5 4250Uを搭載)</li>
+<li>メモリー：DDR3-1600 8GB</li>
+<li>SDD：mSATA 240GB</li>
+<li>OS：Microsoft Windows 8.1 Pro 64 ビット DSP版</li>
+</ul>
+<p>私の旧自宅サーバーの構成は、以下のとおりです（詳しくは、<a href="/blog/2010/04/495">ブログ</a>にメモをしています）。 インテル Atom プロセッサーは、省電力なので自宅サーバーには最適な CPU です。最近メモリを4GBに増設しました。</p>
+<ul>
+<li>マザーボード（CPUを含む）：Intel マザーボード D510MO</li>
+<li>ケース：AOpen Mini-ITXケース S110 BLACK</li>
+<li>メモリー：DDR2 800 4GB</li>
+<li>HDD：2.5インチ SATA 250GB HTS545025B9A300</li>
+<li>ファン：ainex CF-60SS</li>
+<li>OS：Microsoft Windows 7 Professional 64 ビット DSP版</li>
+</ul>
+<p>Windows XP や Vista Home Basic でも、あまりお勧めはしませんが WebMatrix (IIS Express) を使えば公開サーバーとして利用できます。</p>
+<p style="padding-left: 30px;"><a href="/personal-site/webmatrix/" title="WebMatrix">WebMatrix (IIS Express)で公開サーバー</a></p>
+<h2>３　インターネット回線の用意</h2>
+<p>自宅サーバーに外部からアクセスしてもらうためには、常時接続の環境でかつプロバイダ（接続業者）よりグローバルＩＰアドレスが割り当てられていることが必要になります。プロバイダ（CATVやマンションの場合は特に注意）によっては、プライベートIPアドレスを割り当てているところがあります。プライベートIPアドレスでは、サーバーを公開することはできません。また、プロバイダの規約によって禁止されていないことも確認しておいてください。</p>
+<p><strong>※プライベートアドレスかどうかの確認方法</strong><br /> プライベートアドレスは、以下のアドレスが予約されています。ルーター経由で接続している場合は、ルーターでWAN側のIPアドレスを確認します。また、ルーターを使わずにPCに接続している場合は、Dosプロンプトで ipconfig コマンドをたたくとIPアドレスを表示することができます。確認したIPアドレスが、プライベートアドレスの範囲にあればプライベートアドレスになります。なお、ルータのWAN側がプライベートアドレスの場合、ADSLモデムや光終端装置にルーター機能がついているにもかかわらず、ルータを設置している場合もあるので、接続業者に確認するか、ADSLモデム等の説明書を確認した方がいいと思います。</p>
+<table border="0" class="table table-bordered">
+<tbody>
+<tr height="18" style="height: 13.5pt;">
+<td align="center" style="width: 129px; height: 18px;">クラス</td>
+<td align="center" style="width: 205px;">範囲</td>
+</tr>
+<tr height="18" style="height: 13.5pt;">
+<td height="18" style="height: 13.5pt;">クラスA</td>
+<td>10.0.0.0 - 10.255.255.255</td>
+</tr>
+<tr height="18" style="height: 13.5pt;">
+<td height="18" style="height: 13.5pt;">クラスB x 16</td>
+<td>172.16.0.0 - 172.31.255.255</td>
+</tr>
+<tr height="18" style="height: 13.5pt;">
+<td height="18" style="height: 13.5pt;">クラスC</td>
+<td>192.168.0.0 - 192.168.255.255</td>
+</tr>
+</tbody>
+</table>
+<p><strong>※固定アドレスについて</strong><br /> 常時接続の場合でも、動的IPアドレスを使っている場合が多く、その場合は接続のたびにIPアドレスが変化してしまいます。そのため、DNS情報を動的に更新するDynamicDNSを利用し、サーバにはDiCEなどのツールをインストールしてDynamicDNSにアドレスを登録してやる必要があります。動的IPアドレスの場合、IPアドレスが変更された時には短時間ですがサーバーにアクセスできなくなります。管理の手間や運用の安定性を考えれば、できれば固定IPアドレスにしたいところです。最近は、固定アドレスも安価に取得できるようになっているので、お金に余裕があるのであれば固定IPアドレスに変更することをお勧めします。固定IPアドレスが安いプロバイダとしては、<a href="http://asahi-net.jp/">ASAHIネット</a>が有名です。</p>
+<h2>４　ドメインの用意</h2>
+<p>サーバーを公開するためには、サーバーの名前にあたるドメインを取得する必要があります。動的IPアドレスの場合は、<a href="http://www.value-domain.com/">Value-Domain</a>を利用して独自ドメインを取得するのがお勧めです。.com .netのgTLDであれば年額990円で取得でき、DynamicDNS を無料で利用することができます。また、Linux ですがXREAで無料サーバのアカウントも取得できるので、XREAにもホームページを作成しておけば自宅（自社）サーバが故障したときに対応がやりやすくなります。なお、実際にドメインを取得するのは、サーバーの設定が終了してからで十分です。１時間程度あれば、DNS の設定までできます。<br /> サブドメインでいいから、ドメインについても無料にしたいというのであれば、<a href="http://www.dyndns.com/">DynDNS.com</a> を利用してください。サブドメインでのDynamicDNSのサービスを無料で提供しています。</p>
+<h2>５　Windows 7 のインストール</h2>
+<p>サーバーには余分なソフトは不要なので、Windows 7 をクリーンインストールをしました。インストール時に設定を変更する部分はほとんどありませんが、ネットワークの場所については、パブリックネットワークを選択します。また、IPアドレスは、固定アドレスに変更します。ルータで受信したhttpのパケットをNATを使用してサーバに確実に送るため固定アドレスにします。固定アドレスの設定は、「コントロールパネル」、「ネットワークとインターネット」、「ネットワークと共有センター」、「ローカルエリア接続」の順で開くと「ローカルエリア接続の状態」のダイアログが表示されます。「プロパティ」をクリックすると以下の画面が表示されます。「この接続は次の項目を使用します」で「インターネットプロトコルバージョン 4(TCP/IPv4)」を選択して「プロパティ」をクリックします。<br /> <img src="/img/m/2443/server02.png" alt="server02.png" width="435" height="442" /></p>
+<p>以下の画面が表示されるので、「次のIPアドレスを使う」を選択します。１のネットワーク構成であれば以下のように設定します。<br /> <img src="/img/m/2431/server01.png" alt="server01.png" width="479" height="430" /></p>
+<h2>６．リモートデスクトップの設定</h2>
+<p>サーバー機のOSが、Windows 7 Professional 以上、Vista Business 以上であれば、リモートデスクトップをインストールしておくと、PCからサーバーをコントロールすることができます。ローカル、リモート間でクリップボードやファイルのコピー&amp;ペーストもできるので便利です。</p>
+<p>設定の手順については、「コントロールパネル」、「システムとセキュリティ」、「リモートアクセスの許可」の順でクリックするか、「コンピュータ」を右クリックで「プロパティ」、「リモートの設定」を順にクリックすると以下の画面が表示されます。「リモート デスクトップ」の項目で、「リモートデスクトップを実行しているコンピューターからの接続を許可する」を選択して、OKボタンをクリックします。7/Vista のデスクトップOSだけでは、ネットワーク レベル認証の設定はできません。<br /> <img src="/img/m/6463/server03.png" alt="server03" width="493" height="442" /></p>
+<h2>７．ファイアウォールの設定</h2>
+<p>Windows XP SP2 以降の Windows では、ファイアウォールがデフォルトでは有効に設定されています。そのことにより、ネットワークを通してのコンピュータへの攻撃を防御しています。したがって、IIS 等のサーバ機能をインストールした時に、他のパソコンからアクセスできるようにするため、サーバ機のファイアウォールを開放してやる必要があります。</p>
+<p>今回の設定で開放する必要があるポートの一覧は、以下のようになります。<br /> FTP等のスコープが、192.168.0.2 になっていますが、通常スコープは、リモート接続するPCのアドレスになるところなのですが、１の構成では、ルータによってアドレス変換（NAT）がされるため、ルータのWAN側のポートのIPアドレスを指定することになります。なお、このスコープで、ルータ２の内側にあるすべてのパソコンからの接続でファイアウォールが開放されます。<br /> ☆ファイアウォールは、むやみに開放しないよう、サービスの準備が終わってから開放するようにしてください。</p>
+<table border="0" class="table table-bordered">
+<tbody>
+<tr>
+<td align="center">サービス</td>
+<td>ポート番号</td>
+<td align="center">スコープ</td>
+<td>デフォルトの規則</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td>80</td>
+<td>すべて</td>
+<td align="center">◎</td>
+</tr>
+<tr>
+<td>HTTPS</td>
+<td>443</td>
+<td>すべて</td>
+<td align="center">◎</td>
+</tr>
+<tr>
+<td>FTP</td>
+<td>21※1</td>
+<td>192.168.0.2</td>
+<td align="center">○※2</td>
+</tr>
+<tr>
+<td>リモート・デスクトップ</td>
+<td>3389</td>
+<td>192.168.0.2</td>
+<td align="center">◎※3</td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>1433</td>
+<td>192.168.0.2</td>
+<td align="center">-</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>3306</td>
+<td>192.168.0.2</td>
+<td align="center">※4</td>
+</tr>
+</tbody>
+</table>
+<p>※1 passive モードの場合は、データ転送用コネクションのためのポートをオープンする必要がありあます。Windows ファイアウォールでは、受信の規則で、「FTP Server Passive (FTP Passive Traffic-In)」という名前の規則を有効化します。<br /> ※2 Windows 7 の場合は、FTP サービスをインストールすると、デフォルトの規則が作成されます。<br /> ※3 コントロールパネルで、リモートデスクトップの接続の許可にすると、自動的に設定されてポートが開放されるので、ファイアウォールの設定をする必要はありません。<br /> ※4 MySQL をバイナリファイルでインストールする場合、インストール時に「Add firewall exception for this port」をオンにした場合は、インストーラが自動で設定します。</p>
+<p>設定の具体的な手順については、以下にメモをしました。</p>
+<p><a href="/tips/firewall/">Web ページを公開するには - ファイアウォールの設定</a></p>
+<p><a href="/tips/firewall-sql-server/">SQL Server をリモート接続－ファイアウォールの設定</a></p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/server&amp;via=creativewebjp&amp;text=ルータ、サーバ、回線、ドメイン等の用意" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/server&amp;title=ルータ、サーバ、回線、ドメイン等の用意" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/server" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/742/"><h1 class="titulo-articulo">Umbraco 4.6 BETA が公開されています</h1></a>
+    <small class="fecha">2010年12月25日</small>
+    <div class="texto"><p>Umbraco 4.6 (コードネーム Juno) のベータ版が12月24日に公開され、<a href="http://umbraco.codeplex.com/releases/view/58026">CodePlex のページ</a>からダウンロードできるようになっています。Umbraco 4.6 ベータを実際にインストールしてみると、ユーザーエクスペリエンスが大きく改善されていることを実感しました。例えば、下の図のように、スターターキットが用意され、きれいで実用的なスキンがついてくるようなったり、管理画面ではダッシュボードにヘルプやドキュメントへのリンクが表示されるようになりました。Umbraco も開発者のための CMS というだけではなく、WordPress と同じように普通の人にも勧めることができる CMS に成長したんだということを感じています。特にデザイナーの方にはお勧めの CMS になったと思います。Umbraco 4.6 での新しい機能や改善点の主なものは以下のようなものです。</p>
+<ul>
+<li>インストーラの改善</li>
+<li>実用的なスターターキットが用意され、スキンも付属したことにより、初めてのユーザーでもウェブサイト構築の出発点となるサイトを容易に手に入れることができるようになった。</li>
+<li>スキニングエンジンが導入されて、ユーザーが例えば背景の色や画像の設定の変更を管理画面でおこなうことができるスキンを作成できるようになった。（マニュアル <a href="http://umbraco.codeplex.com/releases/view/58026#DownloadId=190438">guide to creating Umbraco skins</a>）</li>
+<li>開発者が Umbraco の拡張を容易にできるようにするため、INode、IMacroEngine 及び ILog のインターフェースが導入された。</li>
+<li>SQL CE 4.0 のサポート。ベータ版ではマニュアルでライブラリを追加する必要があるが、正式版ではダウンロードのファイルに含まれる予定。小規模なサイトであれば、SQL CE 4.0 を使用すれば、データベースのことを意識する必要がなく、Web PI でワンクリックで自分のPCにインストールして、サイトが完成したら、公開用のサーバーにファイルをアップロードするだけで公開できるようになるので、初心者には優しくなる。</li>
+<li>Razor のシンタックスをサポート</li>
+</ul>
+<h2>Umbraco を日本で普及させるための協力のお願い</h2>
+<p>Umbracoは、世界的には ASP.NET で動作する CMS として最も有名で 85,000以上のサイトで使われているそうですが、日本では、日本語の情報はないし、ユーザー間のコミュニケーションの手段もない状態で、利用しているユーザーはごく少数だと思われます。個人的には、Umbraco には以前からポテンシャルを感じていて、Umbraco の紹介を個人的におこなってきましたが、Umbraco 4.6 は多くに人に勧めることができる CMS になると思っています。この機会に、日本においても Umbraco を多くの人に使ってもらえるようにできればと思っています。</p>
+<p>Umbaraco に関する日本語の情報が全くない状態なので、Umbraco に関する情報は何でも、例えば Umbraco をインストールしたよとか、Umbraco でウェブサイトをで作ったよとかいうような情報をコメントしていただけたらと思っています。</p>
+<p>また、日本での普及のためには、例えば以下のようなことをすればいいのではないかと考えています。</p>
+<ul>
+<li>Umbraco の管理画面の日本語化</li>
+<li>初心者用の日本語マニュアルの作成</li>
+<li>ユーザー・フォーラムの運用</li>
+</ul>
+<p>日本でのUmbraco の普及に協力していただけるという方や普及をさせるためにはどうしたらいいかという意見がある方がいましたら、是非コメントをいただけたらと思います。</p>
+<p>なお、このサイトのコメントの設定は、名前とメールアドレスの入力は必須でなく、承認されたコメントの投稿者以外からのコメントを承認待ちにする設定にしています。</p>
+<p><a href="/img/w/2010/12/Umbraco-_12ECA/image.png"><img width="512" height="491" src="/img/w/2010/12/Umbraco-_12ECA/image_thumb.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p><a href="/img/w/2010/12/Umbraco-_12ECA/image_3.png"><img width="511" height="449" src="/img/w/2010/12/Umbraco-_12ECA/image_thumb_3.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/736/"><h1 class="titulo-articulo">Yahoo! の Google 検索エンジン採用は独禁法上問題なし – そして移行完了</h1></a>
+    <small class="fecha">2010年12月3日</small>
+    <div class="texto"><p>12月2日に公正取引委員会から、Yahoo! Japan が Google から検索エンジン等の技術提供を受けることについての調査結果が公表されています（<a href="http://www.jftc.go.jp/pressrelease/10.december/10120202.pdf">公表文</a>）。調査結果については、Yahoo! が、検索エンジン等のユーザーとして、Google の検索エンジン等を自社に最適なものとして選択するものであり、技術提供の実施後も、インターネット検索サービス及び検索連動型広告に係る競争は引き続き行われるものであるので、独占禁止法上の問題はないが、本件について引き続き注視し，独占禁止法に違反する疑いのある具体的事実に接した場合には，必要な調査を行うということで<a href="http://www.jftc.go.jp/kansei/kensakukoukoku.html">メールアドレスを開設</a>しています。</p>
+<p>この件については、<a href="http://ascii.jp/elem/000/000/574/574421/">ASCII の渡辺隆広氏の記事</a>に同感です。日本で Bing を採用するのは現状では性能的に無理で、Yahoo! Japan としてはやむを得ない選択だったと思います。米Yahoo!とGoogleとの連携が独占禁止法に抵触する恐れがあるとして計画を断念したという経緯がありますが、検索エンジンを持っているかどうかの差は大きいでしょう。</p>
+<p>この調査結果の公表を待っていたかのように12月2日に Yahoo の Google 検索エンジンへの移行が完了したと思われます。下の図は前々回のブログでも取り上げた Yahoo! の検索エンジンの上位にほとんど登録されていないサイトの検索エンジンのセッション数の推移です。この図から、9月に移行のテストが開始され、11月17日と11月24日に対象が拡大されていることがわかります。また、12月2日にも対象が拡大され、ほぼ Google からのセッション数と同じになったことから移行が完了したものと考えられます。</p>
+<p><a href="/img/w/2010/12/ca44a1eb75be_139FD/image.png"><img width="645" height="448" src="/img/w/2010/12/ca44a1eb75be_139FD/image_thumb.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>日本独自の検索エンジンについて少し調べてみると、<a href="http://marsfinder.jp/">MARS FINDER</a>、<a href="http://minakoe.jp/">皆声.jp</a>、<a href="http://sagool.jp/">SAGOOL</a> というものがありました。<a href="http://marsfinder.jp/">MARS FINDER</a> は企業用のサイト検索エンジンに特化したもので、<a href="http://minakoe.jp/">皆声.jp</a> はブログ検索エンジンで、<a href="http://groupon.minakoe.jp/">グルーポン系一括検索</a>等の機能があります。<a href="http://sagool.jp/">SAGOOL</a>は、チームラボが開発した純国産の検索エンジンでより「おもしろいもの」を探すための検索エンジンです。こうしてみると、多くの検索エンジンが消え去りましたが、Google がカバーできない部分については日本独自の検索エンジンも活躍する余地が残っていると思います。韓国では<a href="http://www.naver.jp/">NAVER</a>が最大手の検索サービスになっています。日本の検索エンジンにも期待したいと思います。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/694/"><h1 class="titulo-articulo">ASP.NET MVC 3 について</h1></a>
+    <small class="fecha">2010年12月1日</small>
+    <div class="texto"><p><a href="http://umbraco.org/">Umbraco CMS</a> の次期バージョンである Umbraco 5 (Jupiter) は ASP.NET MVC 3 ベースで作成される予定であり、<a href="http://orchardproject.net/">Orchard CMS</a> も MVC 3 ベースで開発中なので、ASP.NET MVC を勉強しないといけないと思っていたのですが、11月8日に <a href="http://www.microsoft.com/downloads/en/details.aspx?FamilyID=a920ccee-1397-4feb-824a-2dfefee47d54&amp;displaylang=en">ASP.NET MVC 3 RC</a> が公開されたので、ASP.NET MVC を少し学習しています。</p>
+<h5>1. マニュアルについて</h5>
+<p>Microsoft の <a href="http://msdn.microsoft.com/ja-jp/asp.net/aa336581.aspx">ASP.NET MVC の日本語のページ</a>もかなり充実してきており、<a href="http://msdn.microsoft.com/ja-jp/asp.net/ff630143.aspx">ASP.NET MVC チュートリアル</a>、<a href="http://http//msdn.microsoft.com/ja-jp/asp.net/gg315881.aspx">MVC Music Store チュートリアル</a>の日本語訳ができていて参考になりました。ただし、<a href="http://http//msdn.microsoft.com/ja-jp/asp.net/gg315881.aspx">MVC Music Store チュートリアル</a>については、日本語訳は、バージョンが 0.8 がやっと公開されたところですが、<a href="http://www.asp.net/mvc/tutorials/mvc-music-store-part-1">英語版</a>では Ver 1.0 が 10月 8日に公開されていて内容も Ver 0.8 よりかなり充実しています。これらは ASP.NET MVC 2 についてのものですが、ASP.NET MVC 3 については、CodeZine 等で以下のとおり Scott Guthrie 氏のブログが翻訳されているので、それをみれば理解することはそれほど難しいことではないと思います。</p>
+<ul>
+<li><a href="http://www.atmarkit.co.jp/fdotnet/scottgublog/20100714razor/razor.html">Razorの導入－ASP.NETの新ビューエンジン</a>（7月）</li>
+<li><a href="http://www.atmarkit.co.jp/fdotnet/scottgublog/20100811aspnetmvc3/aspnetmvc3.html">ASP.NET MVC 3 プレビュー1</a>（7月）</li>
+<li><a href="http://weblogs.asp.net/scottgu/archive/2010/10/06/announcing-nupack-asp-net-mvc-3-beta-and-webmatrix-beta-2.aspx">ASP.NET MVC 3 ベータ版</a>（10月）</li>
+<li><a href="http://codezine.jp/article/detail/5549">ASP.NET MVC 3: Razorの@modelキーワード</a>（10月）</li>
+<li><a href="http://codezine.jp/article/detail/5548">ASP.NET MVC 3: Razorでのレイアウト</a>（10月）</li>
+</ul>
+<p>ASP.NET MVC 2 のプロジェクトから ASP.NET MVC 3 へのアップグレードの方法については、<a href="http://www.asp.net/learn/whitepapers/mvc3-release-notes">リリースノート（英文）</a>に、msdn には、<a href="http://msdn.microsoft.com/en-us/library/gg416515%28v=VS.98%29.aspx">ASP.NET MVC 3 のドキュメント（英文）</a>があります。</p>
+<h5>2. MVC 3 の開発環境について</h5>
+<p>ASP.NET 4.0 及び Visual Studio 2010 が必要です。Visual Studio は、Visual Web Developer 2010 Express でも大丈夫なので、無料で環境を構築することができます。Visual Studio 2010 Professional 以上がないと単体テストの作成ができませんが、MVC を学習するのであれば、Web Developer Express でも特に問題はありません。</p>
+<h5>3. MVC 3 Razor について</h5>
+<p>MVC 3 での新機能の目玉の一つは、Razor ビューエンジンです。RC 版では、Visual Studio のインテリセンスの機能も有効になって使いやすくなっています。MVC 3 Razor の機能については、Scott Guthrie 氏のブログでわかりやすく解説されているので理解は容易でした。Razor の売りは、＠文字を先頭につけてコード・ブロックを示し、明示的に閉じる必要がなくなったこと、レイアウトの記述の簡略化、@model キーワードの導入により入力が効率化できるということです。どの程度効率化できるかを具体的に比較するため、MVC Music Store チュートリアルのサンプルを Razor に変換してみました。下の図のようになり、文字数が647文字から348文字に減少し、見た目もかなりすっきりしたので、かなり効果があるのがわかります。少し話はそれるのですが、このような機能は、使う側には簡単になのですが、作る側では構文を自動的に解析するという高い技術力が要求されるし、その手間も相当なものだと思うのですが、このようなものを開発してしまう Microsoft の技術力には感心させられました。</p>
+<p>MVC Music Store チュートリアル英語版 Page 86</p>
+<p><a href="/img/w/2010/12/28f269be43d0_8563/image.png"><img width="615" height="416" src="/img/w/2010/12/28f269be43d0_8563/image_thumb.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>MVC 3 Razor の場合</p>
+<p><a href="/img/w/2010/12/28f269be43d0_8563/image_3.png"><img width="618" height="326" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_3.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<h5>4. パッケージについて</h5>
+<p>ASP.NET MVC では、jQuery 等の javascript のライブラリは使いやすくなったのですが、一方で ASP.NET Form のコンポーネントの多くが使用できなくなりました。開発作業を効率化するためには、OSS や商用のコンポーネントが広く利用できるのは重要なことです。ASP.NET MVC でも MVC 3 になって、このことがかなり考慮されてきているように感じられました。</p>
+<p>まず、MVC 3 をインストールすると NuGet Package Manager が Visual Studio にインストールされるようになりました。Nuget は、プロジェクトにパッケージを簡単にインストールするためのツールで、下の図のように簡単にインストールできるようになります。 <br /><a href="/img/w/2010/12/28f269be43d0_8563/image_4.png"><img width="622" height="403" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_4.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>次に、MVC 3 をインストールすると System.Web.Helpers に以下のようなヘルパーが登録され利用できるようになっています。</p>
+<table border="1" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td width="121" valign="top">
+<p>ヘルパー</p>
+</td>
+<td width="517" valign="top">
+<p>概要</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>Chart</p>
+</td>
+<td width="517" valign="top">
+<p>チャートの描画</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>Crypto</p>
+</td>
+<td width="517" valign="top">
+<p>ハッシュアルゴリズムを使ってパスワードの作成</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>WebGrid</p>
+</td>
+<td width="517" valign="top">
+<p>データベースのデータ等の表の描画。ページングと並べ替えをサポート</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>WebImage</p>
+</td>
+<td width="517" valign="top">
+<p>画像の描画</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>WebMail</p>
+</td>
+<td width="517" valign="top">
+<p>電子メールの送信</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>また、WebMatrix では、Twitter.Search や ReCaptcha 等の機能を持つ Microsoft.Web.Helpers.dll というヘルパーが提供されますが、Visual Studio からもこのアセンブリを参照すれば利用することができます。</p>
+<p>例えば、Chart に関していえば、ASP.NET Charting Controls を少し設定をしてやれば（<a href="http://weblogs.asp.net/melvynharbour/archive/2008/11/25/combining-asp-net-mvc-and-asp-net-charting-controls.aspx">参照</a>）、以前から MVC で利用することができましたが、MVC 3 からは正式に対応するということで、設定無しで Razor に直接記述することもできるし、Controllers に記述することができます。</p>
+<p>WebMatrix のチュートリアルにある <a href="http://www.asp.net/webmatrix/tutorials/asp-net-web-pages-api-reference">ASP.NET API Quick Reference</a> にある例では、Razor に記述する場合は、</p>
+<p><a href="/img/w/2010/12/28f269be43d0_8563/image_5.png"><img width="514" height="146" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_5.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>Controllers に記述する場合は、以下のように記述して、Razor に &lt;img src="@Url.Content("~/home/GetChart")" /&gt; というように記述してやれば上と同じように表示されます。 <br /><a href="/img/w/2010/12/28f269be43d0_8563/image_6.png"><img width="516" height="162" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_6.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>また、Write に代えて Save にすればファイルにグラフのイメージを保存できるし、SaveToCache にすればキャッシュにイメージを保存することができます。Chart については、<a href="http://code.google.com/intl/ja/apis/visualization/documentation/">Google Chart Tools</a> や <a href="http://www.jscharts.com/">JS Chart</a> という選択肢もありますが、Chart にはサーバー側で作成できるという特徴があります。このように、ASP.NET MVC においても、多くのツールが提供されより楽しくプログラミングができるようになることを期待しています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div>
+<article>
+    <a class="title" href="/archive/709/"><h1 class="titulo-articulo">2010 Open Source Award が発表されています</h1></a>
+    <small class="fecha">2010年11月20日</small>
+    <div class="texto"><p>毎年恒例となっている英国の出版社 Packt Publishing 社主催の<a href="http://www.packtpub.com/open-source-awards-home">2010 Open Source Award</a> が発表されています。今年度から、Open Source CMS Award ではなく、Open Source Award に変更になったことから、部門が大きく変更されています。Hall of Fame CMS（殿堂部門）では、WordPress が優勝しており、操作性のよさが評価されたものと思われます。Most Promising Open Source Project（新人部門）では、聞き慣れない名前（新人部門なので当然！）ですが、なかなかおもしろそうなソフトが選ばれています。</p>
+<p>Open Source CMS（CMS部門）<br /> 優勝 CMS Made Simple<br /> １位 SilverStripe<br /> ２位 MODx</p>
+<p>Hall of Fame CMS（殿堂部門）<br /> 優勝 WordPress<br /> １位 Drupal<br /> ２位 Joomla!</p>
+<p>Most Promising Open Source Project（新人部門）<br /> 優勝 Pimcore<br /> １位 TomatoCMS<br /> ２位 BuddyPress</p>
+<p>Open Source E-Commerce Applications（e-コマース部門）<br /> 優勝 PrestaShop<br /> １位 OpenCart<br /> ２位 Tomato Cart</p>
+<p>Open Source Graphics Software（グラフィック・ソフトウェア部門）<br /> 優勝 Blender<br /> １位 GIMP<br /> ２位 lnkscape</p>
+<p>Open Source JavaScript Libraries（JavaScript ライブラリ部門）<br /> 優勝 jQuery<br /> １位 Mootools<br /> １位 Raphaël</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/705/"><h1 class="titulo-articulo">Yahoo! の検索エンジンの Google 移行が進行</h1></a>
+    <small class="fecha">2010年11月20日</small>
+    <div class="texto"><p>Yahoo! JAPANが検索サービスに Google の検索エンジンを採用すると7月27日に発表（<a href="http://pr.yahoo.co.jp/release/2010/0727a.html">Yahoo のプレスリリース</a>）して、もうすぐ4ヶ月になります。自宅サーバーでこの5月に立ち上げたサイトは、Yahoo の検索エンジン YST では、上位には全くといっていいほど引っかからない状態なのですが、11月17日から Yahoo! からのアクセスが急増しました。このサイトの Google Analytics のトラフィックを見ると、Yahoo の検索エンジンの移行状況が一目でわかっておもしろかったので紹介しておきます。</p>
+<p><a href="/img/w/2010/11/image1.png"><img width="683" height="247" src="/img/w/2010/11/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border: 0px;"/></a></p>
+<p>図を見ると、8月までは、Yahoo からの接続はほぼ 0 です。9月からテストを開始したということでアクセスが少し発生し、11月17日からアクセス数が急増し対象範囲を広げたのだろうということがよくわかります。Yahoo からのセッション数の google に対する比率は、9月10月の平均では 8.8% ですが 11月17日～19日の3日間では 37% に増加しています。この数字は、Yahoo! の検索エンジンが Google に移行している割合にかなり近いのではなかろうかと思っています。</p>
+<p>Yahoo! Japan が検索エンジンに Google を採用することについて、楽天が独占禁止法に違反するとして公正取引委員会に訴えていますが、検索エンジンの精度から見れば Yahoo! Japan としては、やむを得ない選択だったと思っています。そうはいいながらも、日本の企業も独自の検索エンジンを開発してほしいという気持ちはあります。</p>
+<p>追伸（11/25）<br /> Yahoo! からのアクセスが 11/24 からまた増加していましたが、本日午後からは、Google とほぼ同程度のアクセスになっています。Yahoo! の検索エンジンの Google への移行が<span style="color: #ff0000;">ほぼ完了</span>したものと思われます。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/28/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 29 of 50 </span>
+    <a class="older-posts" href="/blog/page/30/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

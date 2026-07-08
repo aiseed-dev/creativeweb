@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>低価格 Linux VPS を使う - クリエイティブWeb</title>
+    <meta name="description" content="ASP.NET Core になって、ASP.NET も正式に Linux サーバーで動くようになりました。そこで、「さくらの VPS」 の 1G 月額972円 を使って ASP.NET Core を動かしてみました。Windows サーバー">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>低価格 Linux VPS を使う</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/server/linux-vps&amp;via=creativewebjp&amp;text=低価格 Linux VPS を使う" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/server/linux-vps&amp;title=低価格 Linux VPS を使う" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/server/linux-vps" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>ASP.NET Core になって、ASP.NET も正式に Linux サーバーで動くようになりました。そこで、「さくらの VPS」 の 1G 月額972円 を使って ASP.NET Core を動かしてみました。Windows サーバーと比べると約半額になります。</p>
+<p>それに Linux VPS なので、Python, Ruby, Node.js と何でも動作するので、使い勝手はいいです。</p>
+<p>以下は、VPS の設定についての説明で、ASP.NET Core のことについては、「<a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux サーバーで公開</a>」の方を見てください。</p>
+<h3 id="step-0-ssh">Step 0 - SSH クライアントの準備</h3>
+<p>Linux の操作をするための SSH クライアントを用意します。Windows で動作する SSH クライアントには、以下のようなものがあります。</p>
+<h5 id="bash-on-ubuntu-on-windows"><a href="https://msdn.microsoft.com/ja-jp/commandline/wsl/about">Bash on Ubuntu on Windows</a></h5>
+<p>Linux のツールを Windows 上でそのまま使えるようにするために、サブシステムとして導入されたものです。最近は Bashシェルのノウハウや情報が豊富ななので、Windows 10 を使っている場合にはお勧めです。それに、Linux VPS を借りる前に Linux のコマンドを練習できるというのはいいです。</p>
+<h5 id="tera-term"><a href="https://ttssh2.osdn.jp/">Tera Term</a></h5>
+<p>元々は寺西 高氏によって開発・公開されたもので、日本にはユーザーが多いです。設計思想は古いですが、SSH の設定は Putty よりもしやすいです。</p>
+<h5 id="putty"><a href="http://www.chiark.greenend.org.uk/%7Esgtatham/putty/download.html">PuTTY</a></h5>
+<p>SSH クライアントの定番的ソフトです。ただし、設計思想が古く少し癖があるソフトなので最初は戸惑うときがあると思います。Pageant が便利で使っています。</p>
+<h5 id="mobaxterm"><a href="http://mobaxterm.mobatek.net/">MobaXterm</a></h5>
+<p>とても多機能なクライアントで、個人的には気に入っているクライアントソフトです。</p>
+<h5 id="smartty"><a href="http://smartty.sysprogs.com/">SmarTTY</a></h5>
+<p>マルチタブ、SCPに対応しています。</p>
+<h3 id="step-1-linux-vps">Step 1 - Linux VPS を契約</h3>
+<p>「さくらの VPS」の 1G プランのスペックはメモリー 1G、ストレージ SSD 30G、CPU 仮想 2Core で、利用料金は月額 972円です。</p>
+<p>「さくらの VPS」の契約の申込みをすると、メールには30分～1時間程度待つようにと記載してありましたが、このときには10分でサーバ情報を記載したメールが届きました。そして、コントロールパネルにアクセスするとサーバー一覧に下の図のように表示されていました。
+<img src="/img/i/server/linux-vps/vps01.png" alt="コントロールパネルの画像" /></p>
+<p>そのサーバーの詳細を表示させると以下のような画面になります。AWS や Azure と比較するとコントロールパネルは非常に簡素です、サーバーの設定が必要になれば設定はコンソールからするという考え方です。
+<img src="/img/i/server/linux-vps/vps01a.png" alt="サーバー詳細の画像" /></p>
+<p>画面の「OSインストール」のボタンをクリックすると、カスタムOSインストール及びISOイメージインストールが選択できます。</p>
+<p>OS の方は、今回は Ubuntu 16.04（amd64）にしました。カスタムインストルできるOSに含まれているので、下の図のように、選択するだけでインストールが始まります。
+<img src="/img/i/server/linux-vps/vps02.png" alt="カスタムインストールの画像" />
+自分の場合は、Bash on Ubuntu on Windows と同じのが便利だと思って Ubuntu にしました。CentOS 7 等の方が好みであれば、ASP.NET Core も有名なディストリビューションには対応しているので、好みのディストリビューションを使った方がいいと思います。</p>
+<h2 id="step-2-os">Step 2 - OS のインストール</h2>
+<p>Ubuntu 16.04 は、「さくらの VPS」の <a href="https://help1.sakura.ad.jp/hc/ja/articles/206057762-%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%A0OS%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E3%82%AC%E3%82%A4%E3%83%89-Ubuntu-16-04">Ubuntu 16.04 のカスタムインストールガイド</a>に従ってインストールしました。</p>
+<p>「さくらの VPS」では、SSHへの攻撃を避けるため、インストール直後に次のことをする必要があります。詳しくは以下のステップで説明します。</p>
+<ul>
+<li>SSH接続を公開鍵認証に変更</li>
+<li>ファイアーウォールの設定</li>
+</ul>
+<h2 id="step-3-ssh">Step 3 - SSH接続を公開鍵認証に変更</h2>
+<p>公開鍵認証方式にすることにより、パスワードの場合より安全に接続できるようになります。</p>
+<h4 id="bash-on-ubuntu-on-windows-1">Bash on Ubuntu on Windows の場合</h4>
+<p>まず、SSH クライアントに Bash on Ubuntu on Windows を使うということで説明します。Linux のクライアントを使う場合と同じなので問題が起きた場合にググって探しやすいです。</p>
+<p>参考ドキュメント
+<a href="https://help.ubuntu.com/lts/serverguide/openssh-server.html">OpenSSHサーバー</a></p>
+<pre><code>キーペアの作成
+-t rsa と指定することで、RSA が使われ、id_rsa.pub(公開鍵)とid_rsa(秘密鍵)が .ssh ディレクトリに作成される
+$ ssh-keygen -t rsa
+
+公開鍵をサーバーに設定
+$ ssh-copy-id username@remotehost
+
+パーミッションの確認
+$ chmod 600 .ssh/authorized_keys
+
+接続を一旦切って公開鍵認証で接続できることを確認
+Enter passphraze for key '/home/username/.ssh/id_rsa': と表示されてパスフレーズの入力して接続できればOK
+$ ssh username@remotehost
+
+sshd_config ファイルを変更して、パスワードログインを禁止する。また、SSHを標準のポート番号22で開いていると攻撃を受けやすいので、ファイアーウォールの方で自分のPCのIPアドレスからの通信だけを許可する設定をできない場合はポート番号を49152～65535の任意の番号に変更しておく。
+$ vi /etc/ssh/sshd_config
+
+ポート番号変更
+Port 54322
+パスワードログイン禁止
+PasswordAuthentication no
+
+sshサーバーをリスタートして設定を反映
+$ sudo service sshd restart
+
+ssh のポート番号を標準から変更した場合は、下のように
+$ ssh -p 54322 username@remotehost
+
+</code></pre>
+<p>毎回ポート番号等を入力するのは面倒なので ~/.ssh/config に以下のように記述すると簡単に接続できるようになります。</p>
+<pre><code>Host pp22
+    HostName        pp22.net
+    Port            54322
+    IdentityFile    ~/.ssh/id_rsa
+    User            awoni
+Host creativeweb
+    HostName        creativeweb.jp
+    Port            58722
+    IdentityFile    ~/.ssh/id_rsa
+    User            awoni
+</code></pre>
+<p>config ファイルを保存したら、以下のようにパーミッションを600に変更して、その後は簡単入力になります。設定の詳しいことは、'man ssh_config' で調べてください。</p>
+<pre><code>$ chmod 600 .ssh/config
+接続例
+$ ssh pp22
+</code></pre>
+<h4 id="tera-term-1">Tera Term の場合</h4>
+<p>Bash on Ubuntu on Windows を使えない場合は、Tera Term を使うとキーペアが Linux と同じものなので便利です。</p>
+<p>(1)キーペアの作成</p>
+<p>[設定]&gt;[SSH鍵設定]で以下の画面が表示されます。</p>
+<p><img src="/img/i/server/linux-vps/vps11.png" alt="キーペアの作成の画像" /></p>
+<p>生成ボタンをクリックして、パスフレーズを入力すると、キーペアが保存できる状態になります。保存する場所はどこでもいいのですが、注意しないといけないのは、普通に保存するとキーペアが隠しファイルになるということです。もし、隠しファイルだと困る場合には、別ドライブ、例えば USB メモリーに保存するといいです。隠しファイルで保存した場合に、後になって公開キーの中身が必要になった場合には、後で説明する PuTTYgen を使って読み込むという方法があります。</p>
+<p>(2) SCPでサーバーにアップロード
+パスワード認証でサーバーに接続後、[ファイル]&gt;[SSH SCP...]で以下の画面が表示されます。</p>
+<p><img src="/img/i/server/linux-vps/vps12.png" alt="Tera Term のSCPの画像" /></p>
+<p>[...]ボタンで、File エクスプローラーが表示されますが、ここでは隠しファイルも表示されるので、保存しておいた公開キーを送信します。</p>
+<p>(3) authorized_keys の設定</p>
+<pre><code>.ssh ディレクトリがない場合は作成して、パーミッションを700に変更
+$ mkdir ~/.ssh
+$ chmod 700 ~/.ssh
+
+送信した公開キーを authorized_keys に追加します。authorized_keys が既にある場合には、操作を間違った場合を想定してバックアップを取っておく安全です。
+$ cp ~/.ssh/authorized_keys ~/.ssh/authorized_keys_Backup
+$ cat id_rsa.pub &gt;&gt; ~/.ssh/authorized_keys
+
+パーミッションの確認
+$ chmod 600 .ssh/authorized_keys
+</code></pre>
+<p>sshd_config の修正については、Bash on Ubuntu on Windows の場合と同じです。</p>
+<p>(4) Tera Term の認証設定
+Tera Term 側では、メニュー[設定]&gt;[ssh...]で、認証設定をおこないます。下の図で、ユーザー名と秘密キーを登録して、メニュー[設定]&gt;[設定の保存...]で設定した内容を保存します。</p>
+<p><img src="/img/i/server/linux-vps/vps14.png" alt="Tera Term の認証設定の画像" /></p>
+<h4 id="putty-1">PuTTY の場合</h4>
+<p>PuTTY では、id_rsa ファイルの読み込みや新たにキーペアを作成する場合は、PuTTYgen を使います。PuTTYgen を起動すると以下のような画面になります。</p>
+<p><img src="/img/i/server/linux-vps/vps17.png" alt="PuTTYgen の初期画像" /></p>
+<p>新しくキーペアを作成する場合は「Generate」ボタンを、既存のキーペアを利用する場合は「Load」ボタンをクリックします。PuTTY が使用する秘密キーは *.ppk ファイルで、linux で通常使用する id_rsa とは形式が異なっています。既存の id_rsa があっても「Load」して、 *.ppk ファイルを作成する必要があります。</p>
+<p>新たにキーペアが作成されるか、既存の秘密キーが読み込まれた場合は、下の図のような画面になります。</p>
+<p><img src="/img/i/server/linux-vps/vps13.png" alt="PuTTYgen のキーが読み込まれた場合の画像" /></p>
+<p>次に、[SavePribateKey]ボタンをクリックして、秘密キーを保存してください。そのファイルは、隠しファイルになっています。公開キーについては、画面の一番に上に表示されている[Public key for pasting]のものをコピーして使ってください。[Save public key]ボタンを使って公開キーを保存する必要はありません。秘密キーがあればいつでも PuTTYgen で「Load」すれば表示されます。</p>
+<p>次に、公開キーをサーバーにどうやってアップロードするかですが、エディターに貼り付けることで対応します。それで、PuTTY を起動します。すると下の図のような画面が立ち上がります。パスワード認証のSSH接続だと [Host Name]を入力して、[Open] ボタンをクリックするとサーバーに接続されて、ユーザー名とパスワードを聞いてくるので、OSをインストールしたときに設定したものを入力してください。</p>
+<p><img src="/img/i/server/linux-vps/vps18.png" alt="PuTTYの初期画面の画像" /></p>
+<p>サーバーと接続できたら、下のコマンドを入力してください。</p>
+<pre><code>nano
+</code></pre>
+<p>下の図のような画面になります。nano は、初心者向けのテキストエディタで、Windows のメモ帳のようなものです。</p>
+<p><img src="/img/i/server/linux-vps/vps19.png" alt="nano の画像" /></p>
+<p>そこに、PuTTYgen の 画面の一番に上に表示されている[Public key for pasting]のものをコピーして、貼り付けてください。PuTTY の画面で右クリックで貼り付けることができます。</p>
+<p>公開キーを貼り付けれたら、Ctrl+o キーを押してください。すると下の図のように、保存するファイル名を入力する画面になるので、適当な名前を入力してリターンキーを押してください。</p>
+<p><img src="/img/i/server/linux-vps/vps20.png" alt="nano の画像" /></p>
+<p>それで、入力したファイル名で、ホームディレクトリーに公開キーが保存されました。Ctrl+x キーで nano を終了します。公開キーがサーバーに保存されたので、以降の設定は Tera Term の場合と同じです。</p>
+<p>PuTTY で便利なのは、Pageant です。Windows では、秘密鍵をどう管理するかがはっきりしていません。セキュリティ的には隠しファイルにするのがいいのですが、隠しファイルにすると他のアプリケーションから利用するのが難しくなります。Pageant を利用することで秘密鍵を隠しファイルにしておくことができるし、Pageant を常駐している状態にしておくと、Pageant を立ち上げるときにパスフレーズを入力しておくとその後は、対応している ssh クライアントであれば、パスフレーズを聞かれることなく利用できます。また、設定も楽です。</p>
+<p>自分の場合は、MobaXterm、FileZilla を Pageant を利用して使っています。</p>
+<p>具体的に Pageant はどういうものかというと、Pagent を起動するとタスクバーにタスクバーに下の図のようなアイコンが表示されます。
+<img src="/img/i/server/linux-vps/vps15.png" alt="Pageant のアイコン" /></p>
+<p>そのアイコンをダブルクリックすると、キーの登録画面が表示されます。その画面で、使用したい秘密キーを登録します。そうすると、Pageant に対応したアプリケーションで、その秘密キーが使えるようになります。</p>
+<p><img src="/img/i/server/linux-vps/vps16.png" alt="Pageant の画像" /></p>
+<h2 id="step-4">Step 4 - ファイアーウォールの設定</h2>
+<p>ファイアーウォールの設定には UFW を使うと便利です。UFW の設定については以下を参考にしてください。</p>
+<p><a href="https://help.ubuntu.com/community/UFW">Ubuntu Community Help Wiki UFW</a></p>
+<p>以下では、ufw を有効にして、ssh（ポート番号22）、http（ポート番号80）、hhtps（ポート番号443）を開けています。また、ssh については、接続元を指定して自分のIPアドレスからしか接続できないようにしています。ssh ポートは、攻撃の目標になりやすいので少し手間ですが気をつけた方がいいです。</p>
+<pre><code>$ sudo ufw enable
+$ sudo ufw allow from 123.23.45.156 to any port 22 proto tcp
+$ sudo ufw allow 80/tcp
+$ sudo ufw allow 443/tcp
+</code></pre>
+<p>ufw の状況確認は次のコマンドでできます</p>
+<pre><code>$ sudo ufw status
+</code></pre>
+<p>自宅のインターネットは固定IP接続ではないので、時々IPアドレスが変更になります。その場合は、SSH クライアントからは接続できなくなるので、コントロールパネルのコンソールを使って新しい IP アドレスで入力します。</p>
+<p>また、不要になった IP アドレスのルールは、以下のように ufw delete コマンドで削除できます。</p>
+<pre><code>$ sudo ufw delete allow from 123.23.45.156 to any port 22 proto tcp
+</code></pre>
+<h2 id="section">補足</h2>
+<p>サーバーで動作しているサービスの状況を把握するコマンドです。</p>
+<p>現在起動しているサービスの一覧</p>
+<p>$ systemctl -t service</p>
+<p>サービスの起動設定の一覧を表示</p>
+<p>$ systemctl list-unit-files -t service</p>
+<p>起動時にサービスを有効にする</p>
+<p>$ sudo systemctl eable myservice</p>
+<p>起動時にサービスを無効にする</p>
+<p>$ sudo systemctl disable myservice</p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/server/linux-vps&amp;via=creativewebjp&amp;text=低価格 Linux VPS を使う" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/server/linux-vps&amp;title=低価格 Linux VPS を使う" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/server/linux-vps" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>SQL Server 2008 R2 CTP Express Edition を使ってみました - 😊クリエイティブWeb</title>
+    <meta name="description" content="2008 R2 CTP Express Edition には、以下の4つのエディションがあります。4つのエディションは、2008 Express とほぼ同じですが、Express エディションを Express Base と呼ぶように変更さ">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
+<div class="mainContent">
+<div class="post xfolkentry">
+    <h1><span class="postheader taggedlink">SQL Server 2008 R2 CTP Express Edition を使ってみました</span></h1>
+    <div class="descr">2010年3月21日</div>
+    <div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/archive/479&amp;via=creativewebjp&amp;text=SQL Server 2008 R2 CTP Express Edition を使ってみました" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/archive/479&amp;title=SQL Server 2008 R2 CTP Express Edition を使ってみました" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/archive/479" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+    <div class="postcontent"><p>2008 R2 CTP Express Edition には、以下の4つのエディションがあります。4つのエディションは、2008 Express とほぼ同じですが、Express エディションを Express Base と呼ぶように変更されています。確かに Express エディションというのは紛らわしい表現なので、Express Base と呼ぶ方がわかりやすいです。</p>
+<ul>
+<li>Express Base ： SQL Server のデーターベースエンジンのみをインストールするのに使います。</li>
+<li>Express with Tools ： Express Base に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。</li>
+<li>Express with Advanced Services ： フルテキスト検索、Reporting Services の機能が追加でき、管理ツール SSMSE が付属しています。</li>
+<li>Tools only ： 管理ツール SSMSE のみをインストールするのに使います。</li>
+</ul>
+<p>インストールの方法やデーターベースの基本的なところは、2008 Express と変更はないようで、Express Base では、ダウンロードのファイルサイズが若干減少しており、mojoPortal や Umbraco も問題なく動作しました。一方、Express with Advanced Services では、ダウンロードのファイルサイズが 556MB から 747MB に増加しており、Reporting Services 等の機能が強化されていると思われます。</p>
+<p>SQL Server 2008 R2 の特徴といえば、Reporting Services （SSRS） を利用して、空間データの表示をしたり、データバーやインジケーター、スパークラインを活用してグラフィカルでリッチなレポートを作成したりできるようになったことです。そこで、Windows 7 に SSRS をインストールしてみることにしたのですが、そこで思い切りはまってしまいました。Express with Advanced Services のインストールは完了したのですが、ブラウザーでレポートサーバー ( http://localhost/ReportServer_SQLEXPRESS ) に接続すると、下の図1のように「ユーザーXX\XXXX には、この操作をおこなうのに必要な権限が与えられていません。」というエラーになり、レポートマネージャー ( http://localhost/Reports_SQLEXPRESS ) に接続すると下の図2のようにヘッダー部分しか表示されませんでした。わかってみれば簡単なのですが、この3日ほどウェブで解決方法を探しまわっていました。</p>
+<p>図1</p>
+<h3>Reporting Services エラー</h3>
+<hr />
+<ul>
+<li>ユーザー ‘pro\admin’ には、この操作を行うのに必要な権限が与えられていません。 (rsAccessDenied) <a href="http://go.microsoft.com/fwlink/?LinkId=20476&amp;EvtSrc=Microsoft.ReportingServices.Diagnostics.Utilities.ErrorStrings&amp;EvtID=rsAccessDenied&amp;ProdName=Microsoft%20SQL%20Server%20Reporting%20Services&amp;ProdVer=10.50.1352.12">オンライン ヘルプを表示</a></li>
+</ul>
+<p>図2</p>
+<p><a href="/img/w/2010/03/image2.png"><img width="569" height="75" src="/img/w/2010/03/image_thumb2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>エラーになっていた原因は、レポートマネージャーに接続するときに、ログイン画面が表示されるのですが、初回はビルトインの管理者である Administrator でログインする必要があるということでした。普通であれば、Administrators グループのユーザーで大丈夫なのですが、それではだめで Administrator でないとだめということでした。 Administrator でレポートマネージャーでログインして、「フォルダー設定」を選択して「セキュリティ」の「新しいロールの割り当て」でユーザーを登録すれば、そのユーザーでログインできるようになります。</p>
+<p>他のWindows でも少しテストしてみたら、以下のようになりました。</p>
+<ul>
+<li>Windows XP Pro の場合 ： Administrators グループのユーザーであればログインを求められることなく動作</li>
+<li>Windows Server 2008 + 2008 R2 CTP (Express エディションではありません) の場合 ： ブラウザーを「管理者として実行」で起動（「スタート」-「プログラム」メニューでブラウザーのプログラムを選択した後、右クリックして、「管理者として実行」を選択）すれば、ログインを求められることなく動作。</li>
+</ul>
+<ul>レポート ビルダー 3.0 CTP も使ってみましたが、 ローカルであれば、Express with Advanced Services との組み合わせでも正常に動作しています。ただし、通常使っているユーザーを 「新しいロールの割り当て」 で、コンテンツ マネージャーとして登録しておく必要があります（レポート ビルダーを「管理者として実行」という方法もありますが）。</ul>
+<ul>
+<ul>SSRS の活用方法については、Microsoft の SQL Server のページに「</ul>
+</ul>
+<p><a href="http://www.microsoft.com/japan/sqlserver/2008/r2/self-learning/default.mspx">SQL Server 2008 R2 自習書</a></p>
+<ul>
+<ul>」、「</ul>
+</ul>
+<p><a href="http://www.microsoft.com/japan/sqlserver/2008/self-learning/default.mspx">SQL Server 2008 自習書</a></p>
+<ul>」が公開されていて、わかりやすい解説がなされています。自習書を試す環境には、Express エディションは除外されていますが、かなりのケースで動作するので、ぜひ活用してください。下の図が、自習書を参考に作成したマップです。</ul>
+<p><a href="/img/w/2010/03/image3.png"><img width="561" height="505" src="/img/w/2010/03/image_thumb3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>ダウンロード先</p>
+<p><a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=C772467D-E45B-43E1-9208-2C7B663D7AD1&amp;displaylang=ja">SQL Server 2008 R2 CTP 11 月版  Express Edition</a></p>
+<p><a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=f78b6b1e-8ccb-407a-bc3e-7955d60e1a6c&amp;DisplayLang=ja">SQL Server 2008 R2 CTP 11 月版　レポートビルダー 3.0</a></p>
+<p>Express with Advanced Services のインストールの手順については、<a href="/sql-server/ssrs">SQL Server 2008 Express の Reporting Services をインストール</a>にメモをしました。（2010/3/28 追記）</p></div>
+    <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div>
+</div>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

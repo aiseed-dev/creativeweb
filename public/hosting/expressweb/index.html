@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>ExpressWeb - Windows レンタルサーバーの体験レポート - クリエイティブWeb</title>
+    <meta name="description" content="ExpressWeb は、低価格のWindowsホスティングサービスです。年額3150円で、ディスク容量30GB、マルチドメイン・サブドメイン無制限と Linux のレンタルサーバーなみのコストパフォーマンスです。機能面でも、ASP.NET">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>ExpressWeb - Windows レンタルサーバーの体験レポート</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/expressweb&amp;via=creativewebjp&amp;text=ExpressWeb - Windows レンタルサーバーの体験レポート" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/expressweb&amp;title=ExpressWeb - Windows レンタルサーバーの体験レポート" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/expressweb" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p><a href="http://www.epw.jp/">ExpressWeb</a>は、低価格のWindowsホスティングサービスです。年額3150円で、ディスク容量30GB、マルチドメイン・サブドメイン無制限と Linux のレンタルサーバーなみのコストパフォーマンスです。機能面でも、ASP.NET 4.0 にいち早く対応し、信頼レベル（trust level）も Full Trust になっており、スクリプト言語では、PHPだけでなくRuby、Pythonにも対応し、SQL Server 2008 のデータベースが3個、データ領域が300MB提供されるお買い得な Windows レンタルサーバーです。このスペックでこの価格であれば、WordPress 等の PHP アプリケーションだけを利用するような使い方であっても十分にLinux サーバーと対抗できる状況だと思います。それに追加して、ASP.NET + SQL Server 2008 が利用できるので超お買い得だと思います。</p>
+<p>この機能でこれだけ安いと逆に品質を維持できるのかという懸念もありますが、現在のところ Web サイトのレスポンスも良好です。マイクロソフトは、中小のWeb開発会社に WebsiteSpark プログラムで Web 開発に必要なマイクロソフトのソフトウェア、ソリューション、技術情報およびサポートなどを3年間無償で提供するような支援もしているので、マイクロソフトの支援があったと思えば理解できる値段です。（ <a href="http://news.nplus-inc.co.jp/?number=31329&amp;action=ViewDetail"> データ･ジャパン株式会社のニュースリリース</a>）</p>
+<p>サポートチケットが内容によって有料となっています。サポートというのはコストのかかる作業なので有料制にしてコストに応じた料金を取るというのはいいことだと思います。サービスに対してあまりお金を支払わない日本でなじむのだろうかという思いはありますが定着してほしい制度です。</p>
+<h5>料金は1年間の前払い</h5>
+<p>現在オープニングキャンペーン中で最初の1年間は月額料金無料なので初期費用の3150円だけで利用でき、翌年度以降は月額料金が必要になりますが1年目と同じ年額3150円です。なお、料金は、1年間の前払いになっています。</p>
+<h5>利用の制限事項</h5>
+<p>ExpressWeb での制限をみてみると、月間の転送量の制限が30GBで、SSLの利用ができないといったところです。転送量制限については、30GBあたり年額3150円払えば制限を引き上げることができますが、このホームページの場合で転送量が30GBあれば約30万ページビューまで対応できるので、映像や大量の画像のようなものを扱うのでなければかなりのところまで追加料金なしで対応できると思います。SSLの利用ができないというのは、ExpressWeb は小規模のサイトが対象で、本格的な商用については、上位のVirtualWebやDataWebを使えということのようです。ExpressWebは、全体としてコストに見合ったリーズナブルな料金体系になっており、個人用サイトや小規模な商用サイトの立ち上げ用として利用するのが最適だと思います。</p>
+<h5><strong>ディスク容量は30GB で SQL Serverは2008 で容量が300MB</strong></h5>
+<p>ディスク容量は 30GB 提供されるので通常の利用で十分でしょう。SQL Server 2008 のデータベースは、3個提供され、データ領域が300MB、ログ領域が300MBあります。MySQL は、データベースが3個で容量はディスク容量に含まれるということで通常の使用では十分すぎる容量です。この価格で、これだけのデータベースが提供されるサービスは他にないと思います。SQL Server の管理ツールとしては、myLittleAdmin が提供されています。myLittleAdmin は、ブラウザーベースの定評のある管理ツールで、データベースの管理を問題なくおこなうことができます。</p>
+<h5>Web Platform Installer の利用</h5>
+<p>ExpressWeb では、Web Platform Installer を使って、下の図のように、Umbraco も WordPress もインストールすることができるようになっています。もちろん、Orchard CMS もインストールすることができます。<br /> <img width="700" height="452" src="/img/m/12175/expressweb01_700x452.jpg" alt="ExpressWeb01"/></p>
+<h5><strong>Web管理ツール</strong></h5>
+<p>管理ツールは DotNetPanel です。わかりやすくて結構使い勝手はいいと思います。以前は動作が遅かったのですが最近はストレスなく操作できるようになっています。また、SQL Server のデータベースの管理に必要な、ログファイルの切り捨て、バックアップ及びリストアが DotNetPanel で簡単に行うことができるので便利です。DotNetPanel は、コストの安いサーバー管理ツールで、現在は <a href="http://sourceforge.net/projects/websitepanel/">WebsitePanel</a> という名前で OSS のソフトになっています。こういう点も、価格を下げられた原因だと思います。</p>
+<h5><a id="webfarm" name="webfarm"></a>ASP.NET のアプリケーションでよくエラーが発生するのですが</h5>
+<p>ExpressWeb では、以前は以下のようなバグがあって、初心者には使いづらかったのですが、<span class="red">2011年10月12日に修正が完了</span>したようです。</p>
+<p>ExpressWeb で ASP.NET のアプリケーションを使用する場合、2つの問題点があるので注意してください。なお、自分の場合は、この２点についての対応方法がわかってからは、ASP.NET のアプリケーションも快調に動作するようになりました。対応方法については、<a href="/wp/archives/592/">ExpressWeb でASP.NET アプリのインストールに注意！</a>にメモをしましたので参考にしてください。</p>
+<p><strong>(1) machineKey の設定が必要</strong></p>
+<p>アプリケーションを使っていると突然サーバーエラーが発生する場合には、このケースが疑われます。customErrors の mode を "Off" にすると、下の図のように「Web Farm またはクラスタによってホストされている場合、&lt;machineKey&gt; 構成が同一の validationKey および検証アルゴリズムを指定していることを確認してください。」というアプリケーションエラーが発生する場合があります。なお、ASP.NET 2.0 の場合には、英文で、「Validation of viewstate MAC failed. If this application is hosted by a Web Farm or cluster, ensure that &lt;machineKey&gt; configuration specifies the same validationKey and validation algorithm. AutoGenerate cannot be used in a cluster.」というエラーが表示される場合があります。</p>
+<p><strong>(2) Web.config の Handler セクションが削除されることがある</strong></p>
+<p>統合モードの場合に、Web.config ファイルで、system.webServer セクションの handlers セクションが削除されてしまい、アプリケーションによっては、404 エラーが発生したり、javascript が正常に動作しなくなったりするという問題です。この問題については、かなり改善されていますが、まだ、時々発生するケースがあります。</p>
+<p>原因は、Web.config ファイルで、system.webServer セクションの handlers セクションが削除されてしまうためです。このため、対応策としては、コントロールパネルの「Webサイト」を操作する場合は、事前に Web.config のバックアップを取るようにしておきましょう。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/expressweb&amp;via=creativewebjp&amp;text=ExpressWeb - Windows レンタルサーバーの体験レポート" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/expressweb&amp;title=ExpressWeb - Windows レンタルサーバーの体験レポート" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/expressweb" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

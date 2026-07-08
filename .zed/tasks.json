@@ -1,0 +1,14 @@
+[
+  {
+    "label": "build (静的サイト生成)",
+    "command": "python3",
+    "args": ["build.py"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  },
+  {
+    "label": "preview (http://localhost:5091)",
+    "command": "python3",
+    "args": ["-m", "http.server", "5091", "--directory", "public"],
+    "cwd": "$ZED_WORKTREE_ROOT"
+  }
+]

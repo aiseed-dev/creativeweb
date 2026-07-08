@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>カテゴリー: オープンデータ - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
+<h1>カテゴリー: オープンデータ</h1>
+<article>
+    <a class="title" href="/archive/8638/"><h1 class="titulo-articulo">気象庁 XML を取得するサンプルを PHP から C# にしてみた</h1></a>
+    <small class="fecha">2014年2月21日</small>
+    <div class="texto"><p>自分は、2008年の後半から2009年の前半にかけて、Web を作成するのに、PHP を使うのか ASP.NET で C# を使うべきなのか、それとも Java を使うのか迷った時期がありました。ASP.NET MVC がリリースされ、また、CMS も Umbraco が使えるということで最終的には C# を使うということにしました。</p>
+<p>気象庁が提供する天気予報、気象警報、地震、津波情報などの気象庁 XML の取得については、PubSubHubbub の受信サーバーを用意する必要があります。自分でも受信サーバーをたてていて、最近C#で天気予報を取得するプログラムを書き始めています。気象庁の資料をみていると PHP のサンプルコードが、平成25年3月に開催された<a href="http://xml.kishou.go.jp/seminar/seminarInfo.html">気象庁XML利活用セミナー</a>の<a href="http://xml.kishou.go.jp/seminar/pdf/20130312/03.pdf">気象庁XMLを入手しよう</a>にあったので、そのサンプルコードを C# を使って書いてみました。</p>
+<p>資料のサンプルコードでシンプルな例は以下のとおりです。</p>
+<pre>&lt;?php 
+$method = $_SERVER['REQUEST_METHOD'];
+
+// subscribe (or unsubscribe) a feed from the HUB 
+if ($method == 'GET') { 
+  $hubmode = $_REQUEST['hub_mode']; 
+  $hubchallenge = $_REQUEST['hub_challenge']; 
+  if ($hubmode == 'subscribe' || $hubmode == 'unsubscribe')
+    // response a challenge code to the HUB
+    header('HTTP/1.1 200 "OK"', null, 200);
+    header('Content-Type:text/plain');
+    echo $hubchallenge;
+  }else{
+    header('HTTP/1.1 404 "Not Found"', null, 404)
+  }
+}
+
+// receive a feed from the HUB
+if ($method == 'POST') {
+  // feed Receive
+  $string = file_get_contents("php://input");
+  // feed save
+  $fp = fopen(dateDateTime.UtcNow.ToString('YmdHis') . "_atom" . ".xml", "w");
+  fwrite($fp, $string);
+  fclose($fp);
+?&gt;</pre>
+<p>これと同じものを、ASP.NET MVC の C#で書いた例です。</p>
+<pre>using System;
+using System.IO;
+using System.Web.Mvc;
+using System.Xml;
+
+namespace PuSH.Controllers
+{
+  public class SubscriberController : Controller
+  {
+    // subscribe (or unsubscribe) a feed from the HUB
+    [HttpGet]
+    public ActionResult Index()
+    {
+      string hubMode = Request.QueryString["hub.mode"];
+      string hubchallenge = Request.QueryString["hub.challenge"];
+      if (hubMode == "subscribe" || hubMode == "unsubscribe")
+        // response a challenge code to the HUB
+        return Content(Request.QueryString["hub.challenge"]);
+      else
+        return NotFound();
+    }
+
+    // receive a feed from the HUB
+    [HttpPost]
+    [ActionName("Index")]
+    public ActionResult IndexPost()
+    {
+      // feed Receive
+      var reader = new StreamReader(Request.InputStream);
+      string str = reader.ReadToEnd();
+      // feed save
+      using(var sw = new StreamWriter(DateTime.Now.ToString("yyyyMMddHHmmss) + "_atom.xml"))
+      {
+        sw.Write(str);
+      }
+      return Content("");
+    }
+  }
+}</pre>
+<p>このプログラムだとは、PHP も C#はよく似たものだと思います。C#の方が型の宣言をしないといけないのと、関数名やプロパティ名が長いので、記述量が多くなるように見えますが、型宣言に var が使えてコンパイラーが自動で型を決めてくれるし、関数名等で名前が長いのはVSが補間してくれるので、入力が特に面倒だということはありません。</p>
+<p>次に POST処理の部分を、変更したサンプルが紹介されています。コードは以下のとおりです。</p>
+<pre>// receive a feed from the HUB
+if ($method == 'POST') {
+  // feed Receive
+  $string = file_get_contents("php://input");
+  //feed Parse &amp; XML GET
+  if(FALSE === ($feed = simplexml_load_string($string)))
+  {
+    exit("feed Parse ERROR");
+  }
+  foreach($feed-&gt;entry as $entry)
+  {
+    $url = $entry-&gt;link['href'];
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+    curl_setopt($ch, CURLOPT_HEADER, 0);
+    $fp = fopen(basename($url), "w");
+    curl_setopt($ch, CURLOPT_FILE, $fp);
+    curl_exec($ch);
+    curl_close($ch);
+    fclose($fp);
+  }
+}
+?&gt;</pre>
+<p>これを単純に ASP.NET MVC の C# に変更するだけだったら面白くないので、自分が現在使っているルーチンを紹介したいと思います。</p>
+<pre>追加と変更部分のみ
+using System.ServiceModel.Syndication;
+using Nlog;
+
+    private static Logger logger = LogManager.GetCurrentClassLogger();
+
+    [HttpPost]
+    [ActionName("Index")]
+    public ActionResult IndexPost()
+    {
+      using (XmlReader xmlReader = new XmlTextReader(Request.InputStream))
+      {
+        try
+        {
+          var feed = SyndicationFeed.Load(xmlReader);
+          if (feed != null)
+          {
+            string feedtype = "e"; //定時:regular、随時:extra、地震火山:eqvol、その他:other
+            foreach (var link in feed.Links)
+            {
+              if (link.RelationshipType == "self")
+              {
+                var uris = link.Uri.Segments;
+                feedtype = uris[uris.Length - 1].Split('.')[0]; 
+              }
+            }
+            var xmlWriter = XmlWriter.Create(
+              Server.MapPath("~/App_Data/feed/") + feedtype + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff") + ".xml");
+            feed.SaveAsRss20(xmlWriter);
+            xmlWriter.Close();
+                    
+            logger.Info("ID:{0} Update:{1} Type:{2}", feed.Id, feed.LastUpdatedTime, feedtype);
+            foreach (var item in feed.Items)
+            {
+              string title = item.Title.Text;
+              string name = item.Authors[0].Name;
+              string updatetime = item.LastUpdatedTime.ToString();
+              foreach (var link in item.Links)
+              {
+                logger.Info("{0} {1} Update:{2} uri:{3}", title, name, updatetime, link.Uri);
+                switch (title)
+                {
+                  case "府県週間天気予報":
+                    処理
+                    break;
+                  case "府県天気予報":
+                    処理
+                    break;
+                }
+              }
+            }
+          }
+        }
+        catch(Exception e1)
+        {
+       　　 logger.Error("Feed Error:" + e1.Message);
+        }
+      }
+      return Content("");
+    }</pre>
+<p>ログの記録には、NLog を使っています。まだプログラムを始めたばかりなので、ログを取ったり、RSSをファイルに保存したりしていますが、最終的には、ログやファイルへの保存は最低限にしていこうと思っています。ログを取ってみると、気象庁 XML は、1分間に1回処理が動いてフィードが飛んでくることがわかります。ここで最大で約1分間の遅延があること、また、たまにフィードの送信が遅延することがあるので数分間程度のタイムラグがあると思った方がいいということが分かります。</p>
+<p>実際にはプログラムができたら、気象庁への登録申請が必要になりますが、登録申請の前にきちんとテストをしておきましょう。Google のハブを使ったテストの方法は、気象庁の<a href="http://xml.kishou.go.jp/open_trial/guidance.html">電文公開の仕組み</a>のページの<a href="http://xml.kishou.go.jp/open_trial/detailinformation.pdf">情報提供に係る仕様とSubscriberの構築について</a>というPDFファイルに記載があります。</p>
+<p>この例からわかるように Web だけの話だったら、PHP はとてもいい言語だと思います。でも、PHP は Web以外で動かそうと思ったら結構大変です。Web 用のオープンソースのアプリケーションは非常に多いのですが、自分は Web 以外でもプログラムをしたかったので PHP は捨てました。C#は Web の世界でも、PHP に決して劣っているわけではありません。そして、多くのデバイスで動作することが魅力です。Android/iPhone のネイティブアプリが作れる Xamarin に期待しているので、時間ができれば Xamarin も使ってみたいと思います。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
+<article>
+    <a class="title" href="/archive/8628/"><h1 class="titulo-articulo">Linked Open Data を使って自治体コード表を作ってみた</h1></a>
+    <small class="fecha">2014年1月28日</small>
+    <div class="texto"><p>前回のブログでは、次世代統計利用システムで都道府県・市区町村コード情報が LOD（Linked Open Data）で提供されるようになったので、実際に使ってみてその使い方をメモした。今回は、その LOD を使って、実際に自治体コード表（地方公共団体コード表）を作ってみた。（公開している場所 <a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a>）</p>
+<p>自治体コード表をLODを使って作ってみて感じたことは、LODはプログラマーにとっては確かに便利だと思う。でも、現在の政府統計窓口では、市町村コード表や廃置分合等情報がダウンロードできるようになっている。それを使ってプログラムする場合とLODを使ってプログラムをする場合の差はあまりないと思う。結局は、LODを使ってもデータの内容を把握しないとプログラムはつくれない。オープンデータの５つ星がいわれているが、自分の経験からいえば、星が０と１の間はものすごく大きいが、星1つと星5つの差はそれと比べるとかなり小さく、星5つというよりは星1.5だというのが正直な感想である。</p>
+<p>以下は具体的にどうしたかをメモしておく。まず、自治体コード表を作るため、前回作成した埼玉県の市町村一覧を選択するクエリーを変更して、SELECT に「ふりがな表記」と「自治体コードの6桁目であるチェックディジットコード」を追加し、FILTERに「特別区」及び「政令指定都市の区」を追加して表示されるようにした。変更後のクエリーは以下のとおりである。</p>
+<pre class="prettyprint">SELECT ?s ?name ?kana ?cd WHERE { 
+  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{
+      ?o dcterms:isPartOf sac:C11000-19700401.
+    }UNION{
+      ?o dcterms:isPartOf ?district.
+      ?district dcterms:isPartOf sac:C11000-19700401.
+    }}
+    ?o sacs:administrativeClass ?ad.
+    ?o rdfs:label ?name.
+    ?o rdfs:label ?kana.
+    ?o sacs:checkDigit ?cd.
+  }
+  FILTER( lang(?name) = "ja")<br />  FILTER( lang(?kana) = "ja-hrkt")
+  FILTER(?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity ||
+   ?ad = sacs:SpecialCity || ?ad = sacs:SpecialWard || ?ad = sacs:Ward ||
+   ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village)
+}</pre>
+<p>そのクエリーをベースにして、JavaScript を使ってWebブラウザーで自治体コードが表示されるようにしてみた。期限付きの都道府県コードは、CXX000-19700401で調べた範囲ではすべての都道府県が大丈夫のようだ。沖縄県の場合は1970年4月1日現在では琉球政府の時代で日本復帰は1972年5月15日であるが、C47000-19700401 となっていた。なお、沖縄県にある市町村の方の期限付き標準地域コードは1972年5月15日以降の分しかない。</p>
+<p>このクエリーを処理する JavaScript のルーティンを書くことはそれほど難しいことはない。注意する点は、ブラウザーでの処理には、クロスドメインの制限があるということである。そのため、使うプロトコルは JSONP になるので、データとして jsonp/callback を送信する必要がある。また、その値がコールバックルーティンの名前なので、jQuery の場合であれば jsonpCallback にその名前を設定してやる必要がある。</p>
+<p>なお、ソートは本来はクエリー側ですべきで、ORDER BY ?s をクエリーの最後につけてやればコード順のソートが出来るはずなのだが、理由はよくわからないが動作させられなかったので、JavaScript 側の方でソートをしている。</p>
+<pre class="prettyprint">function makeTable(sacQuery){
+  $.ajax({  <br />        url: <a href="http://statdb.nstac.go.jp/lod/sparql">http://statdb.nstac.go.jp/lod/sparql?</a>,<br />        data: {<br />            query: sacQuery,<br />            output: "json",<br />            jsonp: "sacsac"<br />        },  <br />        jsonpCallback: 'sacsac',<br />        dataType: "jsonp"  <br />    })<br />    .done(function (data) {  <br />        var mn = data.results.bindings;<br />        mn.sort(function (a, b) {  <br />            if (a.s.value &lt; b.s.value)<br />                return -1  <br />            else<br />                return 1;  <br />        });
+<br />        var html = "&lt;table class=\"sactable\"&gt;";  <br />        html += "&lt;tr&gt;&lt;th&gt;団体コード&lt;/th&gt;&lt;th&gt;団体名&lt;/th&gt;&lt;th&gt;ふりがな&lt;/th&gt;&lt;/tr&gt;";<br />        for (var n = 0; n &lt; mn.length; n++) {  <br />            html += "&lt;tr&gt;&lt;td&gt;" + mn[n].s.value.substring(mn[n].s.value.length - 5) + mn[n].cd.value + "&lt;/td&gt;&lt;td&gt;" +<br />              mn[n].name.value + "&lt;/td&gt;&lt;td&gt;" + mn[n].kana.value + "&lt;/td&gt;&lt;/tr&gt;";<br />        }  <br />        html += "&lt;/table&gt;";<br />        return html;<br />    });  <br />} </pre>
+<p>これで動作させてみると、下の図のように政令指定都市の区が二重になった。なぜか調べると、政令指定都市の区は dcterms:isPartOf で複数の期限付きの政令指定都市のコードを持つ場合があるということのためのようだ。</p>
+<p><a href="/img/m/40830/WindowsLiveWriter_LinkedOpenData_EE0E_image_2.png"><img width="287" height="387" src="/img/m/40835/WindowsLiveWriter_LinkedOpenData_EE0E_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>それで、期限付きの政令指定都市コードのうち現在の政令指定都市コードを選択してやらないといけないということで、ここでは、少し処理を簡単にするため、廃止年月日のない政令指定都市コードを選択することにした。</p>
+<p>SPARQL 1.1 だと、dcterms:valid 値がないレコードを取得するののは NOT EXISTS を使えば簡単に記述できるが、NOT EXISTS は動作しなかった。それで、以下のように SPARQL 1.0 で記述してみると動作した。</p>
+<pre class="prettyprint">SELECT ?s ?name ?kana ?cd WHERE { 
+  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{
+      ?o dcterms:isPartOf sac:C11000-19700401.
+    }UNION{
+      ?o dcterms:isPartOf ?district.
+      ?district dcterms:isPartOf sac:C11000-19700401.
+      OPTIONAL {?district dcterms:valid ?valid.}
+    }}
+    ?o sacs:administrativeClass ?ad.
+    ?o rdfs:label ?name.<br />    ?o rdfs:label ?kana.
+    ?o sacs:checkDigit ?cd.<br />  }<br />  FILTER( lang(?name) = "ja")<br />  FILTER( lang(?kana) = "ja-hrkt")
+  FILTER(?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity ||
+   ?ad = sacs:SpecialCity || ?ad = sacs:SpecialWard || ?ad = sacs:Ward ||
+   ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village)<br />  FILTER (!BOUND(?valid))<br />}</pre>
+<p>次世代統計利用システムの都道府県・市区町村コード情報は、SPARQL 1.0 で動作しているように思われる。これから使うシステムなので、NOT EXISTS や MINUS が使える SPARQL 1.1 で動作させて欲しいと思う。</p>
+<p>今回作った Webページは、統計メモ帳の以下にアドレスに公開しておきます。</p>
+<p><a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a></p>
+<p>もう少し手間をかければ、e-stat の「標準地域コードを探す」というページに近いものが作れると思っている。しかし、レスポンスや次世代統計利用システムのサーバー側の負荷を考えると、SPARQL を直接使うのはどうかなと思っていて、自分のサーバーで、データのキャッシュ等をして負荷の軽減をすべきだと思っている。それで、次はサーバー側での SPARQL の処理を試してみようと思っている。C#には、dotNetRDF というオープンスースの RDF 関連のライブラリーもあるので、そのライブラリーも試してみたいと思っている。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
+<article>
+    <a class="title" href="/archive/8624/"><h1 class="titulo-articulo">市区町村コード情報がLODで公開されたので使ってみた</h1></a>
+    <small class="fecha">2014年1月25日</small>
+    <div class="texto"><p>次世代統計利用システムで、<a href="http://statdb.nstac.go.jp/system-info/api/api-spec/" target="_blank">都道府県・市区町村コード情報</a>が LOD（Linked Open Data）で提供されるようになったので使ってみた。使い方を少しメモしておく。</p>
+<p>まず、<a href="http://statdb.nstac.go.jp/lod/sparql" target="_blank">SPARQLエンドポイント</a>が用意されているので、そのページに行くと下の図のように画面でも検索できるようになっているので、この画面でSPARQLを試してみた。</p>
+<p><a href="/img/m/40744/WindowsLiveWriter_LOD_1422D_image_6.png"><img width="659" height="664" src="/img/m/40749/WindowsLiveWriter_LOD_1422D_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>?s ?p ?o というのは、?s（Subject 主語）、?p（Property 述語）、?o（Object 目的語）で、tuple ステートメントというようです。そのままで、Show results inline: にチェックをして、「Send Query」ボタンをクリックすると以下のように情報が表示される。</p>
+<p><a href="/img/m/40754/WindowsLiveWriter_LOD_1422D_image_8.png"><img width="631" height="649" src="/img/m/40759/WindowsLiveWriter_LOD_1422D_image_thumb_3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>次に市区町村コードから市町村名等が表示されるか試してみた。?s を埼玉県川越市の市区町村コード11201に以下のように置き換えてクエリーしてみた。なお、sac:C11201は、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;の省略形であり、Prefex が登録されているので簡単に記述可能である。sac:C11201 の代わりに、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;と入力しても同じ結果になる。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o . } <br />}</pre>
+<p>クエリーの結果は、プロパティとしては、rdf:type と owl:sameAs のみを持つていて、owl:sameAs プロパティの結果として期間付き標準地域コード sac:C11201-20030401 が返されるだけで、市町村名等は取得できない。ここで取得した期間付き標準地域コードのプロパティを取得する必要がある。そこでクエリーを次のように変更して実行してみた。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o .
+    ?o ?a ?b.
+  } <br />}</pre>
+<p>こうするとマニュアルにある期限付き標準地域コード・クラスのプリパティの一覧が表示され、その中に川越市という名前も表示される。プロパティのうち、dcterms:valid は廃止年月日のプロパティなので、現時点では値がない。その場合には、RDBのようにNULLとかが表示されるのではなく、プロパティには何も表示されない。それでは市町村名だけを表示するのはどうしたらいいかというとプロパティを以下のように市町村の日本語表記である rdfs:label@js 等に指定すればよい。</p>
+<pre class="prettyprint">SELECT ?b WHERE { <br />  GRAPH ?g { sac:C11201 owl:sameAs ?o .
+    ?o rdfs:label ?b.
+  }
+  FILTER( lang(?b) = "ja") <br />}</pre>
+<p>なお、マニュアルでは、日本語表記のプロパティは、rdfs:label@ja となっているが、そのままでは動作せずFILTER を使う必要があるようだ。</p>
+<p>次に、埼玉県川越市の市区町村コードを取得してみる。一番簡単なクエリーは以下になる。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p "川越市" . } <br />}</pre>
+<p>これで、?s に川越市の期間付き標準地域コードの一覧が表示されるので、一応 11201 ということがわかる。もう少し厳密に現在の川越市の市区町村コードをクエリーで得る例は以下のとおり。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    ?o rdfs:label "川越市".
+  } <br />}</pre>
+<p>次に埼玉県の現在の市町村の一覧を取得してみる。そのコード例は以下のとおり。</p>
+<pre class="prettyprint">SELECT ?s ?name WHERE { <br />  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{<br />      ?o dcterms:isPartOf sac:C11000-19700401.<br />    }UNION{<br />      ?o dcterms:isPartOf ?district.<br />      ?district dcterms:isPartOf sac:C11000-19700401.<br />    }}
+    ?o sacs:administrativeClass ?ad.<br />    ?o rdfs:label ?name.
+  }
+  FILTER( lang(?name) = "ja")<br />  FILTER( ?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity || ?ad = sacs:SpecialCity ||
+    ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village )<br />}</pre>
+<p>埼玉県の1970年4月1日以降のどの日の市町村一覧とか市町村がどのように合併をしてきたか等をSPARQLを使えば取得可能である。そういう点では、LODは非常に便利である。自分の場合は、市町村の合併等を考慮して統計数字を比較したいと思っているので、都道府県・市区町村コード情報の LODを使いたいと思っている。</p>
+<p>しかし、普通の人がSPARQLを使うのは、はっきりいって難しすぎるし、少し複雑なことをしようと思えばSPARQLがどんどん複雑になってしまう。今のSPARQLだとオープンデータの専門家のおもちゃにすぎないと思う。オープンデータでLODの評価が非常に高くなっているが、それは一部の専門家の評価であって、普通の人が使えるようなソフトウェアを作らなければLODの評価は過大評価だと思う。</p>
+<p> </p>
+<p><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B00DR0DZCK&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B009KC1YM2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B002L4EXE2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B004PYDTE6&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=4764904276&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
+<article>
+    <a class="title" href="/archive/1088/"><h1 class="titulo-articulo">政府統計データ API で公開されている統計表のリストを作ってみた</h1></a>
+    <small class="fecha">2013年6月28日</small>
+    <div class="texto"><p>総務省統計局と統計センターによって、次世代統計利用システム（API機能）の試行運用が6月10日から開始されました。自分も統計データAPIを使ってアプリケーションを作ろうと思っています。</p>
+<p>ところで、統計APIの関係では「統計くん」というWebサービスがメディアに取り上げられています。例えばITmedia ニュースによると「個人開発者の矢野さとるさんは6月12日、10日に公開された「<a href="http://statdb.nstac.go.jp/">次世代統計利用システム</a>」のAPIを活用し、国勢調査などの政府が持つ統計データをCSV形式でダウンロードできるWebサービス「<a href="http://toukei.in/">統計くん</a>」を公開した。」というような記事が掲載されています。</p>
+<p>その「統計くん」を使ってみると、データの一覧には自分の欲しいデータがありませんでした。そのため今回のAPIの公開がかなり暫定的なものなのかと思ってしまいました。でも実際に調べていくと「統計くん」では統計APIで公開されている統計表のごく一部しか扱っていないことがわかりました。</p>
+<p>自分で使うためにも、どういう統計データが公開されているかを知りたかったので、APIで公開されている統計表の一覧表を作成してみました。まだまだ未完成ですが、統計APIを使ってみようと思っている人には役に立つと思うので <a href="http://ecitizen.jp/">ecitizen.jp</a> の方に「<a href="http://ecitizen.jp/Statdb">政府統計データAPI エクスプローラ</a>」として公開してみました。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a> | <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/page/3/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 4 of 4 </span>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>C# の Excel ファイル操作ライブラリー - クリエイティブWeb</title>
+    <meta name="description" content="この記事を書いてかなり時間が経過したので修正をしました（2017-9-19）。 Excel Data Reader が、Ver 3.0 から .NET Standard 1.3 に対応し、.NET Core アプリで利用できるようになりまし">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>C# の Excel ファイル操作ライブラリー</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/aspnet-oss/excel-tools&amp;via=creativewebjp&amp;text=C# の Excel ファイル操作ライブラリー" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/aspnet-oss/excel-tools&amp;title=C# の Excel ファイル操作ライブラリー" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/aspnet-oss/excel-tools" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>この記事を書いてかなり時間が経過したので修正をしました（2017-9-19）。<a href="https://github.com/ExcelDataReader/ExcelDataReader">Excel Data Reader</a>が、Ver 3.0 から .NET Standard 1.3 に対応し、.NET Core アプリで利用できるようになりました。また、XLS SST parser が書き直されたので（<a href="https://github.com/ExcelDataReader/ExcelDataReader/issues/257" target="_blank">Rewrite the XLS SST parser</a>）ので、日本語の問題が解消しました。Excel Data Reader は、Excel のファイルからデータを取得したいという場合には、処理速度が早いのでベストの選択肢です。</p>
+<p>Excel Data Reader の使い方について若干メモをしておきます。使い方としては、reader を使う方法と AsDataSet 拡張メソッドを使う方法がありますが、AsDataSet 拡張メソッドの方は、まだ、.NET Standard に対応していません。reader を使うサンプルを以下に書いておきます。プログラムは、xls と xlsx 共通です。</p>
+
+<pre class="prettyprint">public static void ExcelDataReader(string inFile, string outFile)
+{
+    using (var stream = File.Open(inFile, FileMode.Open, FileAccess.Read))           
+    using (var excelReader = ExcelReaderFactory.CreateReader(stream))
+    {
+        var sb = new StringBuilder();
+        do
+        {
+            while (excelReader.Read())
+            {
+                for (int n = 0; n < excelReader.FieldCount; n++)
+                {
+                    var value = excelReader.GetValue(n);
+                    if(value == null)
+                        sb.Append("\t");
+                    else if (value is double)
+                    {
+                        sb.Append(((double)value).ToString(CultureInfo.InvariantCulture) + "\t");
+                    }
+                    else if (value is string)
+                    {
+                        sb.Append(((string)value).ToString(CultureInfo.InvariantCulture) + "\t");
+                    }
+                    else if (value is DateTime)
+                    {
+                        sb.Append(((DateTime)value).ToString("yyyy-MM-dd HH:mm:ss") + "\t");
+                    }
+                    else if (value is bool)
+                    {
+                        sb.Append(((bool)value).ToString(CultureInfo.InvariantCulture) + "\t");
+                    }
+                    else if (value is int)
+                    {
+                        sb.Append(((int)value).ToString(CultureInfo.InvariantCulture) + "\t");
+                    }
+                    else
+                    {
+                        sb.Append("\t");
+                    }
+                }
+                sb.Append("\r\n");
+            }
+        } while (excelReader.NextResult());
+        File.WriteAllText(outFile, sb.ToString());
+    }
+}
+</pre>
+
+<p>数値はすべて double で返ってきます。1 や 2 と入力しても内部的には数値はすべて double になっているそうです。空白は、null で返ります。int で返ってくるケースは、エラーがあったセルかと思ったのですが実際に試してみると、xls では null が、xlsx では エラーが文字で返ってきます。</p>
+
+<p>他のライブラリーの .NET Core への対応状況については。NPOI は、.NET Statndard 2.0 に対応する <a href="https://github.com/dotnetcore/NPOI">DotNetCore.NPOI</a> が公開されています。EPPlus には、非公式ですが .NET Standard 1.3 以上に対応する <a href="https://github.com/VahidN/EPPlus.Core">EPPlus.Core</a>が公開されています。また、ClosedXML は、次の ver0.9.0 で、.NET Standard 2.0 に対応する予定です。</p>
+<p>こうしてみると、ライブラリーの .NETStandard が進み始めたというのがよくわかります。それから、これらのライブラリーをホスティングしてきたウェブサイト Codeplex がとうとう2017年末で閉鎖ということで、時代の流れを感じます。以下の記事は、古くなっているんですが、.NET Core への対応が落ち着いたら書き直します。</p>
+
+<p>C# で Excel ファイルの読み込み及び書き出しの操作が可能な OSS のライブラリーをテストしてみました。テストしたライブラリーは以下の４つです。</p>
+<p>1. <a href="https://github.com/tonyqus/npoi" target="_blank">NPOI</a></p>
+<p>Java の Apacche POI を .NET に移植したものです。OOXML の xlsx 及び 97-2003 の xls ファイルの双方に対応しており、読み込みも書き出しもできる便利なライブラリーです。</p>
+<p>問題点としては、xlsx ファイルを作成した場合、Excelでファイルを開くと、「'○○.xlsx'には、読み取れない内容が含まれています。このブックの内容を回復しますか？」というファイルが破損しているエラーが発生します。修復ボタンを押すと問題なく使えますが、あまり気分のいいものではないです。ライセンスは、Apache License 2.0 です。</p>
+<p>2. <a href="https://github.com/JanKallman/EPPlus">EPPlus</a></p>
+<p>2007/2010形式の xlsx ファイルの読み込み及び書き込みに対応しています。チャートや VBA を操作できる API もあり、Excel に関して言えば NPOI よりも機能は豊富です。処理速度については、ホームページで 50,000セルを1秒で読み込めるとありますが、今回のテストではその程度の性能は問題なくでていました。ライセンスは、LGPL ライセンスです。</p>
+<p>3. <a href="https://github.com/closedxml/closedxml">ClosedXML</a></p>
+<p>Microsoft 純正の Open XML SDK をそのままで使うのはあまりにも面倒なので、それを使いやすくしたライブラリーです。ベースとしてOpen XML SDK を使うので、対応する Excel のファイル形式は、2007/2010 形式になります。Open XML SDK がベースなので機能は豊富ですが、処理は少し重いです。ライセンスは、MIT ライセンスです。</p>
+<p>4. <a href="https://github.com/ExcelDataReader/ExcelDataReader">Excel Data Reader</a></p>
+<p>読み込み専用のソフトで、高速に処理できるのが特徴で、海外では人気があるライブラリーです。日本では、97-2003 形式の場合には、日本語がよく文字化けし、2007/2010 の xlsx ファイルの場合は、ふりがなつきで返ってきます。処理が速いだけに残念なのですが、日本語の場合はかなり使いづらいです。ライセンスは、MIT ライセンスです。</p>
+<h4>テストの方法</h4>
+<p>Excel ファイルの読み込みと書き出しの簡単なプログラムを書いてテストをしました。テストに使ったプログラムは一番最後においておきます。配列のインデックスが NPOI では 0 からですが、EPPlus と ClosedXML では 1 から始まるのが面白いです。</p>
+<p>データのファイルについては、統計データをダウンロードして利用しました。6380行×17列、6160行×17列の2個のファイルで、合計約21万セルで、ファイル容量は xls で合計 3,171KB、xlsx で 合計 1,744KB です。</p>
+<h4>テスト結果</h4>
+<p>読み込みだけであれば、Excel Data Reader が抜群に速いです。サーバーで利用する場合には軽いというのは重要な要素ですが、残念なことに日本語の処理に問題があります。現状では、97-2003 形式の日本語の xls ファイルを扱う場合の選択肢は、NPOI しかないようです。2007/2010 形式の xlsx ファイルを扱う場合は、それぞれの特徴を踏まえて利用するライブラリーを選択するようにしたらいいと思います。もう少し処理が速いほうがいいとは思うのですが、それでもサーバーの処理で十分実用になる処理速度だと思います。（単位: ミリ秒）</p>
+<table border="0" class="table table-bordered">
+    <tbody>
+        <tr height="18">
+            <td width="160" height="18"> </td>
+            <td width="100" align="center">読込(xls)</td>
+            <td width="100" align="center">読込(xlsx)</td>
+            <td width="100" align="center">書込(xls)</td>
+            <td width="100" align="center">書込(xlsｘ)</td>
+        </tr>
+        <tr height="18">
+            <td height="18">NPOI</td>
+            <td align="right">925</td>
+            <td align="right">1,887</td>
+            <td align="right">1,289</td>
+            <td align="right">4,000</td>
+        </tr>
+        <tr height="18">
+            <td height="18">EPPlus</td>
+            <td align="right">-</td>
+            <td align="right">3,084</td>
+            <td align="right">-</td>
+            <td align="right">4,987</td>
+        </tr>
+        <tr height="18">
+            <td height="18">ClosedXML</td>
+            <td align="right">-</td>
+            <td align="right">38,174</td>
+            <td align="right">-</td>
+            <td align="right">45,813</td>
+        </tr>
+        <tr height="18">
+            <td height="18">Excel Data Reader</td>
+            <td align="right">398</td>
+            <td align="right">737</td>
+            <td align="right">-</td>
+            <td align="right">-</td>
+        </tr>
+    </tbody>
+</table>
+<p>ソース</p>
+<pre class="prettyprint">private void ExcelDataXlsReader(string inFile, string outFile)
+{
+    FileStream stream = File.OpenRead(inFile);
+    Excel.IExcelDataReader excelReader = Excel.ExcelReaderFactory.CreateBinaryReader(stream);
+    DataSet result = excelReader.AsDataSet();
+    stream.Close();
+    var sb = new StringBuilder();
+    foreach (DataRow datarow in result.Tables[0].Rows)
+    {
+        for (int c = 0; c &lt; datarow.ItemArray.Length; c++)
+            sb.Append(datarow[c].ToString().Replace("\n","") + "\t");
+        sb.Append("\r\n");
+    }
+    File.WriteAllText(outFile, sb.ToString());
+}
+private void ExcelDataReader(string inFile, string outFile)
+{
+    FileStream stream = File.OpenRead(inFile);
+    Excel.IExcelDataReader excelReader = Excel.ExcelReaderFactory.CreateOpenXmlReader(stream);
+    DataSet result = excelReader.AsDataSet();
+    stream.Close();
+    var sb = new StringBuilder();
+    foreach (DataRow datarow in result.Tables[0].Rows)
+    {
+        for(int c = 0; c &lt; datarow.ItemArray.Length; c++)
+            sb.Append(datarow[c].ToString().Replace("\n", "") + "\t");
+        sb.Append("\r\n");
+    }
+    File.WriteAllText(outFile, sb.ToString());
+}
+private void NpoiXlsReader(string inFile, string outFile)
+{
+    FileStream stream = File.OpenRead(inFile);
+    var book = new NPOI.HSSF.UserModel.HSSFWorkbook(stream);
+    stream.Close();
+    NPOI.SS.UserModel.ISheet sheet = book.GetSheetAt(0);
+    int lastRowNum = sheet.LastRowNum;
+    var sb = new StringBuilder();
+    for (int r = 0; r &lt; sheet.LastRowNum; r++)
+    {
+        var datarow = sheet.GetRow(r);
+        {
+            for (int c = 0; c &lt; datarow.Cells.Count; c++)
+                sb.Append(datarow.Cells[c].StringCellValue.Replace("\n", "") + "\t");
+            sb.Append("\r\n");
+        }
+    }
+    File.WriteAllText(outFile, sb.ToString());
+}
+private void NpoiReader(string inFile, string outFile)
+{
+    FileStream stream = File.OpenRead(inFile);
+    var book = new NPOI.XSSF.UserModel.XSSFWorkbook(stream);
+    stream.Close();
+    NPOI.SS.UserModel.ISheet sheet = book.GetSheetAt(0);
+    int lastRowNum = sheet.LastRowNum;
+            
+    var sb = new StringBuilder();
+    for (int r = 0; r &lt; sheet.LastRowNum; r++)
+    {
+        var datarow = sheet.GetRow(r);
+        {
+            foreach (NPOI.SS.UserModel.ICell t in datarow.Cells)
+                sb.Append(t.StringCellValue.Replace("\n", "") + "\t");
+            sb.Append("\r\n");
+        }
+    }
+    File.WriteAllText(outFile, sb.ToString());
+}
+private void EpPlusReader(string infile, string outFile)
+{
+    FileInfo newFile = new FileInfo(infile);
+    OfficeOpenXml.ExcelPackage pck = new OfficeOpenXml.ExcelPackage(newFile);
+    OfficeOpenXml.ExcelWorksheet sheet = pck.Workbook.Worksheets[1];
+                    
+    var sb = new StringBuilder();
+    int rows = sheet.Dimension.Rows;
+    for (int r = 1; r &lt;= rows; r++)
+    {
+        {
+            for (int c = 1; c &lt;= sheet.Dimension.Columns; c++)
+                sb.Append(sheet.Cells[r, c].Text.Replace("\n", "") + "\t");
+            sb.Append("\r\n");
+        }
+    }
+    File.WriteAllText(outFile, sb.ToString());
+}
+private void ClosedXmlReader(string inFile, string outFile)
+{
+    var workbook = new ClosedXML.Excel.XLWorkbook(inFile);
+    ClosedXML.Excel.IXLWorksheet sheet = workbook.Worksheets.Worksheet(1);
+    var sb = new StringBuilder();
+    var rows = sheet.LastRowUsed().RangeAddress.FirstAddress.RowNumber;
+    for (int r = 1; r &lt;= rows; r++)
+    {
+        {
+            for (int c = 1; c &lt;= sheet.LastColumnUsed().RangeAddress.FirstAddress.ColumnNumber; c++)
+                sb.Append(sheet.Cell(r, c).GetString().Replace("\n", "") + "\t");
+            sb.Append("\r\n");
+        }
+    }
+    File.WriteAllText(outFile, sb.ToString());
+}
+private void NpoiXlsWriter(string inFile, string outFile)
+{
+    FileStream stream = File.OpenRead(inFile);
+    var book = new NPOI.HSSF.UserModel.HSSFWorkbook(stream);
+    //var book = new XSSFWorkbook(stream);
+    stream.Close();
+    NPOI.SS.UserModel.ISheet sheet = book.GetSheetAt(0);
+    for (int r = 0; r &lt; sheet.LastRowNum; r++)
+    {
+        var datarow = sheet.GetRow(r);
+        {
+            for (int c = 0; c &lt; datarow.Cells.Count; c++)
+                datarow.Cells[c].SetCellValue(r + c);
+        }
+    }
+    FileStream streamw = File.OpenWrite(outFile);
+    book.Write(streamw);
+}
+private void NpoiWriter(string inFile, string outFile)
+{
+    FileStream stream = File.OpenRead(inFile);
+    var book = new NPOI.XSSF.UserModel.XSSFWorkbook(stream);
+    stream.Close();
+    NPOI.SS.UserModel.ISheet sheet = book.GetSheetAt(0);
+    for (int r = 0; r &lt; sheet.LastRowNum; r++)
+    {
+        var datarow = sheet.GetRow(r);
+        {
+            for (int c = 0; c &lt; datarow.Cells.Count; c++)
+                datarow.Cells[c].SetCellValue(r + c);
+        }
+    }
+    FileStream streamw = File.OpenWrite(outFile);
+    book.Write(streamw);
+}
+private void EpPlusWriter(string inFile, string outFile)
+{
+    FileInfo inFileInfo = new FileInfo(inFile);
+    OfficeOpenXml.ExcelPackage pck = new OfficeOpenXml.ExcelPackage(inFileInfo);
+    OfficeOpenXml.ExcelWorksheet sheet = pck.Workbook.Worksheets[1];
+    for (int r = 1; r &lt;= sheet.Dimension.Rows; r++)
+    {
+        {
+            for (int c = 1; c &lt;= sheet.Dimension.Columns; c++)
+                sheet.Cells[r, c].Value = r + c;
+        }
+    }
+    FileInfo outFileInfo = new FileInfo(outFile);
+    pck.SaveAs(outFileInfo);
+}
+private void ClosedXmlWriter(string inFile, string outFile)
+{
+    var workbook = new ClosedXML.Excel.XLWorkbook(inFile);
+    ClosedXML.Excel.IXLWorksheet sheet = workbook.Worksheets.Worksheet(1);
+    for (int r = 1; r &lt;= sheet.LastRowUsed().RangeAddress.FirstAddress.RowNumber; r++)
+    {
+        {
+            for (int c = 1; c &lt;= sheet.LastColumnUsed().RangeAddress.FirstAddress.ColumnNumber; c++)
+                sheet.Cell(r, c).SetValue(c + r);;
+        }
+    }
+    workbook.SaveAs(outFile);
+}
+</pre>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/aspnet-oss/excel-tools&amp;via=creativewebjp&amp;text=C# の Excel ファイル操作ライブラリー" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/aspnet-oss/excel-tools&amp;title=C# の Excel ファイル操作ライブラリー" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/aspnet-oss/excel-tools" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

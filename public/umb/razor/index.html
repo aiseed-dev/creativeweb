@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Umbraco で Razor を使ってプログラミング - クリエイティブWeb</title>
+    <meta name="description" content="Umbraco 4.10+ の MVC Razor については、 Wiki の Umbraco MVC について の方にメモしています。以下は、Umbraco 4.6 で導入された WebPages Razor についてのメモです。 Umb">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Umbraco で Razor を使ってプログラミング</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/razor&amp;via=creativewebjp&amp;text=Umbraco で Razor を使ってプログラミング" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/razor&amp;title=Umbraco で Razor を使ってプログラミング" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/razor" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+
+<p>Umbraco 4.10+ の MVC Razor については、<a
+href="http://wiki.awoni.net/">Wiki</a> の <a
+href="http://wiki.awoni.net/Umbraco-MVC.ashx">Umbraco MVC
+について</a>の方にメモしています。以下は、Umbraco 4.6 で導入された WebPages Razor
+についてのメモです。</p>
+
+<p>Umbraco 4.7 では、Razor が改良されて本格的に利用できるようになっています。Razor を使うと手軽に
+Umbraco の機能を拡張することができます。</p>
+
+<h4>Umbraco で Razor を使う基本</h4>
+
+<p>Umbraco で Razor
+を使う場合、テンプレートに直接記述することもできるし、スクリプトファイルに記述することもできます。</p>
+
+<p>テンプレートに直接記述する場合は、以下の例のように Razor の記述を umbraco:Macro
+タグで挟んでやります。</p>
+
+<pre class="prettyprint">
+&lt;umbraco:Macro runat="server" language="razor"&gt;
+  @DateTime.Now;
+&lt;/umbraco:Macro&gt;
+</pre>
+
+<p>umbraco:Macro タグに Cache
+プロパティを追加することによりキャッシュを効かせることもできます。単位は秒で、以下の例のように記述すれば、10秒間キャッシュされます。</p>
+
+<pre class="prettyprint">
+&lt;umbraco:Macro runat="server" language="razor" Cache="10"&gt;
+  @DateTime.Now;
+&lt;/umbraco:Macro&gt;
+</pre>
+
+<p>スクリプトファイルに記述する場合は、Developer セクションの Scripting Files
+を選択して、右クリックして、Create を選択すると、以下のようなダイアログが表示されます。Choose a language
+では、C#（Cshtml） と Visual Basic（Vbhtml）を選択することができます。Choose a template
+では、数個のテンプレートが用意されています。ここでは例として、Site Map を選択してみました。<br />
+ <img src="/img/m/1870/razor01png.png" width="351" height="311" alt="razor01"/></p>
+
+<p>すると SiteMap.cshtml が macroScripts
+フォルダーに作成され、その内容は以下のようになります。</p>
+
+<pre class="prettyprint">
+@inherits umbraco.MacroEngines.DynamicNodeContext
+
+&lt;em&gt;DynamicNode:&lt;/em&gt;&lt;br/&gt;
+@helper traverse(dynamic node){
+  var maxLevelForSitemap = 4;
+  var values = new Dictionary&lt;string,object&gt;();
+  values.Add("maxLevelForSitemap", maxLevelForSitemap);
+
+  var items = node.Children.Where("umbracoNaviHide != true; Level &lt;= maxLevelForSitemap", values);
+  &lt;ul&gt;
+    @foreach (var item in items) {
+      &lt;li&gt;&lt;a href="@item.Url/"&gt;@item.Name&lt;/a&gt;
+        @traverse(item)
+      &lt;/li&gt;
+    }
+  &lt;/ul&gt;
+}
+&lt;div id="sitemap"&gt;
+  @traverse(@Model.AncestorOrSelf())
+&lt;/div&gt;
+</pre>
+
+<p>Razor スクリプトができたら、Macro に組み込みます。Razor スクリプトの作成の時に「Create
+Macro」のチェックをしていた場合は、すでにマクロは作成されています。「Create
+Macro」をチェックしていない場合でも、マクロに組み込むのは簡単で、Developer
+セクションの「Macro」を選択して、右クリックして、「Create」を選択する名前を入力するダイアログが表示されるので適当な名前を入力して「Create」ボタンをクリックします。すると下の図のようにマクロのプロパティの設定画面が表示されるので、「or
+script fle」の項目の「Browse scripting files on
+server...」のドロップダウンボタンをクリックするとスクリプトファイルの一覧が表示されるのでそれを選択するだけです。</p>
+
+<p>マクロは、既定でテンプレートに挿入して利用することができますが、今回のサンプルのように作成した Razor
+スクリプトをドキュメントに挿入して利用したい場合は、「Use in editor」にチェックをいれます。また、Cache Period
+に数値を入力することによりキャッシュを有効にすることもできます。<br />
+ <img src="/img/m/1873/razor04_700x544.jpg" width="700" height="544" alt="razor04.png"/></p>
+
+<p>
+テンプレートでマクロを挿入したい場合は、挿入したい位置にカーソルを移動して、編集画面の上部にあるツールバーのマクロ（赤丸）ボタンをクリックして、挿入したいマクロを選択するだけです。<br />
+ <img src="/img/m/1874/razor05.png" width="585" height="54" alt="razor05.png"/></p>
+
+<p>
+また、ドキュメントで挿入したい場合も同じように、挿入したい位置にカーソルを移動して、編集画面の上部にあるツールバーのマクロ（赤丸）ボタンをクリックして、挿入したいマクロを選択するだけです。<br />
+ <img src="/img/m/1875/razor06_700x56.jpg" width="700" height="56" alt="razor06.png"/></p>
+
+<h6>※ Visual Studio で Razor の開発環境を構築</h6>
+
+<p>Razor をスクリプトファイルに記述する場合は、Visual Studio 2010 又は Visual Web
+Developer 2010 Express を使うと、インテリセンス及びデバッグの機能を利用することができます。VS
+を使うというと難しいと思う人も多いのですが、以下のようにすれば簡単に環境を構築することができます。</p>
+
+<p>VS で Razor のインテリセンス等を有効にするためには、ASP.NET MVC 3 が必要です。ASP.NET MVC 3
+をインストールしていない場合は、Web PI でインストールするか、Microsoft の <a
+href="http://www.microsoft.com/downloads/details.aspx?FamilyID=d2928bc1-f48c-4e95-a064-2a455a22c8f6&amp;displayLang=ja">
+ダウンロードのページ</a>からファイルをダウンロードしてインストールしておきます。</p>
+
+<p>VS を起動して、「新規作成」-&gt; 「プロジェクト」（VWDの場合は「新しいプロジェクト」）で、「ASP.NET 空の
+Web アプリケーション」を作成します。次に、作成しておいた Umbraco のサイトのファイルをすべてコピーして、VS で作成した
+Web アプリケーションのフォルダーに上書きコピーします。VS
+のソリューションエクスプローラーでは、以下の図のようになり、ほとんどすべてのファイルはプロジェクトに含まれていません。それでも、デバッグ開始をすると、Umbraco
+のサイトが起動します。<br />
+ <img src="/img/m/1871/razor02.png" width="208" height="406" alt="razor02"/></p>
+
+<p>SiteMap.cshtml を VS
+のエディターで表示させると、以下の図のように、インテリセンスも効くし、ブレークポイントも設定することができるようになります。ただし、変数が
+Dynamic のものについては、インテリセンスは効きませんが、変数を DynamicNode や DynamicNodeList
+等適切な型で定義してやればインテリセンスを効かすことができます。なお、cshtml
+ファイルは、プロジェクトに含めていませんが、インテリセンスやブレークポイントを設定してデバッグをすることができます。<br />
+ <img src="/img/m/1872/razor03_700x308.jpg" width="700" height="308" alt="razor03"/></p>
+
+<h4>Umbraco で Razor を使ってみる</h4>
+
+<p>2011年1月にWebMatrix が公開されて、Razor 構文を用いた ASP.NET Web
+ページの開発ができるようになりましたが、Umbraco でも Razor
+構文を使ってシステム拡張ができるようになりました。Umbraco の場合は、既に CMS の機能を持っているので、WebMatrix
+だけで Razor を使うより、はるかに高機能なことが簡単にできます。</p>
+
+<p>Umbraco の Razor では、WebMatrix で Razor を使うのと同じ razor
+エンジンを使っており基本的には同じことができますが、Umbraco の Razor で便利なのは MVC モデルのように Model
+プロパティが用意されており、それを使ってコンテンツにアクセスできるということです。Umbraco の Model
+プロパティは、基本的にはカレントノードを表します。例えば、以下の式でカレントノードの名前や Url を取得することができます。</p>
+
+<ul>
+<li>@Model.Name （カレントノードの名前）</li>
+
+<li>@Model.Url（カレントノードのUrl）</li>
+
+<li>@Model.Id（カレントノードのId）</li>
+</ul>
+
+<p>Document Type のプロパティも @Model.bodyText のようにして取得することができます。</p>
+
+<p>カレントノードの親ノードや子ノードも以下のようにして取得できます。</p>
+
+<ul>
+<li>@Model.Child（子ノードのリスト）</li>
+
+<li>@Model.Parent（親ノード）</li>
+
+<li>@Model.AncestorOrSelf()（トップノード）</li>
+</ul>
+
+<p>Umbraco の Razor 関係の資料は、<a
+href="http://our.umbraco.org/wiki">Umbraco documentation wiki</a> の
+<a href="http://our.umbraco.org/wiki/reference">Reference</a> の <a
+href="http://our.umbraco.org/wiki/reference/code-snippets/razor-snippets">
+Razor snippets</a> にまとめられているので、詳細を知りたい場合はそれを参考にしてください。</p>
+
+<p>ここでは、Umbraco で Razor を使う例として、umbTopNavigation.xslt
+と同じ機能をもつナビゲーションを作成してみます。最初の例は、ホームページの子ページをすべて表示するナビゲーションです。</p>
+
+<pre class="prettyprint">
+@inherits umbraco.MacroEngines.DynamicNodeContext
+
+@{
+  var homepage = Model.AncestorOrSelf();
+  &lt;ul id="topNavigation"&gt;
+  &lt;li class="home"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  @foreach (var c in homepage.Children)
+  {
+      &lt;li&gt;&lt;a class="navigation" href="@c.Url/"&gt;&lt;span&gt;@c.Name&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  }
+  &lt;/ul&gt;
+}
+</pre>
+
+<p>次に、umbracoNaviHide が true の場合は、ナビゲーションから除外するようにします。ページの Document
+Type のプロパティに umbracoNaviHide が存在しない場合に、c.umbracoNaviHide
+は、DynamicNull オブジェクトを返してくるので、下の例では、まず DynamicNull
+でないかどうかの確認をしています。</p>
+
+<pre class="prettyprint">
+@inherits umbraco.MacroEngines.DynamicNodeContext
+@using umbraco.MacroEngines
+
+@{
+  var homepage = Model.AncestorOrSelf();
+  &lt;ul id="topNavigation"&gt;
+  &lt;li class="home"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  @foreach (var c in homepage.Children)
+  {
+      if (c.umbracoNaviHide is DynamicNull || c.umbracoNaviHide == false)
+      {
+        &lt;li&gt;&lt;a class="navigation" href="@c.Url/"&gt;&lt;span&gt;@c.Name&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      }
+  }
+  &lt;/ul&gt;
+}
+</pre>
+
+<p>umbracoNaviHide が true の場合にナビゲーションから除外するのは、if 文ではなく、下の例のように
+Where を使う方が簡単なようです。Where は、ページの Document Type のプロパティに
+umbracoNaviHide が存在しない場合でも、そのノードをひらってくるので上の例と同じになります。</p>
+
+<pre class="prettyprint">
+@inherits umbraco.MacroEngines.DynamicNodeContext
+
+@{
+  var homepage = Model.AncestorOrSelf();
+  &lt;ul id="topNavigation"&gt;
+  &lt;li class="home"&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  @foreach (var c in homepage.Children.Where("umbracoNaviHide==false"))
+  {
+        &lt;li&gt;&lt;a class="navigation" href="@c.Url/"&gt;&lt;span&gt;@c.Name&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  }
+  &lt;/ul&gt;
+}
+</pre>
+
+<p>次に、ナビゲーションがカレント表示に対応するように修正してみました。Razor では計算式の中にある全ての文字列が必ず HTML
+エンコードされるようになっています。それで、Html.Raw() ヘルパーを使って、HTML
+文字列をそのまま出力するようにしています。</p>
+
+<pre class="prettyprint">
+@inherits umbraco.MacroEngines.DynamicNodeContext
+
+@{
+  var homepage = Model.AncestorOrSelf();
+  var current = Model.AncestorOrSelf(2);
+  &lt;ul id="topNavigation"&gt;
+  &lt;li @(Model.Level == 1?Html.Raw("class=\"home current\""):Html.Raw("home"))&gt;&lt;a href="/"&gt;Home&lt;/a&gt;&lt;/li&gt;
+  @foreach (var c in homepage.Children.Where("umbracoNaviHide==false"))
+  {
+        &lt;li @(c.Id == current.Id?Html.Raw("class=\"current\""):Html.Raw(""))&gt;&lt;a class="navigation" href="@c.Url/"&gt;&lt;span&gt;@c.Name&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+  }
+  &lt;/ul&gt;
+}
+</pre>
+
+<h4>Umbraco API を利用した Umbraco の操作</h4>
+
+<p>上のの例では、Model プロパティを使った例でしたが、その場合はプロパティが読み取り専用のため、Umbraco
+のサイトを操作することはできません。Umbrco を操作したい場合には、Umbraco API を使用します。Umbraco API
+を使えば、Umbraco を自由に操作することができます。Umbraco API についてのリファレンスは、<a
+href="http://our.umbraco.org/wiki">Umbraco documentation wiki</a> の
+<a href="http://our.umbraco.org/wiki/reference">Reference</a> の <a
+href="http://our.umbraco.org/wiki/reference/api-cheatsheet">API
+Cheatsheet</a>
+にあります。このリファレンスは、英語ですがサンプルもあって読みやすいので興味があればみてください。</p>
+
+<p>
+以下の例では、フォームに名前と内容を入力して送信ボタンをクリックすると、入力した名前のドキュメントが作成されるという例です。Starter
+Kit で simple を選択した場合は、「Getting
+Started」の子として新規ドキュメントが作成されます。環境が違う場合は、DocumentType.GetByAlias() と
+Document.MakeNew() のパラメータを適宜変更してください。</p>
+
+<pre class="prettyprint">
+@using umbraco.BusinessLogic;
+@using umbraco.cms.businesslogic.web;
+
+&lt;form method="post" action=""&gt;
+&lt;p&gt;名前：@Html.TextBox("Title")&lt;/p&gt;
+&lt;p&gt;内容：@Html.TextArea("BodyText")&lt;/p&gt;
+&lt;p&gt;&lt;input type="submit" value="送信" /&gt;&lt;/p&gt;
+&lt;/form&gt;
+ @{
+     if (IsPost)
+     {
+         //名前と内容のデータを取得
+         string　Title = Request.Form["Title"];
+         string BodyText = Request.Form["BodyText"];
+         if(Title != "")
+         {
+             //作成する Document Type を Alias で設定。
+             DocumentType dt = DocumentType.GetByAlias("umbTextpage");
+             //ドキュメントを作成するユーザーを設定する。
+             User author = umbraco.BusinessLogic.User.GetUser(0);
+
+             //名前、Document Type、ユーザー、ドキュメントのID を指定して、ドキュメントの子として新規ドキュメントを作成。
+             //Umbraco のルートドキュメントの ID は、-1 である。
+             Document doc = Document.MakeNew(Title, dt, author, 1051);
+             doc.getProperty("bodyText").Value = BodyText;
+
+             //ドキュメントの公開を行う。
+             doc.Publish(author);
+
+             //キャッシュの更新を行う。
+             umbraco.library.UpdateDocumentCache(doc.Id);
+    
+             //画面にドキュメントの作成に成功したことを表示。
+             &lt;p&gt;
+                @Title のドキュメントを作成しました&lt;br /&gt;
+             &lt;/p&gt;
+         }
+    }
+}
+</pre>
+
+<p>この例からもわかると思うのですが、Umbraco API を使えば、Web
+ページ内のある名前を別の名前に変更するというようなことを自動化するとかいろんなことが比較的簡単にできてしまいます。Umbraco
+ほど簡単にプログラムからコンテンツを操作することができる CMS はないと思います。</p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/razor&amp;via=creativewebjp&amp;text=Umbraco で Razor を使ってプログラミング" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/razor&amp;title=Umbraco で Razor を使ってプログラミング" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/razor" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Umbraco 5 の5分間インストール - クリエイティブWeb</title>
+    <meta name="description" content="Umbraco 5 を5分間で自分の使っているパソコンにインストールする手順を以下に紹介します。Umbraco は、WordPress より簡単にインストールでき、WordPress でいう「ページ」を、WordPress よりも、はるかに">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Umbraco 5 の5分間インストール</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/webpi5&amp;via=creativewebjp&amp;text=Umbraco 5 の5分間インストール" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/webpi5&amp;title=Umbraco 5 の5分間インストール" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/webpi5" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+
+<p>Umbraco 5 を5分間で自分の使っているパソコンにインストールする手順を以下に紹介します。Umbraco
+は、WordPress より簡単にインストールでき、WordPress でいう「ページ」を、WordPress
+よりも、はるかに自由自在に作成することができます。</p>
+
+<p>ここでメモしている WebMatrix を使用したインストールでは、Windows XP
+以降のほとんどの機種に対応しているのもうれしいところです。なお、.NET Framework 4
+をインストールしていない場合には、インストールに結構時間がかかるので注意してください。</p>
+
+<h4>1. Web PI を使って動作環境の構築</h4>
+
+<p>1-1. Web PI のインストール</p>
+
+<p>Microsoft Web Platform Installer（Web PI） をインストールしていない場合は、 <a
+href="http://www.microsoft.com/web/downloads/platform.aspx">Microsoft
+Web Platform Installer のページ</a>からインストールします。</p>
+
+<p>1-2. WebMatrix のインストール</p>
+
+<p>Microsoft WebMatrix をインストールしていない場合は、以下の手順で WebMatrix
+をインストールします。<br />
+ Web PI を起動すると以下のような画面が立ち上がります。Microsoft WebMatrix
+の「追加」ボタンをクリックして、「インストール」ボタンをクリックします。<br />
+ <img src="/img/m/1960/webpi01_596x414.jpg" width="596" height="414" alt="webpi01.png"/></p>
+
+<p>インストールされるアプリケーション等の一覧が表示されます。WebMatrix
+をインストールするのに必要なアプリケーションが自動的に選択されています。ライセンス条項に「同意する」のボタンをクリックします。<br />
+ <img src="/img/m/1961/webpi02_600x411.jpg" width="600" height="411" alt="webpi02.png"/></p>
+
+<p>WebMatrix のインストールが開始されます。インストールには少し時間がかかります。<br />
+ <img src="/img/m/1962/webpi03_600x411.jpg" width="600" height="411" alt="webpi03.png"/></p>
+
+<p>以下の画面が表示されたら、WebMatrix のインストールは完了です。<br />
+ <img src="/img/m/1963/webpi04_600x411.jpg" width="600" height="411" alt="webpi04.png"/></p>
+
+<h4>2. Web PI による Umbraco のインストール</h4>
+
+<p>次は 、Umbraco のインストールです。</p>
+
+<p>2-1. Web PI を起動すると、下の図のように Umbraco CMS が表示されます。Umbraco
+CMS（英語）の「追加」ボタンをクリックして、「インストール」ボタンをクリックします。<br />
+ <img src="/img/m/1964/webpi05_596x414.jpg" width="596" height="414" alt="webpi05.png"/></p>
+
+<p>2-2. どの種類のデータベースを使用するかの選択画面が表示されます。SQL Server と SQL Server CE
+が選択できますが、ここでは、インストールを簡単にするため SQL Server CE
+を選択して、「続行ボタン」をクリックします。<br />
+ <img src="/img/m/1965/webpi06_600x411.jpg" width="600" height="411" alt="webpi06.png"/></p>
+
+<p>2-6. インストールされるアプリケーションの一覧が表示されます。「同意する」のボタンをクリックします。<br />
+ <img src="/img/m/1966/webpi07_600x411.jpg" width="600" height="411" alt="webpi07.png"/></p>
+
+<p>2.7. インストールが開始されます。<br />
+ <img src="/img/m/1967/webpi08_600x411.jpg" width="600" height="411" alt="webpi08.png"/></p>
+
+<p>2-8. 以上で、Umbracoのインストールは完了です。WebMatrix
+の使用を開始するため「起動」をクリックします。<br />
+ <img src="/img/m/1968/webpi09_600x411.jpg" width="600" height="411" alt="webpi09.png"/></p>
+
+<h4>3. Umbraco の初期設定</h4>
+
+<p>次は、Umbraco の初期設定です。データベースに SQL CE 4
+を使う場合は、データーベースの設定項目がないのでインストールは簡単です。</p>
+
+<p>3-1. 2-8. で「起動」クリックした場合は、WebMatrix が起動されて、Umbraco
+のサイトが自動的に表示されます。WebMatrix
+から起動する場合は、「スタート」-&gt;「すべてのプログラム」-&gt;「Microsoft
+WebMatrix」-&gt;「Microsoft WebMatrix」の順でクリックして、WebMatrix
+を起動し、「個人用サイト」から、「Umbraco CMS
+5」を選択して「OK」ボタンをクリックします。すると以下のような画面が表示され、サイトは既に開始されています。<br />
+ URL: 以下に表示されるリンク（赤丸の部分）をクリックします。<br />
+ <img src="/img/m/1969/webpi10_600x431.jpg" width="600" height="431" alt="webpi10.png"/></p>
+
+<p>3-2. Umbraco のインストール画面が表示されます。「Install Umbraco 5.0.0
+RTM」又は「click here to launch install wizard」のリンクをクリックします。<br />
+ <img src="/img/m/1970/webpi11_600x467.jpg" width="600" height="467" alt="webpi11.png"/></p>
+
+<p>3-3. インストール ウィザードのスタート画面が表示されます。「Lets get
+started!」ボタンをクリックします。<br />
+ <img src="/img/m/1971/webpi12_600x467.jpg" width="600" height="467" alt="webpi12.png"/></p>
+
+<p>3-4. データベースの設定画面です。SQL CE 4 を選択して「Install」ボタンをクリックします。<br />
+ <img src="/img/m/1972/webpi13_600x485.jpg" width="600" height="485" alt="webpi13.png"/></p>
+
+<p>3-5. Umbraco
+のデータベースがインストールされます。インストールが終了したら「Continue」ボタンが表示されるのでクリックします。<br />
+ <img src="/img/m/1973/webpi14_600x485.jpg" width="600" height="485" alt="webpi14.png"/></p>
+
+<p>3-6. 管理者の設定です。Username と Password
+は、管理画面にログインする時に必要になるので忘れないようにします。入力が終了したら「Create
+User」ボタンをクリックします。<br />
+ <img src="/img/m/1974/webpi15_600x485.jpg" width="600" height="485" alt="webpi15.png"/></p>
+
+<p>3-7. Starter kits の設定画面です。最初は Starter Kit
+をインストールしておいた方が便利なのでインストールするようにします。現時点では選択の余地がないので、アイコンの上にマウスをもっちって「Install」をクリックします。<br />
+ <img src="/img/m/1975/webpi16_600x485.jpg" width="600" height="485" alt="webpi16.png"/></p>
+
+<p>3-8.
+スターターキットのインストールが終了すると以下の画面が表示されます。「Continue」ボタンをクリックします。<br />
+ <img src="/img/m/1976/webpi17_600x485.jpg" width="600" height="485" alt="webpi17.png"/></p>
+
+<p>3-9. 以上で、Umbraco のインストールは完了です。「Preview your new website」と 「Set
+up your new website」のボタンが表示されるので、順にクリックして Umbraco を楽しんでください。<br />
+ <img src="/img/m/1977/webpi18_600x485.jpg" width="600" height="485" alt="webpi18.png"/></p>
+
+<p>3-10. 「Preview your new website」をクリックすると、以下のような画面が表示されます。<br />
+ <img src="/img/m/1978/webpi19_600x485.jpg" width="600" height="485" alt="webpi19.png"/></p>
+
+<p>3-11. 「Books」メニューをクリックすると、以下のような画面が表示されます。Razor
+を使うと以下のような画面を簡単に作ることができます。<br />
+ <img src="/img/m/1979/webpi20_600x485.jpg" width="600" height="485" alt="webpi20.png"/></p>
+
+<p>3-12. 「Set up your new website」ボタンをクリックした場合は、ログイン画面が表示されます。3-6.
+で設定したユーザー名とパスワードを入力してログインします。<br />
+ <img src="/img/m/1980/webpi21_600x485.jpg" width="600" height="485" alt="webpi21.png"/></p>
+
+<p>3-13. コンテンツ等の管理画面（Back
+Office）が表示されます。コンテンツは、ファイルマネージャーと同じくツリー構造になっていて自由に追加やコピー、移動が可能です。ノードを選択して右クリックすると操作の一覧が表示されます。操作はマニュアルを見なくても直感でわかる部分が多いのでいろいろと試してみてください。<br />
+ <img src="/img/m/1981/webpi22_600x485.jpg" width="600" height="485" alt="webpi22.png"/></p>
+
+<p>3-14. 次回以降 Umbraco を起動するときは、WebMatrix を起動して、「個人用サイト」から、「Umbraco
+CMS」を選択します。表示される URL
+にアクセスすると公開用のページのトップページが表示されます。管理画面にログインするためには、トップページの URL に
+/umbraco/ を追加した URL にアクセスします。例えば、トップページのの URL
+が、http://localhost:58089 の場合は、http://localhost:58089/umbraco/
+になります。</p>
+
+<h4>4. はじめての Umbraco</h4>
+
+<p>Umbraco を 5分間で自分のパソコンにインストールできたでしょうか。インストールが簡単だといわれている WordPress
+より簡単にインストールできたはずで、WebMatrix がインストールできていれば、5分間で余裕でインストールできます。</p>
+
+<p>これから、Umbraco を使って Web サイトを作成する作業になります。最初は戸惑うことが多いと思いますが、Document
+Type がわかればかなり自由にサイトの制作ができるようになります。そして、Razor が使えれば、3-11.
+のようなページを簡単に作成できます。</p>
+
+<p>以下のページは、Umbraco 4.7
+でのメモですが、ユーザーインターフェースについては、大きく変わっていないので参考にしてください。</p>
+
+<p><a href="/umb/getting-started/">Umbraco で Web サイトを制作 その１</a></p>
+
+<p>&nbsp;</p>
+
+<p>.</p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/webpi5&amp;via=creativewebjp&amp;text=Umbraco 5 の5分間インストール" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/webpi5&amp;title=Umbraco 5 の5分間インストール" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/webpi5" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

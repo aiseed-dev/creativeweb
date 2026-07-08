@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://creativeweb.jp/</id>
+<title>クリエイティブWeb - Windows</title>
+<updated>2012-06-02T16:34:00+09:00</updated>
+<link rel="self" href="https://creativeweb.jp/blog/categories/Windows/rss.xml" />
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/blog/" />
+<author><name>Admin</name></author>
+<entry>
+<title>Windows 8 RP の最大ユーザー数と IIS 8</title>
+<id>https://creativeweb.jp/archive/890</id>
+<published>2012-06-02T16:34:00+09:00</published>
+<updated>2012-06-02T16:34:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/890/" />
+<content type="html">&lt;p&gt;Windows 8 RP が公開されたので、インストールしてネットワーク機能を調べてみました。&lt;/p&gt;
+&lt;p&gt;Windows 7 では、同時利用可能なセッション数（同時接続可能なユーザー数）が最大20セッション（ユーザー）に緩和されました。Windows 8 でどうなっているか？ということで、まず使用許諾契約書があるかどうかDVDの中を探してみたのですが見つかりませんでした。コマンドプロンプトで net config server コマンドをたたいて調べたところ、Windows 7 と同じく「最大ユーザー数 20」となっていました。家庭やスモールオフィスでネットワーク接続される機器が増加している現状からすれば、Windows 7 での緩和は、Windows 8 でも継続されるものと考えられます。&lt;/p&gt;
+&lt;p&gt;次に、IIS をインストールしてみました。Windows 8 RP 付属の IIS のバージョンは、Windows 7 の IIS 7.5 から IIS 8.0 になってバージョンがあがっていました。&lt;a href=&quot;/img/w/2012/06/image.png&quot;&gt;&lt;img width=&quot;340&quot; height=&quot;597&quot; src=&quot;/img/w/2012/06/image_thumb.png&quot; alt=&quot;image&quot; border=&quot;0&quot; style=&quot;background-image: none; margin: 4px 4px 4px 0px; padding-left: 0px; padding-right: 0px; display: inline; float: left; padding-top: 0px; border-width: 0px;&quot; align=&quot;left&quot;/&gt;&lt;/a&gt;機能面を見てみると、デスクトップ版付属のIIS 8 の機能制限については、資料を探してみたのですが、まだ見つかっていません。正確な所はわかりませんが、触っている限りでは、IIS 7.5 と特に変更はないように感じています。&lt;/p&gt;
+&lt;p&gt;次に、機能面をみてみると、左の図のように、「Windows の機能の有効化または無効化」の画面では、ASP.NET 3.5 と 4.5 の双方に対応しているのがわかります。それ以外に、3つの機能が増加しています。アプリケーション開発機能の「Application Initialization」と「WebSocket プロトコル」、セキュリティの「SSL 証明書の集中サポート」です。&lt;/p&gt;
+&lt;p&gt;Application Initialization の機能というのは、長時間アクセスのない Web アプリケーションにアクセスすると表示がなかなかされずにいらいらしたとう経験があると思います。Web アプリケーションの起動にはかなりの時間がかかるので、その初期化中については別の画面を表示させて初期化中であるということをユーザーに伝えることによりユーザー エクスペリエンスを改善しようとするものです。&lt;/p&gt;
+&lt;p&gt;WebSocket は、もともとはHTML5仕様の一部として策定が進められていたもので、サーバーとブラウザーの間で双方向通信を実現するための技術です。現在は、HTML5とは独立した仕様に切り離され規格の制定作業が進められており、プロトコル仕様は「RFC 6455」のproposed standard となっています。現在広く使われている類似の技術である Ajax と比較すると、WebSocket は、最初から双方向通信を前提として設計されているため、シンプルで効率よく双方向通信を行うことが可能なため、今後の Web アプリケーション開発において欠かせない機能になると思われます。WebSocket は、時間ができたら是非使って見たいと思っています。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>日本語への翻訳について</title>
+<id>https://creativeweb.jp/archive/837</id>
+<published>2011-08-06T15:56:00+09:00</published>
+<updated>2011-08-06T15:56:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/837/" />
+<content type="html">&lt;p&gt;MSDN マガジンの7月号では一部が機械翻訳になっています。そのことに関して、&lt;a href=&quot;http://d.hatena.ne.jp/okazuki/20110729/1311921589&quot;&gt;かずきのblog&lt;/a&gt;では、超残念だという感想を述べています。私自身は、機械翻訳になることは残念だとは思うけど、技術資料については、そろそろ日本語訳がなくてもいいのではないかと思うようになっているので、機械翻訳でもいいのかなと思っています。&lt;/p&gt;
+&lt;p&gt;なぜかというと、技術者としては、英語というものは嫌でも使わざるを得ない状況になっていると思っています。技術的なことで行き詰まったときには、原文のマニュアルを読んだり、英語で検索して解決方法を探してこないとどうしようもない状況です。それであれば、翻訳に手間をかけるのもどうかなと思っています。&lt;/p&gt;
+&lt;p&gt;現時点では、英語から日本語へ機械翻訳した文章は読めたものではありません。しかし、翻訳のための時間やコストを削減しようと思えば機械翻訳というのは避けられないと思っています。時々、フランス語やスペイン語を機械翻訳で英語にして読んでいますが、機械翻訳も案外使い物になるレベルになっているように思います。Microsoft には、翻訳の手間を省いた分を、日本語の機械翻訳の精度向上のために使ってほしいと思います。まあ、Microsoft にいうより、日本人自ら、カタカナばかりになってきた日本語をどうするのか、効率化をどうやって図っていくのか、欧米語とは相違点の多い日本語の機械翻訳をどう改善していくのかを考えていかないといけないのではないかと思っています。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>日本の IE6 のシェアが減少しない原因は企業にある</title>
+<id>https://creativeweb.jp/archive/798</id>
+<published>2011-04-26T23:31:00+09:00</published>
+<updated>2011-04-26T23:31:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/798/" />
+<content type="html">&lt;p&gt;東日本大震災のため公開が遅れていた Internet Explorer 9 (IE 9) の日本語版が本日公開されたので、早速インストールして使っています。IE9 が公開されたのを機会に Web サイトの構築を HTML5 に変更したいのですが、IE9 は Windows XP に対応していません。現在の OS やブラウザーのシェアを考えると HTML5 への移行には少し時間が必要になってくるようで残念に思っています。&lt;/p&gt;
+&lt;p&gt;もっと残念なのは Internet Explorer 6 (IE6) の問題です。Web サイトの構築をしている人であれば、ほとんどが IE6 なんか早くなくなってしまえと思っているし、Microsoft も最新版への移行を推奨しており、&lt;a href=&quot;http://ie6countdown.com/&quot;&gt;The Internet Explorer 6 Countdown というサイト&lt;/a&gt;を開設しています。そのページには各国の IE6 の最近のシェアが表示されており、現時点で IE6 のシェアが高い順に、中国 33.8 %、韓国 24.5%、インド 11.8%、日本 10.1% となっており、日本はワースト4位ということになります。&lt;/p&gt;
+&lt;p&gt;自分の管理している Web サイトの一つに、IE 6 のシェアが今でも 22% という韓国なみのものがあります。今日 Google Analytics を見ていて気がついたのですが、IE6 の場合は、IE8 とは明らかに違って極端に土日のアクセススが少ないのです。下図が Google Analytics のブラウザーバージョン別の訪問数の図で、上が IE6、下が IE8 で、IE6の場合は土日は平日の1割ぐらいになっています。ログのIPアドレスからアクセス元をチェックしてみてみると企業からのアクセスがかなり多くなっています。&lt;/p&gt;
+&lt;p&gt;こうしてみると、日本では個人の多くは IE6 を使っておらず IE8 等の最新のブラウザーを使っている、IE6 を捨てられないのは企業である、ということになります。なぜ、企業が IE6 を使うのかというと、IE6 にしか対応していない企業内システムがあるからだとしか考えられません。アメリカでは IE6 のシェアは2.8%です。ヨーロッパの各国もほぼ同じ程度です。日本の企業では、自分のサイトへのアクセス状況から大雑把にいうと 4 割が今だに IE6 を使っているということになります。&lt;/p&gt;
+&lt;p&gt;2011年2月末時点での国別のシェアは、中国 34.5%、韓国 24.8%、インド 12.3%、サウジアラビア 10.7%、台湾 10.7%、日本は10.3% でした。こうしてみると、IE6 のシェアが一番減少していないのは日本だし、順位もワースト6位からワースト4位になっています。今となっては IE6 の機能はどうみても貧弱です。いつまでも IE6 を使っていて企業のIT活用は大丈夫なのと言いたくなります。企業のの生産性をあげるためにも、IE6 を止めて新しいブラウザーを使うための投資や人材の育成をすることは日本の将来にとって重要ななことだと思います。&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;attachment wp-att-1007&quot; href=&quot;/wp/archives/798/image&quot;&gt;&lt;img width=&quot;565&quot; height=&quot;147&quot; src=&quot;/img/w/2011/04/image.png&quot; alt=&quot;image&quot; class=&quot;alignnone size-full wp-image-1007&quot;/&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;attachment wp-att-1008&quot; href=&quot;/wp/archives/798/image_3&quot;&gt;&lt;img width=&quot;570&quot; height=&quot;153&quot; src=&quot;/img/w/2011/04/image_3.png&quot; alt=&quot;image_3&quot; class=&quot;alignnone size-full wp-image-1008&quot;/&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>IE 9 RC を使ってみました</title>
+<id>https://creativeweb.jp/archive/782</id>
+<published>2011-02-12T14:07:00+09:00</published>
+<updated>2011-02-12T14:07:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/782/" />
+<content type="html">&lt;p&gt;IE 9 RC版が公開されたので、普段使っているPCにインストールしました。使ってみると IE8 より全体に動作が軽くなり、表示も高速になっています。HTML5 と CSS3 にも対応したということで、メインのブラウザーとして IE、Chrome、FireFox のどれを使うか迷っているところです。&lt;/p&gt;
+&lt;p&gt;ブラウザーのシェアの状況は、世界的には IE8 34%でトップのようですが、このサイトでは、IE8 38%、FireFox 21%、Chrome 14% の順になっており、Chrome ユーザーが多く、IE6 のユーザーが少なくなっています。しかし、自分の別のサイトでは、IE6 が 25%のシェアをもっていて、まだまだ無視できない状況です。&lt;/p&gt;
+&lt;p&gt;いろいろ考えていくと IE9 の一番の問題というのは、Windows XP にインストールできないということのようです。OS の中で Windows XP のシェアは50%以上あるので、バージョンベースでいうとシェアのトップになれません。それに、現在 IE8 にしている人であれば、直ぐにでも IE9 をインストールする人が多いのに、XP ではできないので、IE8 が長期間残ってしまいそうです。今まで IE6 への対応にはいろいろと苦労していましたが、主要なブラウザーで唯一 HTML5+CSS3 に対応していない IE8 にも同じような問題が発生しそうで残念です。&lt;/p&gt;
+&lt;p&gt;ところで、Windows XP のシェアが依然として多いので、&lt;a href=&quot;/intranet/webmatrix/&quot;&gt;WebMatrix (IIS Express) で公開サーバーを作成するメモ&lt;/a&gt;を作成しました。IIS Express は、開発用であり公開用にはあまり向いてはいませんが、個人で Web ページを作ってみたい場合や会社でも試験的に作ってみたい場合には、とりあえず手軽に費用なしで運用し、作成したWebサイトが成長する見込みがたてば Windows Server を購入するというのも合理的なやり方ではないかと思って作成しました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Visual Studio 2010 Express が公開されています</title>
+<id>https://creativeweb.jp/archive/492</id>
+<published>2010-04-14T20:43:00+09:00</published>
+<updated>2010-04-14T20:43:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/492/" />
+<content type="html">&lt;p&gt;&lt;a href=&quot;http://www.microsoft.com/express/Downloads/&quot;&gt;Visual Studio 2010 Express が公開&lt;/a&gt;されていますといっても英語版ですが、Visual Studio 2010 の発売と同時に Express も利用できるようになっています。当然のことといえば当然のことなのですが、Express 版が発売と同時に使えるというのはうれしいことです。Web Developer については、Microsoft Web Platform Installer からインストールできるようになっています。早速、インストールして、使ってみようと思っています。なお、日本語版は、4月28日から公開される予定だそうです。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>SugarCRM が簡単にインストールできるようになりました</title>
+<id>https://creativeweb.jp/archive/467</id>
+<published>2010-03-17T23:58:00+09:00</published>
+<updated>2010-03-17T23:58:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/467/" />
+<content type="html">&lt;p&gt;&lt;strong&gt;&lt;a href=&quot;http://sugarforum.jp/&quot;&gt;SugarCRM 日本語版&lt;/a&gt;&lt;/strong&gt;が &lt;a href=&quot;http://www.microsoft.com/web/gallery/SugarCRMJa.aspx&quot;&gt;Microsoft Web Platform Installer (Web PI)&lt;/a&gt; に対応して、Windows 7/Vista に簡単にインストールできるようになっています。本当に簡単にインストールできるので是非試してみてください。インストールの手順については、「&lt;a href=&quot;/intranet/sugar_crm&quot;&gt;Windows 7/Vista に SugarCRM をインストール」&lt;/a&gt;にメモをしておきました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>WordPress 日本語版を簡単にインストールする方法</title>
+<id>https://creativeweb.jp/archive/371</id>
+<published>2009-11-07T15:33:00+09:00</published>
+<updated>2009-11-07T15:33:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/371/" />
+<content type="html">&lt;p&gt;&lt;a href=&quot;http://www.microsoft.com/web/downloads/platform.aspx&quot;&gt;Microsoft Web Platform Installer&lt;/a&gt; （Web PI）で、&lt;a href=&quot;http://ja.wordpress.org/&quot;&gt;WordPress 日本語版&lt;/a&gt;をインストールできるようになりました。パスワード等ほんの少しの設定を入力するだけで、IIS、PHP、MySQL、WordPress をまとめてインストールすることができるので本当に簡単です。対応するOSは、Windows 7 Home Premium 以上、Vista home Premium 以上、XP Pro sp2 以降です。もちろん2003、2008にも対応しています。インストールについての手順は、&lt;a href=&quot;/personal-site/web_pi_mysql&quot;&gt;WordPress 日本語版を最も簡単にインストールする方法&lt;/a&gt;にメモをしておきました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Windows 7 が発売されました</title>
+<id>https://creativeweb.jp/archive/357</id>
+<published>2009-10-24T10:48:00+09:00</published>
+<updated>2009-10-24T10:48:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/357/" />
+<content type="html">&lt;p&gt;Windows 7 が10月22日に発売されました。評判はいいようですが、Vistaが発売されて約2年が経過して、やっとハードウェアやソフトウェアがOSに追いついたという気がします。&lt;/p&gt;
+&lt;p&gt;今週は、コレガの無線LANに悩まされていました。今まで使っていたものが故障したので新しく買ったのですが、通信が不安定で回線が切断されてしまい結局使い物にならないものでした。安かったので買ったのですが、ホームページを見ても同じような症状の故障が多いようです。安くすることを優先するため、開発や品質管理のコストを削るようになると品質が落ちるのは当然のことですね。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Windows 7/Vista で自宅サーバー</title>
+<id>https://creativeweb.jp/archive/348</id>
+<published>2009-10-02T23:43:00+09:00</published>
+<updated>2009-10-02T23:43:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/348/" />
+<content type="html">&lt;p&gt;自宅サーバーに Windows の Internet Information Service（IIS） を使用すべきではないという意見が多いと思うのですが、それは、Windows XP までの話であって、Windows 7/Vista に付属する IIS7 は、セキュリティ面が強化され、管理機能も充実してきています。実際に触ってみれば、あまりにも違うということが実感できると思います。Windows 7/Vista に付属の IIS7 は、開発用だということで機能制限があるため、性能面では Apache と比較すると大きく劣りますが、個人や小規模な会社のウェブページであれば十分な能力を持っています。&lt;/p&gt;
+&lt;p&gt;共用サーバーであれば、数十から数百の利用者で共用していますから、それと比較すれば、１台を専用できるわけだから、能力は十分です。特に、共用サーバーでは禁止されている負荷が重い処理をしなければいけないような場合に最適です。どれだけ利用があるかわからない立ち上げの時期に、専用サーバーの費用は、負担が重すぎます。&lt;/p&gt;
+&lt;p&gt;Windows 7/Vista を使用するメリットとしては、日頃から使い慣れているPCを利用するので新たに覚えなければいけないことが、Linux を使用する場合と比較すると遙かに少なくなります。また、イントラネットでは、広く使われている ASP.NET を使うことができます。&lt;/p&gt;
+&lt;p&gt;Windows + IIS で自宅サーバーを構築した事例を紹介するホームページや書物は少ないので、その方法を紹介するページ &lt;a href=&quot;/personal-site&quot;&gt;Windows 7/Vista で自宅サーバー&lt;/a&gt;を作成しました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>mojoPortal が簡単にインストールできるようになりました</title>
+<id>https://creativeweb.jp/archive/345</id>
+<published>2009-09-26T16:21:00+09:00</published>
+<updated>2009-09-26T16:21:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/345/" />
+<content type="html">&lt;p&gt;&lt;a href=&quot;http://www.microsoft.com/web/downloads/platform.aspx&quot;&gt;Microsoft Web Platform Installer 2.0 (Web PI) の日本語版&lt;/a&gt;の提供が9月24日から開始されています。対応OSは、Windows 7、Windows Vista、Windows Vista SP1、Windows XP SP2以降、Windows Server 2003 SP1以降、Windows Server 2008 となっています。&lt;/p&gt;
+&lt;p&gt;IIS、ASP.NET、SQL Server 2008 Express、mojoPortal 等のウェブアプリケーションをボタンを押すだけで簡単にインストールできます。説明も日本語になったのでわかりやすいし、SQL Server 2008 Express も、ちゃんと日本語版がインストールされるようになっていました。&lt;/p&gt;
+&lt;p&gt;実際にWindows 7 のクリーンインストールの状態から、mojoPortal をインストールしてみましたが、本当にインストールが簡単になっていました。Webアプリケーションに慣れていない人でも、1時間でインストールできると思います。インストールの詳細については、&lt;a href=&quot;/intranet&quot;&gt;Windows 7 でイントラネットサーバ&lt;/a&gt;の方にメモしました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Windows 7 の最大同時接続台数は 20台</title>
+<id>https://creativeweb.jp/archive/341</id>
+<published>2009-09-19T16:43:00+09:00</published>
+<updated>2009-09-19T16:43:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/341/" />
+<content type="html">&lt;p&gt;調べ物をしていて、Windows 7 のネットワークの最大同時接続台数が20台に増加しているのを発見しました。最大同時接続台数が10から20に増加した影響は大きく、スモールオフィスでは、Windows Server 2008 を導入する必要がなくなるところが多いのではないでしょうか。&lt;/p&gt;
+&lt;p&gt;Windows XP Professional では、ライセンス条項で、「お客様は、ファイルとプリンタの共有サービス、インターネットの情報サービス、およびリモート アクセス (接続の共有およびテレフォニー サービスを含みます) のためにのみ本製品のサービスを利用するため、最大 10 台のコンピュータまたはその他の電子デバイス (以下各々を「デバイス」といいます) から同時に本ワークステーション コンピュータに接続することができます。」となっており、ファイル共有で10台を超えて同時に接続しようとすると接続が拒否されていました。&lt;/p&gt;
+&lt;p&gt;Windows 7 Professional の使用許諾契約書では、「f. デバイスの接続 お客様は、ファイル サービス、プリント サービス、インターネットの情報サービス、インターネット接続共有サービスおよびテレフォニー サービスのみを利用するために、ライセンスを取得したコンピューターにインストールされた本ソフトウェアに対し、最大 20 台の他のデバイスからの接続を許可することができます。」となっています。また、Windowsのネットワーク共有機能の構成情報を表示する、net config server コマンドで確認したら、最大ユーザー数は20になっていました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Windows Azure について　その２</title>
+<id>https://creativeweb.jp/archive/326</id>
+<published>2009-09-06T22:07:00+09:00</published>
+<updated>2009-09-06T22:07:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/326/" />
+<content type="html">&lt;p&gt;Windows Azure を暇なときにさわってみましたが、スペックは1インスタンスがCPU 1.5-1.7Ghz相当、メモリ 1.7GB ということなので、安定した動作をするようにみえました。Webサーバーを最小の1インスタンスで立てた場合の料金が月額で1万円程度になります。日本では Windows Server のVPS（仮想専用サーバ）や専用サーバーのホスティング料金は、かなり高いので、利用価値があるように思います。また、短時間でCPUをフルに使えば使うほどメリットがでてくるので、月一回の長時間バッチをWorker ロールにさせるというのも有効な活用方法になると思います。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Windows 7 に Umbraco と mojoPortal をインストール その２</title>
+<id>https://creativeweb.jp/archive/291</id>
+<published>2009-08-23T12:05:00+09:00</published>
+<updated>2009-08-23T12:05:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/291/" />
+<content type="html">&lt;p&gt;&lt;span style=&quot;color: #ff0000;&quot;&gt;（新規インストールしたWindows ７で確認したところ以下の内容については、改善されていました。2009/9/23）&lt;/span&gt;Windows 7 のIISについては、何らかの不具合があるようです。前回、Microsoft Web Platform Installer を使うとインストールすることができると書きましたが、「ウェブサイトの選択」で新規サイトを選択した場合は、以下のように HTTP Error 503. が表示されうまく動作しません。&lt;br /&gt; &lt;a href=&quot;/img/w/2009/08/wpi10.png&quot;&gt;&lt;img width=&quot;390&quot; height=&quot;297&quot; src=&quot;/img/w/2009/08/wpi10_thumb.png&quot; alt=&quot;wpi10&quot; border=&quot;0&quot; style=&quot;display: inline; border: 0px;&quot;/&gt;&lt;/a&gt; &lt;br /&gt; IIS のアプリケーションプールの詳細設定で「ユーザー プロフィルの読み込み」がTrueに設定されているのがその原因のようで、その設定だとサイトにアクセスするとアプリケーションプールが停止してしまいます。そのため、HTTP Error 503.が発生するようです。下の図のように、IIS のアプリケーションプールの詳細設定で「ユーザー プロフィルの読み込み」をFalseにしてやると動作するようになります。いずれにしても、ＩＩＳには、このあたりの設定に不具合があるようです。&lt;br /&gt; &lt;a href=&quot;/img/w/2009/08/wpi12.png&quot;&gt;&lt;img width=&quot;314&quot; height=&quot;383&quot; src=&quot;/img/w/2009/08/wpi12_thumb.png&quot; alt=&quot;wpi12&quot; border=&quot;0&quot; style=&quot;display: inline; border: 0px;&quot;/&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/fc/web_pi&quot;&gt;Microsoft Web Platform Installer を使ったUmbracoのインストール&lt;/a&gt;の方法については、&lt;a href=&quot;/fc/web_pi&quot;&gt;こちら&lt;/a&gt;に作成しました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Windows 7 に Umbraco と mojoPortal をインストール</title>
+<id>https://creativeweb.jp/archive/286</id>
+<published>2009-08-19T23:15:00+09:00</published>
+<updated>2009-08-19T23:15:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/286/" />
+<content type="html">&lt;p&gt;Technet で Windows 7 日本語版が８月１２日から提供されていたので、PC に Windows 7 をインストールして、Umbraco と mojoPortal がインストールできるかどうか試してみました。プログラムをダウンロードしてインストールしたのでは、&lt;a href=&quot;/wp/?p=251&quot;&gt;Windows 7 RC の時と同じ&lt;/a&gt;で「System.Security.Policy.PolicyException: 必要なアクセス許可を取得できません。」というエラーが発生してインストールできませんでした。しかし、Microsoft &lt;a href=&quot;http://blogs.technet.com/port25j/archive/2009/03/19/web-platform-installer-2-0-beta.aspx&quot;&gt;Web Platform Installer&lt;/a&gt; を使ってインストールするとインストールすることができました。 &lt;br /&gt;Umbraco をMicrosoft &lt;a href=&quot;http://blogs.technet.com/port25j/archive/2009/03/19/web-platform-installer-2-0-beta.aspx&quot;&gt;Web Platform Installer&lt;/a&gt;を使用してインストールする場合は、ルートディレクトリにインストールする必要があることから、「’Umbraco’ application name:」は空白のままにしておきます。警告が出ますがそのまま続行するとインストールできました。ただし、wwwroot にあったすべてのファイルは削除されてしまうことに注意してください。Microsoft &lt;a href=&quot;http://blogs.technet.com/port25j/archive/2009/03/19/web-platform-installer-2-0-beta.aspx&quot;&gt;Web Platform Installer&lt;/a&gt; を使えば、Umbraco は、５分もあればインストールできてしまいます。 &lt;br /&gt;&lt;a href=&quot;/img/w/2009/08/image7.png&quot;&gt;&lt;img width=&quot;566&quot; height=&quot;391&quot; src=&quot;/img/w/2009/08/image_thumb7.png&quot; alt=&quot;image&quot; border=&quot;0&quot; style=&quot;display: inline; border-width: 0px;&quot;/&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>Windows 7 RC で Umbraco と mojoPortal のインストールに失敗</title>
+<id>https://creativeweb.jp/archive/251</id>
+<published>2009-07-10T01:05:00+09:00</published>
+<updated>2009-07-10T01:05:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/251/" />
+<content type="html">&lt;p&gt;Windows 7 RC で Umbraco と mojoPortal をインストールしてみましたが、両方ともインストールに失敗してしまいました。原因は、どちらもIISのアクセス許可の関係でした。RC版なので原因を追及するのはやめました。&lt;br /&gt; Windows 7 は、評判がいいようですが、料金を払ってバージョンアップをするだけの魅力があるかどうかは疑問です。Vistaのようにダウングレードしたいという気にならないだけよくなったかな。&lt;br /&gt; &lt;a href=&quot;/img/w/2009/07/image5.png&quot;&gt;&lt;img width=&quot;593&quot; height=&quot;554&quot; src=&quot;/img/w/2009/07/image_thumb5.png&quot; alt=&quot;image&quot; border=&quot;0&quot; style=&quot;display: inline; border-width: 0px;&quot;/&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;/img/w/2009/07/image6.png&quot;&gt;&lt;img width=&quot;598&quot; height=&quot;558&quot; src=&quot;/img/w/2009/07/image_thumb6.png&quot; alt=&quot;image&quot; border=&quot;0&quot; style=&quot;display: inline; border-width: 0px;&quot;/&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+</entry>
+</feed>

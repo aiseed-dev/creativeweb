@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Windows 8/7/Vista に MySQL をインストール - クリエイティブWeb</title>
+    <meta name="description" content="WordPress、Joomla、Drupal 等の PHP ウェブアプリケーションを利用する場合、データベースエンジンに MySQL を使用することが必要になります。MySQL は、世界で最もよく利用されているオープンソースのリレーショナ">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Windows 8/7/Vista に MySQL をインストール</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/mysql51&amp;via=creativewebjp&amp;text=Windows 8/7/Vista に MySQL をインストール" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/mysql51&amp;title=Windows 8/7/Vista に MySQL をインストール" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/mysql51" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>WordPress、Joomla、Drupal 等の PHP ウェブアプリケーションを利用する場合、データベースエンジンに <a href="http://www.mysql.com/">MySQL</a> を使用することが必要になります。MySQL は、世界で最もよく利用されているオープンソースのリレーショナルデータベースです。</p>
+<p>MYSQL のインストールには、バイナリファイルからインストールするはかに、Microsoft Web Platform Installer (Web PI) でもインストールすることができます。単にアプリケーションを動作させたいというだけの場合には、Web PI でインストールするのが一番簡単です。現在Web PI でインストールできる日本語版は、WordPress、SugarCRM、XOOPS Cube Legacy、EC-CUBE、Geeklog となっています。それ以外の場合で日本語版を使いたいという場合には、後で日本語リソース等を追加する必要がある場合が多いので、日本語版のバイナリファイルをインストールした方がいい場合もあります。</p>
+<p><a href="/personal-site/web_pi_mysql/">Web PI を利用して MySQL をインストールする方法</a></p>
+<p><strong>バイナリファイルでのインストール</strong></p>
+<p>１．現時点では、バージョン 5.5 が安定版の最新版です。以下は、バージョン 5.1 のインストールのメモです。MySQL の<a href="http://dev.mysql.com/downloads/mysql/5.1.html">過去のバージョンのダウンロードのページ</a>から、MySQL Community Server のバイナリをダウンロードします。Windows 版には、Essentials があるので、こちらを選択します。Essentials には、実行に必要なものだけが含まれており、WordPress、Joomla、Drupal 等のアプリケーション用に使用するのであれば十分です。</p>
+<p>２．ダウンロードしたバイナリファイルをダブルクリックして起動します。セットアップウィザードが初期画面が表示されるので、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5283/mysql01_500x379.jpg" alt="mysql01"/></p>
+<p>３．セットアップのタイプの選択画面が表示されます。通常は、「Typical」を選択しますが、C ドライブ以外にインストールしたいような場合は、「Custom」を選択します。タイプの選択が終了したら「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5288/mysql02_500x379.jpg" alt="mysql02"/></p>
+<p>４．インストールの準備が完了したという画面が表示されます。画面に表示のフォルダーにインストールされるので問題がなければ、「Install」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5293/mysql03_500x379.jpg" alt="mysql03"/></p>
+<p>５．インストールが開始されます。<br /> <img width="500" height="379" src="/img/m/5298/mysql04_500x379.jpg" alt="mysql04"/></p>
+<p>６．インストールが完了すると以下の画面が表示されます。MySQL を設定する必要があるので「Configure the MySQL Server now」のチェックは、そのままオンにしておきます。登録については、好みにより選択し、「Finish」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5303/mysql07_500x379.jpg" alt="mysql07"/></p>
+<p>７．次に、MySQLの設定ウィザードが表示されます。「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5308/mysql08_500x379.jpg" alt="mysql08"/></p>
+<p>８．設定ウィザードで設定をおこなってしまうので、「Detailed Configuration」を選択して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5313/mysql09_500x379.jpg" alt="mysql09"/></p>
+<p>９．サーバー用なので「Server Machine」を選択します。メモリが少なくアクセス数もすくない場合は、「developer Machene」という選択もあります。選択したら「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5318/mysql10_500x379.jpg" alt="mysql10"/></p>
+<p>１０．WordPress を動作させたいだけであれば、「Non-Transactional Database Only」で十分ですが、ディスクに余裕があれば「Multifunctional Database」を選択して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5323/mysql11_500x379.jpg" alt="mysql11"/></p>
+<p>１１．「Multifunctional Database」を選択した場合は、InnoDBの保存場所を尋ねてきます。適当な場所を設定して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5328/mysql12_500x379.jpg" alt="mysql12"/></p>
+<p>１２．同時接続数の選択画面が表示されます。デフォルトの「Decision Support(DSS)/OLAP」で特に問題はないと思いますが、メモリに余裕がなければ「Manual Serring」で同時接続数を少なくしてもいいと思います。選択が終了したら、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5333/mysql13_500x379.jpg" alt="mysql13"/></p>
+<p>１３．リモート接続する必要がある場合は、「Enable TCP/IP Networking」にチェックし、ローカルで運用する場合は、チェックをはずします。リモート接続する場合は、ファイアウォールを開放してやる必要があるので、「Add firewall exception for this port」にチェックをします。選択が終了したら、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5338/mysql14_500x379.jpg" alt="mysql14"/></p>
+<p>１４．デフォルトの文字コードの設定画面です。日本語で使用する場合は、「Best Support For Multilingualism」を選択します。デフォルトの文字コードは、UTF8 になります。設定が終了したら、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5343/mysql15_500x379.jpg" alt="mysql15"/></p>
+<p>１５．Windows サービスとしてインストールするかとWindows PATH に MYSQL のインストールパスを含めるかどうかの選択画面です。両方にチェックをして、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5348/mysql16_500x379.jpg" alt="mysql16"/></p>
+<p>１６．管理者のパスワードの設定画面です。適正なパスワードを入力します。MySQLの場合、管理者のIDは、root です。別のマシンからコントロールしたい場合は、「Enable root access from remote machines」にチェックをし、そうでない場合は、チェックをはずします。「Modify Security Settings」のチェックがオンになっているのを確認して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5353/mysql17_500x379.jpg" alt="mysql17"/></p>
+<p>１７．以上で MySQL の設定項目の入力が完了し、設定の準備ができたという画面が表示されます。「Execute」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/5358/mysql18_500x379.jpg" alt="mysql18"/></p>
+<p>１８．設定の完了画面です。<br /> <img width="500" height="379" src="/img/m/5363/mysql19_500x379.jpg" alt="mysql19"/></p>
+<p>１９．接続の確認をします。「すべてのプログラム」のメニューで、「MySQL」、「MySQL Server 5.1」を選択すると、「Mysql Command Line Client」が新しく登録されています。「Mysql Command Line Client」を選択すると以下の画面が表示されます。１－１６で設定したパスワードを入力して、Enter キーを押します。<br /> <img width="500" height="344" src="/img/m/5373/mysql22_500x344.jpg" alt="mysql22"/></p>
+<p>２０．以下の画面が表示されれば、データベース管理者で接続できることが確認できました。<br /> <img width="499" height="363" src="/img/m/5378/mysql23_499x363.jpg" alt="mysql23"/></p>
+<p>２１．リモート接続をする場合は、「管理ツール」、「セキュリティが強化された Windows ファイアウォール」で、セキュリティが強化された Windows ファイアウォールを立ち上げます。左メニューで「監視」の「ファイアウォール」を選択すると、有効なファイアウォールの一覧が表示されます。１－１３で、「Add firewall exception for this port」にチェックをしてあれば、MySQL Server の受信の規則が作成されて有効になっています。もし、MySQL Server の受信の規則が作成されていない場合は、「受信の規則」で、プロトコルTCP-IP、１－１３で設定したポート番号（デフォルトは3306）の受信の規則を作成して有効にします。<br /> <img width="500" height="268" src="/img/m/5368/mysql20_500x268.jpg" alt="mysql20"/></p>
+<p>２２．リモート接続が特定のPCのみからのアクセスの場合は、ファイアウォールのスコープを設定するとセキュリティが強化されます。設定の手順は、「セキュリティが強化された Windows ファイアウォール」の左メニューで「受信の規則」を選択して、受信の規則の一覧を表示して、「MySQL Server」を選択します。次に右クリックして、プロパティを選択して、プロパティの設定画面を表示して、「スコープ」タブを選択します。「リモート IP アドレス」で「これらの IP アドレス」を選択して、「追加」ボタンをクリックして、接続を予定しているPCのIPアドレスを入力します。<br /> <img width="449" height="547" src="/img/m/5383/mysql24.png" alt="mysql24"/></p>
+<p><strong>２３．管理ツール</strong><br /> 以上で MySQL は動作してますが、MySQL を運用していく場合、GUIで簡単に管理ができるツールが必要になります。<span>MySQL</span>の管理ができるツールで代表的なのは、以下の２つです。</p>
+<p><a href="http://dev.mysql.com/downloads/workbench/5.2.html"><strong>MySQL Workbench</strong></a> <strong>（</strong><a href="http://dev.mysql.com/downloads/gui-tools/5.0.html" target="_blank"><strong><span>MySQL</span> GUI Tools</strong></a> は、2010/6/30 でサポートが終了<strong>）</strong>は、<a href="http://www.mysql.com/"><span>MySQL</span></a>の開発元が提供しているデスクトップアプリケーションの管理ツールです。Workbench は、5.2 から管理ツールが付属しています。</p>
+<p><strong><a href="http://www.phpmyadmin.net/" target="_blank">phpMyAdmin</a></strong><br /> PHPで動作するWEBアプリケーションで、多くのホスティングサーバーで、MySQL の管理ツールとして使用されています。php MyAdmin を利用する場合は、外部からアクセスされないように注意が必要です。</p>
+<p><strong>２４．トラブルシューティング</strong><br /> <br /> MySQL のインストーラも改善されてインストール時にエラーが発生することも少なくなってきましたが、ここではエラーが発生して MySQL サーバが起動できない場合の対応をメモしておきます。</p>
+<p>まず、MySQL のインストーラについての基本的なこととして、上記の１～６の操作で、MySQL のインストールは完了し、システムテーブルについても作成されているということ、またその時点での管理者(root）のパスワードは設定されていないということです。上記の７以降の設定ウィザードによる操作では、コンフィグの設定、サービスへの登録、root のパスワードの設定をおこなっています。したがって、上記の７以降の操作でキャンセルボタンをクリックしてもコンフィグの設定がキャンセルされるだけで、MySQL やシステムテーブルがアンインストールされるわけではありません。</p>
+<p>７以降の操作については、以下のようにインストーラを使用せずにおこなうことができます。</p>
+<p>・コンフィグの設定<br /> オプションファイル my.ini を編集します。なお、my.ini ファイルは、MySQL のインストールディレクトリにあります。また、エディターは、「管理者として実行」で起動します。</p>
+<p>・サービスのインストール<br /> サービスをインストールするためには、コマンドプロンプトを「管理者として実行」で起動して、デフォルトのディレクトリにインストールしている場合は以下のコマンドを実行します。<br /> "C:\Program Files\MySQL\MySQL Server 5.1\bin\mysqld" --install<br /> サービスを起動するには、以下のコマンドを実行するか、管理ツールの「サービス」から起動します。<br /> NET START MySQL<br /> （管理ツールの「サービス」からの起動）<br /> <img width="498" height="310" src="/img/m/7024/mysql28_498x310.jpg" alt="mysql28"/></p>
+<p>・root のパスワードの設定<br /> 「スタート」ボタン、「すべてのプログラム」、「MySQL」、「MySQL Server 5.1」、「MySQL Command Line Client」を順にクリックして、MySQL Command Line Client を起動します。起動するとパスワードを尋ねられますが、設定をしていない場合は、何も入力せずにリターンキーを入力します。そして、以下のコマンドを実行します。<br /> SET PASSWORD = PASSWORD('******');<br /> </p>
+<p><strong>（１）エラーの確認</strong></p>
+<p>MySQL では、エラーに関する情報をエラーログに記録するしているので、エラーログでエラーの確認をすることができます。エラーログは my.ini ファイルで指定したデータ ディレクトリにあります。デフォルトのデータ ディレクトリは C:\ProgramData\MySQL\MySQL Server 5.1\data にあります。なお、C:\ProgramData のディレクトリは、隠しディレクトリになっているので、エクスプローラで表示するためには、「フォルダーオプション」で設定が必要です。</p>
+<p>なお、最近ではインストーラも親切になっており、エラーがあった場合には、以下のようにエラーメッセージが表示されるので、エラーログを見ないとわからないケースが少なくなってきました。下の図の 1045 エラーは、よく発生するエラーで、ファイアーウォールが原因でMySQL が使用する TCP 3306 ポートを使った通信ができなかった場合に発生します。この場合は、ファイアーウォールを停止して再度インストールをおこなうか、MySQLのインストール及びコンフィグの設定は完了しているので、上で説明したインストーラを使用しない方法で、サービスを起動して、root のパスワードを設定してやれば設定を完了することができます。<br /> また、MySQL のサービスが起動しない場合、「NET START MySQL」コマンドを実行するか、管理ツールの「サービス」で開始させると、エラーメッセージが表示されるので、エラーの原因を確認することができます。<br /> <img width="498" height="280" src="/img/m/7046/mysql36_498x280.jpg" alt="mysql36"/><br /> </p>
+<p><strong>（２）設定ウィザードによる再設定</strong></p>
+<p>MySQL をインストール後、設定ウィザードは<strong>、</strong>「スタート」ボタン、「すべてのプログラム」、「MySQL」、「MySQL Server 5.1」、「MySQL Server <span>Instance Config Wizard</span>」を順にクリックすれば、いつでも起動して MySQL の再設定をおこなうことができます。</p>
+<p>再設定の場合、ウィザードの画面は、上記の７～１８と基本的には同じですが、違いは、上記８の画面の前に、以下の画面が表示されます。再設定の場合は、「Reconfigure Instance」を選択して、「Next」ボタンをクリックします。<br /> <img width="498" height="380" src="/img/m/7041/mysql30_498x380.jpg" alt="mysql30"/></p>
+<p>また、上記１６の画面では、以下のように、現行のパスワードの入力欄（Current root password:）が追加されます。パスワードの設定をしていない場合は、空白のままにしておきます。<br /> <img width="498" height="380" src="/img/m/7036/mysql34_498x380.jpg" alt="mysql34"/></p>
+<p><strong>（３）再インストール</strong></p>
+<p>再インストールをしたい場合は、以下の手順で、MySQL を完全にアンインストールする必要があります。MySQL は「コントロールパネル」の「プログラムのアンインストール」でアンインストールします。ここで注意しなければいけないのは、MySQL をアンインストールしても、データベース、サービス、my.ini ファイルはアンインストールされずに残るということです。それらをアンインストールする手順を以下にまとめました。なお、必要なデータをデータベースに保存している場合は、必ずバックアップをとるようにしてください。</p>
+<p>・ データベースの削除</p>
+<p>my.ini ファイルで指定したデータ ディレクトリにあります。デフォルトのデータ ディレクトリは C:\ProgramData\MySQL\MySQL Server 5.1\data です。システムテーブルは、mysql ディレクトリにあるのでmysql ディレクトリを手動で削除します。なお、エクスプローラで ProgramData フォルダーが表示されない場合は、隠しフォルダーになっているためなので、フォルダーオプションで、隠しフォルダーを表示する設定にします。</p>
+<p>・ サービスのアンインストール</p>
+<p>MySQL のアンイストール前であれば、「スタート」ボタン、「すべてのプログラム」、「MySQL」、「MySQL Server 5.1」、「MySQL Server <span>Instance Config Wizard</span>」で設定ウィザードを起動します。「Next」ボタンをクリックすると以下の画面が表示されるので、「Remove Instance」を選択して、「Next」ボタンをクリックするとサービスのアンインストールができます。<br /> <img width="498" height="380" src="/img/m/7051/mysql31_498x380.jpg" alt="mysql31"/></p>
+<p>また、MySQL のアンイストールした場合には、コマンドプロンプトを「管理者として実行」で起動して、以下のコマンドを実行することで、MySQL のサービスをアンインストールできます。<br /> sc delete mysql</p>
+<p>・ my.ini</p>
+<p>my.ini ファイルは、MySQL のインストールディレクトリにあります。手動で名前を変更するか、削除します。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/mysql51&amp;via=creativewebjp&amp;text=Windows 8/7/Vista に MySQL をインストール" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/mysql51&amp;title=Windows 8/7/Vista に MySQL をインストール" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/mysql51" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

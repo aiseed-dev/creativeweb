@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/1025/"><h1 class="titulo-articulo">Web サービスを一人で作るということ</h1></a>
+    <small class="fecha">2013年4月30日</small>
+    <div class="texto"><p>フリーになって1ヶ月になるがやっと落ち着いてきた。この1ヶ月は、何をメインにするかいろいろ考えていたが、以前に少し作ったのだが結局は更新の時間が取れないので放置してあった「<a href="http://ecitizen.jp/">統計メモ帳</a>」をベースにしてWebサイトを拡張していこうと思っている。</p>
+<p>このサイトだとライター的な仕事の部分もあるので、最近のライターの状況を少し調べてみたが、ライターの状況もかなり厳しものがあるようだ。有名なフリーライターである安田理央氏がブログ「<a href="http://rioysd.hateblo.jp/entry/2013/04/21/172557">ライターになりたいという若者がいたら</a>」では、ネットの原稿料が安くて生活ができないということが書かれている。</p>
+<p>一方で、イケダハヤト氏の方は、「<a href="http://www.ikedahayato.com/index.php/archives/23283">ライターへ告ぐ。「原稿料が安い」なんて嘆く暇があるなら、自分でビジネス創れば？</a>」というブログを書いて、原稿料が低い」なんて嘆いている時点でダメなのですと挑戦的に言っている。確かにイケダハヤト氏は、単なるライターではなくて、マーケティングまで一人でやっているところが大きいと思う。</p>
+<p>そういうことで自分も Webサイトでどれぐらいのアクセスを集められるか1年間やって見ようと思う。自分の場合は、ライター部分ではなくデータ部分でアクセスを集めないといけないので、いろいろ工夫が必要になってくるが、それも楽しみなので悪い仕事ではないと思っている。</p>
+<p>一応、今年度の目標は、30万ページビュー（PV）の増加ということにしておこう。このサイトは月1500PVしかないので、この状況から1年で30万PVというのは無理だと思うので、別のサイトに丁度適当なものがあるのでそれを持って来る予定にしているので実際は35万PVのWebサイトにするというのが目標ということになる。</p>
+<p>イケダハヤト氏の<a href="http://blogos.com/article/41359/">「ブログで稼ぐ」は現実的か？PV別ブログ収益をざっくり計算</a>によるとブログの収益はかなりざっくりとした計算で下記のような収益イメージになるということだ。</p>
+<ul>
+<li>1万PV：〜1,000円</li>
+<li>5万PV：3,000〜10,000円</li>
+<li>10万PV：10,000〜50,000円</li>
+<li>20万PV：50,000〜100,000円</li>
+<li>30万PV：100,000〜150,000円</li>
+<li>40万PV：150,000〜200,000円</li>
+<li>50万PV：200,000〜250,000円</li>
+</ul>
+<p>自分が運用しているサイトでは、低めの収益額になっているので、30万ページビューだと1年働いて月10万円の売り上げ増加にしかならないので、かなり悲惨にみえるかもしれない。それに30万ページビューを達成するのは結構ハードルが高い。でもやりたいことだから続けていけると思うし、一番大きいのは次の年には10万円からの出発になることだと思っている。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
+    <a class="title" href="/archive/1023/"><h1 class="titulo-articulo">ノマドについて</h1></a>
+    <small class="fecha">2013年4月27日</small>
+    <div class="texto"><p>最近ノマドという言葉が使われているので少し調べてみた。ノマドに近い言葉といえばテレワークであるが、総務省のホームページでは、「テレワークとは、ICT（情報通信技術）を活用した、場所や時間にとらわれない柔軟な働き方です。」なっている。</p>
+<p>ノマドワークとテレワークの違いは何かを考えてみると、ノマドという言葉のイメージだけでファッション的に使っている場合もあるが、ノマドが遊牧民ということからすれば、会社にとらわれずに自由を目指すという意味合いがあるのではないかと思う。</p>
+<p>ノマドで有名な人の中で面白いのはイケダハヤト氏だ。「会社はオワコン」とかいって叩かれている。でも、叩かれながらも、<a href="http://www.ikedahayato.com/index.php/archives/23106">ihayato.書店の中</a>で最近の収入を公開しているが、ブロガーとして月に約50万円の収入があり、書籍の売り上げが年600～700万円ある。彼がルネサステクノロジの会社員を続けているよりは、相当いい収入になっている。</p>
+<p>イケダハヤト氏を叩く人がいっているように会社が終わることはないと思う。でも、大企業が一方的に強い時代が終わったのは事実だと思う。また、終身雇用というのも高度成長期の幻想だということもはっきりしてきた。</p>
+<p>そういうことを考えれば、組織で仕事をするのが好きなのであれば会社員になればいいし、会社が嫌いである分野で専門的な能力があればノマドとして生きればいいと思う。</p>
+<p>「安易に会社をやめるのは危険だという」意見が多いし、日本の現実としてはそうだろう。でも、このことが日本の労働者の活力をなくしているように思う。もう少し自由に転職して自分の能力を高められる機会があってもいいのではと思う。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
+<article>
+    <a class="title" href="/archive/1019/"><h1 class="titulo-articulo">Azure 仮想マシンが正式提供になったので Amazon EC2 と比較してみた</h1></a>
+    <small class="fecha">2013年4月18日</small>
+    <div class="texto"><p>新しい情報を<a href="/blog/2014/02/8679">Azure の日本リージョンが開設されたので AWS と比較してみた</a>にメモしました。（2014/2/27追加）</p>
+<p>Microsoft が運営するクラウドサービスWindows Azure で仮想マシン（Virtual Machine 以下VM）の正式提供が始まりました。Azure VM では、Windows Server や Linux Server が提供され、Amazon EC2 からの移行も容易なので価格の比較をしてみました。</p>
+<table border="1" cellspacing="0" cellpadding="0" style="height: 110px; width: 519px;">
+<tbody>
+<tr>
+<td width="94" valign="top">サーバー種別</td>
+<td colspan="2">
+<p align="center">Windows Server</p>
+</td>
+<td colspan="2">
+<p align="center">Linux</p>
+</td>
+</tr>
+<tr>
+<td>短期・長期</td>
+<td>
+<p align="center">短期（/時間）</p>
+</td>
+<td>
+<p align="center">長期(/月）</p>
+</td>
+<td>
+<p align="center">短期（/時間）</p>
+</td>
+<td>
+<p align="center">長期(/月）</p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="left">Azure VM XS</p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1.67</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1,246</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1.67</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1,246</span></p>
+</td>
+</tr>
+<tr>
+<td width="94" valign="top">Azure VM S</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\7.48</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\5,564</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\4.99</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\3,737</span></p>
+</td>
+</tr>
+<tr>
+<td>EC2 Micro</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.04(\4.0)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,327</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.027(\2.7)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1,217</span></p>
+</td>
+</tr>
+<tr>
+<td>EC2 Small</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.12(\12.0)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\5,714</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.088(\8.8)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\3,477</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>※1ドル=100円とした。EC2のWindows は、EBSが30GB必要になるのでその料金も含めている。</p>
+<p>この表を見ると、同じクラスだったら Amazon EC2 より Azure の CPU 性能が上なので、AWS への対抗が明確に表されています。</p>
+<p>特に大きい特徴としては、Windows Server の XS の価格が押さえられているということです。要するに、Microsoft としては、初心者が最初に使うサーバーの価格を抑えて Windows Server の利用を増やしたいという意図がはっきりしています。スタートアップ時のサーバー経費は結構負担になるものなので、低価格のレンタルサーバーでは十分でない場合の有力な選択肢となると思います。</p>
+<p>日本で Windows Azure を使う場合の欠点は、データセンターが香港にあって少し遅延があるのに対して、AWS の方はデータセンターが東京にあるということです。CDN を利用すれば、東京にエッジサーバーがあるのでかなり改善はできます。</p>
+<p>Windows Azure 仮想マシン料金 <a href="http://www.windowsazure.com/ja-jp/pricing/details/virtual-machines/" title="http://www.windowsazure.com/ja-jp/pricing/details/virtual-machines/">http://www.windowsazure.com/ja-jp/pricing/details/virtual-machines/</a><br /> Amazon EC2 料金表 <a href="http://aws.amazon.com/jp/ec2/pricing/" title="http://aws.amazon.com/jp/ec2/pricing/">http://aws.amazon.com/jp/ec2/pricing/</a></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/1017/"><h1 class="titulo-articulo">Umbraco 6.0.0 が公開されました</h1></a>
+    <small class="fecha">2013年2月3日</small>
+    <div class="texto"><p>Umbraco 6.0.0 が公開されました。Umbraco 5 の開発が中止となったため本当に久々のメジャー・バージョンアップです。v 4.10 では MVC に対応し、今度のバージョンでは New API が導入され V5 を超えたということで V6 になったということのようです。</p>
+<p>今回のバージョンアップの主な内容については、以下のとおりで、今回も開発者向けの機能が多く、拡張性が大きく改善されています。Umbraco 5 の時のような華々しさはありませんが、実際に開発をおこなっている人間にとっては大きなメリットのあるバージョンアップとなりました。</p>
+<ul>
+<li>コンテンツ及びメディアに関する New API が導入された。なお、User 及び Member に関する New API は、6.1 で導入される予定になっている。</li>
+<li>New API をバックオフィスで使用することにより処理速度が改善された。</li>
+<li>部分ビューマクロがサポートされた。</li>
+<li>PetaPoco が利用できるようになった。</li>
+<li>対応する MVC が MVC 3 から MVC 4 にアップグレードされた。</li>
+<li>ログがテキストファイルの変更され、データベースが肥大化することがなくなる。</li>
+</ul>
+<p>New API については、<a href="http://wiki.awoni.net/Umbraco-6-New-API.ashx">Umbraco 6 New API</a> に、MVC については、<a href="http://braco-MVC.ashx" title="http://wiki.awoni.net/Umbraco-MVC.ashx">Umbraco MVC について</a> にメモをしている途中です。これらの編集に協力をお願いします。</p>
+<p>Umbraco 7 では、Project Belle でバックオフィスのユーザーインターフェースが改善される予定です。最近は開発者向けの機能の改善が多かったのですが、やっと次のメジャー・バージョンアップでは多くのユーザーに関係する部分が改善されるということなので期待しておきたいと思っています。 </p>
+<p>Umbraco 6 のダウンロードについては、<a href="http://umbraco.codeplex.com/releases/view/101178">Codoplex のダウンロードのページ</a>でダウンロードできます。Nuget を使って Install-Package UmbracoCms でインストールすることもできます。また、Web Platform Installer (Web PI) を使ってもインストールすることもできますが、Web PI の場合は登録されるまでにしばらく時間がかかります。Umbraco 4 とは、99%の互換性があるというこですが、1％の非互換部分があるので稼働している Umbraco 4 のサイトを Umbraco 6 にアップグレードする場合はテストをしてからにするようにしてください。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/1002/"><h1 class="titulo-articulo">国際数学・理科教育動向調査の結果が酷い</h1></a>
+    <small class="fecha">2012年12月13日</small>
+    <div class="texto"><p>「国際数学・理科教育動向調査の2011年調査（略称 TIMSS2011）」の結果が12月11日に公表されています。その結果については、日本の順位は小４、中２ともに５位以内で前回調査と同様だったが、小学生は得点が上昇したというような報道がなされています。</p>
+<p><a href="http://www.nier.go.jp/timss/2011/">国立教育政策研究所のTIMSS2011のページ</a>に概要が公開されていたので、少し読んでみました。成績の方は、結構いい結果だとは思うのですが、質問紙の結果をみると本当に残念な結果になっています。中学2年生の結果を下に抜き出してみましたが、日本人は世界の中で一番数学が嫌いで自信もないし数学を使う職業につきたくない国民だといえる結果となっています。</p>
+<p>アメリカの<a href="http://www.bls.gov/oes/current/oes_nat.htm">職業別雇用統計</a>をみるとソフトウェア技術者・数学者の給料というのは結構いいし、数学を使う職業に強くつきたいという生徒が、日本が4.3％に対してアメリカでは16.3%もいます。ソフトウェア技術者というと、アメリカではGoogleやFaceBookやMicrosoftの技術者を思い浮かべるのに対して、日本ではIT土方を思い浮かべる人が多いので、差が出るのは当然のことだと思います。</p>
+<p>今後、日本が競争力を維持していくためには優秀なソフトウェア技術者を確保することは重要なことだと思います。実際に成績はいい方なのにもかかわらず意識の方は世界最悪というのは何とかならないものかと思います。</p>
+<p><a href="/wp/wp-content/uploads/2012/12/image.png"><img width="721" height="458" src="/img/w/2012/12/image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p><a href="/wp/wp-content/uploads/2012/12/image1.png"><img width="723" height="447" src="/img/w/2012/12/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p><a href="/wp/wp-content/uploads/2012/12/image2.png"><img width="729" height="478" src="/img/w/2012/12/image_thumb2.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p><a href="/wp/wp-content/uploads/2012/12/image3.png"><img width="734" height="475" src="/img/w/2012/12/image_thumb3.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<p><a href="/wp/wp-content/uploads/2012/12/image4.png"><img width="736" height="428" src="/img/w/2012/12/image_thumb4.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
+<ul>
+<li>TIMSS2011のページ（英語） <a href="http://timssandpirls.bc.edu/timss2011/" title="http://timssandpirls.bc.edu/timss2011/">http://timssandpirls.bc.edu/timss2011/</a></li>
+</ul></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/'>その他</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/20/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 21 of 50 </span>
+    <a class="older-posts" href="/blog/page/22/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

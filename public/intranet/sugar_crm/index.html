@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Windows 7/Vista に SugarCRM をインストール - クリエイティブWeb</title>
+    <meta name="description" content="Windows 7/Vista に SugarCRM をインストールする手順を以下にメモしました。 Web プラットフォームインストーラによるインストール 手動によるインストール １．Web プラットフォームインストーラによるインストール ">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Windows 7/Vista に SugarCRM をインストール</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/intranet/sugar_crm&amp;via=creativewebjp&amp;text=Windows 7/Vista に SugarCRM をインストール" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/intranet/sugar_crm&amp;title=Windows 7/Vista に SugarCRM をインストール" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/intranet/sugar_crm" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>Windows 7/Vista に SugarCRM をインストールする手順を以下にメモしました。</p>
+<ol>
+<li><a href="/#webpi">Web プラットフォームインストーラによるインストール</a></li>
+<li><a href="/#manual">手動によるインストール</a></li>
+</ol>
+<p><strong><a id="webpi" name="webpi"></a>１．Web プラットフォームインストーラによるインストール</strong><br /> Microsoft Web Platform Installer を利用すれば簡単に SugarCRM をインストールすることができます。</p>
+<p>インストールの手順は、以下を参考にしてください。</p>
+<p>1-1．Microsoft Web Platform Installer（Web PI） をインストールしていない場合は、 <a href="http://www.microsoft.com/web/downloads/platform.aspx">Microsoft Web Platform Installer のページ</a>からプログラムをダウンロードしインストールします。</p>
+<p>1-2. Web PI を起動し、左メニューで「Web アプリケーション」をクリックします。次に、「SugarCRM 日本語パッケージ」を選択して「インストール」をクリックします。<br /> <img width="748" height="555" src="/img/m/10026/sugar_webpi01_748x555.jpg" alt="sugar_webpi01"/></p>
+<p>1-3. 以下の図のようにインストールするアプリケーションの一覧が表示されます。ここ画面では、IIS 及び MysqL はインストール済みだったので表示されていませんが、インストールされていない場合は、SugarCRM を動作させるために必要なアプリケーションが表示されます。PHP の場合は、バージョンアップもできます。「同意する」をクリックします。<br /> <img width="700" height="480" src="/img/m/10031/sugar_webpi02.png" alt="sugar_webpi02"/></p>
+<p>1-4.インストールが開始されます。なお、MySQL がインストールされていない場合は、MySQL の管理者（root）のパスワードを指定するダイアログが表示されるのでパスワードを指定します。root のパスワードは、MySQL にアクセスするときに必要なので忘れないようにします。パスワードの指定が終わったら「続行」ボタンをクリックします。<br /> <img width="700" height="480" src="/img/m/10036/sugar_webpi03.png" alt="sugar_webpi03"/></p>
+<p>1-5.「サイト情報の入力」画面が表示されます。ここでは、特に問題がないので何も変更せず続行ボタンをクリックします。もし、新規のWeb サイトにインストールしたい場合やアプリケーション名の変更したければ、変更をします。<br /> <img width="700" height="487" src="/img/m/10041/sugar_webpi04.png" alt="sugar_webpi04"/></p>
+<p>1-6. 「アプリケーション情報の入力」の画面が表示されます。画面にしたがってパスワード等の入力をしていきます。入力が終わったら、「続行」ボタンをクリックします。<br /> <img width="700" height="739" src="/img/m/10046/sugar_webpi05.png" alt="sugar_webpi05"/></p>
+<p>1-7.以下の画面が表示されれば、インストールは完了です。「SugarCRM 日本語パッケージの起動」をクリックします。<br /> <img width="700" height="480" src="/img/m/10051/sugar_webpi06.png" alt="sugar_webpi06"/></p>
+<p>1-8.SugarCRM のセットアップ画面が表示され、インストールに結構時間がかかります。<br /> <img width="749" height="420" src="/img/m/10056/sugar_webpi07_749x420.jpg" alt="sugar_webpi07"/></p>
+<p>1-9.以下の画面が表示されると、SugarCRM のセットアップは終了です。「次へ」ボタンをクリックすると「ユーザ登録」の画面が表示されます。ユーザー登録は、してもしなくてもどちらでも問題はありません。<br /> <img width="747" height="503" src="/img/m/10061/sugar_webpi08_747x503.jpg" alt="sugar_webpi08"/></p>
+<p>1-10.「サイト情報の入力」時に設定したアプリケーションのユーザー名とパスワードでログインします。<br /> <img width="750" height="561" src="/img/m/10066/sugar_webpi09_750x561.jpg" alt="sugar_webpi09"/></p>
+<p>1-11 初めてログインする際にはタイムゾーンを設定する画面が表示されます。「Asia/Tokyo (GMT+9)」を選択します。以上でセットアップは終了です。Web PI を利用すると簡単にインストールすることができます。</p>
+<p><strong><a id="manual" name="manual"></a>２．手動でインストール<br /> </strong></p>
+<p>最初に、IIS、PHP、MySQL をインストールしておきます。IIS、PHP、MySQL のインストールについて、以下のページにメモをしています<strong>。</strong>PHP をバイナリーからインストールする時に、拡張モジュールの選択画面で少なくとも Curl, IMAP, Multi-Byte-String, MySQL, MySQLi のモジュールは選択してインストールするようにします。</p>
+<ul>
+<li><a href="/personal-site/iis/" title="iis">IIS をインストール</a></li>
+<li><a href="/personal-site/php/" title="php">PHP のインストール</a></li>
+<li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+</ul>
+<p><strong>2-1．PHPの設定</strong></p>
+<p>以下の項目について変更後、IISを再起動します。</p>
+<p><strong>2-1-1．拡張モジュール</strong></p>
+<p>拡張モジュール Curl, IMAP, Multi-Byte-String, MySQL, MySQLi がインストールできていない場合は、インストールします。インストールできているかどうか不明な場合は、SugarCRM のセットアップの時にエラーメッセージが表示されるので、それによりインストールしてください。</p>
+<p>インストールの手順は、「コントロールパネル」、「プログラム」、「プログラムと機能」を開いて、PHP を選択して、「変更」をクリックして、PHP のインストーラを起動します。<br /> <img width="500" height="350" src="/img/m/5998/crm11_500x350.jpg" alt="crm11"/></p>
+<p>PHPのインストーラが起動したら、各画面で「Next」、「Change」、「Next」のボタンをクリックすると、以下のように拡張モジュールの設定画面が表示されます。不足している拡張モジュールにチェックをして、「Next」ボタンをクリックしてください。次に準備完了の画面が表示されるので、「Change」ボタンをクリックすると変更が開始されます。<br /> <img width="499" height="390" src="/img/m/6003/crm12_499x390.jpg" alt="crm12"/></p>
+<p><strong>2-1-2．php.ini の設定</strong></p>
+<p>SugarCRM が動作するように、php.ini の設定を変更します。なお、php.ini は、php のインストールフォルダーにあります。</p>
+<p><strong>(1) PHPでアップロード可能なファイルサイズの設定</strong></p>
+<p>アップロード可能なファイルサイズを20M以上にする必要があります。</p>
+<p>upload_max_filesize = 20M</p>
+<p><strong>(2) メモリ上限値の設定</strong></p>
+<p>PHPで利用可能なメモリ上限値を40M以上にする必要があります。（デフォルトで128Mになっていますので変更の必要はありません。）</p>
+<p>memory_limit = 40M</p>
+<p><strong>(3) mbstringの設定</strong></p>
+<p>php.iniに、日本語（マルチバイト関数）のための設定項目を以下のように設定します。</p>
+<p>mbstring.language = Japanese<br /> mbstring.internal_encoding = UTF-8<br /> mbstring.http_input = auto<br /> mbstring.http_output = pass<br /> mbstring.detect_order = auto<br /> mbstring.substitute_character = none<br /> default_charset = UTF-8</p>
+<p><strong>2-2．MySQLデータベース作成</strong></p>
+<p>Sugar5.0で使用するMySQLデータベースは、セットアップ時に作成を作成することができます。なお、SugarCRM では、文字コードは UTF-8 を使用しますが、1の方法でインストールした MySQL は、デフォルトの文字コードは、UTF-8 になっています。</p>
+<p><strong>2-3．SugarCRM5.2 の準備</strong></p>
+<p><strong>2-4-1．SugarCRMのダウンロード</strong></p>
+<p>以下のSugarCRM日本語版ダウンロードサイトからSugar5.2日本語版をダウンロードします。現時点での日本語版の最新版は、SugarCE 5.2.0j 日本語版です。SugarCE 5.2.0j Japanese Full Pack （SugarCE Full 5.2.0j Ja.zip）をダウンロードします。</p>
+<p><a rel="nofollow" href="http://www.sugarforge.org/frs/?group_id=18" title="http://www.sugarforge.org/frs/?group_id=18">http://www.sugarforge.org/frs/?group_id=18</a></p>
+<p><strong>2-4-2．SugarCRMのアップロード</strong></p>
+<p>ダウンロードしたSugarCRM のバイナリーを解凍し、全ファイルをウェブサーバにアップロードします。Webディレクトリのルートにインストールしたいのであれば、デフォルトでは、C:¥Inetpub¥wwwroot¥ にアップロードします。別の場所にインストールしたい場合は、IIS マネージャーでアプリケーションの追加をして、そこにアップロードをします。詳細は、<a href="/personal-site/iis/#application">アプリケーションの追加</a> にメモをしています。</p>
+<p><strong>2-4-3．パーミッションの変更</strong></p>
+<p>以下のファイルとディレクトリを、ウェブサーバのユーザが書き込み可能になるように変更します。設定の手順は、エクスプローラで該当のファイル及びディレクトリを選択して、「プロパティ」の「セキュリティ」タブを選択してアクセス許可の編集で、ウェブサーバーの匿名ユーザーのID である IUSR（XPの場合は、IUSR_マシン名）に「変更」の許可を追加します。（書き込み可能な設定になっているかどうかは、セットアップ時に確認できます。）</p>
+<p>config.php<br /> Custom、Modules、Data、Cache の各ディレクトリ</p>
+<p>※デフォルトでは、Users に「読み取りと実行」の許可が設定されており、IUSR は Users に属するため読み取りが可能になっています。しかし、Users に「読み取りと実行」の権限が設定されていないディレクトリにインストールする場合は、IUSRに「読み取りと実行」の権限を設定する必要があります。<br /> <br /> <img width="435" height="426" src="/img/m/6008/crm13.png" alt="crm13"/></p>
+<p><strong>2-5．SugarCRMのセットアップ</strong></p>
+<p>SugarCRMのセットアップについては、特にプラットフォームによる違いがないので<a href="http://sugarforum.jp/">SugarCRM の日本語コミュニティポータル</a>の <a href="http://sugarforum.jp/wiki/Sugar_5.0_%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB#Sugar5.0.E3.81.AE.E3.82.A4.E3.83.B3.E3.82.B9.E3.83.88.E3.83.BC.E3.83.AB.EF.BC.88.E3.82.BB.E3.83.83.E3.83.88.E3.82.A2.E3.83.83.E3.83.97.EF.BC.89"> Sugar5.0のインストール（セットアップ）</a>を参考にしてください。</p>
+<p><strong>2-6．ファイアーウォールの開放</strong></p>
+<p>アプリケーションの準備できたら、他のパソコンからアクセスできるようファイアウォールを開放します。手順については、<a href="/tips/firewall/">Web ページを公開するには - ファイアウォールの設定</a>にメモをしておきました。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/intranet/sugar_crm&amp;via=creativewebjp&amp;text=Windows 7/Vista に SugarCRM をインストール" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/intranet/sugar_crm&amp;title=Windows 7/Vista に SugarCRM をインストール" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/intranet/sugar_crm" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

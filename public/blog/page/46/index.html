@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Webアプリを創る - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4>Webアプリを創る</h4>
+<article>
+    <a class="title" href="/archive/233/"><h1 class="titulo-articulo">ActiveWeb に nopCommerce をインストール</h1></a>
+    <small class="fecha">2009年7月4日</small>
+    <div class="texto"><p><span style="color: #ff0000;">nopCommerce の日本語パッケージが公開されています。詳しくは、<a href="/wp/archives/936">nopCommerce を使ってみる</a> をご覧ください。</span></p>
+<p><a href="http://www.nopcommerce.com/">nopCommerce</a> は、ロシアで開発されたオープンソースのショッピングカートのプログラムで、2008年10月に初版が公開された新進気鋭のソフトウェアです。nopCommerce だけでオンラインショップを立ち上げることはできますが、日本語化はできていません。ランゲージパックがあるので、日本語のランゲージパックを作ってくれる人がいるといいなと思っています。日本人の場合は日本語で使いたいという場合が多いと思いいます。こちらがインストールした<a href="http://pp22.net/shop/">nopCommerceのデモのページ</a>です。（2010年7月25日一部修正）</p>
+<h5>１．動作条件</h5>
+<ul>
+<li>ASP.NET 4.0 (ver 1.70)  、ASP.NET 3.5 (ver 1.60以前）</li>
+<li>MS SQL Server 2005以上</li>
+</ul>
+<h5>２．インストール</h5>
+<p>インストールの手順の概要は、次のとおりで、インスト―ルは簡単です。</p>
+<h6>２－１．データベースの用意</h6>
+<p>MS SQL Server 2005 または MS SQL Server 2008 のデータベースを用意します。作成するテーブル等には、接頭辞Nop_がつけられるので他のアプリケーションと共用は可能です。ActiveWeb の場合は、DotNetNukeインストールマニュアルの<a href="http://www.activeweb.jp/tabid/146/Default.aspx" title="http://www.activeweb.jp/tabid/146/Default.aspx">2.SQLデータベースの設置</a>をご覧ください。</p>
+<h6>２－２．仮想ディレクトリの設置</h6>
+<p>nopCommerseをインストールする仮想ディレクトリを作成します。ActiveWeb の場合は、DotNetNukeインストールマニュアルの<a href="http://www.activeweb.jp/tabid/147/Default.aspx" title="http://www.activeweb.jp/tabid/147/Default.aspx">3.仮想ディレクトリの設置</a>をご覧ください。仮想ディレクトリを、IISから変更できるように権限を設定します。ActiveWebの場合は、マニュアルに記載のようにパーミッション設定画面で、「Plesk IIS User」と「Plesk IIS WP User」にそれぞれ編集の権限を付与します。</p>
+<h6>２－3．nopCommerce のダウンロードする。</h6>
+<p><a href="http://www.nopcommerce.com/Downloads.aspx">nopCommerce のダウンロードのページ</a>から、ダウンロードします。プログラムをしないのであれば、no sourceの方を選択します。ダウンロードのためにはユーザー登録を求められます。</p>
+<p><a href="/img/w/2009/07/image.png"><img width="582" height="500" src="/img/w/2009/07/image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>２－４．ファイルの解凍及びアップロード</h6>
+<p>ダウンロードしたnopCommerceを解凍して、サーバーにアップロードします。rarで圧縮されているので、rarに対応した解凍ソフトを用意します。</p>
+<h6>２－５．インストーラの起動</h6>
+<p>インストールしたディレクトリにアクセスします。インストーラが起動して、下のような画面が立ち上がります。<br /> <a href="/img/w/2009/07/image1.png"><img width="574" height="443" src="/img/w/2009/07/image_thumb1.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>２－６．インストール作業</h6>
+<p>インストールの２の画面でSQL Server の設定をします。サーバー名を入力し、「Use SQL Server account」を選択して、２－１で設定したデータベースのユーザー名とパスワードを入力します。</p>
+<p><a href="/img/w/2009/07/image2.png"><img width="586" height="457" src="/img/w/2009/07/image_thumb2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>インストールの３の画面では、データベースの入力をします。データベースは作成済なので、「Use an existing empty database」を選択して、２－１で作成したデータベース名を入力します。empty となっていますが、使用中のデータベースを利用しても、問題はありませんでした。</p>
+<p><a href="/img/w/2009/07/image3.png"><img width="590" height="460" src="/img/w/2009/07/image_thumb3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>２－７．インストール完了</h6>
+<p>以下のような画面がでれば、インストールは完了です。Adminの初期設定は、以下のとおりです。ログインしてパスワードの変更をしておきましょう。<br /> E-Mail Address: admin@yourstore.com<br /> Password: admin</p>
+<p><a href="/img/w/2009/07/image4.png"><img width="590" height="461" src="/img/w/2009/07/image_thumb4.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/222/"><h1 class="titulo-articulo">mojoPortal が 2.3.1.0 にバージョンアップ</h1></a>
+    <small class="fecha">2009年7月1日</small>
+    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が2.3.1.0 にバージョンアップされています。今回のバージョンアップは、バグフィックスが中心です。mojoPortal の日本語の翻訳が古くなってきたので、日本語の翻訳を更新しようと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/201/"><h1 class="titulo-articulo">mojoPortal が 2.3.0.8にバージョンアップ</h1></a>
+    <small class="fecha">2009年6月21日</small>
+    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が2.3.0.8 にバージョンアップされています。新しく追加された機能の概要は以下のようなものです。今回のバージョンアップは、地味な機能ですが、内容は結構いいと思います。</p>
+<p><strong>１．検索機能の改善 <br /></strong>検索機能が改善されて検索結果が見やすくなりました。新検索機能を有効にするには、以下の設定をuser.configに追加して、検索インデックスを更新する必要があります。検索インデックスの更新は、/Data/Sites/[SiteID]/index フォルダー内のファイルを削除してから検索を実行することで行います。 <br />&lt;add key="DisableSearchFeatureFilters" value="false" /&gt; <br />&lt;add key="SearchUseBackwardCompatibilityMode" value="false" /&gt; <br />&lt;add key="EnableSearchResultsHighlighting" value="true" /&gt;</p>
+<p><strong>２．SEO (検索エンジン最適化)の改善 <br /></strong><a href="http://www.iis.net/extensions/SEOToolkit">Microsoft の IIS SEO Toolkit</a> を利用してSEOの改善がなされたそうです。また、ページタイトルのフォーマットの設定及び拡張子(.aspx)なしのURLが使用できるようになりました。ページタイトルについては、今まで、標準で「サイト名－ページ名」で、それ以外のタイトルにしようとするとページタイトル（オーバーライド）で設定する必要があったのを、設定で「ページ名」、「サイト名－ページ名」、「ページ名－サイト名」を標準にできるようになったということです。</p>
+<p><strong>３．コンテンツ・テンプレート・エディター <br /></strong>前回のバージョンアップで、FCKEditor にコンテンツ・テンプレートが登場したが、今回のバージョンアップでは自分でコンテンツ・テンプレートを作成できるようになったというものです。</p>
+<p><strong>４．コンテンツ・スタイル・エディター <br /></strong>FCKeditorのツールバーから、フォントファイス、フォントのサイズ、色、背景の色の設定項目を削除したが不満が多いので、管理者がスタイル・テンプレートを作成して対応するようにしたそうです。</p>
+<p><strong>５．スキンの改善 <br /></strong>スキンの多くが、800×600ドットのスクリーン用であったので幅を広くしたそうです。mitchinson-earthy スキンは、<a href="http://users.tpg.com.au/j_birch/plugins/superfish/">jQuery Superfish</a>メニュー（階層メニュー）を使って改善し、mitchinson-earthy-alt1は、縦のsuperfishメニューを使っているそうです。</p>
+<p><strong>６．その他 <br /></strong>NeatUploadとAjaxControlToolkitを新バージョンにアップグレード</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/194/"><h1 class="titulo-articulo">Umbraco サイトで他のアプリケーションを実行</h1></a>
+    <small class="fecha">2009年6月20日</small>
+    <div class="texto"><p><a href="http://umbraco.org/">Umbraco</a>は、サイトのドキュメントルートにインストールする必要がありますが、Umbracoをドキュメントルートにインストールすると、同一サイトのバーチャルディレクトリやサブフォルダにインストールしてあるアプリケーションに下の図のようなエラーが発生して動作しなくなります。エラーが発生する原因は、構成ファイルWeb.configがすべての子ディレクトリに適用されるため、不要なものまでが子ディレクトリに適用されるためです。なお、以下の修正は、IIS7の統合モードを使用している場合で、それ以外のモードを使用している場合は、system.webの修正になります。</p>
+<p>参考:<br /> <a href="http://forum.umbraco.org/yaf_postsm48004_webconfig-and-other-IIS-applications.aspx">web.config and other IIS applications</a><br /> <a href="http://blogs.msdn.com/joeinjapanese/archive/2008/06/11/asp-net.aspx">入れ子になった ASP.NET アプリケーションを動作させる!</a></p>
+<h5>修正方法１ inheritInChildApplications属性を使用して継承をしないようにする</h5>
+<p>ドキュメントルートのWeb.configのsystem.web及びsystem.webServerセクションを以下のように修正してinheritInChildApplications属性をfalseにして、子ディレクトリへの承継をしないようにする。</p>
+<p>&lt;location path=”.” inheritInChildApplications=”false”&gt;<br /> &lt;system.web&gt;<br /> …<br /> &lt;/system.web&gt;<br /> &lt;/location&gt;</p>
+<p>&lt;location path=”.” inheritInChildApplications=”false”&gt;<br /> &lt;system.webServer&gt;<br /> …<br /> &lt;/system.webServer&gt;<br /> &lt;/location&gt;</p>
+<p>なお、ActiveWebでは、各バーチャルディレクトリを作成すると生成されるWeb.configの&lt;system.webServer&gt;&lt;handlers&gt;…&lt;/handlers&gt;&lt;/system.webServer&gt;の内容については、通常は承継されるので省略できますが、この方法を使用すると承継されなくなるので省略することができなくなります。</p>
+<h5>修正方法２ clear要素または、remove要素を使用して継承した参照を削除</h5>
+<p>各バーチャルディレクトリのWeb.configについて、system.webServerセクションのmodulesセクションの承継をclear要素を追加して承継を削除します。ActiveWebでは、Clear要素でうまくいかず、remove要素で、UrlRewriteModule、umbracoRequestModule、viewstateMoverModule、umbracoBaseRequestModuleの４つもモジュールを指定してはずすとうまく動作しました。なお、アプリケーションにより他のモジュールについても承継を削除する必要があります。<br /> &lt;system.webServer&gt;<br />   &lt;modules&gt;<br />     &lt;clear /&gt;<br />     ————–<br />     ————–<br />   &lt;/modules&gt;<br /> &lt;/system.webServer&gt;</p>
+<p>以上でうまくいかない場合<br /> &lt;system.webServer&gt;<br />   &lt;modules&gt;<br />     &lt;remove name=”UrlRewriteModule” /&gt;<br />     &lt;remove name=”umbracoRequestModule” /&gt;<br />     &lt;remove name=”viewstateMoverModule” /&gt;<br />     &lt;remove name=”umbracoBaseRequestModule” /&gt;<br />     —————————————————-<br />     —————————————————-<br />   &lt;/modules&gt;<br /> &lt;/system.webServer&gt;</p>
+<p><a href="/img/w/2009/06/image17.png"><img width="600" height="471" src="/img/w/2009/06/image-thumb17.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a> | <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/185/"><h1 class="titulo-articulo">ActiveWebにUmbracoをインストール</h1></a>
+    <small class="fecha">2009年6月20日</small>
+    <div class="texto"><p>ActiveWeb共用ホスティングサービスのホストにUmbracoをインストールしました。インストールはできましたが、問題点があって苦労したところもあるので以下にインストールの手順の概要をまとめておきます。なお、<a href="http://umbraco.org/">Umbraco</a> のweb.configをアップロードした時点で、同一サイトの他のアプリケーションがエラーになって見えなくなってしまうので注意してください。回避方法は、<a href="/wp/?p=194">Umbraco サイトで他のアプリケーションを実行</a>に記載しました。</p>
+<p>１．MSSQLかMySQLどちらかのデーターベースを用意します。</p>
+<p>２．umbracoをダウンロードして、解凍する。ActiveWebは、標準ではIIS7の統合モードで動作しているため、<a href="http://umbraco.codeplex.com/Release/ProjectReleases.aspx?ReleaseId=18661">CodePlex のダウンロードサイト</a>から、<a href="http://umbraco.codeplex.com/Release/ProjectReleases.aspx?ReleaseId=23321#DownloadId=70203">Web.config file to use with .NET 3.5+</a> をダウンロードしてWeb.config ファイルを置き換えます。</p>
+<p>３．通常のようにインストールをしていると、ActiveWebではWebページからのドキュメントルートへの編集を許可していないため、以下のようにインストール中にエラーが発生し、インストールを続行できなくなります。インストールを続行できるように修正した<strong>install/steps/detect.ascx</strong>のバージョンを<a href="http://www.innovatology.nl/download/umbraco/4.0.0/detect.ascx%20for%20umbraco%204.0.0%20on%20Plesk%20shared%20host.zip"><strong>ここから</strong></a>ダウンロードして置き換えます。<br /> 参考：<a href="http://umbraco.org/documentation/books/installing-v400-on-a-plesk-shared-host">Installing v4.0.0 on a Plesk shared host</a><br /> <a href="/img/w/2009/06/image15.png"><img width="595" height="469" src="/img/w/2009/06/image-thumb15.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>４．Web.config ファイルについても修正します。通常は、インストール画面でデータベースの設定ができますが、３に書いた理由でWebページからWeb.configファイルの修正ができません。そのため事前に&lt;appSettings&gt;セクションにあるumbracoDbDSNの設定を手作業で行っておく必要があります。umbracoDbDSNの設定は、以下のようになり、赤字の部分をActiveWebのコントロールパネルで設定したデータベース名、データベースユーザーの名前、パスワードに変更します。</p>
+<p>SQL Server を利用する場合<br /> &lt;add key=”umbracoDbDSN” value=”datalayer=SqlServer; server=dwprdb01.dataweb.ne.jp;database=<span style="color: #ff0000;">DATABASE</span>;user id=<span style="color: #ff0000;">DBUSER</span>;password=<span style="color: #ff0000;">PASSWORD</span>” /&gt;</p>
+<p>MySQL を利用する場合<br /> &lt;add key=”umbracoDbDSN” value=”datalayer=MySQL; server=dwpmysqldb01.dataweb.ne.jp;database=<span style="color: #ff0000;">DATABASE</span>;user id=<span style="color: #ff0000;">DBUSER</span>;password=<span style="color: #ff0000;">PASSWORD</span>” /&gt;</p>
+<p>また、&lt;system.webServer&gt;セクションに、ActiveWebのドキュメントルート（httpdocs）にある既存のweb.config内の&lt;handlers&gt;…&lt;/handlers&gt;をコピーして追加してやります。<br /> <span style="color: #ff0000;">（以下、2009/8/23追加）</span>ただし、以下の行については、Umbraco側でも”*.asmx”が定義されていて衝突するので、削除するかコメントアウトします。<br /> &lt;add name=”Plesk_Handler_xxxxxxxxxx” path=”*.asmx” verb=”GET,HEAD,POST,DEBUG” type=”System.Web.Services.Protocols.WebServiceHandlerFactory, System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a” scriptProcessor=”C:\Windows\Microsoft.NET\Framework\v2.0.50727\aspnet_isapi.dll” resourceType=”Unspecified” /&gt;</p>
+<p>５．ドキュメントルート（httpdocs）の直下に、以上で修正したApp_Browsersほか14のフォルダーとdefault.aspx、site.py、web.configファイルをアップロードします。Umbracoは、バーチャルディレクトリでは、動作しないことに注意してください。</p>
+<p>６．コントロールパネルのファイルマネージャを使って、<strong>app_code, bin, </strong><strong>config, </strong><strong>css</strong>, <strong>data, masterpages, </strong><strong>media, python, scripts, </strong><strong>umbraco, </strong><strong>usercontrols, </strong><strong>xslt</strong>のフォルダーに対して、Plesk IIS User と Plesk IIS WP User にアクセスパーミッションで編集を許可に設定します。</p>
+<p>７．Webサイトにブラウザーでアクセスするとインストールが始まります。画面にしたがってインストールをすすめます。通常のインストールとの違いは、<strong>detect.ascx</strong>を入れ替えたことにより、データベースの設定画面で「install」ボタンが追加されているので「install」ボタンをクリックするとエラーが発生せずインストールを継続できます。<br /> <a href="/img/w/2009/06/image16.png"><img width="590" height="466" src="/img/w/2009/06/image-thumb16.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>８．インストールの完了の前に以下のようなエラーが発生します。インストールはできていて、web.config ファイルへの書き込みに失敗しているだけなので、web.configファイルを手作業で修正します。修正は、web.configファイルの&lt;appSettings&gt;セクションのumbracoConfigurationStatusの値をインストールしたUmbracoのバージョンにします。</p>
+<p>&lt;add key=”umbracoConfigurationStatus” value=”4.0.2.1″ /&gt;</p>
+<p><a href="/img/w/2009/06/image14.png"><img width="594" height="463" src="/img/w/2009/06/image-thumb14.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p><span style="text-decoration: line-through;">９．管理画面で、Stylesheets、Templates、Scripts、XSLT を保存するときに、javascriptエラー「umbraco is not defined」が発生して保存ができません。Umburaco のフォローラムによるとIISの設定でwildcard script mapping を使用していることが原因のようですが、ホスト側の設定の問題なのでActveWebで設定してもらうしかありません。原因がはっきりすれば要望を出そうと思っています。現在のところは、ローカルにインストールしたUmbracoで作成・修正して、作成・修正したファイルをアップロードして対応しています。<br /> 参考：<a href="http://forum.umbraco.org/yaf_postst7545_Cannot-save-templates-or-stylesheets-umbraco-is-not-defined-JavaScript-error.aspx" title="http://forum.umbraco.org/yaf_postst7545_Cannot-save-templates-or-stylesheets-umbraco-is-not-defined-JavaScript-error.aspx">Cannot save templates or stylesheets: “umbraco is not defined” JavaScript error</a></span><span style="color: #000000;">（2009/8/23削除、4の追加でWeb.configを修正することにより問題が解消したため）</span></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a> | <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/page/45/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 46 of 50 </span>
+    <a class="older-posts" href="/blog/page/47/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

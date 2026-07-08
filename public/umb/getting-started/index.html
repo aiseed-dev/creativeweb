@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Umbraco で Web サイトを制作 その１ - クリエイティブWeb</title>
+    <meta name="description" content="Joomla! や Drupal のような CMS を知っている人は、Umbraco でどうやって Web サイトを構築するのだろうかと戸惑うと思います。でも、Umbraco でウェブページを作成することは、少々の HTML と CSS の">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Umbraco で Web サイトを制作 その１</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/getting-started&amp;via=creativewebjp&amp;text=Umbraco で Web サイトを制作 その１" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/getting-started&amp;title=Umbraco で Web サイトを制作 その１" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/getting-started" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+
+<p>Joomla! や Drupal のような CMS を知っている人は、Umbraco でどうやって Web
+サイトを構築するのだろうかと戸惑うと思います。でも、Umbraco でウェブページを作成することは、少々の HTML と CSS
+の知識があれば難しいことではありません。DreamWeaver、Expression
+Studio、ホームページビルダー等のWebオーサリングツール、テキストエディター、Visual Studio
+を使ってウェブページを作成している人には、以下の説明を見ていただければ、簡単に作成できると思います。以下に Umbraco
+の基本的なコンテンツの作成の方法をメモしておきます。</p>
+
+<h4>Umbracoで Web ページを作成してみよう</h4>
+
+<p><span class="xml-punctuation">まず、以下の簡単な XHTML をベースにして Umbraco で
+Web ページを作成してみます。もし、自分で作成した</span> <span class="xml-punctuation">Web
+ページがあれば</span><span class="xml-punctuation">その</span> <span
+class="xml-punctuation">HTML</span> <span
+class="xml-punctuation">を使ってみてください。Umbraco は、用意した HTML
+と全く同じものをウェブページとして表示することができます。WordPress、Joomla、Drupal 等の CMS
+は、多くの機能を持っていますが、逆にこういう簡単なことを簡単にすることができません。<br />
+</span></p>
+
+<p>XHTMLの例</p>
+
+<pre class="prettyprint">
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+&lt;head&gt;
+&lt;meta http-equiv="Content-Type" content="text/html; charset=utf-8" /&gt;
+&lt;title&gt;Hello World&lt;/title&gt;
+&lt;link rel="stylesheet" href="/css/MyMaster.css/" type="text/css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;h2&gt;Hello World&lt;/h2&gt;
+&lt;p&gt;Hello World&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<p>CSSの例</p>
+
+<pre class="prettyprint">
+h2 {
+    color:#00ff00;
+}<br />
+</pre>
+
+<h5>1. テンプレートの作成</h5>
+
+<p><span class="xml-punctuation">XHTML
+は、テンプレートとして保存するようにします。テンプレートは、「Settings」セクションで設定するので、</span><span
+class="xml-punctuation">Settings セクションに移動します。</span><span
+class="xml-punctuation">テンプレートを作成するためには、下の左の図のように、Templates
+を選択して右クリックして、新規作成（Create）をクリックします。</span>すると、下の右図のように新規作成のダイアログが表示されるのでテンプレートの名前（Name）を入力して、新規作成（Create）ボタンをクリックします。名前（Name）は、後で変更が可能です。<br />
+ <span class="xml-punctuation"><img src="/img/m/1773/start03a.png" width="281" height="202" alt="start03a.png" style="float: left;"/></span> <span class="xml-punctuation"><img src="/img/m/18567/start04.png" width="432" height="190" alt="start04.png"/></span></p>
+
+<p><span class="xml-punctuation">下の図のようにテンプレートの編集画面が表示されます。<br />
+ <img src="/img/m/18572/start05.png" width="666" height="263" alt="start05.png"/><br />
+</span></p>
+
+<p><span class="xml-punctuation">上のXTMLを下の図のように asp:Content
+タグの間に挿入します。編集が終わったら「保存（フロッピーディスクのマーク）」ボタンをクリックします。<br />
+ <img src="/img/m/18577/start06_662x419.jpg"  width="662"  height="419" alt="start06.png"/><br />
+</span></p>
+
+<p><span class="xml-punctuation">右下に、「Template
+saved」という表示がでれば、保存が完了です。テンプレートは、masterpages フォルダーにこの例であれば
+MyMaster.master というファイル名で保存されます。ファイル名からみてわかるように、ASP.NET
+のマスターページと同一で、入れ子にすることもできます。テンプレートは、</span><span
+class="xml-punctuation">データベースに登録をする必要があるので、管理画面で作成する必要がありますが、作成してしまえば</span><span
+ class="xml-punctuation">、Umbraco
+の管理画面のエディタを使わずに、自分の好みのエディタで直接ファイルをいじることができます。</span></p>
+
+<h5>2. スタイルシートの作成</h5>
+
+<p><span
+class="xml-punctuation">次に、スタイルシートを作成します。スタイルシートやそれに必要な画像が既にあれば、css
+フォルダーにコピーすれば、それで作業は完了です。テンプレートの場合と同じように、スタイルシートを選択して右クリックして、</span><span
+ class="xml-punctuation">新規作成（Create）をクリックしてという手順で作成することもできます。編集が終わったら「保存（フロッピーディスクのマーク）」ボタンをクリックして保存します。</span>
+<span class="xml-punctuation"><img src="/img/m/19042/start06a_697x168.jpg"  width="697"  height="168" alt="Start06a"/></span></p>
+
+<h5>3. Document Type の作成</h5>
+
+<p><span class="xml-punctuation">テンプレートとスタイルシートができたら、次に Document
+Type を作成します。Umbraco は、コンテンツのページでテンプレートを直接指定するのではなく、</span> <span
+class="xml-punctuation">Document Type を経由してテンプレートを指定します。Document
+Type の作成も</span><span class="xml-punctuation">テンプレートと同じで Document
+Types
+を選択して右クリックして、新規作成（Create）をクリックします。</span>すると、下の右図のように新規作成のダイアログが表示されるので
+Document Type の名前（Name）を入力して<span
+class="xml-punctuation">、テンプレートは、1.
+で作成したテンプレートを使用するので、対応するテンプレートの作成（Create matching
+template）のチェックは外します。Document Type も Master Document Type
+に親となる</span><span class="xml-punctuation">Document Type
+を指定すれば</span><span class="xml-punctuation">入れ子にできますが、今回は None
+を選択します。<br />
+ <img src="/img/m/1799/start07_353x281.jpg"  width="353"  height="281" alt="start07"/></span></p>
+
+<p><span class="xml-punctuation">上の図のように入力すると、「My Page」という Document
+Type が作成されます。</span><span class="xml-punctuation">Document Type
+には、4つのタブがありますが、</span><span
+class="xml-punctuation">まず一番上にある「info」タブを設定します。Name と Alias
+は、作成時に入力されていますが、後で変更することもできます。Name には、Document Type
+を表すわかりやすい名前をつけ、Alias は Umbraco で使われる名前になります。Icon
+は、管理画面のコンテンツのツリーに表示される小さなアイコンで、Thumbnail
+は、ページの新規作成の時のダイアログに表示される少し大きな画像なので、適当なものをプルダウンから選択します。Description
+では、</span><span
+class="xml-punctuation">ページの新規作成の時のダイアログに表示される説明です。</span>Allowed
+templates は、この Document Type で使用するテンプレートを指定（複数可）します。Default
+template は、<span
+class="xml-punctuation">ページの新規作成の時に既定にしたいテンプレートを選択しますが、</span><span
+class="xml-punctuation">テンプレートを</span>Allowed templates で<span
+class="xml-punctuation">指定にしないと選択できないので、設定を一旦保存してから選択します。</span><br />
+ <span class="xml-punctuation"><img src="/img/m/1800/start08_659x525.jpg"  width="659"  height="525" alt="start08"/></span></p>
+
+<p><span class="xml-punctuation">次は、「Structure」タブの設定です。設定は「Allowed
+child nodetypes」だけです。子ノードとして許可したい Document Types
+を選択します。ここでチェックされていない</span> <span class="xml-punctuation">Document
+Types は</span><span
+class="xml-punctuation">、「コンテンツ」セクションでページを新規作成したとき、その</span> <span
+class="xml-punctuation">Document Types
+を選択できないので、ミスを減少します。</span><span
+class="xml-punctuation">編集が終わったら「保存（フロッピーディスクのマーク）」ボタンをクリックして保存します。</span><br />
+ <span class="xml-punctuation"><img src="/img/m/1801/start11_239x190.jpg"  width="239"  height="190" alt="start11"/></span></p>
+
+<p><span class="xml-punctuation">次は、「Generic
+properties」の設定ですが、</span><span class="xml-punctuation">「Generic
+properties」は、Umbraco のコンテンツの中心となる概念なので</span><span
+class="xml-punctuation">次の章で説明することにして、ここでは何も設定せずに、</span><span
+class="xml-punctuation">設定を保存して、</span><span
+class="xml-punctuation">コンテンツセクションの画面に戻ります。</span><span
+class="xml-punctuation">Content
+を選択して右クリックして、新規作成（Create）をクリックします。</span>すると下の図のように新規作成（Create）のダイアログが表示されるので名前（Name）を入力して、Document
+Type の選択（Choose）では、先ほど設定した Document Type
+を選択します。そして、新規作成（Create）ボタンをクリックします。<br />
+ <span class="xml-punctuation"><img src="/img/m/1802/start12.png" width="610" height="437" alt="start12"/></span></p>
+
+<p><span class="xml-punctuation">以下の図のようなページの設定画面が表示されます。Document
+Type の</span><span class="xml-punctuation">「Generic
+properties」で何の設定もしていないので設定ができる項目がほとんでありません。</span><span
+class="xml-punctuation">ここで、保存と公開（インターネットとフロッピーのアイコン）のボタンををクリックすると公開されます。公開されると「Link
+to document」にアドレスが表示されます。今回は、ルートディレクトリなので、既定では / となります。</span><span
+class="xml-punctuation">「Link to
+document」のアドレスをクリックします。</span><br />
+ <span class="xml-punctuation"><img src="/img/m/1803/start13_698x448.jpg" width="698" height="448" alt="start13"/></span></p>
+
+<p><span class="xml-punctuation">ブラウザーに用意した Web
+ページと同じものが表示されます。<br />
+ <img src="/img/m/1804/start14.png" width="426" height="195" alt="start14"/></span></p>
+
+<p><span
+class="xml-punctuation">ソースを見てみるとテンプレートで設定したものと全く同じです。Umbraco
+は、コンテンツの各ドキュメントは、一つの Document Type
+をもち、それを経由してテンプレートを表示させていること、そのため、HTML
+のソースをユーザーが完全にコントロールできるということが理解できると思います。<br />
+ <img src="/img/m/1805/start15.png" width="638" height="243" alt="start15"/><br />
+</span></p>
+
+<h5>4 . 編集可能にする項目を決める</h5>
+
+<p>次に、ドキュメントでどの部分を編集可能にするかを検討します。ここでは、下の図で、赤枠の「本体」を TinyMCE
+で入力し、緑色の枠で囲んだタイトルと見出しをドキュメント名にするように設定します。<br />
+ <img src="/img/m/19568/start16.png" width="426" height="195" alt="start16"/></p>
+
+<h5>5. Document Type の作成 その2</h5>
+
+<p><strong>5-1．Tabs の設定</strong></p>
+
+<p>「Tabs」タブでは、コンテンツの作成・修正画面で表示されるタブを設定します。「本体」は、TinyMCE
+での編集画面なので、独立したタブで表示する方がいいので新しくカスタムタブを作成します。タブの名前は自由に設定できますがここでは「コンテンツ」ということにすると、「New
+tab」の項目に「コンテンツ」と入力して「New tab」ボタンをクリックするとカスタムタブが作成されます。<span
+class="xml-punctuation">編集が終わったら「保存（フロッピーディスクのマーク）」ボタンをクリックして保存します。</span><br />
+ <img src="/img/m/1832/start17.png" width="561" height="159" alt="start17"/></p>
+
+<p><strong>5-2．Generic properties の設定</strong></p>
+
+<p>次に、Document Type の設定の中心となる「Generic properties」を設定します。「Generic
+properties」では、ユーザーがコンテンツの編集画面で編集する項目を設定します。ここでは、「本文」を TinyMCE
+で編集できるようにします。設定については、「Click here to add a new
+property」をクリックすると以下の図のように Property の入力画面が表示されるので、Name
+については漢字等も可能でわかりやすい名前をつけます。Alias
+については、小文字の英字から始まる英数字で入力し、テンプレートやマクロではプロパティの名前としてこちらの方を使います。Type
+は、Richtext editor を選択しします。Tab については、5-1. で作成した「コンテンツ」を選択します。<br />
+ <img src="/img/m/1833/start18.png" width="606" height="382" alt="start18"/></p>
+
+<p>入力が完了すると以下のようになります。<span
+class="xml-punctuation">編集が終わったら「保存（フロッピーディスクのマーク）」ボタンをクリックして保存します。</span><br />
+ <img src="/img/m/1834/start19.png" width="636" height="293" alt="start19"/></p>
+
+<h5>6. テンプレートにフィールドを設定</h5>
+
+<p>Document Types の設定ができたら、Document Types
+で設定したプロパティを出力できるように、テンプレートにフィールドを設定します。</p>
+
+<p>テンプレートで「My Master」を選択します。以下のように本体部分である&lt;p&gt;Hello
+World&lt;/p&gt; を削除し、「Insert umbraco page
+field」ボタン（上部赤丸）をクリックします。<br />
+ <img src="/img/m/19616/start20.png" width="687" height="464" alt="start20"/></p>
+
+<p>以下のような画面が表示されるので、「choose field」のドロップダウンボタンで bodyText
+を選択します。今回はこれだけの選択で完了ですが、以下のようにいろいろな設定ができるようになっています。「Insert」ボタンをクリックします。<br />
+ <img src="/img/m/2001/start21_600x429.jpg"  width="600"  height="429" alt="start21.png"/></p>
+
+<p>以下のように page field
+が挿入されています。次に、タイトルと見出し2をページ名が表示されるように設定します。前と同じように、該当の部分（赤枠の部分）を削除して、「Insert
+umbraco page field」ボタン（上部赤丸）をクリックして、今回は、「choose field」のドロップダウンボタンで
+@pageName を選択するようにします。<span
+class="xml-punctuation">編集が終わったら「保存（フロッピーディスクのマーク）」ボタンをクリックして保存します。</span><br />
+ <img src="/img/m/19621/start22.png" width="576" height="409" alt="start21"/></p>
+
+<h5>7. 「コンテンツ」セクションで本文を編集</h5>
+
+<p>
+「コンテンツ」セクションに戻って、最初に作成した「はじめてのUmbraco」を選択します。今回は、コンテンツタブが一番上に表示され、TinyMCE
+の編集メニューも表示されます。<br />
+ <img src="/img/m/1839/start24_700x627.jpg" width="700" height="627" alt="start24"/></p>
+
+<p>「はじめてのUmbraco」を編集したり、「はじめてのUmbraco」の下にページを作成したりしてやります。<br />
+ <img src="/img/m/1879/start25_698x525.jpg" width="698" height="525" alt="start25.png"/></p>
+
+<h5>8. メニューの作成</h5>
+
+<p>
+以上で簡単なコンテンツができたので、トップナビゲーションを作ってみます。トップナビゲーションにつては、テンプレートに直接記述することも可能ですが、ページを変更するたびにテンプレートの修正が必要になります。トップナビゲーションを自動的に作成することもでき、そのためには、XSLT
+を使ってマクロを作成します。XSLT
+を使ってマクロを作成するというと、難しいと思うかもしれませんが、ナビゲーションのテンプレートが用意されているのでそれほど難しくはありません。</p>
+
+<p>XSLT を作成する手順は、「Developer」-&gt; 「XSLT
+Files」を選択して、右クリックして「Create」を選択します。すると、以下のようなダイアログが表示されます。ファイル名を適当に（ここでは
+MyTopNavigation）入力し、テンプレートは、ドロップダウンリストから「Navigation
+Prototype」を選択します。「Create
+Macro」のチェックはそのままにしておきます。マクロが同時に作成されるようになります。入力が完了したら、「Create」ボタンをクリックします。<br />
+ <img src="/img/m/1876/start26.png" width="431" height="280" alt="start26.png"/></p>
+
+<p>すると以下のような XSLT
+が作成されます。トップナビゲーションの場合は、これでほぼ対応できるので「保存」ボタンをクリックします。<br />
+ <img src="/img/m/1877/start27_700x685.jpg" width="700" height="685" alt="start27.png"/></p>
+
+<p>次に、テンプレートに今作成した XSLT
+のマクロを挿入します。マクロを挿入したい位置（赤枠の部分）にカーソルを移動して、マクロボタン（赤丸の部分）をクリックします。するとマクロの選択画面が表示されるので、「My
+Top Navigation」を選択して「OK」ボタンをクリックするとマクロが挿入されます。<br />
+ <img src="/img/m/20158/start28_700x455.jpg"  width="700"  height="455" alt="start28.png"/></p>
+
+<p>トップページを表示すると以下のようになります。<br />
+ <img src="/img/m/1880/start29.png" width="648" height="485" alt="start29.png"/></p>
+
+<p>以上で基本的なところはできましたが、いろいろと不都合な点があるので、<a
+href="/umb/css-settings/">その２</a>（作成途中）で修正をしていきます。</p>
+
+<p><a href="/umb/settings/">Umbraco で Web サイトを制作 その３</a>（フリーの HTML
+テンプレートである andreas05 を使った例です。）</p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/getting-started&amp;via=creativewebjp&amp;text=Umbraco で Web サイトを制作 その１" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/getting-started&amp;title=Umbraco で Web サイトを制作 その１" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/getting-started" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

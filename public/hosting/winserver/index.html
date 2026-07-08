@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>ウィンサーバー VPS の体験レポート - クリエイティブWeb</title>
+    <meta name="description" content="ウィンサーバー（Winserver） VPS は、低価格の Windows VPS です。Light コースであれば月額1995円で、メモリ1G、ディスク容量120GBの VPS が借りられます。初期設定費用が1080円、最低利用期間が3ヶ">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>ウィンサーバー VPS の体験レポート</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/winserver&amp;via=creativewebjp&amp;text=ウィンサーバー VPS の体験レポート" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/winserver&amp;title=ウィンサーバー VPS の体験レポート" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/winserver" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p><a href="http://www.winserver.ne.jp/vps/">ウィンサーバー（Winserver） VPS</a> は、低価格の Windows VPS です。Light コースであれば月額1995円で、メモリ1G、ディスク容量120GBの VPS が借りられます。初期設定費用が1080円、最低利用期間が3ヶ月となっています。共用サーバーを使っていると、コントロールパネルが使いにくい、リモートデスクトップを使いたい、タスクスケジューラーを使いたい、最新のバージョンのツールを使いたい、Java も使いたいというような不満がでてくると思います。そういう場合の乗り換えに最適な VPS サーバーです。Amazon EC2 の micro インスタンスより、価格は安く性能面では上回っています。日本の他の Windows VPS と比較（<a href="/hosting/#vps">低価格 Windows VPS の比較</a>）してもパフォーマンスはいい方だと思います。また、Winserver は、Windows 専業で、Windows 共用サーバーも運営したりしているので技術力の面でも問題は少ないと思います。</p>
+<p>Amazon Web Service や Windows Azure では多くのサービスが提供されています。例えば、アクセスが増加したときに、その時間だけインスタンスの数を増やして対応するというようなことができます。ウィンサーバー VPSには、そのような機能はありません。しかし、個人や中小の企業の公開用サーバーを共用サーバーから乗り換えたいという場合には、そのような高度な機能はそれほど必要としないケースが多いと思います。むしろ、ウィンサーバー VPS が提供している電話サポートの方が役に立つ場合が多いと思います。また、従量制の課金でないため経費が確定しているというメリットもありあます。</p>
+<p>最近、スマートフォンが普及したことやFX（外国為替証拠金取引）の自動取引のために Windowsデスクトップの利用が増加しています。お名前.com の Windows デスクトップが有名で、一番安価なコースが、メモリ1G、ディスク容量50GBで、1年契約の月額で2,332円（税込）です。ウィンサーバーでも、月額2,268円で <a href="http://www.winserver.ne.jp/wd/index.html">Windows デスクトップサービス</a>を提供していますが、Webサーバーよりも Windowsデスクトップサービスの方が料金が高くなっています。Windows　Server　2008R2 以降は、サーバーのリモートデスクトップを利用するためにはRDSのライセンスが必要なためというのが理由のようで、Web サーバーについては、Linux という強力な競争相手がいるけど、デスクトップに関しては Windows が圧倒的に優位にあるためだと思います。</p>
+<h3>ウィンサーバー VPS を使ってみる</h3>
+<p><a href="http://www.winserver.ne.jp/vps/">ウィンサーバー VPS</a> の設定は、リモートデスクトップ接続を使用しておこないます。リモートデスクトップ接続は、簡単でウィンサーバー VPS では、初期設定の状況でリモートデスクトップの設定は完了しているので、自分のパソコンから、[スタート] - [すべてのプログラム] - [アクセサリ] -[リモート デスクトップ接続] で、リモート デスクトップ接続のソフトを起動して、メールで連絡のあった IP アドレス、管理者ID、パスワードを入力すれば接続することができます。リモートデスクトップで接続できれば、後はローカルのマシンを操作するのと全く同じです。また、自分のマシンからファイルをアップロードしたい場合にも、コピー&amp;ペーストでもできるので便利です。</p>
+<p>ウィンサーバー VPS の OS は、最新の Windows Server 2012 R2 Standard、Windows Server 2012 Standard、Windows Server 2008 R2 Standard を選択することができます。Windows Server 2012 R2 に対応している VPS の ISP は少ないので、最新の OS を使いたい場合には結構ありがたい存在です。新規で使う場合は、Windows Server 2012 ではなく、Windows Server 2012 R2 を選択した方がいいです。ユーザーインターフェースも少しわかりやすくなっているし、Work Folders の機能を使うと SkyDrive のような機能を使うことができるようになります。ただし、Work Folders の機能で残念なのは、まだクライアント用のアプリケーションが公開されていないので Windows 8.1 のクライアントにしか対応していないことです。</p>
+<p>Windows Server 2012 R2 を利用する上で、Light コースで問題なく動作するのか、特にメモリー不足にならないのかが心配でした。SQL Server 2012 Express、Umbraco、MetaTradar 4 をインストールしてみましたが、下の図のようにメモリー使用率は86%になっています。でも、レスポンスに問題はありませんでした。少し調べてみると、最近の Windows はメモリー使用率にはあまりこだわる必要はないそうです。むしろハード フォールトが常に多くなっていないかの方が重要だそうです（<a href="http://technet.microsoft.com/ja-jp/windows/ff467974.aspx">メモリ管理と重要なメモリ測定値について理解する</a>）。もし、ハード フォールトが常に多くなっているのであれば、仮想メモリへの依存度が高くなっていてパフォーマンスに悪影響を与えている状況だそうです。</p>
+<p><img width="600" height="364" src="/img/m/35487/win04_600x364.jpg" alt="Win04"/></p>
+<p>確かに、メモリー使用率は高いのですが、ハード フォールトはそれほど多くありません。共用サーバーからのアップグレードを考えているのであれば、Light コースで十分だと思います。そして、Webサイトが成長して、レスポンスが悪くなった時には、Enterprise コースにグレードアップをすることを検討すればいいと思います。</p>
+<p>MetaTradar 4 を実際に動作させてみると、下の図のようにメモリ使用量が10～20MB程度で、比較的軽いソフトという感じがして、軽快に動作します。MetaTradar 4 を使うだけであれば、 WindowsデスクトップサービスのFXプランでそれなりに動作すると思います。</p>
+<p><img width="650" height="407" src="/img/m/35486/win05_682x426.jpg" alt="Win05"/></p>
+<p>ウェブの管理画面については簡単なもので、VPSマシンの起動とシャットダウンの機能だけです。VPSなので殆どのことはリモートデスクトップで設 定できるので問題はないのですが、ただ一点だけ、リモートデスクトップ接続のファイアーウォールの設定が管理画面で設定できないことが少し気になりまし た。ファイアーウォールでリモートデスクトップ接続ができるPCをIPアドレスで限定できれ少しは安心なのですが、そうでなければパスワードの強靱性に注意しておく必要があります。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/winserver&amp;via=creativewebjp&amp;text=ウィンサーバー VPS の体験レポート" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/winserver&amp;title=ウィンサーバー VPS の体験レポート" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/winserver" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

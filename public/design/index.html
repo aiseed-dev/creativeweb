@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>「マンガでなれる？WEBデザイナー講座」を始めた理由 - クリエイティブWeb</title>
+    <meta name="description" content="「 マンガでなれる？Webデザイナー講座 」を始めた理由について少し書いておきます。 時代は変わった 以前は自宅サーバー等インフラ系の事を書くことが多かったのですが、クラウドの方が遙かに便利になってしまったので、こんな記事は徐々に必要がなく">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>「マンガでなれる？WEBデザイナー講座」を始めた理由</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/design&amp;via=creativewebjp&amp;text=「マンガでなれる？WEBデザイナー講座」を始めた理由" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/design&amp;title=「マンガでなれる？WEBデザイナー講座」を始めた理由" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/design" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>「<a href="/Manga/">マンガでなれる？Webデザイナー講座</a>」を始めた理由について少し書いておきます。</p>
+<h4>時代は変わった</h4>
+<p>以前は自宅サーバー等インフラ系の事を書くことが多かったのですが、クラウドの方が遙かに便利になってしまったので、こんな記事は徐々に必要がなくなっていくと思っていました。ただ、クラウドの時代になってもインフラの基本的な知識は必要なので、この Web サイトをどうするかで迷っていました。</p>
+<p>自分の場合は Web アプリを基本的に一人で作っているのですが、最近、Web アプリの作り方が大きく変わってきていると感じていました。例えば、Adobe が OSS のエディター <a href="http://brackets.io/">Brackets</a> を公開し、Microsoft が Mac や Linux でも動作する OSS のエディター <a href="https://code.visualstudio.com/">Visual Studio Code</a> を公開しました。Dreamweaver を販売している Adobe が、無料で Brackets を公開するのは普通ではあり得ないことです。また、Microsoft が Mac や Linux の開発ツールを公開するのは以前だったら考えられなかったことです。それなのになぜ公開するのか？を考えてみればいいと思います。</p>
+<p>「マンガ でなれる？WEBデザイナー講座」の「ベクターで作るWebデザイン編」で取り上げているように、PCの他にスマートフォン、タブレット色々なデバイスが 増えて、WEBデザイナー、WEB制作者は多種多様なデバイスに対応する必要が出てきたので、Photoshop でデザインをしたのでは効率良く制作できなくなってきているし、Html5, CSS3 によって画像を使わなくてもコードだけで十分にレイアウトのデザインができるようになったというのが1つの要因ですが、もっと根本的な要因があります。</p>
+<h4>ワイヤーフレーム・カンプからプロトタイプへ</h4>
+<p>Web サイトの制作フローは、業者によって違いはあると思いますが、委託制作の場合には左の図のようなフローの所が多いと思います。制作フローについて詳しく解説したものは結構あると思いますが、デザイン部分だけを考えても、<img class="pull-left" src="/img/i/design/flow.svg" alt="Web制作のフロー" width="240px" height="auto" />様々なスクリーンサイズがあるので、それぞれのサイズに対応するデザインカンプを作成していたのでは時間と手間がかかりすぎるので、インブラウザデザインの時代になってきています。</p>
+<p>JavaScript を多用する必要があるタイプの Webサイトでは、このような制作フローで作成していたのでは、さらに問題があります。例えば、Google のマテリアルデザインの Web サイトを Photoshop や Illustrator で作ったカンプで表現するのは難しいですよね。これからの Web サイトは動きが重要なのにもかかわらず、画像では動きを表現することは難しいし、コストがかかる作業になります。自分のように一人で作っている場合には問題はないのですが、デザインとJavaScriptのコーディングを分担して別の担当者が作業している場合には、ディレクターなりが細かい指示書を書かないとデザイナーやコーダーはどう作業していいかわからないと思います。でも、動きについての細かな指示書を書く時間があれは 実際の Web サイトが作れてしまうと思います。日本の Webサイトは、海外の Web サイトと比較して JavaScript を上手に活用したサイトが意外に少ないのは、こういう所が原因になっているのかもしれません。</p>
+<p>今までのWeb制作屋は、表面では時代の最先端をいっているふりをしながら、現実は最先端の技術を利用せずに手工業で Webデザイナーやエンジニアに長時間労働をさせていましたした。でも、これからの Web 制作は、Bootstrap 等のフレームワークを利用して、さっさとプロトタイプを作って、スマートにいきしょう。サーバーも人件費に比べれば遙かに安価なので早い時期に立ててしまった方がいいし、JavaScript を多用するのであれば Git を使ってソースレベルでコミュニケーションをしましょう。</p>
+<h4>漫画でなれる？Webデザイナー講座</h4>
+<p>そういうことで、新しく Web デザイナーになる人にできるだけ効率的に Web デザインを勉強してもらおうと思って始めたのが、「<a href="/Manga/">マンガでなれる？Webデザイナー講座</a>」 です。以前でであれば、Web デザイナーになるためには、Adobe の Photoshop 等のツールを買ってグラフィックから勉強するというのが定番でしたが、現在では必ずしもそうする必要がないということを知ってほしいと思います。それを 知っているだけでも、Web デザインを学ぶための時間とコストを大きく削減できると思います。</p>
+<p>また、この Web サイト全体では、新しく Web デザインや Web 制作を学ぶ人の手助けに少しでもなるようなサイトにしていこうと思っています。</p>
+<h4>個性を生かそう</h4>
+<p>Wix が無料のオンライン教育サイト <a href="http://www.wixeducation.com/">WixEd</a> を立ち上げました。Wix を使っているユーザに、Webビジネスを立ち上げるまでに必要な知識や技能を教えるサイトです。小さな Webビジネスを始めるために必要なあらゆることを教えるそうです。</p>
+<p>Web デザインやビジネスのことは好きだけどコーディングは苦手という人は、Wix や Weebly のような Webサイト作成サービスを利用するのも一つの方法です。</p>
+<p>少し古い記事ですが、Web クリエイターボックスさんが「<a href="http://www.webcreatorbox.com/webinfo/web-designer-salary/"><span>世界のWebデザイナーのお給料はいかほど？</span></a>」というブログの記事を書いていて「日本のWebデザイナーの年収は低すぎる」ということが話題になったようです。海外では、IT関係のデザイナーやエンジニアは待遇がよくて恵まれた職種ですが、日本だけは長時間労働で給料もよくないというのが現状でしょう。</p>
+<p>WixEd ではないですが、Webデザイナーは、少しのビジネスマインドがあれば起業しやすい恵まれた職種なのです。それなのに、日本のWebデザイナーは、ディレクターや発注者の顔ばかり見て長時間労働をしてしまうから待遇は良くならないのです。</p>
+<p>30歳から Webデザインを勉強するといったら変な目で見るのが日本です。「Webデザイナー=Web制作会社のWebデザイナー」という固定観念にとらわれすぎです。Webは広告の重要な手段なので、少し見方を変えれば Webデザイナーの仕事はいくらでもある世界です。</p>
+<p> </p>
+<p> </p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/design&amp;via=creativewebjp&amp;text=「マンガでなれる？WEBデザイナー講座」を始めた理由" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/design&amp;title=「マンガでなれる？WEBデザイナー講座」を始めた理由" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/design" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

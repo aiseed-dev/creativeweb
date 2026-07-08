@@ -1,0 +1,33 @@
+<div class="mainContent box">
+    <h1>ブログ内検索</h1>
+    <p>記事タイトルから検索します。</p>
+    <p>
+        <input type="text" id="searchbox" class="form-control" style="max-width:400px;display:inline-block" placeholder="検索語を入力">
+        <button type="button" id="searchbtn" class="btn btn-info">検索</button>
+    </p>
+    <div id="searchresult"></div>
+</div>
+<script>
+(function () {
+    var titles = null;
+    function run() {
+        var q = document.getElementById('searchbox').value.trim();
+        var out = document.getElementById('searchresult');
+        if (!q) { out.innerHTML = ''; return; }
+        var hits = titles.filter(function (t) { return t.t.indexOf(q) !== -1; });
+        if (hits.length === 0) { out.innerHTML = '<p>「' + esc(q) + '」に一致する記事はありませんでした。</p>'; return; }
+        var html = '<p>' + hits.length + ' 件見つかりました。</p><ul class="no-bullets">';
+        hits.forEach(function (t) {
+            html += '<li><span>' + t.d + '</span> <a href="/archive/' + t.n + '/">' + esc(t.t) + '</a></li>';
+        });
+        out.innerHTML = html + '</ul>';
+    }
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function start() {
+        if (titles) { run(); return; }
+        fetch('/blog/titles.json').then(function (r) { return r.json(); }).then(function (j) { titles = j; run(); });
+    }
+    document.getElementById('searchbtn').addEventListener('click', start);
+    document.getElementById('searchbox').addEventListener('keydown', function (e) { if (e.key === 'Enter') start(); });
+})();
+</script>

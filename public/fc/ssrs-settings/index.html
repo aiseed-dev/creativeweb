@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>レポートサーバーの設定 - クリエイティブWeb</title>
+    <meta name="description" content="1．Reporting Services (SSRS) について SSRS は、一言でいうとグラフを Web で公開するためのツールです。リポートビルダー 3.0（ ダウンロード先 ）や Business Intelligence Deve">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>レポートサーバーの設定</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/fc/ssrs-settings&amp;via=creativewebjp&amp;text=レポートサーバーの設定" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/fc/ssrs-settings&amp;title=レポートサーバーの設定" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/fc/ssrs-settings" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<h4><span>1．Reporting Services (SSRS) について</span></h4>
+<p>SSRS は、一言でいうとグラフを Web で公開するためのツールです。リポートビルダー 3.0（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=d3173a87-7c0d-40cc-a408-3d1a43ae4e33">  ダウンロード先</a>）や Business Intelligence Development Studio を利用してグラフを作成し、それを SSRS で公開することができます。2008 までは、作成できるグラフがExcel で作成できるものとそれほど大差はなかったのですが、2008 R2 では、下の図のようなマッピングの機能が追加されているので、SSRS を使ってみようかと思っています。</p>
+<p>最新のバージョンである SSRS 2008 R2 は、Windows XP SP3 以降であれば Home 等でも動作します（MSDN の SQL Server オンラインブックの  <a href="http://msdn.microsoft.com/ja-jp/library/ms143506(SQL.105).aspx#Express32"> SQL Server 2008 R2 のインストールに必要なハードウェアおよびソフトウェアのExpress with Advanced Services</a> ）。また、IIS を有効にしていない状態でも、SSRS をインストールすることができるようになっています（SQL Server 2008 オンラインブック 「<a href="http://msdn.microsoft.com/ja-jp/library/bb522676.aspx">最初のインストール (Reporting Services)</a>」を参照）。</p>
+<p><img src="/img/w/2010/03/image_thumb3.png" alt="mapping"/></p>
+<h4><span>2．Express 版 SSRS の制限</span></h4>
+<p>Express 版のSSRS の制限で最も厳しいのは、レポートのデータソースに、リモート データソースがサポートされず、ローカルの SQL Server のデータベースのみであるということです。Express 版のデータベースのサイズが 10GB（2008 では 4GB）に制限されているること、レポートの作成は結構負荷がかかる処理なのですが、 Express 版のデータベースは、利用できるリソースがメモリ 1G に制限されているため、個人的な使用では問題はありませんが、会社で本格的に活用する場合は能力不足です。</p>
+<p>制限の詳細については、SQL Server 2008 R2 オンライン ブックの  <a href="http://msdn.microsoft.com/ja-jp/library/cc281020%28SQL.105%29.aspx"> SQL Server Express の Reporting Services でサポートされる機能</a>を見てください。</p>
+<h4>3．レポートサーバーの設定</h4>
+<p>レポートサーバーを利用する前に設定をおこなう必要があります。「Reporting Services の構成」で、「ネイティブモードの既存の構成をインストールする。」を選択して、インストールが完了した場合は、Reporting Services の構成は完了しているので、<a href="/#report_manager">5. レポートマ ネージャによる設定</a>に進んでください。Reporting Services の設定はブラウザーを使用してレポート・マネージャーでおこなう必要がありますが、最初にレポート・マネージャーにアクセスする時に、管理者権限が必要になるという 点に注意してください。自分も、2008 R2 CTP をインストールするときに、三日ほど試行錯誤してしまったことがあります。</p>
+<h4><span>4．Reporting Services の構成</span></h4>
+<p>Reporting Servise の構成をせずにインストールするを選択した場合は、Reporting Services 構成マネージャーを使って、構成をおこなう必要があります。手順は、以下のようになります。</p>
+<p>4-1.「スタート」、「Microsoft SQL Server 2008 R2」、「構成ツール」から、「Reporting Services の構成マネージャー」をクリックして起動します。<br /> <img width="317" height="263" src="/img/m/11219/rs01.png" alt="rs01"/></p>
+<p>4-2.Reporting Services 構成マネージャーが起動すると、レポートサーバーのインスタンスの選択画面が表示されます。通常は自動的に表示されるので、インスタンスの確認後「接続」ボタンをクリックします。<br /> <img width="536" height="309" src="/img/m/11225/rs02.png" alt="rs02"/></p>
+<p>4-3.レポートサーバーに接続すると以下の画面が表示されます。レポートサービスが開始されていない場合は、「開始」ボタンをクリックして開始しておきます。<br /> <img width="650" height="498" src="/img/m/11230/rs03_650x498.jpg" alt="rs03"/></p>
+<p>4-4.以下は、構成マネージャのメニューに順に設定をおこないます。まず、「サービスアカウント」を選択します。通常は、「ビルトインアカウント」の「NETWORK Service」が選択されているので、そのままで特に問題はありません。<br /> <img width="650" height="495" src="/img/m/11235/rs04_650x495.jpg" alt="rs04"/></p>
+<p>4-5.次に、「Web サービス URL」を選択します。仮想ディレクトリは、既定は <span>ReportServer で</span><span>自動的に挿入されています。このままで、</span><span>「適用」ボタンをクリックして</span>サービスを構成します。結果に、下の図のように「URL は正常に予約されました。」と表示されれば、成功です。<br /> <img width="650" height="495" src="/img/m/11240/rs05_650x495.jpg" alt="rs05"/></p>
+<p>4-6.「データベース」を選択すると以下の画面が表示されます。「データベースの変更」ボタンをクリックします。<br /> <img width="650" height="495" src="/img/m/11245/rs06_650x495.jpg" alt="rs06"/></p>
+<p>4-7.レポート サーバー データーベース構成ウィザードが起動されます。「新しいレポート サーバー データベースを作成する」を選択して、「次へ」ボタンをクリックします。<br /> <img width="651" height="440" src="/img/m/11250/rs07_651x440.jpg" alt="rs07"/></p>
+<p>4-8.「サーバー名」の項目に、サーバー名が入力されているので、接続テストで接続できることを確認して、「次へ」ボタンをクリックします。<br /> <img width="650" height="439" src="/img/m/11255/rs08_650x439.jpg" alt="rs08"/></p>
+<p>4-9. データベース名等は、デフォルトで入力されているので、確認後、「次へ」ボタンをクリックします。<br /> <img width="650" height="439" src="/img/m/11260/rs09_650x439.jpg" alt="rs09"/></p>
+<p>4-10.認証の種類が「サービス資格情報」になっているのを確認して、「次へ」ボタンをクリックします。<br /> <img width="650" height="439" src="/img/m/11265/rs10_650x439.jpg" alt="rs10"/></p>
+<p>4-11.情報を確認して、「次へ」ボタンをクリックします。データベースの構成が開始されます。<br /> <img width="650" height="439" src="/img/m/11270/rs11_650x439.jpg" alt="rs11"/></p>
+<p>4-12.以下の画面が表示されると、データベースの構成が完了です。<br /> <img width="651" height="440" src="/img/m/11275/rs12_651x440.jpg" alt="rs12"/></p>
+<p>4-13.「レポート マネージャ URL」を選択します。仮想ディレクトリは、既定で <span>Reports になっているので</span><span>、「適用」ボタンをクリックして</span>サービスを構成します。以下のように、結果の欄に、「URL は正常に予約されました。」と表示されれば、成功です。<br /> <img width="650" height="446" src="/img/m/11280/rs13_650x446.jpg" alt="rs13"/></p>
+<p>4-14.以上で、Reporting Services の基本的な構成は完了です。暗号化キーをバックアップしておきます。<br /> <img width="649" height="445" src="/img/m/11285/rs14_649x445.jpg" alt="rs14"/></p>
+<p><span><img src="/"/>5. レポートマネージャによる設定</span></p>
+<p>Express 版では、レポートサーバーの設定は、ブラウザーでレポートマネージャに接続しておこなう必要があります。しかし、ブラウザーで普通にレポートマネージャ(デフォルトでは http://localhost/Reports ) に接続すると下の図のように「ユーザーXX\XXXX に必要なアクセス許可がありません」というエラーになってしまいます。Windows 7/Vista では、ユーザーアカウント制御（UAC）の機能が有効になっているため、管理者としてログオンしていても通常は標準ユーザと同じ権限しかないためです。<br /> <img width="650" height="479" src="/img/m/11290/rs21_650x479.jpg" alt="rs21"/></p>
+<p><span>5-1.管理者権限での接続</span><br /> 以上のようなエラーが発生する場合は、管理者権限でレポートマネージャー (デフォルトでは http://localhost/Reports ) に接続するようにしなければいけませんが、環境によって認証の方法が変更されるようなので、以下の方法を順に試してみてください。</p>
+<p>(1) ブラウザーを管理者モードで立ち上げてアクセスする。具体的には、スタートメニューで、ブラウザーを選択して、右クリックすると下の図のようにメニューが表示されるので「管理者として実行」をクリックしてブラウザーを起動させます。<br /> <img width="305" height="288" src="/img/m/10304/ssrs69_305x288.jpg" alt="ssrs69"/></p>
+<p>(2) (1) の方法でだめな場合は、ビルトインの管理者である Administrator でログインするようにします。<br /> （参考 <a href="http://geekswithblogs.net/bjones/archive/2005/05/01/38818.aspx"> http://geekswithblogs.net/bjones/archive/2005/05/01/38818.aspx</a>）<br /> Windows 7/Vista の通常の設定では、Administrator は、無効になっているので、有効にしてやる必要があります。その手順については以下の通りです。</p>
+<p>・タスクバーのコンピュータを右クリックすると以下のような画面が表示されるので、「管理」を選択します。<br /> <img width="650" height="467" src="/img/m/10443/ssrs80_650x467.jpg" alt="ssrs80"/></p>
+<p>・コンピュータの管理が起動されるので、「システムツール」の「ローカルユーザーとグループ」の「ユーザー」を選択します。ユーザーの一覧が表示されるので、Administrator を選択して、右クリックして、「プロパティ」を選択します。<br /> <img width="649" height="529" src="/img/m/10448/ssrs81_649x529.jpg" alt="ssrs81"/></p>
+<p>・Administratorのプロパティが表示されるので、「アカウントを無効にする」のチェックを外して「OK」ボタンをクリックします。<br /> <img width="479" height="430" src="/img/m/10453/ssrs82.png" alt="ssrs82"/></p>
+<p>・コンピュータの管理の画面に戻りますが、Administrator を選択して、右クリックして、今回は「パスワードの設定」を選択します。すると以下のワーニングの画面が表示されますが、無視をして「続行」ボタンをクリックします。<br /> <img width="583" height="253" src="/img/m/10458/ssrs83.png" alt="ssrs83"/></p>
+<p>・Administrator のパスワードを入力して「OK」ボタンをクリックします。以上で、Administrator の ID が有効になり、パスワードも設定されました。<br /> <img width="457" height="239" src="/img/m/10463/ssrs84.png" alt="ssrs84"/></p>
+<p><span>5-2.レポートマネージャによるロールの割り当て</span></p>
+<p>レポートマネージャに接続して、以下の図のような画面が表示されば正常にアクセスできています。ブラウザーを管理者モードで起動したり、Administrator でログインしたりしなくてもレポートマネージャーにアクセスできるよう、普段使っている自分のユーザーID をコンテンツマネージャとして登録するためには、右上の「サイトの設定」をクリックします。<br /> <img width="650" height="459" src="/img/m/11295/rs22_650x459.jpg" alt="rs22"/></p>
+<p>・「セキュリティ」タブをクリックすると以下の画面が表示されるので、「新しいロールの割り当て」をクリックします。<br /> <img width="650" height="459" src="/img/m/11300/rs23_650x459.jpg" alt="rs23"/></p>
+<p>・以下のような画面が表示されるので、「グループ名またはユーザー名」の項目に、自分のユーザー名を入力して、「システムユーザー」及び「システム管理者」の権限を割り当てます。「OK」ボタンをクリックすると以降は自分のユーザー権限でレポートマネージャーを利用できるようになります。<br /> <img width="650" height="471" src="/img/m/11305/rs24_650x471.jpg" alt="rs24"/></p>
+<p><span>6. Reporting Services の活用</span></p>
+<p>ここまで設定できると、レポートサーバーは問題なく動作しており、リポートビルダー 3.0 （ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=d3173a87-7c0d-40cc-a408-3d1a43ae4e33"> ダウンロード</a>）等を利用してレポートの作成ができるようになります。活用については、Microsoft の <a href="http://www.microsoft.com/japan/sqlserver/2008/self-learning/default.mspx"> SQL Server 2008 自習書シリーズ</a>と <a href="http://www.microsoft.com/japan/sqlserver/2008/r2/self-learning/default.mspx"> SQL Server 2008 R2 自習書シリーズ</a>にやさしく書かれているのでそちらをみてください。自習書を試す環境では、Express エディションは除外されていますが、「SQL Server 2008 Reporting Services 入門」、「SQL Server 2008 Reporting Services 応用」、「SQL Server 2008 Report Builder 2.0 実践」、「セルフ サービス レポーティング」については、Express エディションでも問題なく試すことができます。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/fc/ssrs-settings&amp;via=creativewebjp&amp;text=レポートサーバーの設定" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/fc/ssrs-settings&amp;title=レポートサーバーの設定" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/fc/ssrs-settings" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

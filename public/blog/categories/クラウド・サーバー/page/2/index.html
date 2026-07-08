@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>カテゴリー: クラウド・サーバー - 😊クリエイティブWeb</title>
+    <meta name="description" content="">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/lib/blog/1.0/css/style2.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="active "><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<div class="container">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="main">
+<h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
+<h1>カテゴリー: クラウド・サーバー</h1>
+<article>
+    <a class="title" href="/archive/9941/"><h1 class="titulo-articulo">AWS が「さくらのクラウド」と同じ価格性能比になった？</h1></a>
+    <small class="fecha">2014年7月17日</small>
+    <div class="texto"><p>「AWS は、さくらのクラウド、Azure より10倍価格性能比が悪い？」というブログを書いた後に、Amazon EC2 では、t2 インスタンスが提供されました。t2 インスタンスは、低価格帯のインスタンスでバースト機能をがあるのが特徴です。</p>
+<p>そこで、t2 インスタンスを使って、前回と同じテストをしてみました。テストしたタイプは以下のとおりで、OSは Windows 2012-R2 です。今回は、価格的には「さくらのクラウド」とほぼ同じになっています。</p>
+<ul>
+<li>さくらのクラウド：2コア, メモリ4GB, SSDプラン 100GB、石狩</li>
+<li>Amazon EC2: t2.medium (2vCPU, 4GBメモリ), GP (SSD) 100GB、東京リージョン </li>
+</ul>
+<p>コスト（月あたり・円） データ転送量は80GBで計算</p>
+<table border="0" cellspacing="0" cellpadding="2" class="table">
+<tbody>
+<tr>
+<td width="138" valign="top"> </td>
+<td width="86" align="center" valign="top">
+<div align="center">CPU</div>
+</td>
+<td width="85" align="center" valign="top">
+<div align="center">ディスク</div>
+</td>
+<td width="94" align="center" valign="top">
+<div align="center">データ転送</div>
+</td>
+<td width="76" align="center" valign="top">
+<div align="center">計</div>
+</td>
+<td width="197" align="center" valign="top">
+<div align="center">ディスク単価（GBあたり）</div>
+</td>
+</tr>
+<tr>
+<td width="138" valign="top">さくらのクラウド</td>
+<td width="86" valign="top">
+<div align="right">5,500</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">3,500</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">0</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">9,000</div>
+</td>
+<td width="197" valign="top">20円、SSD 35円</td>
+</tr>
+<tr>
+<td width="138" valign="top">Amazon EC2</td>
+<td width="86" align="right" valign="top">
+<div align="right">5,626</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">1,260</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">1,688</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">8,574</div>
+</td>
+<td width="197" valign="top">8.4円、SSD 12.6円</td>
+</tr>
+</tbody>
+</table>
+<p>※Amzon EC2 はドル建てなので 1ドル=105円で</p>
+<p>テストの結果は、下の図のとおりで、Amazon EC2 の t2.medium の方が少し良くなっています。</p>
+<p>t2 インスタンスについて考えてみると、確かに月100万PVのWebページは個人や中小企業のWebページとしてはかなりアクセス数が多い部類になるのですが、それでも平均すると1分間に23回のアクセスしかないので、1回の処理を1秒でできるように作ってあれば動作しているのは23秒だけで残りの37秒は遊んでいるということになります。実際は処理では特定の時間に集中することが多くそれにあわせて処理能力があるサーバーを選択するので、サーバーのCPUの稼働率というのは普段はかなり低いのが一般的です。そういう点ではバースト機能があるというのはコスト的に相当なメリットがあります。</p>
+<p>さくらのクラウドにバースト機能があるかどうかは確認できていません。ただ、フェアシェアのようなCPUを共有する機能は使っていると思います。単価をみると 1Core-2GB 2,139円、2Core-4GB 4,860円、4Core-8GB 11,340円、8Core-16GB 24,300円とコア数が増えるとコア当たりの単価が上がっています。CPUをユーザー毎に完全に独立させているのであれば、Azureのようにコア当たりのコストは上がらないはずです。単価が上がるというのはコア数が多くなると共有が難しくなってくるという事情を考慮した単価設定だと思うのです。</p>
+<p>いずれにしても、CPUの利用の仕方については、さくらのクラウドのほうが先進的であって、AWS が追いついたといえるでしょう。「国産クラウド」を代表する「さくらのクラウド」には今後も頑張って欲しいと思います。</p>
+<p>Amazon EC2 t2.medium</p>
+<p><a href="/img/m/45169/WindowsLiveWriter_AWS_1132_image_2.png"><img width="534" height="484" src="/img/m/45174/WindowsLiveWriter_AWS_1132_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>さくらのクラウド</p>
+<p><img width="534" height="484" src="/img/m/45066/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb.png" alt="image" border="0"/></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/9938/"><h1 class="titulo-articulo">AWS は、さくらのクラウド、Azure より10倍価格性能比が悪い？</h1></a>
+    <small class="fecha">2014年6月28日</small>
+    <div class="texto"><p>短時間で大量のアクセスがあったこともあって、クラウドはどれを選択したらいいのかを調べていたら、Gihyou.jp の記事「<a href="http://gihyo.jp/admin/serial/01/comparison_cloud/0006">クラウド，良いとこ・悪いとこ（第6回）</a>」では、「AWSとAzureではunixbenchでは5倍，さくらとでは10倍の価格性能比があります」という結論になっていたので、本当にそうなのか調べてみました。</p>
+<p>テストしたタイプは以下のとおりで、性能がよく似ていると思われるものを選択しました。OS については、すべて Windows Server 2012-R2 です。</p>
+<ul>
+<li>さくらのクラウド：2コア, メモリ4GB, SSDプラン 100GB、石狩</li>
+<li>Amazon EC2: c3.large (2vCPU, 3.75GBメモリ), GP (SSD) 100GB、東京リージョン</li>
+<li>Azure 仮想マシン: 標準 A2 (2コア, 3.5GBメモリ) 、東日本リージョン</li>
+</ul>
+<p>コスト（月あたり・円）　データ転送量は80GBで計算</p>
+<table border="0" cellspacing="0" cellpadding="2" class="table">
+<tbody>
+<tr>
+<td width="138" valign="top"> </td>
+<td width="86" align="center" valign="top">
+<div align="center">CPU</div>
+</td>
+<td width="85" align="center" valign="top">
+<div align="center">ディスク</div>
+</td>
+<td width="94" align="center" valign="top">
+<div align="center">データ転送</div>
+</td>
+<td width="76" align="center" valign="top">
+<div align="center">計</div>
+</td>
+<td width="197" align="center" valign="top">
+<div align="center">ディスク単価（GBあたり）</div>
+</td>
+</tr>
+<tr>
+<td width="138" valign="top">さくらのクラウド</td>
+<td width="86" valign="top">
+<div align="right">5,500</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">3,500</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">0</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">9,000</div>
+</td>
+<td width="197" valign="top">     20円、SSD 35円</td>
+</tr>
+<tr>
+<td width="138" valign="top">Amazon EC2</td>
+<td width="86" align="right" valign="top">
+<div align="right">12,110</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">1,260</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">1,688</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">15,058</div>
+</td>
+<td width="197" valign="top">     8.4円、SSD 12.6円</td>
+</tr>
+<tr>
+<td width="138" valign="top">Azure 仮想マシン</td>
+<td width="86" align="right" valign="top">
+<div align="right">16,089</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">0</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">1,454</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">17,543</div>
+</td>
+<td width="197" valign="top">     5.1円、SSD 未対応</td>
+</tr>
+</tbody>
+</table>
+<p>※Amazon EC2 の CPU の価格は、1年間の重度使用リザーブドインスタンスを使うとして計算しています。普通のインスタンスを利用するとCPUだけで17,470円となり、Azure より高額になります。また、ドル建てなので1$=105円で計算しています。</p>
+<h4>CrystalMark でのテストの結果</h4>
+<p>CrystalMark でテストをした結果は以下のとおりです。GDI以下は画面性能で関係がないので無視してください。</p>
+<p>さくらのクラウド</p>
+<p><a href="/img/m/45061/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_2.png"><img width="534" height="484" src="/img/m/45066/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>Amazon EC2</p>
+<p><a href="/img/m/45071/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_6.png"><img width="534" height="484" src="/img/m/45076/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> </p>
+<p>Azure 仮想マシン</p>
+<p><a href="/img/m/45081/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_4.png"><img width="534" height="484" src="/img/m/45086/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb_1.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>結論として「さくらのクラウド」がCPUについての価格性能比では一番いいというのは間違いないようです。でも、Gihyou.jp の記事のように価格性能比が10倍というのではなく2～3倍程度だと思います。Gihyou.jp の記事が必ずしも間違いというわけでなく、AWS が最近 EC2 を m1, c1 の旧世代から m3, c3 の新世代に交代させたこと、ディスクに SSD を使えるようになったこと、価格も大幅に引き下げたことなどが大きく影響していると思います。クラウドも厳しい競争の世界だと本当に思います。</p>
+<p>さくらのクラウドはCPUの価格性能比がいいこと、AWS は API が成熟していることや関連サービスが充実していること、Azure はディスクやデータ転送の価格が比較的安く、標準タイプだとロードバランサー等の機能が追加費用なしで使えること、月額使用料が5万1千円を超えると長期契約で割引が受けられることなどで企業にとってはコストパフォーマンスがいいし、東京と大阪でバックアップができるという特徴があります。結局、変化の速い世界なので特徴も時間によって変化するし、用途によっても適当なサービスが違ってくるので、時々見直しをしながら使っていけばいいと思います。</p>
+<p>最後に、Azure 仮想マシンでは標準ではなく基本タイプがあるのでそちらが価格性能比がいいのではないかという意見があると思うのですが、A2 の基本タイプでテストすると、下の図のように標準の7割ぐらいの性能しか出なかったのです。自分にはそうなる原因がよく分からないので、標準にしておきました。</p>
+<p><a href="/img/m/45091/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_8.png"><img width="534" height="484" src="/img/m/45096/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb_3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/9929/"><h1 class="titulo-articulo">短時間で大量のアクセスがあったけど、どう対応する？</h1></a>
+    <small class="fecha">2014年6月27日</small>
+    <div class="texto"><p>最近、テレビ番組のクイズの関係で自分の Webサーバーに短時間で大量のアクセスがあったので、その時の様子を参考までにメモをしておきます。アクセスについてはスマートフォンからが殆どで、テレビを見ながらスマートフォンを使っている人が多いようです。</p>
+<p>下の図がそのアクセスの状況をグラフにしたもので21時56分には、1分間で3,500PVもの処理をしていました。時間に直すと21万PVなので、月1千万PVのアクセスにも余裕で対応できそうです。</p>
+<p><a href="/img/m/44987/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_4.png"><img width="584" height="432" src="/img/m/44992/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p> </p>
+<p>最近は、スマートフォーンの普及でいつどこからでもアクセスできるようになったので、テレビやSNSで話題になったことをすぐにアクセスする人が増えており、短時間にアクセスが集中する傾向が強くなっています。</p>
+<p>こういうアクセスにどう対応するかですが、今回も2分間だけのアクセスなので、あらゆる場合に対応するというのはコストからいって無理なように思います。でも、短時間で多くのアクセスが一気に来るような事態は今後増加していくと思うので、レスポンスタイムを短くするとか、時間のかかる処理を改善しておくとかいう日頃の努力が重要だと思っています。</p>
+<h4>サーバー等のスペック</h4>
+<p>サーバー: AWS m1.medium <br />サーバーOS: Windows Server 2012 <br />使用しているソフトウェア: ASP.NET MVC 4, Umbraco</p>
+<p>この時の CPU の負荷を CloudWatch で見ると最大で70%になっています。</p>
+<p><a href="/img/m/44997/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_6.png"><img width="644" height="307" src="/img/m/45002/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a> | <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
+    <a class="title" href="/archive/8873/"><h1 class="titulo-articulo">Microsoft Azure も値下げされるので、Amazon EC2 との比較表を修正した</h1></a>
+    <small class="fecha">2014年4月4日</small>
+    <div class="texto"><p>Amazon EC2 の4月1日からの<a href="http://aws.typepad.com/aws_japan/2014/03/aws-price-reduction-42-ec2-s3-rds-elasticache-and-elastic-mapreduce.html">値下げが発表</a>されたら、Microsoft Azure の仮想マシン（VM）の方も基本タイプが新たにできて実質値下げになる予定である。それで比較表を修正した。Amazon は東京リージョン、Azure は東日本リージョンの基本で計算している。Azure の西日本リージョンだと東日本リージョンより約10％安くなる。</p>
+<table border="0" cellspacing="0" cellpadding="0" class="table" style="width: 640px;">
+<tbody>
+<tr>
+<td>サーバー種別</td>
+<td colspan="2" align="center">Windows Server</td>
+<td colspan="2" align="center">Linux</td>
+</tr>
+<tr>
+<td>短期・長期</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+</tr>
+<tr>
+<td>EC2 t1.Micro</td>
+<td>
+<p align="right">($0.039)\4.10</p>
+</td>
+<td>
+<p align="right">\2,326</p>
+</td>
+<td>
+<p align="right">($0.031)\3.26</p>
+</td>
+<td>
+<p align="right">\1,624</p>
+</td>
+</tr>
+<tr>
+<td>Azure VM XS 基本</td>
+<td>
+<p align="right">\1.84</p>
+</td>
+<td>
+<p align="right">\1,366</p>
+</td>
+<td>
+<p align="right">\1.84</p>
+</td>
+<td>
+<p align="right">\1,366</p>
+</td>
+</tr>
+<tr>
+<td>EC2 m1.Small</td>
+<td>
+<p align="right">($0.093)\9.77</p>
+</td>
+<td>
+<p align="right">\4,747</p>
+</td>
+<td>
+<p align="right">($0.061)\6.41</p>
+</td>
+<td>
+<p align="right">\2,509</p>
+</td>
+</tr>
+<tr>
+<td>Azure VM S 基本</td>
+<td>
+<p align="right">\9.69</p>
+</td>
+<td>
+<p align="right">\7,209</p>
+</td>
+<td>
+<p align="right">\7.04</p>
+</td>
+<td>
+<p align="right">\5,236</p>
+</td>
+</tr>
+<tr>
+<td>EC2 m3.medium</td>
+<td>
+<p align="right">($0.161)\16.91</p>
+</td>
+<td>
+<p align="right">\8,528</p>
+</td>
+<td>
+<p align="right">($0.111)\11.66</p>
+</td>
+<td>
+<p align="right">\4,857</p>
+</td>
+</tr>
+<tr>
+<td>Azure VM M 基本</td>
+<td>
+<p align="right">\19.38</p>
+</td>
+<td>
+<p align="right">\14,419</p>
+</td>
+<td>
+<p align="right">\14.08</p>
+</td>
+<td>
+<p align="right">\10,473</p>
+</td>
+</tr>
+<tr>
+<td>EC2 c3.large</td>
+<td>
+<p align="right">($0.241)\25.31</p>
+</td>
+<td>
+<p align="right">\13,146</p>
+</td>
+<td>
+<p align="right">($0.138)\14.49</p>
+</td>
+<td>
+<p align="right">\7,551</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>※1ドル=105円とした。EC2の長期は重度使用リザーブドインスタンスを利用の場合。 <br />EC2 ではEBSが必要になるのでt1.Microとm1.Smallには30GB、m3.mediumとc3.largeには60GBを追加。 <br />価格は税抜きで、日本に住んでいる場合はこれに消費税が加算される。</p>
+<p>この表をみると、Azureの価格の方が明らかに安価なのは XS だ。初心者が最初に使うサーバーの価格を抑えて Azure の利用者を増やしたいという Microsoft の意図ははっきりしている。自分が使っているレベルでは、Azure の長期割引が月額51,000円以上でないと利用できないのが相当痛いと思っている。Azure VM M の長期割引がきかないのであれば、EC2 c3.large のリザーブドインスタンスを使った方が有利だと思う。Amazon のリザーブドインスタンスは、新たに購入しないと値下げが適用されないという結構厳しい条件はあるが、ソフト面で Amazon の方が成熟しているということもあるので Amazon がシェアトップであるという理由は理解できる。</p>
+<p>送信データ転送等の料金については、以下のとおりで Azure の方が若干安価である。</p>
+<p>Azure ¥19.38/GB  Amazon EC2 ($0.201)¥21.11/GB</p>
+<p>ストレージ料金についても、Azure の BLOB の方が EC2 の EBS より以下のとおり安価である上にプロビジョンした容量ではなく実際に使っている分しか請求されないのでが Azure の方が相当に有利である。ただし、Amazon がS3 の価格を大幅に値下げし($0.033/GB)\3.47/GB なので、運用次第という面はある。</p>
+<p>Azure BLOB/ディスク¥5.1/GB  Amazon EC2 EBS Standard ($0.12/GB)¥12.6/GB</p>
+<p>こういうことからすると確かにリソースを大量に消費する大企業だと Azure は有利なようだ。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
+    <a class="title" href="/archive/8838/"><h1 class="titulo-articulo">Amazon EC2 が値下げされるので、Azure と比較してみた</h1></a>
+    <small class="fecha">2014年3月28日</small>
+    <div class="texto"><p>予想通り Azure の VM に基本ができて実質値下げされます。その比較表を「<a href="/blog/2014/04/8873">Microsoft Azure も値下げされるので、Amazon EC2 との比較表を修正した</a>」に書きました。（2014/4/4追加）</p>
+<p>Amazon EC2 の4月1日からの<a href="http://aws.typepad.com/aws_japan/2014/03/aws-price-reduction-42-ec2-s3-rds-elasticache-and-elastic-mapreduce.html">値下げが発表</a>されたので、Windows Azure の仮想マシン（VM）と価格を比較をしてみた。Amazon は東京リージョンで、Azure は東日本リージョンで計算している。Azure の西日本リージョンだと東日本リージョンより約10％安くなる。</p>
+<table border="0" cellspacing="0" cellpadding="0" class="table" style="height: 376px; width: 607px;">
+<tbody>
+<tr>
+<td>サーバー種別</td>
+<td colspan="2">
+<p align="center">Windows Server</p>
+</td>
+<td colspan="2">
+<p align="center">Linux</p>
+</td>
+</tr>
+<tr>
+<td>短期・長期</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+</tr>
+<tr>
+<td valign="top">EC2 t1.Micro</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.039)\4.10</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\2,326</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.031)\3.26</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\1,624</span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="left">Azure VM XS</p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2.71</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,012</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2.76</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,049</span></p>
+</td>
+</tr>
+<tr>
+<td>EC2 m1.Small</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">($0.093)\9.77</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\4,747</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">($0.061)\6.41</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,509</span></p>
+</td>
+</tr>
+<tr>
+<td valign="top">Azure VM S</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\10.82</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\8,044</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\8.27</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\6,147</span></p>
+</td>
+</tr>
+<tr>
+<td valign="top">EC2 m3.medium</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.161)\16.91</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\8,528</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.111)\11.66</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\4,857</span></span></p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="left">Azure VM M</p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\21.63</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\16,088</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\16.53</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\12,294</span></p>
+</td>
+</tr>
+<tr>
+<td valign="top">EC2 c3.large</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.241)\25.31</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\13,146</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">($0.138)\14.49</span></span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';"><span style="font-family: 'ＭＳ 明朝';">\7,551</span></span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>※1ドル=105円とした。EC2の長期は重度使用リザーブドインスタンスを利用の場合。 <br />EC2 ではEBSが必要になるのでt1.Microとm1.Smallには30GB、m3.mediumとc3.largeには60GBを追加。</p>
+<p>この表をみると、Azureの価格の方が安価なのは XS です。初心者が最初に使うサーバーの価格を抑えて Azure の利用者を増やしたいという Microsoft の意図ははっきりしている。しかし、それ以外では、Amazon の今回の値下げにより Amazon の方が価格的に有利になったと思う。</p>
+<p>送信データ転送等の料金については、以下のとおりで Azure の方が若干安価である。</p>
+<p>Azure ¥19.38/GB  Amazon EC2 ($0.201)¥21.11/GB</p>
+<p>ストレージ料金についても、Azure の BLOB の方が EC2 の EBS より以下のとおり安価である上にプロビジョンした容量ではなく実際に使っている分しか請求されないのでが Azure の方が相当に有利であった。しかし、今回 S3 の価格が大幅に値下げされ($0.033/GB)\3.47/GB になったので、運用次第ではどちらが安いとはいえなくなったと思う。</p>
+<p>Azure BLOB/ディスク¥9.69/GB  Amazon EC2 EBS Standard ($0.12/GB)¥12.6/GB</p>
+<p>今回のAmazon の値下げは、<a href="http://jp.techcrunch.com/2014/03/26/20140325googles-cloud-platform-goes-on-the-offensive/">Google のクラウドサービスの値下げ</a>に対抗するためのものであり、以上のことから考えると、Azure の価格もこのままにしておくというのは考えづらい思われる。</p>
+<p>これからもクラウドのコストはどんどん下がっていくと思うので、アプリケーションを積極的に作っていきたいと思っている。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
+    <a class="newer-posts" href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
+    <span class="page-number">Page 2 of 10 </span>
+    <a class="older-posts" href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/page/3/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
+</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="sidenav box small">
+                <div class="widgetzone">
+                    <ul>
+                        <li><a href="/blog/rss.xml">RSSフィード</a></li>
+                        <li><a href="/blog/categories/">ブログ一覧</a></li>
+                        <li><a href="/blog/search/">ブログ内検索</a></li>
+                    </ul>
+                    <div class="widget categorylist">
+                        <h4>カテゴリー</h4>
+                        <div class="content">
+                            <ul id="categorylist">
+                                <li><a href="/blog/categories/IT%E6%A5%AD%E7%95%8C/" title="Category: IT業界">IT業界</a></li>
+                                <li><a href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/" title="Category: サイト制作">サイト制作</a></li>
+                                <li><a href="/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/" title="Category: Web アプリ">Web アプリ</a></li>
+                                <li><a href="/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/" title="Category: プログラミング">プログラミング</a></li>
+                                <li><a href="/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/" title="Category: オープンデータ">オープンデータ</a></li>
+                                <li><a href="/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/" title="Category: データベース">データベース</a></li>
+                                <li><a href="/blog/categories/Windows/" title="Category: Windows">Windows</a></li>
+                                <li><a href="/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/" title="Category: クラウド・サーバー">クラウド・サーバー</a></li>
+                                <li><a href="/blog/categories/%E8%B5%B7%E6%A5%AD/" title="Category: 起業">起業</a></li>
+                                <li><a href="/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/" title="Category: その他">その他</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="widget recentposts">
+                        <h4>最近の投稿</h4>
+                        <div class="content">
+                            <ul class="recentPosts" id="recentPosts">
+                                <li>
+                                    <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
+                                    <a href="/archive/20190213/">Python をメインに使うようになりました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-03-10T09:46:00">2017年3月10日</time></div>
+                                    <a href="/archive/20170310/">.NET Core Tools 1.0 が公開されて思うこと</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-20T12:17:00">2017年2月20日</time></div>
+                                    <a href="/archive/20170220/">市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
+                                    <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
+                                </li>
+                                <li>
+                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
+                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

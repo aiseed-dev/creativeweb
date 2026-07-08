@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<id>https://creativeweb.jp/</id>
+<title>クリエイティブWeb</title>
+<updated>2019-02-13T09:38:00+09:00</updated>
+<link rel="self" href="https://creativeweb.jp/blog/rss.xml" />
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/blog/" />
+<author><name>Admin</name></author>
+<entry>
+<title>Python をメインに使うようになりました</title>
+<id>https://creativeweb.jp/archive/20190213</id>
+<published>2019-02-13T09:38:00+09:00</published>
+<updated>2019-02-13T09:38:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20190213/" />
+<content type="html">&lt;p&gt;久しぶりにブログを書きます。2年近く更新ができていませんでしたが、Web サイトをどうするかで迷っていました。Windows系を中心に書いてきたのですが、現在は、Python、PostgrSQL を中心に使うようになっています。それで、記事の内容と現在の自分のしていることがずれてしまってしまいました。もうこの Web サイトを止めようと思うこともしばしばでしたが、個人ブログなので、メモ帳代わりに気軽に書いた方がいいのではないかと思って再開することにします。本体の記事の方も修正していきたいと思っていますがぼちぼちとした修正になると思います。&lt;/p&gt;
+&lt;p&gt;最近、&lt;a href=&quot;https://github.com/codeforkanazawa-org/5374&quot;&gt;5374&lt;/a&gt; の Python 版を作りました。徳島市では、今月から一部の地域で家庭ごみの収集日等が変わることになったので、止めようかと思ったのですが、Python で書くと結構簡単に作れると思ったので作ってみました。ソースコードの方は、GitHub の方に公開されているので、興味があればみてください。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/awoni/py5374&quot;&gt;py5374&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;また、Qiita の方には、昨年末に「&lt;a href=&quot;https://qiita.com/yniji/items/b38bc312e860027108ac&quot;&gt;ExcelにPythonが搭載？その後 - xlwings を使おう&lt;/a&gt;」という記事を書きました。もう既に Python 製の OSS のライブラリー xlwings だと問題なく Excel の操作ができるので便利です。マイクロソフトは、Office を事務職のためのツールとして位置づけていると思うので、マイクロソフトには期待せずに OSS を応援したほうがいいように思います。&lt;/p&gt;
+&lt;p&gt;こういうことを本体の記事にも少しずつ反映していこうと思います。小さな努力ですが、続けていくことが重要だと思っています。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>.NET Core Tools 1.0 が公開されて思うこと</title>
+<id>https://creativeweb.jp/archive/20170310</id>
+<published>2017-03-10T09:46:00+09:00</published>
+<updated>2017-03-10T09:46:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170310/" />
+<content type="html">&lt;p&gt;3月7日に Visual Studio 2017 が正式リリースされましたが、それと一緒に、やっと .NET Core Tools 1.0 が正式リリースされました。.NET Core RC1 が公開されたのは、2015年11月18日でした。その当時は、ASP.NET 5 のためのフレームワークという色彩が強かったのですが、その後にいろんな経緯があって Tools の部分は1年4ヶ月もかかって正式リリースされました。いろいろあったようですが結果的には良かったよぅな気がします。&lt;/p&gt;
+&lt;p&gt;ところで、Visual Studio は今年 20 周年を迎えたそうです。自分が始めて Visual Studio を使ったのは、Visual Web Developer 2005 Express Edition でした。ASP.NET Web Form のアプリが作れるのですが、Web Form は、Web アプリを作るツールであるのもかかわらず、HTML、CSS が使いづらく、Microsoft のコンポーネントを使わないといけないという全く不便なツールでした。&lt;/p&gt;
+&lt;p&gt;それで、もう使うのを止めようと思ったのですが、Express Edition を使っていても Standard Edition のアプウグレード版を購入できるというキャンペーンがあったので、Standard Edition を購入して、ASP.NET Web Form を使わずに Web サイトを作りました。それが、&lt;a href=&quot;http://tk.ecitizen.jp&quot;&gt;徳島の交通状況 Google Maps API 版&lt;/a&gt;で、ソースは GitHub の &lt;a href=&quot;https://github.com/awoni/TKGMap&quot;&gt;TKGMap&lt;/a&gt;に公開しています。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Visual Studio 2015 Standard のパッケージの写真&quot; src=&quot;/img/blog/20170310/img_0286.png&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;その後も Web Form には馴染めなかったので、Python を勉強し始めました。その時に丁度 ASP.NET MVC がアナウンスされたので、それを使って見たら結構使いやすかったのでそれをメインに使うようになりました。ASP.NET Core は RC の時から使っていますが、ASP.NET MVC の時も CTP から使っていました。&lt;/p&gt;
+&lt;p&gt;.NET Core 及び ASP.NET Core については、いろいろな評価がありますが、既存のユーザーをスムーズに移行させられるかということと新しいユーザーを獲得できるかということが重要だと思います。&lt;/p&gt;
+&lt;p&gt;既存ユーザーの件については、ライブラリーの .NET Core 対応が余り進んでいないという点からみると成功していないように思います。RC から RTM になるまで 1年4ヶ月もかかってしまった原因の一つになっていると思いますが、.NET Core 2.0 に期待したいと思います。.NET Core 2.0 では、.NET Statndard 2.0 対応となり、APIが現在の2倍以上にして.NET Framework や Xamarin との互換性がよくなるということです。過去のバージョンとの互換性はやはり必要だと思います。&lt;/p&gt;
+&lt;p&gt;新規ユーザーは従来より増えているというのは確かですが、どの程度伸びるかは今後に期待したいと思います。Web Form に馴染めなかった自分に取っては、ASP.NET Core は、以前の ASP.NET MVC よりもわかりやすくなって随分よくなったと感じています。特に、Web Form の影響が大きい System.Web が無くなったのはすっきりしたと思います。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>市区町村コード表（履歴付）を作成する .NET Core アプリを公開しました</title>
+<id>https://creativeweb.jp/archive/20170220</id>
+<published>2017-02-20T12:17:00+09:00</published>
+<updated>2017-02-20T12:17:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170220/" />
+<content type="html">&lt;p&gt;国勢調査等の市区町村別の統計データを過去から集計して比較しようとすると、平成の大合併により過去のデータは合併前の市町村のデータを集計する必要があり、普通に手作業ですると非常に手間のかかる作業になります。&lt;/p&gt;
+&lt;p&gt;政府統計の総合窓口（e-stat）の&lt;a href=&quot;https://data.e-stat.go.jp/lodw/&quot;&gt;統計LOD&lt;/a&gt;で、1970年以降の標標準地域コードのデータが公開されているので、それを利用して、任意の時点での市区町村コード表の作成や対応表が作成できるデータベースを作成するコンソールアプリケーションを作成しました。&lt;/p&gt;
+&lt;p&gt;.NET Core で作成したので、Windows だけでなく、Mac や Linux でも動作するし、.NET Core はインストールも手軽で簡単に動作させられるようになったので GitHub で公開してみました。URL は、以下のとおりです。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/timej/NAreaCode&quot;&gt;NAreaCode&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;このアプリを作っていて気がついた点を2点メモしておきます。&lt;/p&gt;
+&lt;h2&gt;コマンドラインの解析&lt;/h2&gt;
+&lt;p&gt;コマンドラインの解析には、Microsoft.Extensions.CommandLineUtils を使いました。CommandLineUtils は、.NET Core になってやっと組み込まれた機能です。&lt;/p&gt;
+&lt;p&gt;以前の Microsoft はエンタープライズ向けのことには熱心なのですがシンプルに処理をするということにはあまり力が入っていなかったように思っていましたが、.NET Core、ASP.NET Core になって、シンプルに作りたい場合にも使いやすくなったと思います。コマンドラインの解析は、簡単そうですが実際に自分で作るとなると結構手間がかかるので、.NET Core になって改善された典型的な例だと思います。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://msdn.microsoft.com/ja-jp/magazine/mt763239.aspx&quot;&gt;Essential .NET - .NET Core 1.0 によるコマンドライン処理&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://gist.github.com/iamarcel/8047384bfbe9941e52817cf14a79dc34&quot;&gt;Creating Neat .NET Core Command Line Apps&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;コード表の処理速度&lt;/h2&gt;
+&lt;p&gt;作成した市区町村コードのデータは、json形式にしています。例えば、期間付き市区町村コードは以下のような形式になっていて、4588件のレコードがあります。&lt;/p&gt;
+&lt;div class=&quot;codehilite&quot;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class=&quot;err&quot;&gt;public class StandardAreaCode&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;{&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    [JsonProperty(&amp;quot;id&amp;quot;)]&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public int Id { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public string 名称 { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public string ふりがな { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public string 英語名 { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public 自治体種別 種別 { get; set;}&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    //北海道、東京都島嶼部、長崎県対馬（旧）は支庁・振興局、その他の町村は郡、区は政令指定都市のコード&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public int 所属 { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    //北海道及び旧長崎県対馬支庁の町村のみ&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public string 郡名称 { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public string 郡ふりがな { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public DateTime 施行年月日 { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public DateTime 廃止年月日 { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public List&amp;lt;int&amp;gt; 施行データ { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;    public List&amp;lt;int&amp;gt; 廃止データ { get; set; }&lt;/span&gt;
+&lt;span class=&quot;err&quot;&gt;}&lt;/span&gt;
+&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;これらのデータを Web アプリケーションの中で使う時に、RDB にインポートするのは面倒なので、メモリーベースで処理をするということで、処理時間を計測してみました。都道府県毎に市区町村コードの一覧を計算する処理で、画面の例は「&lt;a href=&quot;https://ecitizen.jp/Sac/01&quot;&gt;北海道の市区町村コード一覧&lt;/a&gt;」です。また、一覧を計算するコードのメインは以下のようになっていて、LINQ を使うのであれば、リストや配列の場合でも SQL Server を使うのとほぼ同じコードで書くことができます。 &lt;/p&gt;
+&lt;pre&gt;
+public IEnumerable&lt;(int id, string 名称, string ふりがな)&gt; GetAreaCode(int pref, DateTime date) =&gt;
+    AreaCodeList
+    .Where(x =&gt; x.Id / 1000 == pref &amp;&amp; x.施行年月日 &lt;= date &amp;&amp; x.廃止年月日 &gt; date &amp;&amp; x.所属 != 99)
+    .Select(x =&gt; (id: x.Id, 名称: x.名称, ふりがな: x.ふりがな))
+    .OrderBy(x =&gt; x.id);
+&lt;/pre&gt;
+
+&lt;p&gt;Google Compute Engine の n1-standard-2 （AWS の m4.large とほぼ同性能）を使って処理時間を計測すると以下のようになりました。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ファイルサイズ 1126KB&lt;/li&gt;
+&lt;li&gt;データの読み込み時間 45ms&lt;/li&gt;
+&lt;li&gt;計算時間 0.4～0.008ms&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;結果としては、SQL Server Express を使うよりも遙かに早いです。計算時間の 0.4ミリ秒は初回の計算の時で計算ルーティンやデータが CPU のキャッシュメモリーに入っていない場合の処理時間です。計算の必要なコードとデータが CPU のキャッシュメモリにキャッシュされてしまえば 0.008ms という圧倒的な速さで処理がなされます。こういう処理ではデータのやりとりにばっかり時間を食っていて、本当の計算時間なんてごく僅かのものだなと感じます。&lt;/p&gt;
+&lt;p&gt;そういうことで、データー量がそれほど大きくないコード関係は RDB を使うのをやめてメモリーに乗せていこうと思っています。管理も、RDB で管理するよりも、テキストベースにして git で管理した方が遙かに管理しやすいし、入力もデータベース用の入力画面を使うよりも、テキストエディターや Excel で編集できた方が楽です。RDB をやめることの欠点ってといえば、コードを修正する毎にアプリをデプロイしなければいけないので、その手間が増えるのですが、昔と違って今はデプロイが楽になっているのでデータの更新の頻度ににもよりますがそれほどの負担にはならないと思います。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>AWS vs Azure vs GCP</title>
+<id>https://creativeweb.jp/archive/20170212</id>
+<published>2017-02-12T17:38:00+09:00</published>
+<updated>2017-02-12T17:38:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170212/" />
+<content type="html">&lt;p&gt;最近、このサイトを運用しているサーバーを Google Cloud Platform の Google Compute Engine に移転しました。その際に調べたことをメモしておきます。&lt;/p&gt;
+&lt;p&gt;まず、サーバーで価格を重視するのであれば、VPS がいいと思います。メモリ 1G のものが1000円程度、8G のものが 数千円程度であります。クラウドの場合 CPU だけであれば同じぐらいの価格ですが、ストレージやデータ転送量が別途必要になるので価格は1.3倍とかになってしまいます。ただし、VPS には以下のような欠点があるので、安定した運用向きです、&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;初期費用が必要だったり月単位の料金のところが多く、柔軟にサーバーの能力や台数を変更することができない。OSやアプリケーションの大規模なバージョンアップの場合、運用を止めないためには平行運用をする時間が必要であるが、クラウドのようにその時間だけの費用ではなく、初期費用等の料金が発生する。&lt;/li&gt;
+&lt;li&gt;クラウドの場合は、バックアップが簡単に取れたり、Amazon S3 のようなクラウドストレージが利用できるが、VPS では、そのようなサービスがない。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;クラウドで IaaS を選択する場合には以下の記事が参考になると思います。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ZDNet Japan の記事 &lt;a href=&quot;https://japan.zdnet.com/article/35087030/&quot;&gt;AWSとMSがIaaS市場で圧倒--ガートナーの「マジック・クアドラント」&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Publickeyの記事 &lt;a href=&quot;http://www.publickey1.jp/blog/16/iaas2016amazon.html&quot;&gt;ガートナーがIaaSクラウド市場のマジッククアドラント2016年版を発表。Amazonクラウドの圧倒的リーダーは変わらず&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;元資料  Gartner: &lt;a href=&quot;https://www.gartner.com/doc/reprints?id=1-2G2O5FC&amp;amp;ct=150519&quot;&gt;Magic Quadrant for Cloud Infrastructure as a Service, Worldwide&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;クラウドの Iaas 分野では、リーダーは AWS（Amazon Web Servise）です。上に紹介した記事で「AWSは多様な顧客ベースを有し、ほとんどのユースケースを網羅している。」とあるように、サービスの豊富さでは他を圧倒しています。&lt;/p&gt;
+&lt;p&gt;価格的には、AWS、Azure、Google Cloud Platform(GCP) も割引を除いては大きな差はありません。AWS はサービスが豊富です。AWS の典型的なサービスとしては、Amazon Aurora があり、OSS の RDB である MySQL 及び PostgreSQL をクラウド向けに改良してフルマネージドのサービスとして提供しています。AWS は、ビジネスに必要なツールをクラウドに適した形で提供するというのが得意です。&lt;/p&gt;
+&lt;p&gt;Azure は、企業のニーズを満たすために重要な機能、例えば、セキュリティ、可用性、ユーザー管理などの機能が充実しています。例えば、バックアップであれば下の図のように、毎日定時にバックアップするとかファイルの回復という機能がついています。自分が以前にExcelで事務をして Windows 2013 Server をファイルサーバーにしていた時にこういうことをしていました。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Azureのバックアップの図&quot; src=&quot;/img/blog/20170212/azure.png&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;また、料金サービスの面でも以下のように企業向けには便利なものがあります。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;エンタープライズ契約をして前払いをすると大幅な割引がある。&lt;/li&gt;
+&lt;li&gt;他のクラウドがクレジットカード払いになるのに対して、エンタープライズ契約をすると請求書払いが可能。また、リセラーからライセンスキーを購入するという方法もあるのでクレジット払いをしなくてもすむ。&lt;/li&gt;
+&lt;li&gt;料金が円建てなので為替による変動がない。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;このようなことから、Azure の売上高は急増しています。しかし、自分のような個人や零細企業の場合は、割引が全く適用されないこと、AWS であればスポットインスタンス、GCP であればプリエンプティブインスタンスに対応するものがないことから、コスト的に相当高くなるので AWS か GCP を選択した方がいいと思います。&lt;/p&gt;
+&lt;p&gt;GCP（Google Compute Platform）は、記事に「この業界のリーダーに分類されている企業が有している機能に相当するものすべては備えていないため、大企業や中規模企業を強く魅了することに苦労している」とありますが、自分もそのとおりだと思います。そういうことで、利用者数では AWS や Azure から一歩遅れていることも事実です。&lt;/p&gt;
+&lt;p&gt;しかし、開発者の立場からすると、快適に使えるクラウドです。昨年の11月に東京リージョンが開設されたことだし、$300ドルで60日間使用できるクレジットが貰えるということなので、実際に使ってみました。GCE は、起動が速く、マシンを1分もかからずに起動できます。また、起動しているマシンを止めることなくスナップショットを1分ぐらいで取れます。そのため、運用しているマシンを増やすのも簡単だし、テスト環境も直ぐに作れます。&lt;/p&gt;
+&lt;p&gt;また、ダッシュボードは下の図のようになっており、管理画面はかなり使いやすいし、AWS と違って料金を払わなくても 1分間隔の CPU の稼働率が表示されるのが嬉しいところです。管理機能は、Stackdriver が使っており、かなり高機能なことができるようです。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;GCPのダッシュボードの図&quot; src=&quot;/img/blog/20170212/gcp.png&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;価格的には、AWS とほぼ同じですが、割引の条件が AWS の EC2 場合は1年又は3年縛りになっていて事前に購入が必要等料金設定が複雑です。それに対して、GCE の場合は、1ヶ月単位で長時間使用していれば勝手に割引してくれるのでかなり楽です。&lt;/p&gt;
+&lt;p&gt;自分なりのクラウドの選択についての結論をいうと以下のようになります。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;ビジネスのために使いたいのであれば、AWS がベストです。Amazon はECサイトから発展した会社だけあってユーザーニーズを最もよくつかんでいる会社です。だから、今後もサービスの豊富さではリーダーシップを取っていくと思います。&lt;/li&gt;
+&lt;li&gt;エンタープライズであれば、Azure がいいと思います。SQL Server、 Windows Server、Microsoft Office のようにエンタープライズ向けの製品を扱ってきた経験と実績があり、エンタープライズが必要な機能が充実しています。&lt;/li&gt;
+&lt;li&gt;Web、スマートフォンのバックエンド、AI、データサイエンス等の分野で使うのであれば GCP がベストです。GCP は、Google が自社の環境を一般公開しているという側面が強く、基本性能は高いので、このような Google が得意とする分野では優れたものがあります。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;自分の場合は、Google Adsense、Analytics、Search Console 等の Google のサービスを以前から使っており、また、以前のブログ「&lt;a href=&quot;http://creativeweb.jp/archive/20161219&quot;&gt;ボットネットの脅威を考えたら Google Cloud を使うのがベストだ&lt;/a&gt;」に書いているように、DDoS攻撃に強いものにしていきたいので GCP を選択しました。 &lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Visual Studio 2017 RC を使ってみた</title>
+<id>https://creativeweb.jp/archive/20170202</id>
+<published>2017-02-02T22:46:00+09:00</published>
+<updated>2017-02-02T22:46:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170202/" />
+<content type="html">&lt;p&gt;Visual Studio 2017 RC のアップデートがあり、「.NET CoreおよびASP.NET Core のワークロードは、もはやプレビュー版ではない。.NET Core およびASP.NET Core の Toolのいくらかのバグを修正し、使いやすさを改善した」ということなので使ってみました。&lt;/p&gt;
+&lt;p&gt;.NET Core SDK の preview2 までは、プロジェクトファイルが project.json でしたが、Visual Studio 2017 では、MSBuild の .csproj 形式に変更になりました。それがどうなっているか知りたかったためです。&lt;/p&gt;
+&lt;p&gt;Visual Studio 2017 で project.json 形式のプロジェクトを開こうとすると、以下のように一方向のアップグレードというメッセージがでます。&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;アップグレードの画像&quot; src=&quot;/img/blog/20170202/vs2017.png&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;ここで、「OK」をクリックすると、.csproj 形式に変更されます。それでアップグレードは完了で、動作します。&lt;/p&gt;
+&lt;p&gt;ただし、このアップグレードは、完全ではないようなので、Project.json と MSBuild の .csproj 形式の対応を調べたい場合は、&lt;a href=&quot;http://www.hanselman.com/blog/WorkingWithMultipleNETCoreSDKsBothProjectjsonAndMsbuildcsproj.aspx&quot;&gt;Hanselman 氏のブログ&lt;/a&gt;にあったのですが、次の記事が参考になりました。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;http://www.natemcmaster.com/blog/2017/01/19/project-json-to-csproj/&quot;&gt;Project.json to MSBuild conversion guide&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Project.json と .csproj のどちらがいいのかという議論はあると思うのですが、.csproj の方もかなり簡単になっているので、.csproj でいいのかなと思います。自分の場合は、今回の変更については問題はなかったです。&lt;/p&gt;
+&lt;p&gt;このサイトも、アップグレードして Visual Studio 2017 用にしました。Visual Studio 2017 の方は、バグらしきものはまだ残っていますが、Visual Studio 2015 と同じレベルで使えています。&lt;/p&gt;
+&lt;p&gt;「&lt;a href=&quot;/code/aspdotnetcore-linux&quot;&gt;ASP.NET Core アプリを Linux サーバーで公開&lt;/a&gt;」のページの方も.csproj 形式の方に更新しました。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>統計LODのバグから見える沖縄の歴史</title>
+<id>https://creativeweb.jp/archive/20170118</id>
+<published>2017-01-18T13:15:00+09:00</published>
+<updated>2017-01-18T13:15:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170118/" />
+<content type="html">&lt;p&gt;&lt;a href=&quot;https://data.e-stat.go.jp/lodw/&quot;&gt;統計LOD&lt;/a&gt;の「&lt;a href=&quot;https://data.e-stat.go.jp/lodw/data/sac/&quot;&gt;統計に用いる標準地域コード&lt;/a&gt;」を使っていて面白いバグを見つけたのでメモしておきます。&lt;/p&gt;
+&lt;p&gt;沖縄県では、北部が本土に近いので国頭（くにがみ）郡で、南部はシマの尻となるので島尻郡です。それにもかかわらず、沖縄県の最も北に位置し東シナ海上に浮かぶ伊平屋村及び伊是名村は国頭郡ではなくて島尻郡に属しています。&lt;/p&gt;
+&lt;p&gt;伊平屋島は、琉球王朝の第一尚氏縁の地であり、伊是名島は、第二尚氏縁の地です。そのため琉球王朝の時代には直轄地だったという歴史があり、その後の経過を経て島尻郡に属するようになったようです。&lt;/p&gt;
+&lt;p&gt;具体的な統計 LOD のバグの内容ですが &lt;a href=&quot;http://data.e-stat.go.jp/lod/sparql/&quot;&gt;検索用画面&lt;/a&gt;で以下の Query を実行してみてください。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;PREFIX rdf:&amp;lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&amp;gt;
+PREFIX rdfs:&amp;lt;http://www.w3.org/2000/01/rdf-schema#&amp;gt;
+PREFIX org:&amp;lt;http://www.w3.org/ns/org#&amp;gt;
+PREFIX dcterms:&amp;lt;http://purl.org/dc/terms/&amp;gt;
+PREFIX sacs:&amp;lt;http://data.e-stat.go.jp/lod/terms/sacs#&amp;gt;
+PREFIX sac:&amp;lt;http://data.e-stat.go.jp/lod/sac/&amp;gt;
+PREFIX sace:&amp;lt;http://data.e-stat.go.jp/lod/sace/&amp;gt;
+PREFIX sacr:&amp;lt;http://data.e-stat.go.jp/lod/sacr/&amp;gt;
+
+SELECT ?p ?o WHERE { 
+  sace:C394 ?p ?o .  
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Output を Text にすると次のように検索結果が返されます。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;-------------------------------------------------------------------------------------------------
+| p                         | o                                                                 |
+=============================================================================
+| rdf:type                  | sacs:CodeChangeEvent                                              |
+| org:resultingOrganization | sac:C47361-20020401                                               |
+| org:resultingOrganization | sac:C47352-20020401                                               |
+| org:resultingOrganization | sac:C47351-20020401                                               |
+| dcterms:description       | &amp;quot;Nakazato-son(47351) and Gushikawa-son(47352) are merged, and Kumejima-cho(47361) in Shimajiri-gun is newly established.&amp;quot;@en |
+| dcterms:description       | &amp;quot;仲里村(47351)、具志川村(47352)が合併し、久米島町(47361)を新設&amp;quot;@ja|
+| org:originalOrganization  | sac:C47352-20001222                                               |
+| org:originalOrganization  | sac:C47361-19720607                                               |
+| org:originalOrganization  | sac:C47351-20001222                                               |
+| dcterms:identifier        | &amp;quot;394&amp;quot;                                                             |
+| sacs:reasonForChange      | sacr:establishmentOfNewMunicipalityByMmerging                |
+| dcterms:date              | &amp;quot;2002-04-01&amp;quot;^^&amp;lt;http://www.w3.org/2001/XMLSchema#date&amp;gt;       |
+-------------------------------------------------------------------------------------------------
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;org:originalOrganization（変更前の期間つき標準地域コードのリソース）に、sac:C47361-19720607 があります。確かに 47361 は現在の久米島町の市町村コードではありますが、1972年には久米島町はなかったはずです。実は C47361-19720607 は、宮古郡城辺町（現宮古市）の昔の市町村コードです。47361 という市町村コードは使い回しされていたのです。&lt;/p&gt;
+&lt;p&gt;市町村コードは廃止されたコードは欠番とされ、新たなコードとして別の自治体に交付しないという原則に例外があったのです。恐らくそのことを知らないエンジニアが間違ったプログラムを書いたのですが、影響はあまりないのでそのままになっていると思います。&lt;/p&gt;
+&lt;p&gt;なぜこういうことが発生したのか、まず、&lt;a href=&quot;https://www.e-stat.go.jp/SG1/estat/GL08020103.do?_toGL08020103_&amp;amp;tclassID=000001028027&amp;amp;cycleCode=0&amp;amp;requestSender=search&quot;&gt;1965年（昭和40年）の沖縄県の国勢調査の結果&lt;/a&gt;をみてみると、以下の図のように琉球政府の時代には郡は使わずに北部地区という名称を使っていたようです。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/blog/20170118/image1.png&quot; alt=&quot;1965年の沖縄県の国勢調査のの画像&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.e-stat.go.jp/SG1/estat/GL08020103.do?_toGL08020103_&amp;amp;tclassID=000001026765&amp;amp;cycleCode=0&amp;amp;requestSender=search&quot;&gt;1970年（昭和45年）の沖縄県の国勢調査の結果&lt;/a&gt;をみると、復帰前ですが本土と同じように市町村コードが振られて郡が復活しています。その際に北部地区をそのまま国頭郡にしてしまったようです。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/blog/20170118/image2.png&quot; alt=&quot;1970年の沖縄県の国勢調査のの画像&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;本土復帰後になって、伊平屋村及び伊是名村が島尻郡に属していることがわかり修正しようとしたのですが、運悪く島尻郡に属する町村が多すぎて伊是名村が47360というコードになり宮古郡のコードと衝突してしまったのです。それで宮古郡のコードを47370に変更し、宮古郡に属する町村のコードも変更せざるを得なくなったようです。そして、合併で久米島町ができたときに 47361 になり城辺町の昔のコードを使い回してしまったということのようです。&lt;/p&gt;
+&lt;p&gt;統計LODから取得した標準地域コードを利用して、&lt;a href=&quot;https://ecitizen.jp/&quot;&gt;統計メモ帳&lt;/a&gt;のページを追加中なので、完成したらそのページの方も紹介したいと思います。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>Python を始めました</title>
+<id>https://creativeweb.jp/archive/20170114</id>
+<published>2017-01-14T22:20:00+09:00</published>
+<updated>2017-01-14T22:20:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170114/" />
+<content type="html">&lt;p&gt;最近 Python を使い始めました。そうはいっても ASP.NET Core の代わりに Python を使うわけではありません。ASP.NET Core は、いいソフトだと思っているので、Web アプリの関係では、これからも使うつもりです。。&lt;/p&gt;
+&lt;p&gt;自分が .NET Framework ではなくて .NET Core を使う場合に困ることは、System.Drawing がないこと、Excelファイルを読み書きする NPI 等のライブラリーや数値計算用のライブラリーが .NET Core には対応していないことです。&lt;/p&gt;
+&lt;p&gt;これをどうするか考えていくと、こういう処理は C# ではなくて Python の方が得意なので、C# でライブラリーを探したり自分で作ったりするよりは、Python を使った方がベターだと思ったためです。&lt;/p&gt;
+&lt;p&gt;ところで、Python の方も Python 3 が出たのは、2008年だからもう8年も経っています。それでも Python 2 系使っているところが多いようです。確かに互換性がないとプログラムの修正は大変です。.NET Core の場合でもサードパーティのライブラリーの対応はなかなか進んでいません。.NET Core の場合は、.NET Core 2 で .NET Standard 2.0 に対応して、従来の .NET Framework と互換性がかなり良くなるようなので、どうなるのか楽しみですが、対応には時間がかかるというのが現実だと思います。&lt;/p&gt;
+&lt;p&gt;Python 2 と Python 3 のどちらを使うのかという点ですが、やっと殆どのライブラリーが Python 3 に対応したそうで、それに自分の場合は過去のしがらみがないので Python 3 にしました。&lt;/p&gt;
+&lt;p&gt;Python の環境構築には、miniconda を使いました。Python の環境構築の方法は何種類かありますが、科学計算ライブラリを使う場合は &lt;a href=&quot;https://www.continuum.io/&quot;&gt;anaconda&lt;/a&gt; を使うと管理が楽で、デファクトになっているようです。&lt;/p&gt;
+&lt;p&gt;Python の IDE は、Visual Studio に Python Tools for Visual Studio をインストールしたものと Jetbrains 社の &lt;a href=&quot;https://www.jetbrains.com/pycharm/&quot;&gt;PyCharm&lt;/a&gt; の Commnity Edition を使っていて、どちらが使いやすいかテスト中です。PyCharm は、Web アプリを作らないのであれば、特にPro版を買わなくてもすみそうです。&lt;/p&gt;
+&lt;p&gt;Excel のファイルを操作するライブラリーには、openpyxl、xlsxwriter、xlrd、xlwt があって、一応 xls と xlsx の両方のファイルを読み書きできるようです。自分が必要なのは取りあえず、xls ファイルのデータを読み込む xlrd なので、それを試してみたら日本語も読むことができました。&lt;/p&gt;
+&lt;p&gt;現在は、「&lt;a href=&quot;https://www.oreilly.co.jp/books/9784873117386/&quot;&gt;入門 Python 3&lt;/a&gt;」で勉強中です。他の言語が使えるのであれば、Python は1週間あればそれなりには使えるようになります。プログラム言語を複数使うのは、頭がこんがらがってくるので、したくはないのですが、C# はビジネス向けが強くて、科学計算に使っている人はそれほど多くないと思います。プログラム言語が沢山あるということは、その数だけ用途があるということだと思うので、用途によってその分野に強いプログラム言語を使うというのは仕方がないことのように思います。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>Bootstrap 4 Alpha 6 を使ってみた</title>
+<id>https://creativeweb.jp/archive/20170111</id>
+<published>2017-01-11T17:55:00+09:00</published>
+<updated>2017-01-11T17:55:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170111/" />
+<content type="html">&lt;p&gt;Bootstrap 4 Alpha 6 が1月6日に公開されました。今回のバージョンでかなり完成に近づいたと思うので、テスト的に使ってみました。次は、Beta になる予定で、残っている Issues の数もそれほど多くないので、基本的な所での変更はあまりないだろうと思っています。&lt;/p&gt;
+&lt;p&gt;自分の場合は、Visual Studio 2015 を使っていて ASP.NET Core で Web アプリケーションを作ることが多いので、最初に Visual Studio の ASP.NET Core Web Application のテンプレートを使って試してみました。&lt;/p&gt;
+&lt;p&gt;Bootstrap 4 に更新するためには、bower.json を以下のように変更します。bootstrap のバージョンを変更し、ツールチップの表示に Tether という JavaScript のライブラリーを利用するため、そのライブラリーを追加するだけです。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;{
+  &amp;quot;name&amp;quot;: &amp;quot;asp.net&amp;quot;,
+  &amp;quot;private&amp;quot;: true,
+  &amp;quot;dependencies&amp;quot;: {
+    &amp;quot;bootstrap&amp;quot;: &amp;quot;4.0.0-alpha.6&amp;quot;,
+    &amp;quot;jquery&amp;quot;: &amp;quot;3.1.1&amp;quot;,
+    &amp;quot;jquery-validation&amp;quot;: &amp;quot;1.14.0&amp;quot;,
+    &amp;quot;jquery-validation-unobtrusive&amp;quot;: &amp;quot;3.2.6&amp;quot;,
+    &amp;quot;tether&amp;quot;: &amp;quot;1.4.0&amp;quot;
+  }
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;インストールするだけであれば簡単なのですが、実行させてみると完全にレイアウトが崩れてしまいます。Ver3 から Ver4 への変更は影響がかなり大きいことがわかります。&lt;/p&gt;
+&lt;p&gt;どのような修正が必要になるのかについては、そのテンプレートを、取りあえず動くようにしたものを &lt;a href=&quot;https://github.com/creativewebjp/WebAppBp4&quot;&gt;GitHub&lt;/a&gt; の方に公開していますので参考にしてください。Navbar や Carousel にもかなり修正が入っています。&lt;/p&gt;
+&lt;p&gt;それで、公式ドキュメントを結構真面目に読んでいます。英語がそれほど得意でないので、前回のブログで紹介した&lt;a href=&quot;http://bootstrap.pp22.net/&quot;&gt;「Google ウェブサイト翻訳ツール」プラグインをつけたドキュメントのページ&lt;/a&gt;が結構役に立っています。&lt;/p&gt;
+&lt;p&gt;それらの作業をして、公式ドキュメントの &lt;a href=&quot;http://bootstrap.pp22.net/migration/&quot;&gt;Migrating to v4&lt;/a&gt; を読んだところでは、Ver4 の特徴は、HTML5、CSS3 の機能をフルに活用するようになったということのようです。&lt;/p&gt;
+&lt;p&gt;自分としては、Bootstrap 4 は以前よりかなり良くなっていると思うので、積極的に使っていきたいです。でも、class 名が結構変わっているので、既存のWebサイトを Bootstrap 4 にバージョンアップしようとすると修正箇所が多くなるので、手間を考えると少し憂鬱ですが、時間をかけて更新していくつもりです。&lt;/p&gt;
+&lt;p&gt;なお、Ver4 の主な変更点は、以下のようなところです。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;IE8 と IE9 のサポートの廃止&lt;/li&gt;
+&lt;li&gt;Flexbox によるレイアウト&lt;/li&gt;
+&lt;li&gt;Less から Sass へ&lt;/li&gt;
+&lt;li&gt;標準のフォントサイズは 16px&lt;/li&gt;
+&lt;li&gt;使う単位を px から rem に変更&lt;/li&gt;
+&lt;li&gt;ブレークポイントに576pxを追加&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+</entry>
+<entry>
+<title>Bootstrap 4 のドキュメントに「ウェブサイト翻訳ツール」プラグインをつけてみた</title>
+<id>https://creativeweb.jp/archive/20170104</id>
+<published>2017-01-04T22:30:00+09:00</published>
+<updated>2017-01-04T22:30:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20170104/" />
+<content type="html">&lt;p&gt;Bootstrap 4 Alpha が最初に公開されたのは、昨年の8月19日です。それから1年4ヶ月を経過しましたが、まだ Alpha 5 という状況です。開発に非常に時間がかかっていますが、最近になってやっと開発が加速しているようなので、自分もテストに使い始めました。&lt;/p&gt;
+&lt;p&gt;Bootstrap 4 Alpha のドキュメントは当然英語しかないのですが、Google翻訳にニューラルネットワークが導入されて精度が大幅に上昇しているので、Bootstrap 4 のドキュメントに「ウェブサイト翻訳ツール」プラグインをつけてみました。Bootstrap のドキュメントは、GutHub で CREATIVE COMMONS で公開されているので、著作権の問題はないので以下の URL で公開していますので興味のある方は見てください。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;http://bootstrap.pp22.net/&quot;&gt;http://bootstrap.pp22.net/&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;プラグインを追加するだけで、翻訳ができてしまうのは、素晴らしいです。&lt;/p&gt;
+&lt;p&gt;Google 翻訳は、まだまだ、おかしなところも多いですが、あれば便利というところまではなっていると思います。以前は使い物にならなかった機械翻訳ですが、やっと少しですが実用的になったようです。&lt;/p&gt;
+&lt;p&gt;Bootstrap 4 の日本語のドキュメントは&lt;a href=&quot;http://bootstrap4.jp/&quot;&gt;Bootstrap 4 日本語リファレンス&lt;/a&gt;という翻訳中のものがあるのですが、現時点では未翻訳の部分が多いし、Alpha 2 ベースです。ドキュメントの翻訳には時間と手間がかかるので、もう Google 翻訳で我慢してもいいように思います。&lt;/p&gt;
+&lt;p&gt;Bootstrap 4 の開発状況ですが、9月6日に、現行バージョンである Bootstrap 3 の定期的メンテナンスを終了するという発表（&lt;a href=&quot;https://github.com/twbs/bootstrap/issues/20631&quot;&gt;Getting to v4&lt;/a&gt;）がありました。この状況については、InfoQの「&lt;a href=&quot;https://www.infoq.com/jp/news/2016/10/bootstrap-3-maintenance-over&quot;&gt;Bootstrap v3の定期的メンテナンスが終了&lt;/a&gt;」という記事が参考になると思います。&lt;/p&gt;
+&lt;p&gt;現在開発中の Alpha 6 では、Flexbox がデフォルトになり従来の float レイアウトはサポートされなくなります（&lt;a href=&quot;https://github.com/twbs/bootstrap/issues/20939&quot;&gt;v4 Alpha 6 ship list&lt;/a&gt;）。普通に使っているブラウザーで Flexbox をサポートしていないのは IE9 だけですが、IE9 は今年（2017年）の 4月11日に Windows Vista と共にサポート切れになります。&lt;/p&gt;
+&lt;p&gt;これらの件は、当初の計画とは違うものですが、開発者の負担の軽減ということでは仕方がないことだと思います。そして、Bootstrap 4 の 問題（&lt;a href=&quot;https://github.com/twbs/bootstrap/milestone/39&quot;&gt;Issues&lt;/a&gt;） が順調に解消され始めています。近いうちに Alpha 6 が公開され、その次は Beta です。完成も見えてきたように思います。&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>ASP.NET Core でボットネット対策（その１ middlewareを使う）</title>
+<id>https://creativeweb.jp/archive/20161220</id>
+<published>2016-12-20T15:10:00+09:00</published>
+<updated>2016-12-20T15:10:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20161220/" />
+<content type="html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;DDoS 攻撃への対応&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;この記事は&lt;a href=&quot;http://qiita.com/advent-calendar/2016/asp-net&quot;&gt;「ASP.NET Advent Calendar 2016 - Qiita」&lt;/a&gt;の20日目になります。&lt;/p&gt;
+  &lt;p&gt;昨日の&lt;a href=&quot;https://creativeweb.jp/archive/20161219&quot;&gt;ブログ&lt;/a&gt;では、ボットネットからアクセスがあることを書きましたが、その中で Google Cloud Datastore は自動スケールするので役に立ちそうだということを書きました。自動スケールされると破産するのではと心配する人もいると思いますが、Google Cloud では費用制限を設定するので破産することはないし、1秒間に1万回の読み込みをしても、1時間だと $21.6 とそれほど大したことはありません。&lt;/p&gt;
+  &lt;p&gt;ただし、攻撃を放置しておくと結構な料金になってしまうので、攻撃を止める方法を考えてみました。&lt;/p&gt;
+  &lt;p&gt;まず、DDoS 攻撃の現状がどうなっているかについては、Googleのシンクタンク部門である Google Ideas とセキュリティ企業の Arbor Networks と協力して、DDoS攻撃の状況をリアルタイムで表示する&lt;a href=&quot;http://www.digitalattackmap.com&quot;&gt;Digital Attack Map&lt;/a&gt;を公開しています。そのサイトの Understanding DDoS によると、1週間小さな組織のシステムをダウンさせる能力があるボットネットを $150 で借りられるそうです。自分の場合は、最初はこの程度でできる攻撃への対応を考えてみようと思っています。&lt;/p&gt;
+  &lt;h2 id=&quot;ddos&quot;&gt;DDoS 攻撃への対応&lt;/h2&gt;
+  &lt;p&gt;攻撃を止める基本は、ボットのIPアドレスを特定して、そこからのアクセスを拒否することです。IPアドレスが特定できれば、アクセスの拒否については、ファイアーウォール、リバースプロキシーでも簡単にできます。そのため、DoS攻撃の場合は、比較的簡単に防御できます。&lt;/p&gt;
+  &lt;p&gt;しかし、DDoS 攻撃の場合は、大量のボットから攻撃があるので、そもそも正常なアクセスなのか攻撃なのかを区別するのが容易でないし、攻撃元を特定して遮断していく作業は容易でありません。もし、攻撃元がボットをどんどん変更して攻撃してくれば、対応は本当に困難になります。&lt;/p&gt;
+  &lt;p&gt;HTTP リクエストの場合、接続する URL 以外に IPアドレス、Referer、User-Agent の情報が送られてきます。低価格で借りたボットネットであれば、これらの情報に片寄りが生じるはずなので情報をうまく解析すれば、ボットのIPアドレスは特定できるはずです。&lt;/p&gt;
+  &lt;p&gt;また、Pokémon GO で有名になったコイル警備員、すなわち Google の reCAPTCHA を使うことも有効です。アクセス拒否は、もし間違って拒否をするとそのユーザーを失うことになるので、疑わしいという状況では使いたくありません。でも、コイル警備員だとユーザー側の負担は遙かに軽いので、疑わしIPアドレスに対して使う事ができます。&lt;/p&gt;
+  &lt;h2 id=&quot;middleware-ip&quot;&gt;Middleware を作成して特定のIPアドレスからのアクセスを拒否する&lt;/h2&gt;
+  &lt;p&gt;まず最初に、ASP.NET Core アプリケーションで、特定のIPアドレスからのアクセスを拒否するケースを考えてみます。&lt;/p&gt;
+  &lt;p&gt;この場合には、HTTP Request があって、そのリクエストが MVC の処理に入るまでに処理をする必要があるため、Middleware を作成して処理する必要があります。ASP.NET Core の &lt;a href=&quot;https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware&quot;&gt;Middleware の Document&lt;/a&gt; に、middleware pipelineの図（下図）がありますが、&lt;/p&gt;
+  &lt;p&gt;&lt;img src=&quot;/img/blog/20161220/middleware.png&quot; alt=&quot;middleware pipeline の画像&quot; /&gt;&lt;/p&gt;
+  &lt;p&gt;その図をみれば、どう処理をしたらいいかをイメージできると思います。標準の MVC Middleware コンポーネントの前にカスタム Middleware コンポーネントを作成して処理をすることになります。&lt;/p&gt;
+  &lt;p&gt;Middleware の作成に Visual Studio を使う場合は、「ミドルウェア クラス」のテンプレートがあるのでそれを使うと便利です。それを少し変更して非同期にすると下のようなコードになります。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Http;
+namespace MyApp
+{
+    // You may need to install the Microsoft.AspNetCore.Http.Abstractions package into your project
+    public class MyMiddleware
+    {
+        private readonly RequestDelegate _next;
+        public MyMiddleware(RequestDelegate next)
+        {
+            _next = next;
+        }
+        public async Task Invoke(HttpContext httpContext)
+        {
+            await _next(httpContext);
+        }
+    }
+    // Extension method used to add the middleware to the HTTP request pipeline.
+    public static class MyMiddlewareExtensions
+    {
+        public static IApplicationBuilder UseMyMiddleware(this IApplicationBuilder builder)
+        {
+            return builder.UseMiddleware&amp;lt;MyMiddleware&amp;gt;();
+        }
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;このコードと middleware pipeline の図を眺めていると大まかな使い方は理解できました。Invoke メソッドの、await _next(httpContext) が次のパイプラインを呼び出す処理で、その前後にコードを書くことで独自の処理を行わせることができます。&lt;/p&gt;
+  &lt;p&gt;以下は、上のコードを修正して、特定のIPアドレスからのアクセスを拒否するようにしたサンプルです。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;    public class AntiBotMiddleware
+    {
+        private readonly RequestDelegate _next;
+        //拒否するアドレスの指定
+        private readonly List&amp;lt;string&amp;gt; _blackIpAddress = new List&amp;lt;string&amp;gt; {&amp;quot;192.168.0.1&amp;quot;, &amp;quot;192.168.0.2&amp;quot;};
+        public AntiBotMiddleware(RequestDelegate next)
+        {
+            _next = next;
+        }
+        public async Task Invoke(HttpContext httpContext)
+        {
+            //IPアドレスの取得
+            string remoteIpAddress = httpContext.Connection.RemoteIpAddress.ToString();
+            if (_blackIpAddress.Contains(remoteIpAddress))
+            {
+                //403 を返す                
+                httpContext.Response.StatusCode = 403;
+                return;
+            }
+            await _next(httpContext);
+        }
+    }
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;_next を呼ばなければ、次のパイプラインに行かずに返ります。それで、ブラウザーでは「サーバーエラー 403アクセスが拒否されました」と表示されるようになります。&lt;/p&gt;
+  &lt;p&gt;この middleware を実行させるためには、Startup.cs の Configure メソッドに登録する必要があります。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+        {
+            loggerFactory.AddConsole(Configuration.GetSection(&amp;quot;Logging&amp;quot;));
+            loggerFactory.AddDebug();
+            if (env.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+                app.UseBrowserLink();
+            }
+            else
+            {
+                app.UseExceptionHandler(&amp;quot;/Home/Error&amp;quot;);
+            }
+            app.UseStaticFiles();
+            app.UseAntiBotMiddleware();
+            app.UseMvc(routes =&amp;gt;
+            {
+                routes.MapRoute(
+                    name: &amp;quot;default&amp;quot;,
+                    template: &amp;quot;{controller=Home}/{action=Index}/{id?}&amp;quot;);
+            });
+        }
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;ここで、注意すべきことは、登録の順番が重要になってくるということです。今回の middleware は、その性格からいって UseMVC より前に置く必要があります。そして、UseStaticFiles の前におけば、静的ファイルもアクセス拒否の対象になり、後ろに置けば静的ファイルを除いたものがアクセス拒否の対象になります。&lt;/p&gt;
+  &lt;p&gt;このサンプルは、プロキシーサーバーを使っている場合はうまく動作しません。&lt;code&gt;httpContext.Connection.RemoteIpAddress&lt;/code&gt; が、プロキシーサーバーのアドレスになるためです。以下は、Nginx をプロキシーサーバーに使っている場合のサンプルです。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;        public async Task Invoke(HttpContext httpContext)
+        {
+            //IPアドレスの取得
+            string remoteIpAddress = GetRequestIP(httpContext);
+            if (_blackIpAddress.Contains(remoteIpAddress))
+            {
+                //403 を返す                
+                httpContext.Response.StatusCode = 403;
+                return;
+            }
+            await _next(httpContext);
+        }
+        private static string GetRequestIP(HttpContext httpContext)
+        {
+            string ip = GetHeaderValueAs(&amp;quot;X-Forwarded-For&amp;quot;, httpContext);
+            if (string.IsNullOrWhiteSpace(ip))
+                return  httpContext.Connection.RemoteIpAddress.ToString();
+            return ip;
+        }
+        private static string GetHeaderValueAs(string headerName, HttpContext httpContext)
+        {
+            StringValues values;
+            if (httpContext?.Request?.Headers?.TryGetValue(headerName, out values) ?? false)
+            {
+                return values[0];
+            }
+            return null;
+        }
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;なお、このサンプルが動作するためには、Nginx側で、X-Forwarded-For の設定をしておく必要があります。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;h2 id=&quot;dependency-injection&quot;&gt;Dependency Injection を使う&lt;/h2&gt;
+  &lt;p&gt;上のサンプルで不便なのは、拒否するアドレスの指定を初期化で行っているところです。拒否するアドレスは画面で検索できたり変更できた方がいいですね。その場合には、Dependency Injection（DI）を使うのが自然です。DI という名前を聞くと難しそうに思うのし、解説を読んでも難しいのですが、以下のように簡単に作って試してみたら動作しました。&lt;/p&gt;
+  &lt;p&gt;まず、普通に Class を作ります。（正式には、最初に Interface を作るようです）&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;public class AntiBotServise
+{
+    public List&amp;lt;string&amp;gt; BlackIpAddress { get; set; }
+    public AntiBotServise()
+    {
+        BlackIpAddress = new List&amp;lt;string&amp;gt; {&amp;quot;192.168.0.1&amp;quot;, &amp;quot;192.168.0.2&amp;quot;};
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;すべてのリクエストで共通に使用するので、Startup.cs の ConfigureServices で AddSingleton を使って DIサービスコンテナに登録します。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;public void ConfigureServices(IServiceCollection services)
+{
+   services.AddSingleton&amp;lt;AntiBotServise&amp;gt;();
+   // Add framework services.
+   services.AddMvc();
+}
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;Middleware の方で、次のように Injection します。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;public class AntiBotMiddleware
+{
+    private readonly RequestDelegate _next;
+    private readonly AntiBotServise _antiBotServise;
+    public AntiBotMiddleware(RequestDelegate next, AntiBotServise antiBotServise)
+    {
+        _next = next;
+        _antiBotServise = antiBotServise;
+    }
+    public async Task Invoke(HttpContext httpContext)
+    {
+        //IPアドレスの取得
+        string remoteIpAddress = GetRequestIP(httpContext);
+        if (_antiBotServise.BlackIpAddress.Contains(remoteIpAddress))
+        {
+            //403 を返す
+            httpContext.Response.StatusCode = 403;
+            return;
+        }
+        await _next(httpContext);
+    }
+}
+&lt;/code&gt;&lt;/pre&gt;
+  &lt;p&gt;Controller や View でも、同様に Injection できるので、画面で検索できたり変更したりできるようになります。&lt;/p&gt;
+  &lt;h2 id=&quot;section&quot;&gt;補足&lt;/h2&gt;
+  &lt;p&gt;長くなってきたので、middleware で eCAPTCHA を使う話は次回にします。&lt;/p&gt;
+  &lt;p&gt;ASP.NET Advent Calendar では、Azure の話が多いようです。確かにエンタープライズ向けのクラウドでは Azure がベストだと思います。&lt;/p&gt;
+  &lt;p&gt;しかし、DDoS の件を調べていると Google の名前がたびたび出てきます。Google は、公開用 Web サーバーが有力な収益源の一つなので、その関係のサービスは、Google の方がはるかに充実しています。また、.NET Foundation に加盟したことでもわかるように、Google Cloud Platform での .NET サポートはかなり進んできているという印象です。&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</content>
+</entry>
+<entry>
+<title>ボットネットの脅威を考えたら Google Cloud を使うのがベストだ</title>
+<id>https://creativeweb.jp/archive/20161219</id>
+<published>2016-12-19T00:10:00+09:00</published>
+<updated>2016-12-19T00:10:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20161219/" />
+<content type="html">&lt;p&gt;これは &lt;a href=&quot;http://qiita.com/advent-calendar/2016/gcp2&quot;&gt;Google Cloud Platform(2) Advent Calendar 2016&lt;/a&gt; の19日目の記事です。&lt;/p&gt;
+&lt;p&gt;今年の11月に「Mirai」ボットネットが、Twitterなどの利用するDNSサービスへDDoS攻撃をしてサービスをダウンさせた事件があって、IoT ボットネットが話題になっています。先日、その IoT ボットネットから自分のWebサイトにもアクセスがありました。もちろん IoT ボットネットからという確証はありませんが、早朝から深夜までアクセスがあったので、常時電源の入っている機器には間違いありません。それだと普通のPCではないし、IP アドレスを調べるとモバイル回線からのアクセスはないのでスマートフォンでもなさそうです。&lt;/p&gt;
+&lt;p&gt;攻撃者は遊び程度だったようで、50台ぐらいのボットネットで、アクセスの間隔もかなり開いていました。それでもサーバーの CPU 負荷が普段より数倍になったので気がつきました。自分のWebサイトは時々スパイクアクセスがあるので、サーバーにかなり余裕をもたせていたので、今回は無事でした。&lt;/p&gt;
+&lt;p&gt;でも、もう少し攻撃が激しければ、システムがダウンしたと思います。そういうことを考えれば、サーバーはできるだけ増強したいのですが、その分サーバー料金がかさむのが痛いところです。&lt;/p&gt;
+&lt;p&gt;スパイクアクセスの場合は、同じページにアクセスが集中するので出力キャッシュが効果的なのですが、DDoS攻撃の場合はどういう攻撃されるか分からないので、現状だと、データベースの部分が弱いので、その能力のアップを急ごうと思っています。&lt;/p&gt;
+&lt;p&gt;現在、AWS を使っているので、DynamoDB だったら短時間でスループットを上げられるのかと調べてみると、&lt;a href=&quot;https://aws.amazon.com/jp/dynamodb/faqs/#Pricing&quot;&gt;よくある質問&lt;/a&gt;に以下のような回答がありました。スループットを増やすのに数分以上かかるようで、それだったらシステムはダウンしてしまいます。&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Q: テーブルのプロビジョニングされたスループットレベルを変更するにはどのくらい時間がかかりますか？&lt;/p&gt;
+&lt;p&gt;通常、スループットを減らす場合は数秒から数分、増やす場合は数分から数時間かかります。&lt;/p&gt;
+&lt;p&gt;追加スループットが必要になった時点でスループットを増加したり増加のスケジュールを立てたりすることはお勧めできません。スループット容量のプロビジョニングは、必要なときに確実に容量を確保できるようかなり前から行っておくことをお勧めします。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;それで Google Cloud Platform を調べたら、さすがに Google です。Cloud Datastore は、完全に自動スケールで、何も考える必要はありません。料金は以下のように完全に使っただけの料金になります。（以下東京リージョンの料金です）&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;データの保存 $0.18 GB/月&lt;/li&gt;
+&lt;li&gt;エンティティの読み込み数 $0.06 /10万エンティティ&lt;/li&gt;
+&lt;li&gt;エンティティの書き込み数 $0.18 /10万エンティティ&lt;/li&gt;
+&lt;li&gt;エンティティの削除数 $0.02 /10 万エンティティ&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;一方、AWS の DynamoDB の料金は以下のようになっています。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;p&gt;書き込みスループット: $0.00742 :10 ユニットの書き込み容量あたり/1 時間
+（1 時間あたり最大 36,000 回の書き込みを実行するために十分な容量）&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;読み込みスループット: $0.00742 : 50 ユニットの読み込み容量あたり/1 時間
+（1 時間あたり最大 180,000 回の強力な整合性のある読み込み、または最大 360,000 回の結果整合性のある読み込みを実行するために十分な容量）&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;こちらは、スループットで料金が決まります。この料金の記載だと、結果整合性のある読み込みだと、50ユニットの設定で、月2億5千万回のアクセスができ $5.34 で済みます。Google Cloud Datastore だったら $155 もかかると言いたいのでしょう。さすがに Amazon は商売上手です。&lt;/p&gt;
+&lt;p&gt;でも、公開用 Web サーバーの場合は、スパイクアクセスやDDoS攻撃のことを考えるとそんな単純な話ではありません。&lt;/p&gt;
+&lt;p&gt;価格を比較するため、公開用 Web サーバーで月1千万PVのWebサイトがあるとします。月1千万PVあれば Webサービスだとかなり楽に経営ができます。&lt;/p&gt;
+&lt;p&gt;Cloud Datastore の料金は、1pv に必要なデータベースへのリクエストを1エンティティとすると、料金は月 $6 になります。仮に 1pv当たり平均 10 エンティティが必要だとしても、月 $60 です。安い言い切るのは難しいかもしれませんがリーズナブルな料金です。&lt;/p&gt;
+&lt;p&gt;DynamoDB の場合は、容量をあらかじめ確保しておく必要があります。スパイクアクセスやDDos攻撃を考えると予測不可能で必要な容量の計算なんかできないですね。取りあえず1秒間に100pvのアクセスということにして、1pv で必要なデータベースへのアクセスが1ユニットだとすると、50ユニットが必要で月$5.34です。Cloud Datastore とほぼ同じ金額になります。&lt;/p&gt;
+&lt;p&gt;でも、ここでよく考えてみてください。DynamoDB は、全体のスループットではなくて、テーブル毎にスループットを設定する必要があります。ローカルセカンダリインデックスは、5個まででかつテーブルの作成のときに定義してやる必要がありそれ以降の変更はできないので、一つのテーブルに各種のデータを詰め込むのは無理で、それなりの数のテーブルが必要になると思います。DDos攻撃はどこが狙われるか分からないので、1秒間に100pvのアクセスに耐えるようにしようと思えば、すべてのテーブルにそにアクセスに耐えるだけのユニットを割り当てる必要があります。そしてさらに最悪なのが、1pv 当たりに必要なデータベースへのアクセスが平均では2ユニットであっても、あるページで50ユニット必要であれば、そのページが狙われるとダメなので、そのテーブルには50×50=2500ユニットも割り当てる必要がありそれだけで月$267になってしまいます。&lt;/p&gt;
+&lt;p&gt;1秒間に100pvというのは、どの程度かというと、今回のボットネットからの自分のサイトへのアクセスは、1台で1秒に15回以上のアクセスがありました。10台あれば150pvになるので100pvの容量だとエラーが多発するようになります。1秒間に100pvというのは、DDoS攻撃対策では、殆ど話にならないレベルです。&lt;/p&gt;
+&lt;p&gt;こう考えていくと、DynamoDB は、DDoS対策としては最悪でした。そして、通常の利用においても DynamoDB ファーストにするとテーブル数が多くなってコストが嵩みます。このことは、AWS もよく理解しているようで、&lt;a href=&quot;http://postd.cc/a-beginners-guide-to-scaling-to-11-million-users-on-amazons/&quot;&gt;Amazon AWSでユーザ数1100万以上にスケーリングするためのビギナーズ・ガイド&lt;/a&gt; という記事から引用します。&lt;/p&gt;
+&lt;blockquote&gt;
+  &lt;p&gt;NoSQL データベースではなく、最初はSQLデータベースを使用しましょう。&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;p&gt;まずはSQLデータベースの使用を推奨します。技術は確立されています。&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;p&gt;既存のコードやコミュニティ、サポートグループ、書籍やツールが多く存在します。&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;p&gt;最初の1000万ユーザでSQLデータベースが破壊されることはありません。（データベースが大規模でない限り）壊れることはないでしょう。&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;p&gt;スケーラビリティの明確なパターンがあります。&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p&gt;NoSQL データベースが必要になるのはいつなのでしょうか。&lt;/p&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;p&gt;5TB以上のデータを初年に格納する必要がある場合や信じられないほどのデータベース集中型のワークロードの場合。&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;p&gt;アプリケーションの要件が超低遅延である場合。&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;p&gt;高いスループットが必要な場合。読み込みや書き込みの際の出入力にかなり手を加える必要があります。&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;p&gt;リレーショナルデータがない場合。&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;要するに DynamoDB は、アプリケーションを高速化するために、ごく少数のテーブルに対して使うべきもののようです。この影響で、業務系の人を中心に、NoSQL ファーストはダメだと思っている人が多いと思いますが、AWS の事情であって、本来はどちらがいいというものではなくて、アプリケーションの性格によって使うべきものです。&lt;/p&gt;
+&lt;p&gt;クラウドも AWS、Azure、Google Cloud のどれがいいのかという一般的な答えはないと思います。しかし、システムダウンしないWebサーバーにしようと思ったら、Cloud Datastore は殆どコストなしで無制限にスケールできるので Google Cloud を使った方がはるかにいいと思います。Google Cloud のアクセス集中に対する強さは、今年 Pokémon GO で実証されています。一方、AWS で、SQLデータベースをメインに使った場合、エンタープライズ向けの閉じたシステムだと、アクセス数はそれなりの精度で想定できるので問題はあまり生じないと思いますが、公開 Web サーバーで、DDoS攻撃 のことまで考えると非常に難しい問題になります。SQLデータベースではスケールさせるのにコストが非常に高くなるし、急激なアクセス増への対応も簡単ではないと思います。この点は、Azure も同じだと思います。&lt;/p&gt;
+&lt;p&gt;自分の Web サイトは、できれば DDoS攻撃に強いものにしていきたいので、サーバーを AWS から Google Cloud Platform に移そうと思っています。でも、Amazon EC2 のリザーブドインスタンスを買っているので、その期間が終了するまでは待ちます。リザーブドインスタンスは料金の割引は大きいのですが制約は厳しいと思います。google Compute Engine の方は、1ヶ月単位で自動的に継続割引が適用されます。何もしなくてもいいのには気に入りました。（計算してみたら AWSは3年の標準リザーブドインスタンスだとAmazon EC2 の料金が安いですが、3年縛りは厳しいし、値下げが適用されないのでリスクが高いです。コンバーティブルリザーブドインスタンスにすると google Compute Engine の継続割引後の料金とほぼ同じです。）&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>.NET Core で PostgreSQL を使ってみたら結構いけていたという話</title>
+<id>https://creativeweb.jp/archive/20161215</id>
+<published>2016-12-15T10:00:00+09:00</published>
+<updated>2016-12-15T10:00:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20161215/" />
+<content type="html">&lt;p&gt;これは &lt;a href=&quot;http://qiita.com/advent-calendar/2016/postgresql&quot;&gt;PostgreSQL Advent Calendar 2016&lt;/a&gt;の15日目の記事です。&lt;/p&gt;
+&lt;p&gt;この Web サイトは、今年の4月から ASP.NET を Core の方に更新して Ubuntu サーバーで運用しています。実際に運用してみて、IIS よりも Nginx を使う方が便利だと思うようになってきたので、サーバーはすべて Linux サーバーにする予定です。&lt;/p&gt;
+&lt;p&gt;その際の問題は、データベースをどうするかということです。ASP.NET とはなんといっても SQL Server を使うのが定番です。それで、自分も  SQL Server Express を使ってアプリを作っていました。しかし、残念なことに SQL Server が Linux に対応するのは来年の半ばということです。&lt;/p&gt;
+&lt;p&gt;最近、PostGIS を使いたいという思惑もあって、PostgreSQL を使ってみたら、結構いけていると感じたので、この記事を書くことにしました。まだ、使い始めて1ヶ月なので、今後問題が見つかるかもしれないので最終的どうなるかはわかりませんが、PostgreSQL を使っていこうと思っています。&lt;/p&gt;
+&lt;h2 id=&quot;entity-framework-core&quot;&gt;Entity Framework Core で使う&lt;/h2&gt;
+&lt;p&gt;.NET Core や .NET Framework から、PostgreSQL を使う場合は、&lt;a href=&quot;http://www.npgsql.org/index.html&quot;&gt;Npgsql&lt;/a&gt; というデータプロバイダーを使用します。Npgsql には、Entity Framework Core（EF Core）用のプロバイダーもあるので、EF Core で使っている範囲では、SQL Server を使うのと違いは殆どありません。&lt;/p&gt;
+&lt;p&gt;参考 &lt;a href=&quot;http://www.npgsql.org/efcore/index.html&quot;&gt;Npgsql の EF Core 用のドキュメント&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;例として、Visual Studio の ASP.NET Core の Web アプリケーションのテンプレートで認証を「個別のユーザーアカウント」にした場合に、EF Core が使用されているので、それを PostgreSQL を使うように修正してみます。&lt;/p&gt;
+&lt;ol&gt;
+  &lt;li&gt;
+    &lt;p&gt;Nuget パッケージ の追加 Npgsql.EntityFrameworkCore.PostgreSQL を追加します。&lt;/p&gt;
+  &lt;/li&gt;
+  &lt;li&gt;
+    &lt;p&gt;
+      Startup.cs の修正
+      以下のように、options.UseSqlServer と SQL Server を使う設定になっているので、
+    &lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code&gt;public void ConfigureServices(IServiceCollection services)
+{
+    // Add framework services.
+    services.AddDbContext&amp;lt;ApplicationDbContext&amp;gt;(options =&amp;gt;
+                options.UseSqlServer(Configuration.GetConnectionString(&amp;quot;DefaultConnection&amp;quot;)));
+    services.AddIdentity&amp;lt;ApplicationUser, IdentityRole&amp;gt;()
+       .AddEntityFrameworkStores&amp;lt;ApplicationDbContext&amp;gt;()
+       .AddDefaultTokenProviders();
+    ------ 以下省略
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;options.UseNpgsql に変更して、Npgsql を使うようにします。&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;public void ConfigureServices(IServiceCollection services)
+{
+    // Add framework services.
+    services.AddDbContext&amp;lt;ApplicationDbContext&amp;gt;(options =&amp;gt;
+                options.UseNpgsql(Configuration.GetConnectionString(&amp;quot;DefaultConnection&amp;quot;)));
+    services.AddIdentity&amp;lt;ApplicationUser, IdentityRole&amp;gt;()
+       .AddEntityFrameworkStores&amp;lt;ApplicationDbContext&amp;gt;()
+       .AddDefaultTokenProviders();
+    ------ 以下省略
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;ol start=&quot;3&quot;&gt;
+  &lt;li&gt;appsettings.json に記載してある接続文字列を修正します。&lt;/li&gt;
+&lt;/ol&gt;
+&lt;pre&gt;&lt;code&gt;{
+  &amp;quot;ConnectionStrings&amp;quot;: {
+    &amp;quot;DefaultConnection&amp;quot;: &amp;quot;Server=localhost;Database=test;Username=postgres;Password=password&amp;quot;
+  },
+------ 以下省略
+}
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;SQL Server から PostgreSQL を使うように変更するのはそれだけです。&lt;/p&gt;
+&lt;p&gt;接続文字列に設定したユーザーが、データベースを作成できる権限を持っているユーザーであれば、これでデータベースも勝手に作ります。もし、そうでなければ事前にデータベースを作っておきます。&lt;/p&gt;
+&lt;p&gt;
+  ただし、それで Run して、ユーザーの登録をしようとするとエラーになります。Data ディレクトリに Migration フォルダーが作成されていて、SQL Server 用のものが事前に作られているためです。
+  それで、それらのファイルを削除してからするとちゃんとしたエラーメッセーが出ます。メーセージの通りにマイグレーションをしてやると正常に動くようになります。
+&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;A database operation failed while processing the request.
+NpgsqlException: Exception while reading from stream 
+IOException: Unable to read data from the transport connection: 既存の接続はリモート ホストに強制的に切断されました。. 
+SocketException: 既存の接続はリモート ホストに強制的に切断されました。 
+Use migrations to create the database for ApplicationDbContext
+In Visual Studio, use the Package Manager Console to scaffold a new migration and apply it to the database:
+PM&amp;gt; Add-Migration [migration name] 
+PM&amp;gt; Update-Database
+Alternatively, you can scaffold a new migration and apply it from a command prompt at your project directory:
+&amp;gt; dotnet ef migrations add [migration name] 
+&amp;gt; dotnet ef database update
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;コードファーストで開発する場合は、SQL Server なのか PostgreSQL なのかを気にしなくても開発できると思います。&lt;/p&gt;
+&lt;p&gt;細かい点でいうと作成されたテーブルをみると下の図のようにカラム名が Pascal ケースになっています。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/blog/20161215/efcore01.png&quot; alt=&quot;AdWordのアカウントのリンクの画像&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;SQL Server では、カラム名の大文字小文字を区別しないのでPascalケースは便利なのですが、PostgreSQL では、列名の大文字小文字を区別し、SQL文の中の列名は小文字に変換されます。それで、カラム名が「AspNetUsers」だと SQL 文の中では、常に二重引用符でくくって &amp;quot;AspNetUsers&amp;quot; としないといけなくなって結構手間になります。そのまま Pascal ケースで使うのか、それとも fluent API か attributes を使ってスネークケースに変換して使うのか悩ましいところです。自分は EF Core で使うのが主で、生の SQL をあまり使わないので、Pascal ケースのままでもいいのではないかと思っています。&lt;/p&gt;
+&lt;p&gt;データベースファーストの場合も、SQL Server を使うのと殆ど違いはなく、&lt;code&gt;Microsoft.EntityFrameworkCore.SqlServer.Design&lt;/code&gt; の代わりに &lt;code&gt;Npgsql.EntityFrameworkCore.PostgreSQL.Design&lt;/code&gt; を追加し、&lt;/p&gt;
+&lt;p&gt;dotnet cli の場合は、&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;dotnet ef dbcontext scaffold &amp;quot;Host=localhost;Database=mydatabase;Username=myuser;Password=mypassword&amp;quot; Npgsql.EntityFrameworkCore.PostgreSQL
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Powershell の場合は、&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;Scaffold-DbContext &amp;quot;Host=localhost;Database=mydatabase;Username=myuser;Password=mypassword&amp;quot; Npgsql.EntityFrameworkCore.PostgreSQL
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;というように、&lt;code&gt;Microsoft.EntityFrameworkCore.SqlServer&lt;/code&gt; を &lt;code&gt;Npgsql.EntityFrameworkCore.PostgreSQL&lt;/code&gt; に置き換えてやれば、EF model を作成できます。&lt;/p&gt;
+&lt;p&gt;なお、DbContext のプロパティ名はカラム名を Pascal ケースに変換したものになります。&lt;/p&gt;
+&lt;p&gt;以上のように EF Core で使う限りにおいては、SQL Server を使うのと差はなく、実際に使っても今のところ大きな問題はでていません。&lt;/p&gt;
+&lt;h2 id=&quot;postgresql&quot;&gt;PostgreSQL を使うメリット、デメリット&lt;/h2&gt;
+&lt;p&gt;
+  SQL Server よりも便利な点としては、where 句で下のように正規表現を使うとサーバー側で処理をしてくれるという点です。(
+  参照 &lt;a href=&quot;http://www.npgsql.org/efcore/mapping-and-translation.html&quot;&gt;ドキュメント&lt;/a&gt;)
+&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;var customersStartingWithA = context.Customers.Where(c =&amp;gt; Regex.IsMatch(c.CompanyName, &amp;quot;^A&amp;quot;));
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;まだ使っていませんが、circle 等の幾何データ型、配列型、JSONB型のマッピングは可能なようなので、EF Core でも、これらのデータの取得と更新は可能なようです。&lt;/p&gt;
+&lt;p&gt;ただし、PostgreSQL の独自の機能を本格的に使うためには、EF Core ではなくて、Npgsql を直接使う必要があり少し手間がかかります。&lt;/p&gt;
+&lt;p&gt;でも、少し調べてみると、.NET で PostgreSQL を Document Db として使うためのソフトとして &lt;a href=&quot;http://jasperfx.github.io/marten/documentation/documents/&quot;&gt;Marten&lt;/a&gt; というソフトが開発されています。まだ使い始めたばかりですが、結構使いやすい感じです。&lt;/p&gt;
+&lt;p&gt;PostgreSQL のデメリットといえば、慣れの問題かも分かりませんが pgAdmin よりは、Visual Studio Management Studio の方が使いやすいという点です。&lt;/p&gt;
+&lt;h2 id=&quot;postgresql-mysql&quot;&gt;PostgreSQL にするか MySQL にするか&lt;/h2&gt;
+&lt;p&gt;Linux で動作するオープンソースの RDB といえば、PostgreSQL よりも MySQL の方が有名です。&lt;/p&gt;
+&lt;p&gt;まず、.NET Core 対応という点で比較すると、PostgreSQL の方は、Npgsql の .NET Core 対応はアルファ版が出てもう1年以上になります。その後も開発が進められてきており、かなり安定してきていると思います。一方、MySQL の方は .NET Core に Connector/Net 7 で対応予定で現在&lt;a href=&quot;http://insidemysql.com/mysql-connectornet-7-0-6-m5-development-has-been-released/&quot;&gt;開発版&lt;/a&gt;が公開されています。&lt;/p&gt;
+&lt;p&gt;最近の状況では、ZDNet Japan の&lt;a href=&quot;http://japan.zdnet.com/article/35065109/&quot;&gt;「PostgreSQL」がスタートアップ企業に選ばれる理由&lt;/a&gt;という記事が参考になると思います。以下に最近のデータを載せておきます。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;http://www.ryan-williams.net/hacker-news-hiring-trends/2016/november.html?compare1=Postgresql&amp;amp;compare2=MySQL&amp;amp;compare3=SQL+Server&amp;amp;compare4=&quot;&gt;Hacker News Hiring Trends 2016年11月&lt;/a&gt;
+&lt;img src=&quot;/img/blog/20161215/efcore02.png&quot; alt=&quot;Hacker News Hiring Trendsの画像&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.indeed.com/jobtrends?q=MySQL%2CPostgreSQL&amp;amp;l=&amp;amp;relative=1&quot;&gt;indeed Job Trends&lt;/a&gt;
+&lt;img src=&quot;/img/blog/20161215/efcore03.png&quot; alt=&quot;indeed Job Trendsのリンクの画像&quot; /&gt;&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>ASP.NET Core を格安 VPS で使う</title>
+<id>https://creativeweb.jp/archive/20161001</id>
+<published>2016-10-01T14:41:00+09:00</published>
+<updated>2016-10-01T14:41:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20161001/" />
+<content type="html">&lt;p&gt;この Web サイトを Ubuntu サーバーで運用を始めて6ヶ月になりました。その間に特に問題はありませんでした。むしろ、Linux サーバーに慣れてきて、テキストベースの設定が結構便利だと思うようになりました。&lt;/p&gt;
+&lt;p&gt;それで、格安 VPS を使って、ASP.NET Core アプリを動かしてみました。使ったのは、「さくらの VPS」1G 月額972円で、Webサイトは &lt;a href=&quot;https://pp22.net&quot;&gt;pp22.net&lt;/a&gt; です。サイトの中身は、まだ、このサイトのコピーです。&lt;/p&gt;
+&lt;p&gt;さくらの VPS の設定及び ASP.NET Core アプリを Linux で公開する手順については以下のページにメモをしています。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;/server/linux-vps/&quot;&gt;低価格 Linux VPS を使う&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;/code/aspdotnetcore-linux&quot;&gt;ASP.NET Core アプリを Linux サーバーで公開&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;pp22.net の Web サイトが動作し始めたので、&lt;a href=&quot;https://www.webpagetest.org/&quot;&gt;WebPagetest&lt;/a&gt; を使ってスピードテストをしてみました。結果は殆ど差がなく、格安 VPS でも、Web アプリの作り方次第では十分使えることが分かりました。&lt;/p&gt;
+&lt;p&gt;creativeweb.jp
+&lt;img src=&quot;/img/blog/20161001/sakura01.png&quot; alt=&quot;creativeweb.jpのスピードテストの結果の図&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;pp22.net
+&lt;img src=&quot;/img/blog/20161001/sakura02.png&quot; alt=&quot;creativeweb.jpのスピードテストの結果の図&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;なお、pp22.net の方がロード時間が短いのは、下部に Google アドセンスの「関連コンテンツ ユニット」が付いていないことが影響していると思います。&lt;/p&gt;
+&lt;p&gt;格安 VPS を実際に使ってみて、ASP.NET Core を使う上での課題は、データベースをどうするかということです。このサイトは、ファイルベースなので問題なくインストールできたのですが、通常の Web アプリではデータベースが必須になる場合が多いと思います。&lt;/p&gt;
+&lt;p&gt;ASP.NET Core と親和性が高いのは SQL Sever Express ですが、Linux 版が出るのは来年の中頃です。Linux サーバー以外に Windows サーバーを立てて、そこに SQL Sever Express をインストールすれば動作に問題はないのですが、格安 VPS を使うという趣旨ではどうかと思います。&lt;/p&gt;
+&lt;p&gt;Linux で一番使われている RDB である MySQL の場合は、公式ドライバー &lt;a href=&quot;http://insidemysql.com/mysql-connectornet-7-0-5-m4-development-release-has-been-released/&quot;&gt;MySQL Connector/NET&lt;/a&gt; がまだ開発中で安定性に問題があります。&lt;/p&gt;
+&lt;p&gt;そういうことで、現時点で格安にしようとすれば PostgreSQL ということになると思って現在テスト中です。PostgreSQL は、.NET Core への対応を積極的に行ってきたこと、また、JSONサポートも積極的に進めているのでスタートアップ向けにはいいのではないかと思っています。&lt;/p&gt;
+&lt;p&gt;RDB でなくててもいいのであれば、次のようなドライバーが .NET Core に対応しています。ただし、ServiceStack.Redis の方は、.NET Core 対応についてはアルファ版です。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/mongodb/mongo-csharp-driver&quot;&gt;MongoDB C# Driver&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/ServiceStack/ServiceStack.Redis&quot;&gt;ServiceStack.Redis&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;また、クラウドのストレージを利用する場合は、次のようなツールが .NET Core に対応しているので、主なものは使えるようになっています。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;https://aws.amazon.com/jp/sdk-for-net/&quot;&gt;AWS SDK for .NET&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://developers.google.com/api-client-library/dotnet/&quot;&gt;Google API Client Library for .NET&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://github.com/Azure/azure-storage-net&quot;&gt;Azure Storage SDK for .NET&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+</entry>
+<entry>
+<title>企業の人が知っておくべきインターネット広告のこと</title>
+<id>https://creativeweb.jp/archive/20160929</id>
+<published>2016-09-29T23:01:00+09:00</published>
+<updated>2016-09-29T23:01:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160929/" />
+<content type="html">&lt;p&gt;最近（2016年9月23日）、大手広告代理店電通が、インターネット広告で、虚偽報告など不正な取引があったことを認めたという事件がありました。&lt;/p&gt;
+&lt;p&gt;インターネット広告の闇とか書いている人がいますが、インターネット広告に闇なんてあるんでしょうか？単に企業の人がインターネット広告に無知なだけでないのでしょうか。日本では、企業が広告を掲載する時には、ネットメディアと直接取引をあまりせずに、電通など広告代理店が双方の中間に立って取引をしまうため、インターネット広告のことを知らなさすぎなだけではないでしょうか。&lt;/p&gt;
+&lt;h2 id=&quot;section-1&quot;&gt;広告掲載のチェックについて&lt;/h2&gt;
+&lt;p&gt;インターネット広告には、大きく分けてクリック課金タイプ、インプレッション課金タイプ、成果報酬タイプがあります。&lt;/p&gt;
+&lt;p&gt;成果報酬タイプは、実際に購入や契約など成果が合ったときに課金が発生するタイプです。これは誤魔化しようがありませんが、トヨタのように実店舗で購入する商品の場合は無理で、EC サイトを運営する企業向きです。&lt;/p&gt;
+&lt;p&gt;インプレッション課金タイプは、Webサイトの広告枠にバナーを掲載しますというようなもので、表示回数に応じて料金を支払います。&lt;/p&gt;
+&lt;p&gt;電通の不正があったのは、「運用型広告」と呼ばれるもので、その代表的なものが Google AdWords です。ウェブサイトやキーワード、トピック、ユーザー層を指定して、広告を表示させることができます。料金はクリック課金とインプレッション課金を選択できますが、クリック課金タイプの方が8割ぐらいを占めます。クリック課金の場合は、広告がクリックされると料金が発生します。&lt;/p&gt;
+&lt;p&gt;確認の方法ですが、管理画面を見れば簡単にわかりますが、広告代理店は管理画面を見せようとしない場合が多いと思います。でも、Google AdWords を使うのであれば、Google Analytics に Google AdWords のアカウントをリンクさせましょう。すごく便利です。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/blog/20160929/adword01.png&quot; alt=&quot;AdWordのアカウントのリンクの画像&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;なぜ、Google AdWords が使われているのか？細かい分析が容易にできるからです。インターネット広告に闇があるなんてうそです。&lt;/p&gt;
+&lt;p&gt;Google AdWords 以外の運用型広告でも、Google Analytics を使えば、Google AdWords を使うほどは細かな分析はできなくても、広告掲載のチェックぐらいはできます。&lt;/p&gt;
+&lt;h2 id=&quot;section-2&quot;&gt;なぜ不正がおこるのか&lt;/h2&gt;
+&lt;p&gt;なぜ不正がおこるのかの前に、Google AdWords に広告を出すのは自分でもできます。なぜ、それを広告代理店に出すのでしょうか。電通の社員は、大ヒットをする広告を作りたくて入社しているわけで、インターネット広告のような手間のかかる作業をしたいとは思わないでしょう。それは、クライアント企業の広告担当者も同じだと思います。&lt;/p&gt;
+&lt;p&gt;自分が Google Adsense をしていて、気づいたことの一つが、下の図をみてください、3月はクリック単価が高くて、それも下旬になるほど高くなるということです。（注: 下の図はクリック単価ではなくて、RPM（表示回数 1,000 回あたりの見積もり収益額）ですが、クリック単価の影響が大きいです。）&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/blog/20160929/adword02.png&quot; alt=&quot;AdWordのアカウントのリンクの画像&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;日本では、3月末が決算なので、予算を使い切りたいか売り上げのノルマを達成したためではないでしょうか。3月に売り上げが増加するのならば理解できるのですが、そうとは思えないので、高い単価で広告を出すのは企業にとっては明らかに損をする行為です。それでもしてしまうのが広告マンです。&lt;/p&gt;
+&lt;p&gt;テレビや新聞の広告であれば、枠で料金が決まっているので予算の使い切りは簡単だし効果の説明も楽です。しかし、「運用型広告」では、クリック単価を決めて入札をする必要があり、相手のある話なので、自分の思い通りにはなりません。相手より単価が低ければ、広告が表示されないので予算が消化できません。広告の期間中はまんべんなく広告を表示したいと思ってもそれほど簡単なことではありません。&lt;/p&gt;
+&lt;p&gt;しかし、発注側の広告マンとしては格好をつけたいでしょう。広告代理店から細かい資料をもらうと説明が面倒なので、わかっていても単純な資料しか要求しないということもあるのでしょう。&lt;/p&gt;
+&lt;h2 id=&quot;section-3&quot;&gt;雇用の流動性が必要&lt;/h2&gt;
+&lt;p&gt;Google は、ソフトウェア開発者の会社です。Google AdWords にも Google Analytics にも API があります。コントロールパネルでちまちまと作業をしなくても、プログラムを書いて作業を自動化することができます。&lt;/p&gt;
+&lt;p&gt;また、インターネット広告からホームページに流入した見込み客が顧客になってくれるようなホームページを作成する必要があります。&lt;/p&gt;
+&lt;p&gt;こういう仕事を従来の広告マンに要求しても無理です。それよりも IT 系のエンジニアやデザイナーが向いている仕事です。例えば、マイクロソフトのエバンジェリストになった&lt;a href=&quot;https://blogs.msdn.microsoft.com/chomado/&quot;&gt;ちょまどさん&lt;/a&gt;なんかは最適だと思います。彼女は、漫画家兼プログラマーです。&lt;/p&gt;
+&lt;p&gt;日本の場合は、企業の方は新卒一括採用で個性のある人をあまり雇用しようとしないし、エンジニアやデザイナーの方も新しいことをやりたがらない人が多いように思います。日本の IT 業界の従事者の待遇が世界で最低だという理由はこういう所にあるんだろうと思っています。&lt;/p&gt;
+&lt;p&gt;インターネット広告の分野でも、まだまだやれることはたくさん残されているので、チャレンジしてみたらいいと思います。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>IT業界の労働環境が最悪な理由を知って正しく行動しよう</title>
+<id>https://creativeweb.jp/archive/20160906</id>
+<published>2016-09-06T11:51:00+09:00</published>
+<updated>2016-09-06T11:51:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160906/" />
+<content type="html">&lt;p&gt;ITエンジニアがどんな所で働いているか、その業務がどうなっているか書いてみます。そうすることで、なぜ日本のIT業界の労働環境が最悪なのかわかるし、若い人には、自分のキャリアーをどうしていったらいいのかを考えるいい契機になると思います。&lt;/p&gt;
+&lt;p&gt;ITエンジニアが働いている企業ですが、大きく分類すると、IT企業かそれ以外の企業か、IT企業の場合は、自社開発をしている企業か、受託開発（元請け・下請け）をしている企業かに分かれると思います。それぞれの、業務の内容と特徴は以下のようになります。&lt;/p&gt;
+&lt;h3 id=&quot;section&quot;&gt;自社開発系企業のエンジニア&lt;/h3&gt;
+&lt;p&gt;自社でパッケージ・ソフトウェア、SaaS（Software as a Service）、IT サービス、アプリ、ゲーム等を開発・運営している企業です。例を挙げると Google、Microsoft、DeNA、クックパッド等が当たります。これらは、大企業ですが、自社開発の企業にはスタートアップ企業も多く、新しい企業がひっきりなしに起ち上げられています。&lt;/p&gt;
+&lt;p&gt;自社開発では、ユーザーに高レベルのサービスを提供するため、常に新しい技術を導入する必要があるので、日々自分のスキルを研鑽していく必要があります。若い世代のエンジニアも活躍している業界であり、若くても自分の意思で自由に仕事をすることができます。その一方で、新しいサービスを企画・制作・運営し、ビジネスとして軌道に乗せるというのはかなり大変なことで、高い能力が要求されます。&lt;/p&gt;
+&lt;p&gt;スタートアップ企業を除いては、比較的収益性が高い企業が多く、社員の待遇がいい企業が多くなっています。&lt;/p&gt;
+&lt;p&gt;また、スタートアップ企業というと、安定性に欠けると思われるかもしれませんが、ソフトウェア開発者であれば、スタートアップに失敗したとしても、製品をオープンソースで公開し、ソースを GitHubで公開することで、技術力の高さを実証することができるので、有力企業への就職の道が開かれる可能性が高くなります。したがって、技術力に自信がある人には勧めれる道だし、欧米では優秀な人ほど卒業後就職をせずにベンチャー企業を作るケースが多くなっているそうです、&lt;/p&gt;
+&lt;p&gt;利点：待遇のいい企業が多い。新しい技術にチャレンジできる。&lt;/p&gt;
+&lt;p&gt;欠点：高い能力が必要。&lt;/p&gt;
+&lt;h3 id=&quot;sier&quot;&gt;SIer のエンジニア&lt;/h3&gt;
+&lt;p&gt;企業や官公庁から依頼を受けてシステム開発をするのが SIer（システムインテグレーター）です。&lt;/p&gt;
+&lt;p&gt;例えば、みずほ銀行では次期システムを開発していますがそういう銀行のシステムやマイナンバーのカードの発行システムは障害で話題になりましたがそのような企業や官公庁のシステムを注文を受けて作るのが SIer の仕事です。&lt;/p&gt;
+&lt;p&gt;SIer で代表的な企業と言えば、NTTデータ、富士通、日本電機、日立等があります。&lt;/p&gt;
+&lt;p&gt;日本の企業は、その企業専用に特化したカスタムメイドのソフトウェアの開発を SIer に発注する傾向が強く、特に官公庁においては丸投げは顕著です。そのため、日本でIT企業と言うと、SIer がまだまだ主流となっています。&lt;/p&gt;
+&lt;p&gt;しかし、SIer は、開発に必要なエンジニアをすべて抱えている訳ではなく、企業から発注があって契約したとき時に、下請けに分割して仕事を発注します。なんでそんなことをするのかというと、SIerは必要なエンジニアをすべて抱えるとその人件費がバカににならないためで、注文があって必要な時だけお金を出して下請けに仕事をさせます。&lt;/p&gt;
+&lt;p&gt;それで、SIer のエンジニアは、主に大規模開発において開発者全体をまとめるプロジェクトマネージャーとしての役割を務めます。大手の SIer の社員は、入社後早い時期にプログラミングをするよりも、ユーザーとやりとりしたり、下請をマネジメントする業務を任されるような仕事に就く場合が多くなります。&lt;/p&gt;
+&lt;p&gt;ユーザーとやりとりして設計をすることやスケジュール、人員を管理することが得意な人には向いていますが、自分でプログラミングをし続けたい人、仕事で新しい技術を使いたい人にはあまり向いていないことが多いです。&lt;/p&gt;
+&lt;p&gt;利点：会社の営業力が強く社会的な評価も高い。新卒であればプログラミング経験がなくても入社しやすい。&lt;/p&gt;
+&lt;p&gt;欠点：エンジニアとしての仕事よりマネジメントの仕事が多くなる場合が多い。新しい技術を取得することが難しい。&lt;/p&gt;
+&lt;h3 id=&quot;section-1&quot;&gt;受託開発の下請企業のエンジニア&lt;/h3&gt;
+&lt;p&gt;下請企業は上記のSIerから業務を受注して開発を行います。システムを作る実働部隊ということになります。下請けにも階層があって、SIer が分割して発注する先が二次請けで、二次請けが分割して三次請けへ発注、三次受けがまた下へという多重構造になっています。&lt;/p&gt;
+&lt;p&gt;下請企業では、二次請け、三次請けと下請けになればなるほど中抜きが発生し、末端のエンジニアの給料は安く、待遇は悪くなります。そのため慢性的にエンジニア不足になっている企業もあり、入社は比較的簡単です。&lt;/p&gt;
+&lt;p&gt;開発では、プロジェクトの末端として配置されるので、技術力が低くても作れるようなものになるので、その分仕事を通して高い技術力を身につけられることは少なくなります。また、配属されるプロジェクトが炎上したときには、不眠不休の連日の徹夜「デスマーチ」になることもあります。&lt;/p&gt;
+&lt;p&gt;利点：プログラミング経験が少なくても入社しやすい。&lt;/p&gt;
+&lt;p&gt;欠点：労働環境が悪い。新しい技術を習得することが難しい。&lt;/p&gt;
+&lt;h3 id=&quot;section-2&quot;&gt;一般企業の社内エンジニア&lt;/h3&gt;
+&lt;p&gt;いわゆる社内SEと呼ばれていて、企業内の基幹システムの運用を主要な業務にしているエンジニアが多いですが、製造業の組み込み系のような仕事もあって、企業によって仕事の内容にはばらつきがあります。&lt;/p&gt;
+&lt;p&gt;官公庁の場合は、専門職を採用しているケースは少ないですが、優秀な公務員は、日経コンピュータ等を読んで、いかにもコンピュータの知識があるかのように話をします。しかし、開発者の仕事ができるわけではないので、開発も運用も SIer に丸投げするケースが殆どです。そして、問題が発生したときには、委託先の責任にしてしまいます。&lt;/p&gt;
+&lt;p&gt;ベネッセで個人情報流出事件が発生したときも、委託先がどうのこうのといって、ベネッセは被害者のような顔をしていましたが、企業でも、社内システムの開発・運用を子会社に放りだし、子会社は実際の開発・運用を下請けに出すという多重下請け構造で運用しているところが多いです。&lt;/p&gt;
+&lt;p&gt;日本の企業は、情報システムを合理的に考えて開発・運用行せずに、面倒なことは下請けにさせてしまえという傾向があります。これらのことから発生する問題については、ITProの昨日の記事「&lt;a href=&quot;http://itpro.nikkeibp.co.jp/atcl/column/14/463805/090100101/&quot;&gt;1人で作れるものを1万人で作る、日本のIT業界の恐るべきムダ&lt;/a&gt;」に詳しく書かれているのでそちらをみてください。&lt;/p&gt;
+&lt;p&gt;一方で、その記事にもあるように、今後は、「第4次産業革命」を担うITエンジニアの採用が増えてくると思われます。企業の IoT の期待は大きいと思います。&lt;/p&gt;
+&lt;p&gt;また、最近は OSS の進展が著しく、大手の SIer のノウハウよりも OSS を使った方が遙かにいいというケースが多くなってきています。OSS と SaaS を組み合わせることにより少人数でも規模の大きいシステムが効率的に作れる時代になってきています。&lt;/p&gt;
+&lt;p&gt;利点：企業による。&lt;/p&gt;
+&lt;p&gt;欠点：企業による。&lt;/p&gt;
+&lt;h3 id=&quot;section-3&quot;&gt;まとめ&lt;/h3&gt;
+&lt;p&gt;こうやって纏めると、日本の IT エンジニアの待遇がよくない理由がよくわかると思います。一般の企業や官公庁がソフトウェア開発者を直接雇用せずに SIer に丸投げしてしまうということが最も大きい理由だと思います。&lt;/p&gt;
+&lt;p&gt;こうなった原因として、SIer が過去に成功を収めたいうような歴史的背景や日本の企業の体質の問題もあると思います。特に、ITエンジニアの職業が変化に対応し続けていないいけないという職業なので、日本の企業の「正社員」の制度になじまないという面も大きいと思います。&lt;/p&gt;
+&lt;p&gt;現状を直ぐに改善できるとは思っていませんが、「第4次産業革命」を担うITエンジニアのように、現状を打開する道は開けつつあります。&lt;/p&gt;
+&lt;p&gt;それで、自分の個性や能力にあわせて、消耗してないで行動したらいいと思います。受託開発の下請企業にも、よりましな企業はあるわけで、そういう所への転職も一つの手段です。企業にこき使われてばかりしてないで、もう少し企業を上手に利用しましょう。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>消耗してないで行動しよう</title>
+<id>https://creativeweb.jp/archive/20160904</id>
+<published>2016-09-04T14:20:00+09:00</published>
+<updated>2016-09-04T14:20:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160904/" />
+<content type="html">&lt;p&gt;今年（2016年）の6月に経済産業省から「&lt;a href=&quot;http://www.meti.go.jp/policy/it_policy/jinzai/27FY_report.html&quot;&gt;IT人材の最新動向と将来推計に関する調査結果&lt;/a&gt;」が出されていますが、その調査の一環として、「IT人材に関する各国比較調査」が実施され、IT人材の属性や実態について他国との比較をしています。&lt;/p&gt;
+&lt;p&gt;それによると、IT関連職の人気が日本だけ異常に低い数値になっています。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/blog/20160904/keisan201606a.png&quot; alt=&quot;IT関連職の人気&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;なぜ、こういう結果になるのか自分なりに分析してみました。&lt;/p&gt;
+&lt;p&gt;自分がシステム開発を始めて経験したのは、1990年のことでした。バブル景気の頃で、日本は半導体分野ではDRAMを始めとして世界を席巻していました。また、メインフレームの分野では富士通やNECが頑張り、パソコンは NEC の PC-9801、ワープロソフトは一太郎という時代で日本のソフトウェア産業もそれなりには元気でした。&lt;/p&gt;
+&lt;p&gt;自分はその当時は公務員だったので発注者側で、受託したのは「マイナンバー」のシステムを開発した「大手5社連合」のうちの1社でした。SIer の開発担当者は、優秀で勤勉だったのでシステム開発は比較的スムーズに進んで、内部調整の方にかなり苦労しました。その当時にこういう調査をすれば、ここまでIT関連職の人気が低い数値にはならなかったと思います。&lt;/p&gt;
+&lt;p&gt;その後のシステム開発がどうなっていったかというと、日本では、SIer のエンジニアがあまりにも勤勉過ぎたので、ユーザー企業の情シス（情報システム部門）がSIerに依存してしまったように思います。&lt;/p&gt;
+&lt;p&gt;その後、パッケージや Salesforce のような SaaS タイプのサービスを利用すればシステム開発経費はかなり抑えられるという状況になってきたのですが、日本では、そういう方向にはあまり進んでいません。パッケージや SaaS の場合、利用するためには設定やカスタマイズをする必要がありそれなりの技術力が必要になります。また、SIer に発注するようにはシステムをカスタマイズできないので、組織のやり方を変える必要がありますが、そのための内部調整は結構疲れる作業なので、そいうことを嫌ったためだと思います。要するに情シスが面倒なことはしたくなくて、SIerに投げてしまっているというのが実態ではないでしょうか。それにもかかわらず経費節約で開発費は下がっているのではないでしょうか。&lt;/p&gt;
+&lt;p&gt;経産省の調査からのデータですが、日本だけが受託情報システム開発・システムインテグレーションの従事者が極端に多くなっています。
+&lt;img src=&quot;/img/blog/20160904/keisan201606c.png&quot; alt=&quot;勤務先業種&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;欧米の企業では、重要だと思う業務はシステムも内製するし、そうでない業務だと業務ごとアウトソーシングしてしまいます。同じ処理をするプログラムを各社毎に作るのは非効率的です。例えば、人事・給与をアウトソーシングしている会社は多いと思います。調査結果ではアメリカはその他IT関連サービスに従事する人が多くなっていますのはそういう理由からです。&lt;/p&gt;
+&lt;p&gt;日本の SE（システムエンジニア）の仕事は、ユーザーとやりとりしたり、下請や部下をマネジメントすることであって、アプリケーションを作ることではありません。こういう仕事を上流工程といって誇らしげにしていますが、現在では開発ツールが進化してそういうツールを使えば不要な工程にもかかわらず、伝言ゲームをしているようなもので非効率です。海外では、SE という言葉自体が死語です。&lt;/p&gt;
+&lt;p&gt;前回のブログに書いた10年前のシステム開発の事例では、スタンドアローンに近い環境で運用することを想定したシステムを100人以上が同時に使う環境にそのまま持ってきたのが原因です。よく使う重い処理のキャッシュが全くできていませんでした。その PM は、プレゼンは上手でしたが、プログラム能力は全くありませんでした。SIerの中でも面倒なことは下請や部下に投げているようです。&lt;/p&gt;
+&lt;p&gt;日本の場合は、ユーザー企業の情シスの能力が低いので、SIerが不要になることはないし、SE の必要性も直ぐになくなることはないと思います。だから、現状に満足している人はそのままでいいと思います。&lt;/p&gt;
+&lt;p&gt;しかし、給与・報酬に対する満足度は世界最低じゃないですか。効率の悪いところに高い給料は払えないし、最近の日本の企業は、経費削減ばかりに熱心なので当然の結果です。
+&lt;img src=&quot;/img/blog/20160904/keisan201606b.png&quot; alt=&quot;給与に対する満足度&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;給与に不満がある場合、冷静に自分がその会社で10年後、20年後どうなっているか想像してみてください。人間には自分だけはと楽観的に考えるところがあるので、10歳年上の先輩、20歳年上の先輩の現実の姿をよく調べてください。&lt;/p&gt;
+&lt;p&gt;そうすれば、多くの場合は黙っていては、待遇がよくなる見込みなんてなくて、逆に使い捨てられる恐れもあるというのがわかるでしょう。そういう場合には、どうしたらいいのかというと、自分の技術レベルを上げて転職するしかないと思います。転職には次のような選択肢があると思います。&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;p&gt;転職エージェント等を利用してよりましな企業に転職する。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;プログラミングの能力が高ければ、英語の勉強をして、GitHubでOSSのソフトにコミットして自分の能力を認めてもらい、LinkedIn で新しい職場を探す。この方法は、世界的にはオーソドックスな方法です。ただし、日本では、LinkedIn はあまり使われていないので、コミュニティ活動をするのもいいと思います。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;独立して自分で稼ぐようにする。独立すると一人で何でもしないといけないのでソフトウェア開発者、Web開発者のタイプが向いていて、チームで開発する SE や PG は向いていません。SE や PG の場合は、設計からプログラムまで一人でできるように事前に訓練する必要がありますが、そうすることで開発効率は少なくとも3倍ぐらいよくなります。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;IT関連の職種に向かないと思ったら、早く別の業種に転職する。年がいってからの転職は大変だということを考えてください。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;経産省の調査では、2030年にはIT人材が78.9万人不足するという推計結果になっていますが、実際は効率化で十分対応出来ると思います。今後、人工知能が発達してシステム開発がより効率的にできるようになることを考えれば尚更です。今回のブログは、これぐらいで終わりにして次回以降もう少し重要なポイントを詳しく説明していきたいと思っています。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>IT業界は現場が劣化している</title>
+<id>https://creativeweb.jp/archive/20160902</id>
+<published>2016-09-02T16:14:00+09:00</published>
+<updated>2016-09-02T16:14:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160902/" />
+<content type="html">&lt;p&gt;自分が約10年前まだ地方公務員だった時に、システム開発を担当したことがありました。発注側だったのですが、工期も終わりに近づいた頃、実機でテストするとレスポンスが余りにも悪いので、PM(プロジェクトマネージャー)に負荷試験をして改善するように言ったら、試験をした結果問題はありませんでしたと試験結果をつけて持ってきました。その後どうなったかは長い話になるので今回は省略しますが、このシステムを請け負った業者は、地元企業ではなく、東証1部上場の企業でした。&lt;/p&gt;
+&lt;p&gt;その時は、運が悪かったぐらいに思っていましたが、マイナンバーカードのシステムで同じような障害を起こしているではないですか。1月始めから不具合が発生しているのに、3月の時点では原因不明。そしてサーバーの台数を増やせばいけるとして、サーバーを追加購入させているのは大したものです。マイナンバーという国の重要施策で醜態をさらすようになっては状況の深刻さが思いはかられます。&lt;/p&gt;
+&lt;p&gt;参考資料&lt;/p&gt;
+&lt;p&gt;ITPro &lt;a href=&quot;http://itpro.nikkeibp.co.jp/atcl/news/16/062301841&quot;&gt;マイナンバーシステム障害を総括、「住基ネット安定稼働への過信」が背景に&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;イザ &lt;a href=&quot;http://www.iza.ne.jp/kiji/politics/news/160301/plt16030116080026-n1.html&quot;&gt;マイナンバー　システムが危機に直面！　障害１カ月連続発生&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;個人事業税の件をFacebookの「40歳以上ですがコード書いてます会」というグループに投稿したときには、18個もAngryがつけられ、コメントに「いい大人」なんだから騒ぐとどうのこうのと書いた人もいました。10年前の時も業者の担当からはそのように言われましたが、最初に嘘をついておいて、それがバレたら圧力をかけてもみ消そうとし、本来は迅速にすべき原因の究明をしないというのはどうにかしています。&lt;/p&gt;
+&lt;p&gt;こういうことをみていると、「日本は現場が強い」というのはIT業界では間違いなく神話になってしまっているようです。過去は確かに「強い現場」だったかもしれませんが、ここ20年ぐらいで劣化してしまった所が多いと思います。&lt;/p&gt;
+&lt;p&gt;そういう現場では、部下や下請けに理不尽な対応をして劣悪な労働環境にしてしまうPMは相当数いるように思います。&lt;/p&gt;
+&lt;p&gt;現状に満足しているなら別ですが、そのような現場にたまたま配属され不満な場合、特にプログラムやデザインやライティングができる人は、我慢しないで早く転職しましょう。若いときの1年間を無駄に過ごすというのは犠牲が大きすぎます。&lt;a href=&quot;https://blogs.msdn.microsoft.com/chomado/blog/my-first-post/&quot;&gt;ちょまどさん&lt;/a&gt;を見てください。大手SIerにSEとして新卒入社してコードを書かない事務処理のお仕事に回されたら、たった4ヶ月で転職しています。&lt;/p&gt;
+&lt;p&gt;エンジニアの場合は正社員での転職も可能だし、また、正社員でなくなることを恐れる人は多いですが、フリーランスでも結構いい給料でいくらでも仕事はあるし、自分のように人に雇われるのが嫌だったら、Google AdSenseやアプリの課金で稼ぐという方法もあります。&lt;/p&gt;
+&lt;p&gt;今回の記事はこれで終わりにしますが、言うだけだと不親切だと思うで、時間ができたら転職事情がどうなっているかを調べてブログに書いてみたいと思っています。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>まだIT業界で消耗してるの？</title>
+<id>https://creativeweb.jp/archive/20160901</id>
+<published>2016-09-01T16:14:00+09:00</published>
+<updated>2016-09-01T16:14:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160901/" />
+<content type="html">&lt;p&gt;個人事業税が誤って課税される件があって、その時は怒っていましたが、落ち着いて考えてみると、Google AdSense だけで事業者と間違えられるだけの収入を上げられるようになったということを素直に喜ぶべきではないのかと思います。&lt;/p&gt;
+&lt;p&gt;それに人はよく過ちを犯すものだから気持ちよく許してあげた方が精神的はいいはずです。もちろんミスが蔓延している社会は嫌ですが、ミスを許さない社会は非常に窮屈です。&lt;/p&gt;
+&lt;p&gt;日本の IT 業界の従事者は、デジタル土方とかいわれ劣悪過酷な労働環境に置かれている人が多く、IT業界離れまでおきています。&lt;/p&gt;
+&lt;p&gt;しかし、ソフトウェア開発者というのは需要に供給が追いついておらず仕事はいくらでもあるので、本来は収入面でも恵まれ精神的にも気楽な職業のはずです。海外では実際にそういう職業です。&lt;/p&gt;
+&lt;p&gt;業界がどうのこうのは別にして、少し自分で考えて自分で行動すれば、個人としては消耗しなくてもすむと思います。現に、自分はGoogle AdSense で普通の収入を上げて気楽に暮らすことができています。&lt;/p&gt;
+&lt;p&gt;日本は窮屈なことが多く、そういう経験を何度もしたことがあるので書きたいことは山程あります。それで、このブログのタイトルをイケダハヤトの真似をして「まだIT業界で消耗してるの？」というタイトルにしました。文章を書く能力では明らかに彼に負けますが、どこまでユーザーを集められるか試してみたいと思います。&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>AdSense と個人事業税 - 取り消されました</title>
+<id>https://creativeweb.jp/archive/20160828</id>
+<published>2016-08-28T10:16:00+09:00</published>
+<updated>2016-08-28T10:16:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160828/" />
+<content type="html">&lt;p&gt;昨日、個人事業税の課税が取り消されました。正確には、変更後の額が0円の個人事業税減額決定通知書をもらって、審査請求を取り下げてきました。Google AdSense の場合は明らかに広告業でないので本格的な審査をせずに結論が出たようです。&lt;/p&gt;
+&lt;p&gt;県税事務所の方もあまり実態がよく分かっていないようなので、広告業に当たるかどうかの自分なりの考えかたを書いておきます。&lt;/p&gt;
+&lt;p&gt;まず、アフィリエイトサイトは、アフィリエイトで報酬をあげることが目的なので広告業に認定されると思います。アフィリエイトサイトがどういうものかは、&lt;a href=&quot;http://freelifer.jp/?p=9386&quot;&gt;アフィリエイトサイトで稼ぐ方法。現在の主流と問題点&lt;/a&gt;を見ればよくわかると思います。&lt;/p&gt;
+&lt;p&gt;日本標準産業分類（平成25年10月改定）（平成26年4月1日施行）の広告業の説明（リンク）の広告業の説明の中に次のことが書かれています。&lt;/p&gt;
+&lt;blockquote&gt;
+    &lt;p&gt;新聞，雑誌，ラジオ，テレビ，インターネットその他の広告媒体のスペース又は時間を当該広告媒体企業と契約し，依頼人のために広告する事業所&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Google AdSense のように広告媒体を利用させるだけの形態であれば明らかに広告業ではありません。&lt;/p&gt;
+&lt;p&gt;次に、自分でバナー広告枠を作っているような場合は、依頼人のために広告する事業所にあたります。また、以前に少しだけバリューコマースをしたことがあるのですが、バリューコマースでは、自分で広告主を選んで広告主の承認をもらって、そこの会社の広告を自分のWebサイトに貼り付けるようになります。この場合も、文章の読み方によっては、依頼人のために広告する事業所に読めなくはないと思います。&lt;/p&gt;
+&lt;p&gt;このケースでは、広告業に関係する仕事をしてる時間は短時間であるからWeb運営の方が本業で広告業には当たらないと自分は思いますが、広告業の定義に該当するから課税になるという人がいても不思議ではないです。だから、都道府県によって差が出ても仕方ないと思います。&lt;/p&gt;
+&lt;p&gt;このようなケースで課税されている場合は、審査請求を出した方がいいと思います。行政不服審査会には外部の専門家もいるので、うまく説明できれば判断が覆る可能性もあります。また、Google AdSense も同時にしていて全部の収入に対して課税されているのであれば、少なくとも Google AdSense の収入部分は減額されます。&lt;/p&gt;
+&lt;p&gt;Facebookの「&lt;a href=&quot;https://www.facebook.com/groups/280993058608704/&quot;&gt;40歳以上ですがコード書いてます会&lt;/a&gt;」に審査請求のことを投稿した時には、そのグループの投稿では異例と言うべき18個のAngryが付きました。Angryを付けた人の多くは県税事務所へのAngryだったようですが、騒ぐと自分まで課税されるとコメントした人もいて自分の投稿にAngryした人もいたと思います。何かミスを極端に嫌う国民性が出ていて、ミスがあった場合の対応が冷静にできないところがあるように思います。ミスをしないことは重要ですが、誰でもミスをするものだから許すという気持ちも大事だと思います&lt;/p&gt;
+&lt;p&gt;特に、今回のように判断の固まっていない分野では、審査請求や裁判を通して実例や判例を作っていくことは必要なことなので、不服がある人は黙っていないで審査請求をしたらいいと思います。グレーの部分だと担当者が安易に決定している場合もあると思います。でも、一度決定している以上安易に変更はできないので審査会まで行かないとダメなケースが多いと思います。&lt;/p&gt;
+&lt;p&gt;
+    ソフトウェア関係のエンジニアの待遇は日本が最低です。特に死にそうになるまで奴隷労働をさせられる国は日本だけだと思います。こういうことになるのは、ミスを極端に嫌う国民性が出ていて、現場の方に極端な圧力がかかるのとそれに対する抵抗ができないのが原因の一つではないかと思います。
+&lt;/p&gt;
+&lt;p&gt;
+    また、ソフトウェア関係のエンジニアの職種は世界的には「SE」、「PG」というのは死語になりつつあり、ソフトウェア開発者が主流となってきています。ソフトウェア開発者の場合は設計からプログラミングまで一人でしますが、「SE」、「PG」は開発部隊の一員で兵隊みたいなものなのでそうなるのだろうと思います。
+&lt;/p&gt;
+</content>
+</entry>
+<entry>
+<title>AdSense と個人事業税 - 審査請求書を提出しました</title>
+<id>https://creativeweb.jp/archive/20160820</id>
+<published>2016-08-20T18:22:00+09:00</published>
+<updated>2016-08-20T18:22:00+09:00</updated>
+<link rel="alternate" type="text/html" href="https://creativeweb.jp/archive/20160820/" />
+<content type="html">&lt;p&gt;18日になって県税事務所から Google AdSense の収入があれば広告業に該当するので個人事業税の課税対象になるとの連絡がありました。&lt;/p&gt;
+&lt;p&gt;自分がソフトウェア業ではなく、なんで広告業にされて税金を払わなくてはいけないんだ！と思います。日本ではソフトウェア業は弱いところだからこういう対応をされるのでしょう。軽視されすぎです。&lt;/p&gt;
+&lt;p&gt;ソフトウェア開発を仕事にしているのにその収入がないというのはどう考えてもおかしいと思うので調べたり考えたりしてみると、広告媒体の部分は広告業ではないというのが分かりました。&lt;/p&gt;
+&lt;p&gt;県税事務所の方は、広告収入があれば広告業だと誤解しているようです。テレビ局も広告収入はありますが広告業ではないように、正確にいうと、広告収入ではなくて広告サービスをしている場合が広告業です。Google AdSense の場合は、広告媒体を Google に使わせているだけで、広告サービスをしている訳ではないのでなので広告業には該当しません。&lt;/p&gt;
+&lt;p&gt;広告業だといわれるのはどう考えても納得がいくことでないので「怒り」の声を上げなくてはいけないと思い、審査請求書を提出してきました。&lt;/p&gt;
+&lt;p&gt;今回の県税事務所のやり方だと、本来払わなくてもいい人にも課税されてしまうと思うので、参考までに審査請求の趣旨及び理由の主要部分を載せておきます。&lt;/p&gt;
+&lt;p&gt;２の(1)を入れた理由は、例えば自分でバーナー広告を募集して広告主から直接広告料を取っている場合は、広告業をしているということになると思います。でも、その場合でも広告料の全額が広告業の収入かというとそうではなく案分できるはずである。例えば、Google の場合68%がサイト運営者の収入になるので、それぐらいの割合はソフトウェア業の収入ということになると思います。また、請負をしている人は、業種が請負業に変わるのではなく、請負部分の収入だけが請負業として課税されるべきです。&lt;/p&gt;
+&lt;h3 id=&quot;section&quot;&gt;1 非課税と考える理由&lt;/h3&gt;
+&lt;p&gt;事業としては、Webサイトやアプリケーションを作成しユーザーに各種情報を提供している。そのことから、確定申告書の職業欄には、ソフトウェア・IT・WEB関連業（以下ソフトウェア業と省略）と記載している。&lt;/p&gt;
+&lt;p&gt;個人事業税が課せられる事業は、地方税法第72条の2に掲げられているが、ソフトウェア業については、それに該当するものは全くなく非課税である考えられる。&lt;/p&gt;
+&lt;p&gt;また、個人のソフトウェア業は、PC1台で始められる事業である。事業税は、事業者が収益活動を行うに際して、道路、港湾などの公共施設を利用するなど、さまざまな公共サービスを受けているので、その経費の一部を負担するという性格を持っているといわれているが、審査請求人が行っている事業では、そのような公共サービスからの受益は全く受けていないことから事業税が非課税であることは当然のことである。&lt;/p&gt;
+&lt;h3 id=&quot;section-1&quot;&gt;2 処分の違法性について&lt;/h3&gt;
+&lt;p&gt;処分庁は、地方税法第72条の2に掲げられる事業かどうかを判断する際に重大な過失がある。&lt;/p&gt;
+&lt;p&gt;(1)	租税法律主義の原則からいえば、他の事業に該当することを証明するだけでは足りず、ソフトウェア業であることを否認する必要があるが、その説明がない。&lt;/p&gt;
+&lt;p&gt;(2)	ソフトウェア業では、広告収入は有力な収入源の一つであり、それらの広告収入はソフトウェア業の収入である。日本標準産業分類（平成25年10月改定）（平成26年4月1日施行）の広告業の説明（&lt;a href=&quot;http://www.soumu.go.jp/main_content/000290731.pdf&quot;&gt;リンク&lt;/a&gt;）では、広告媒体企業に該当するものである。&lt;/p&gt;
+</content>
+</entry>
+</feed>

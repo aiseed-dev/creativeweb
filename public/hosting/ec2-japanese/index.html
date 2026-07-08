@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Amazon EC2 で Windows 環境の構築　その2 日本語 Windows - クリエイティブWeb</title>
+    <meta name="description" content="ここでは、Amazon EC2 で Windows Server を利用する場合の日本語化、 AMI の作成 、 インスタンスの終了及び停止 についてメモしておきます。 EC2 で Windows 環境の構築 その1 リモートデスクトップで">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Amazon EC2 で Windows 環境の構築　その2 日本語 Windows</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/ec2-japanese&amp;via=creativewebjp&amp;text=Amazon EC2 で Windows 環境の構築　その2 日本語 Windows" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/ec2-japanese&amp;title=Amazon EC2 で Windows 環境の構築　その2 日本語 Windows" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/ec2-japanese" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>ここでは、Amazon EC2 で Windows Server を利用する場合の日本語化、<a href="/#ami">AMI の作成</a>、<a href="/#terminate">インスタンスの終了及び停止</a>についてメモしておきます。</p>
+<p><a href="/hosting/ec2-setup/">EC2 で Windows 環境の構築 その1 リモートデスクトップで接続</a></p>
+<h5>1. 日本語 Windows</h5>
+<p>Windowsのマシンイメージ（AMI）には、Amazon が 2008 R2 以降は日本語版を用意しています。Windows Server を日本語版で使用したい場合はそれを利用するが簡単です。Quick Start では、すべて英語版ですが、Community AMIs で、Japanese で検索すれば表示されます。東京リージョン以外でも利用できます。</p>
+<p><img width="598"  height="426" src="/img/m/44840/lang41_598x426.jpg" alt="Lang41"/></p>
+<p>しかし、Windows Server 2008 を利用する場合には、英語版のAMI しかありません。その場合でも、言語の設定で日本語 Windows にすることができます。英語版を日本語 Windows に設定する手順は、日本語言語パックがインストール済の場合は、設定の変更だけで日本語 Windows になりますが、そうでない場合は、日本語言語パックをインストールする必要があります。</p>
+<h6>1-1. 日本語言語パックがインストールされている場合</h6>
+<p>日本語言語パックがインストール済の場合は、言語の設定を変更するだけで日本語 Windows になります。言語の設定の手順は以下のとおりです。</p>
+<p>1-1-1. [Start]→[Controle Panel] でコントロールパネルを開きます。コントロールパネルで、[Regional and Language Options] をダブルクリックします。<br /> <img width="600" height="450" src="/img/m/16051/lang02_600x450.jpg" alt="lang02"/></p>
+<p>1-1-2. [Regional and Language Options] の設定画面が表示されるので、[Keyboards and Languages] タブを選択すると以下のような画面が表示されます。[Choose a display language] で、「日本語」を選択して「OK」ボタンをクリックします。<br /> <img width="467" height="537" src="/img/m/16056/lang03.png" alt="lang03"/></p>
+<p>1-1-3. 以下の画面が表示されるので、[Log off now] ボタンをクリックします。<br /> <img width="366" height="155" src="/img/m/16061/lang12.png" alt="lang12"/></p>
+<p>1-1-4. ログオフされるので、リモートデスクトップで再度接続すると日本語版になっています。コントロールパネルから再度「地域と言語のオプション」を起動して、各タブを選択して、英語（米国）を日本語（日本）に修正しますが、日本語で操作できるので簡単です。「管理」タブの「ユニコード対応ではないプログラムの言語」で「システム ロケールの変更」ボタンをクリックして日本語（日本）に変更すると変更の適用には再起動を求められます。再起動しても特に問題はないので再起動します。</p>
+<h6>1-2. 日本語言語パックがインストールされていない場合</h6>
+<p>日本語言語パックがインストールされていない場合は、日本語言語パックのインストールから始めます。日本語言語パックは、Microsoft の以下のサイトから入手することができます。</p>
+<p><a href="http://www.microsoft.com/Downloads/details.aspx?familyid=3A7FB7A2-3519-495B-9BC5-2007082CA9A6&amp;displaylang=ja" target="_blank">Windows Server 2008 Service Pack 2 多言語ユーザー インターフェイス言語パック</a></p>
+<p>32 ビットの場合：6002.18005.090410-1830_x86fre_Server_LP_1-KRTMSLP1_DVD.iso<br /> 64 ビットの場合：6002.18005.090410-1830_amd64fre_Server_LP_1-KRTMSxLP1_DVD.iso</p>
+<p><a href="http://www.microsoft.com/downloads/ja-jp/details.aspx?FamilyID=03831393-EEF7-48A5-A69F-0CE72B883DF2" target="_blank">Windows Server 2008 R2 複数言語ユーザー インターフェイス言語パック</a></p>
+<p>Windows6.1-KB974587-x64-ja-jp.exe</p>
+<p>2008 R2 の場合は、実行ファイルになっているので簡単にインストールできます。以下は2008の場合のメモです。2008 の場合には、ダウンロードファイルが、ISO イメージなので、直接 EC2 にダウンロードすることもできますが、EC2 に<a href="http://sevenzip.sourceforge.jp/" target="_blank">7-Zip</a> をインストールして ISO イメージを展開してやるか、仮想CDドライブのソフトをインストールする必要があります。</p>
+<p>1-2-1. 下の図は、自分の PC にダウンロードして、CD-ROM に焼いた場合のファイルの内容です。言語パック 1 には、英語、ドイツ語、スペイン語、フランス語、日本語の 5 つの言語パックが含まれています。「リモートデスクトップ」では、遠隔地にあるPCとローカルにある PC の間で、コピー＆ペーストが可能なので、その機能を使用すると手軽にローカルのファイルを EC2 にアップロードすることができます。今回必要なのは、日本語言語パックだけなので、ja-jp フォルダーを選択して、右クリックしてコピーを選択します。<br /> <img width="597" height="342" src="/img/m/16082/lang0a_597x342.jpg" alt="lang0a"/></p>
+<p>1-2-2. 次に、リモートデスクトップの画面を表示して、デスクトップで右クリックすると、下の図のように Paste が可能になっているので、Paste を選択します。<br /> <img width="121" height="161" src="/img/m/16087/lang00.png" alt="lang00"/></p>
+<p>1-2-3. ファイルのコピーが始まり、下の図のように「コピーしています（Copying）」のダイアログが表示されます。ファイルは、約100MB あるので、アップロードに少し時間がかかかります。下の図では、2時間もかかるようになっていますが、それほどはかかりません。<br /> <img width="408" height="187" src="/img/m/16149/lang0b.png" alt="lang0b"/></p>
+<p>1-2-4. 次に、[Start]→[Controle Panel] でコントロールパネルを開き、コントロールパネルで、[Regional and Language Options] をダブルクリックします。[Regional and Language Options] の設定画面が表示されるので、[Keyboards and Languages] タブを選択すると以下の画面が表示されます。[Choose a display language] のプルダウンメニューを開いても、日本語はありません。それで、[Install/uninstall languages...] ボタンをクリックします。<br /> <img width="467" height="537" src="/img/m/16092/lang03a.png" alt="lang03a"/></p>
+<p>1-2-5. 以下の画面が表示されるので、「Install languages」 ボタンをクリックします。<br /> <img width="623" height="439" src="/img/m/16097/lang04.png" alt="lang04"/></p>
+<p>1-2-6. 「表示言語のインストールまたはアンインストール（Install or Uninstall Display Languages）」の画面が表示されます。「参照(Browse folder)」ボタンをクリックします。<br /> <img width="623" height="439" src="/img/m/16144/lang04a.png" alt="lang04a"/></p>
+<p>1-2-5. フォルダーの選択ダイアログが表示されるので、ja-jp フォルダーを選択して、[フォルダーの選択（Select Folder）] ボタンをクリックします。<br /> <img width="610" height="480" src="/img/m/16102/lang05.png" alt="lang05"/></p>
+<p>1-2-6. 日本語が選択されたことが表示されます。「Next」ボタンをクリックします。<br /> <img width="623" height="439" src="/img/m/16107/lang06.png" alt="lang06"/></p>
+<p>1-2-7. ライセンス条項が表示されるので、「I accept the licence terms.（ライセンス条項に同意します。）」 を選択して、Next ボタンをクリックします。<br /> <img width="623" height="439" src="/img/m/16112/lang07.png" alt="lang07"/></p>
+<p>1-2-8. 確認画面が表示されるので、「Install」ボタンをクリックします。<br /> <img width="623" height="439" src="/img/m/16117/lang08.png" alt="lang08"/></p>
+<p>1-2-9. インストールが開始されます。<br /> <img width="623" height="439" src="/img/m/16122/lang09.png" alt="lang09"/></p>
+<p>1-2-10. 以下の画面が表示されると日本語言語パックのインストールは完了です。<br /> <img width="623" height="439" src="/img/m/16127/lang10.png" alt="lang10"/></p>
+<p>1-2-11. [表示言語の選択（Choose a display language）] のプルダウンメニューを開くと日本語が追加されています。日本語を選択して「OK」ボタンをクリックします。<br /> <img width="467" height="537" src="/img/m/16132/lang11.png" alt="lang11"/></p>
+<p>1-2-12. [表示言語の変更（change display language）] の画面が表示される（1-1-3. と同じ）ので、[Log off now] ボタンをクリックします。ログオフされるので、リモートデスクトップで再度接続すると日本語版になっています。コントロールパネルから再度「地域と言語のオプション」を起動して、 各タブを選択して、英語（米国）を日本語（日本）に修正しますが、今回は日本語で操作できるので簡単です。「管理」タブの「ユニコード対応ではないプログ ラムの言語」で「システム ロケールの変更」ボタンをクリックして日本語（日本）に変更すると変更の適用には再起動を求められます。再起動しても特に問題はないので再起動します。</p>
+<h5><a id="ami" name="ami"></a>2. AMI の作成</h5>
+<p>Amazon EC2 の起動ディスクは、インスタンスを終了させると消えてしまいます。設定した内容を保存しておくために、AMI （Amazon Machine Image）を作成します。</p>
+<p>2-1. AWS管理コンソールでAmazon EC2 の左パネルの[Instances]をクリックします。次に、上部にある[Instance Actions]ボタンをクリックして、下の図のように一覧を表示させて、Create Image (EBS AMI) を選択します。<br /> <img width="598" height="372" src="/img/m/16155/ami01_598x372.jpg" alt="ami01"/></p>
+<p>2-2.以下の画面が表示されるので [Image Name] に適当な名前を入力します。Windows Server 2008 の EBS の容量は 30GB ですが、スナップショットに保存されるときは圧縮されるので、課金は圧縮された容量でされるので保存の費用はそれほどでもありません。[Create This Image] ボタンをクリックします。<br /> <img width="570" height="405" src="/img/m/16160/ami02.png" alt="ami02"/></p>
+<p>2-3. AMI の作成が開始されます。AMI の作成には small インスタンスで 10 分ぐらいかかります。AMI作成開始時には、Web ページもリモートデスクトップも動作しませんが、3、4分もすれば動作するようになるので、手軽にバックアップを取ることができます。[AMIs] の一覧を表示させると下の図のように作成中は [Status] が pending になっています。作成が完了すると available になります。[Snapshots] の一覧をみると新規に作成されたスナップショットが表示されます。<br /> <img width="598" height="372" src="/img/m/16165/ami03x_598x372.jpg" alt="ami03"/></p>
+<p>2-4. AMI を作成しておくと、インスタンス起動時に [My AMIs] タブを選択すると作成した AMI を選択して起動することができます。<br /> <img width="600" height="390" src="/img/m/16170/ami04_600x390.jpg" alt="ami04"/></p>
+<h5><a id="terminate" name="terminate"></a>3. EC2 インスタンスの終了及び停止</h5>
+<p>3-1. Amazon EC2 のインスタンスを終了及び停止についても、AWS管理コンソール（AWS Managemant Console）から操作します。AWS管理コンソールの[Amazon EC2] の画面を表示し、左パネルの [Instances] を選択して、インスタンスの一覧を表示します。次に、終了したいインスタンスを選択して、[Instance Actions] ボタンをクリックすると以下のような画面が表示されるので、[Terminate] を選択します。また、起動ディスクのEBS ボリュームを消去したくない場合は、[Stop] を選択します。停止（Stop） 中は、インスタンスの課金はされず、次に使いたい場合に Start で停止した状態から再開することができるので便利です。ただし、スポットインスタンスでは、停止ができず終了するしかありません。<br /> <img width="596" height="384" src="/img/m/16067/terminate01_596x384.jpg" alt="terminate01"/></p>
+<p>3-2. 確認の画面が表示されるので、終了したいのであれば [Yes, Terminate] ボタンをクリックします。<br /> <img width="296" height="191" src="/img/m/16072/terminate02_296x191.jpg" alt="terminate02"/></p>
+<p>3-3. インスタンスが終了を開始するので、Status が 「shutting-down」になります。終了すると Status が「Terminated」 になりますが、しばらくの間表示されます。Status が「Terminated」になると課金はされません。<br /> <img width="596" height="384" src="/img/m/16077/terminate03_596x384.jpg" alt="terminate03"/></p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/hosting/ec2-japanese&amp;via=creativewebjp&amp;text=Amazon EC2 で Windows 環境の構築　その2 日本語 Windows" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/hosting/ec2-japanese&amp;title=Amazon EC2 で Windows 環境の構築　その2 日本語 Windows" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/hosting/ec2-japanese" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Web サイトの用意と Umbraco のダウンロード - クリエイティブWeb</title>
+    <meta name="description" content="Web サイトの用意 Umbraco インストールする Web サイトを用意します。Umbraco 4.7.0 以降は、.NET Framework 4.0 にのみ対応しているので、まだ .NET Framework 4.0 をインストール">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Web サイトの用意と Umbraco のダウンロード</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/vista-iis-settings&amp;via=creativewebjp&amp;text=Web サイトの用意と Umbraco のダウンロード" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/vista-iis-settings&amp;title=Web サイトの用意と Umbraco のダウンロード" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/vista-iis-settings" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+
+<h4>Web サイトの用意</h4>
+
+<div>Umbraco インストールする Web サイトを用意します。Umbraco 4.7.0 以降は、.NET
+Framework 4.0 にのみ対応しているので、まだ .NET Framework 4.0
+をインストールしていない場合には、Microsoft のダウンロードセンターから <a
+href="http://www.microsoft.com/downloads/details.aspx?FamilyID=9cfb2d51-5ff4-4491-b0e5-b386f32c0992&amp;displayLang=ja">
+Microsoft .NET Framework 4 (Web インストーラー)</a>
+をダウンロードしてインストールします。もし、レンタルサーバーや企業のサーバーを使っていて .NET Framework 4.0
+がインストールできない場合には、Umbraco 4.5.2 をインストールするようにします。</div>
+
+<div>Web サイトを用意する場合の選択肢は、以下の三通りが考えられます。</div>
+
+<p>(1) デフォルトの Web サイトのルートディレクトリ<br />
+ デフォルトのインストールではC:\Inetpub\wwwroot で、IIS をインストールしてあれば、ディレクトリも作成済みで
+Web サイトも開始しています。</p>
+
+<div>(2) 新規の Web サイトのルートディレクトリ</div>
+
+<div>IIS 7.x&nbsp;では、１台のマシンでいくらでも Web
+サイトを構築することができますが、名前解決等の問題があるので、<a
+href="/personal-site/web-site/">Web サイトの追加</a> を参考にしてください。</div>
+
+<p>(3) Web サイトにアプリケーションとして追加<br />
+ デフォルト又は既存のWeb
+サイトにアプリケーションとして追加をする方法です。当然のことですが新規サイト作成後そこに追加ということも可能です。設定の具体的な手順については、<a
+ href="/personal-site/application/">アプリケーション（仮想ディレクトリ）の追加</a>
+を参考にしてください。なお、Starter kit をルートディレクトリ以外にインストールした場合には、CSS
+や画像へのリンクがうまくいかず修正する必要があるので注意してください。</p>
+
+<h4>Umbraco のダウンロード</h4>
+
+<div>
+<p>Umbraco のバイナリーは、CodePlex の Umbraco
+のダウンロードのページから取得できるので、以下の手順で解凍後 Web
+サイトのインストールしたいディレクトリにコピー又はアップロードします。</p>
+
+<div>１．Umbraco をバイナリーファイルを以下の CodePlex のページから <span
+class="FileNameLink">Umbraco 4.7.0 binaries</span>
+をダウンロードして、適当な場所に保存します。<br />
+ <a
+href="http://www.codeplex.com/umbraco/Release/ProjectReleases.aspx">
+http://www.codeplex.com/umbraco/Release/ProjectReleases.aspx</a><br />
+<br />
+ ２．ダウンロードが完了したら、そのファイルを適当な場所に解凍しますが、その際に注意が必要です。<strong>解凍にはエクスプローラ以外の解凍ツールを使用するか、エクスプローラを使用する場合には、下の図のようにプロパティで「ブロックの解除」ボタンをクリックしてから「展開」する必要があります。</strong>そうしないと、一部のファイルの解凍がブロックされて、インストール後に管理画面のツリーが空白になるというエラーが発生する。</div>
+
+<div><img src="/img/m/13184/download01.png" width="435" height="480" alt="download01"/></div>
+
+<div>３．解凍すると、以下の図のように build フォルダー以下にUmbracoのバイナリファイルが保存されている。build
+フォルダー内のすべてのファイルを Umbraco をインストールしたいディレクトリにコピーする。<br />
+ <img src="/img/m/13189/download02_598x462.jpg" width="598" height="462" alt="download02"/></div>
+</div>
+
+<h4><a id="permission"
+name="permission"></a>ファイルのアクセス許可の設定について</h4>
+
+<p>Umbraco を Web Platform Installer（Web PI）を使用してインストールした場合は、Web PI
+の方でアクセス許可の設定をするので、以下のことは気にしなくてもかまいません。</p>
+
+<p>Umbraco をインストールしたサイトにブラウザでアクセスした場合、デフォルトの設定でも Umbraco
+のインストーラは多くの場合起動します。しかし、Web.config
+ファイルに設定を書き込み行う時にエラーが発生する場合が多いです。その理由を説明するため、Web
+アプリケーションのファイルのアクセス許可について簡単に説明すると、IISは，不特定多数のユーザーからのアクセスのためのユーザー・アカウントとして匿名ユーザーアカウントを使用します。また、アプリケーションが使用するアプリケーションプールは、独自のワーカープロセスアカウントを使用します。そのためアプリケーションを動作させる場合、匿名ユーザーアカウントとワーカープロセスアカウントに
+Umbraco が使用するフォルダやファイルにアクセス許可を設定する必要があります。Windows 7 / Vista (sp2以降)
+では、それらのアカウントの既定のID とそれが含まれるグループについては、以下の表のようになっています。</p>
+
+<table border="0" class="article">
+<tbody>
+<tr>
+<td>アカウント</td>
+<td>既定のID</td>
+<td>含まれるグループ</td>
+</tr>
+
+<tr>
+<td>匿名ユーザー アカウント</td>
+<td>IUSR</td>
+<td>Users、Authenticated Users、Everyone</td>
+</tr>
+
+<tr>
+<td>ワーカープロセス アカウント</td>
+<td>IIS AppPool\(アプリケーションプール名)</td>
+<td>IIS_IUSRS、Users、Authenticated Users、Everyone</td>
+</tr>
+</tbody>
+</table>
+
+<p>既定のID 又は含まれるグループのどれかにアクセス許可があればアクセスできるので、通常は Users や
+Authenticated Users に「読み取りと実行」の許可が設定されているケースが多いので、設定をしなくても Umbraco
+のインストーラは起動する場合が多いのです。一方で、これらに「変更」の許可が設定されているケースは少ないので書き込みができないケースが生じることになります。
+<strong>アクセス許可の詳細については、</strong><a
+href="/tips/iis_acl/"><strong>IIS 7
+のアクセス許可</strong></a><strong>にメモをしています。</strong></p>
+
+<p>そこで、Umbraco のルートディレクトリに対し、IUSR に「読み取りと実行」の許可を、IIS_IUSRS
+に「変更」の許可を設定します。個人しか使わないパソコンやサーバーであれば、Users か Authenticated Users
+のどちらかに「変更」の許可を設定しても差し支えはないと思います。Umbraco
+をインストールしたフォルダにアクセス許可の厳密な設定をしたい場合は、このページの最後の部分にメモしたので参考にしてください。</p>
+
+<p>１．Umbraco
+をインストールするディレクトリを表示します。インストールするディレクトリを選択後右クリックして「プロパティ」を選択する。<br />
+ <strong><img src="/img/m/13630/download04_745x570.jpg"  width="745"  height="570" alt="download04"/><br />
+</strong></p>
+
+<p>２．下の図のように「プロパティ」ダイアログが表示されるので、「セキュリティ」タブを選択して、編集をクリックする。<br />
+ <img src="/img/m/13655/download04b.png" width="435" height="454" alt="download04b"/></p>
+
+<p>３．下の図のようにアクセス許可のダイアログが表示されるので「追加」ボタンをクリックする。<br />
+ <img src="/img/m/13635/download05.png" width="435" height="426" alt="download05"/></p>
+
+<p>４．「選択するオブジェクト名を入力してください」の欄に IUSR;IIS_IUSRS と入力します.<br />
+ <img src="/img/m/13640/download06.png" width="560" height="241" alt="download06"/><br />
+<br />
+ ５．「名前の確認」ボタンをクリックします。以下のように名前にアンダーラインが表示されれば、アカウントが確認されたことになる。確認されれば「OK」ボタンをクリックする。<br />
+ <img src="/img/m/13645/download07.png" width="560" height="241" alt="download07"/><br />
+<br />
+ ６．「グループ名またはユーザー名」で「IIS_IUSRS」を選択して、アクセス許可で、「変更」の許可のチェックボックスをオンにする。<br />
+ <img src="/img/m/13650/download08.png" width="435" height="426" alt="download08"/><br />
+<br />
+ 7．OKボタンをクリックし、プロパティ画面でもOKボタンをクリックして変更を反映させます。</p>
+
+<p>注意：Windows では、FTP を使ってアクセス許可の変更をすることができません。</p>
+
+<h5>※ Umbraco で「変更」の許可が必要なフォルダ</h5>
+
+<p>Umbraco
+で「変更」の許可が必要なフォルダは以下のとおりで、アクセス許可を厳密に設定する場合には、そのフォルダーにだけ　IIS_IUSRS
+に「変更」の許可を設定するようにします。また、インストール時には、Web.config ファイルに対しても、IIS_IUSRS
+に「書き込み」の許可が必要になります。なお、app_Code、bin、umbraco
+のフォルダーについては、パッケージをインストールする場合に「変更」の許可が必要になるので、その時だけ「変更」の許可をしても問題はありません。</p>
+
+<p><strong>app_Code</strong><strong><br />
+</strong> <strong>app_Data<br />
+ bin<br />
+ config<br />
+</strong> <strong>css</strong><br />
+ <strong>data<br />
+ macroScripts<br />
+ masterpages<br />
+</strong> <strong>media<br />
+ scripts<br />
+ umbraco</strong><br />
+ <strong>usercontrols<br />
+</strong> <strong>xslt</strong></p>
+
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/umb/vista-iis-settings&amp;via=creativewebjp&amp;text=Web サイトの用意と Umbraco のダウンロード" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/umb/vista-iis-settings&amp;title=Web サイトの用意と Umbraco のダウンロード" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/umb/vista-iis-settings" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>

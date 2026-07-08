@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/favicon.ico">
+    <title>Windows 10/8/7/Vista に FTP サービス をインストール - クリエイティブWeb</title>
+    <meta name="description" content="Windows PC を FTP サーバーとして使えるということを知っている人は少ないと思いますが、Vista 以降であれば、Microsoft FTP Service を使用して、十分実用に耐えられる FTP サーバーを立ち上げることがで">
+    <link href="/css/bootstrap-custom-1.0.2.min.css" rel="stylesheet">
+    <link href="/css/WebStyle-1.0.0.min.css" rel="stylesheet">
+    <link href="/fonts/font-awesome-4.3.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/css/myfont.css" rel="stylesheet">
+    <link href="/css/hilite.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-default">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="/">
+                    <div style="display:inline-block">
+                        <img src="/images/creativeweb.png" alt="クリエイティブWeb" />
+                    </div>
+                </a>
+            </div>
+            <div id="navbar" class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="/manga/cms-risk/page1/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">WordPressの危険性 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/manga/cms-risk/page1/">第1話 放置されたWordPressサイトに何が起きるか</a></li>
+                            <li><a href="/manga/cms-risk/page2/">第2話 プラグイン脆弱性と改ざんの実態</a></li>
+                            <li><a href="/manga/cms-risk/page3/">第3話 終わらないアップデートと維持費</a></li>
+                            <li><a href="/manga/cms-risk/page4/">第4話 静的サイトという解決策</a></li>
+                            <li><a href="/manga/cms-risk/page5/">第5話 このサイトの20年</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/manga/">漫画一覧</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/learning/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">オンライン教室 <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/learning/">オンラインプログラミング教室</a></li>
+                            <li><a href="/learning/essay">オンライン小論文教室</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/aspnet-oss/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">C# <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux で公開</a></li>
+                            <li><a href="/code/csharp">C# を使おう</a></li>
+                            <li><a href="/aspnet-oss/excel-tools/">Excel Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/umb/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Umbraco <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/umb/">Umbracoについて</a></li>
+                            <li><a href="/umb/umb7azurewebsite/">Azure Web サイトにインストール</a></li>
+                            <li><a href="/umb/webpi46/">5分間インストール</a></li>
+                            <li><a href="/umb/install/">インストール</a></li>
+                            <li><a href="/umb/getting-started/">Web サイトの制作</a></li>
+                            <li><a href="/umb/publish/">WebMtrix からの発行</a></li>
+                            <li><a href="/umb/razor/">Razor を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="/fc/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">SQL Server <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/fc/">SQL Serverについて</a></li>
+                            <li><a href="/fc/2016-express/">2016 Express</a></li>
+                            <li><a href="/fc/2014-express/">2014 Express</a></li>
+                            <li><a href="/fc/2014-exprewt/">2014 Express with Tool</a></li>
+                            <li><a href="/fc/2012-express/">2012 Express</a></li>
+                            <li><a href="/fc/2012-exprewt/">2012 Express with Tools</a></li>
+                            <li><a href="/fc/2008-r2/">2008 Express</a></li>
+                            <li><a href="/fc/sql-server-2008-express/">2008 Express with Tool</a></li>
+                            <li><a href="/fc/web-pi/">Web PI でインストール</a></li>
+                            <li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+                            <li><a href="/fc/remote/">リモート接続</a></li>
+                            <li><a href="/fc/apppool-identity/">Windows 認証</a></li>
+                        </ul>
+                    </li>
+                    <li class="active dropdown">
+                        <a href="/personal-site/" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">サーバー <span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/server/">サーバ/インフラについて</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/personal-site/">Windows PC で自宅サーバー</a></li>
+                            <li><a href="/personal-site/server/">自宅サーバーの準備</a></li>
+                            <li><a href="/personal-site/iis/">IIS のインストール</a></li>
+                            <li><a href="/fc/2008-r2">SQL Server のインストール</a></li>
+                            <li><a href="/personal-site/php/">PHP のインストール</a></li>
+                            <li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+                            <li><a href="/personal-site/ftp/">FTP サービスのインストール</a></li>
+                            <li><a href="/personal-site/web_pi_mysql/">WordPress のインストール</a></li>
+                            <li><a href="/personal-site/router/">ルーターの設定</a></li>
+                            <li><a href="/personal-site/dynamic-dns/">ダイナミック DNSの設定</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/hosting/">Windows レンタルサーバー</a></li>
+                            <li><a href="/hosting/windows-vps/">Windows VPS</a></li>
+                            <li><a href="/hosting/amazon-ec2/">Amazon EC2</a></li>
+                            <li role="separator" class="divider"></li>
+                            <li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+                        </ul>
+                    </li>
+                    <li class=""><a href="/blog/">ブログ</a></li>
+
+                </ul>
+            </div><!--/.nav-collapse -->
+        </div>
+    </nav>
+<section class="container">
+    <h2>Windows 10/8/7/Vista に FTP サービス をインストール</h2>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="share_section">
+<div class="minishare">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/ftp&amp;via=creativewebjp&amp;text=Windows 10/8/7/Vista に FTP サービス をインストール" class="btn btn-circle btn-twitter" title="twitter" target="_blank"><i class="fa fa-twitter"></i></a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-circle btn-facebook" title="facebook" target="_blank"><i class="fa fa-facebook"></i></a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/ftp&amp;title=Windows 10/8/7/Vista に FTP サービス をインストール" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/ftp" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
+</div>
+            </div>
+<p>Windows PC を FTP サーバーとして使えるということを知っている人は少ないと思いますが、Vista 以降であれば、Microsoft FTP Service を使用して、十分実用に耐えられる FTP サーバーを立ち上げることができます。Windows PC の場合は、「ファイル共有」やリモートデスクトップの機能を使ってファイルのやり取りができるので、FTP を使う機会は少ないと思いますが、場合によっては便利な機能になります。</p>
+<p>以下に、Microsoft FTP Service のインストールの手順をメモしておきます。</p>
+<h4>１．FTP サービスのインストール</h4>
+FTP サービスは、Windows の OS に含まれる機能で既定では無効になっているため、次のように有効化します、
+<p>(1) Windows 10 の場合<br /> 検索ボックスで「Windows の機能」と入力して「Windows の機能の有効化または無効化」を選択します。「Windows の機能の有効化または無効化」のコントロールパネル（下の図）が表示されるので、「インターネット インフォメーション サービス」の「FTP サーバー」の「FTP サービス」にチェックして「OK」ボタンをクリックします。</p>
+<p><img width="500" height="398" src="/img/m/6423/ftp00_500x398.jpg" alt="ftp00" /></p>
+
+<p>(2) Windows 8/7 の場合<br /> 「スタートボタン」をクリックし、「コントロールパネル」、「プログラム」、「Windows の機能の有効化または無効化」の順でクリックします。「Windows の機能の有効化または無効化」のコントロールパネル（下の図）が表示されるので、「インターネット インフォメーション サービス」の「FTP サーバー」の「FTP Service」にチェックして「OK」ボタンをクリックします。</p>
+<p><img src="/img/i/personal-site/ftp/win10.png" alt="win10"/></p>
+<p>(3) Vista の場合</p>
+<p>以下のサイトから、ソフトウェアをダウンロードします。ダウンロードしたソフトを実行して、次へをクリックしていくとインストールできます。<br /> ※ FTP 7.0 をインストールしている場合は、事前にサービスをアンインストールしておきます。アンインストールの手順は、(1) と同じ手順で、「Windows の機能の有効化または無効化」のコントロールパネルを立ち上げて、FTP サービスのチェックを外して、OKボタンをクリックします。</p>
+<p>32ビット版　 <a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=b7f5b652-8c5c-447a-88b8-8cfc5c13f571&amp;displaylang=ja"> Microsoft FTP Service 7.5 for IIS 7.0 (x86)</a><br /> 64ビット版　 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=FFB7C167-279E-48D3-8169-DEA85784C4D1&amp;displaylang=ja"> Microsoft FTP Service 7.5 for IIS 7.0 (x64)</a></p>
+<h4>２．ファイル管理用のための FTP サーバーの設定（ローカルエリアの場合）</h4>
+<p>FTP の利用としては、大きく区分すると、サーバーへのファイルのアップロード等ファイルの管理のために使用する場合と、ファイルを配布するために使用する場合に分けられます。ここでは、ファイル管理用として設定します。</p>
+<p>FTP サービスでは、FTPS や多数のユーザーを管理する機能を持っていますが、ここでは、ローカルエリアにある自宅サーバー用として設定します。FTP は、ユーザーID、パスワード、データを暗号化せずに通信回線上に流すため盗聴される危険がありますが、自宅サーバーの場合は外部に通信が出ることはないのでセキュリティ上の問題は少なくなります。ただし、ガンブラーウィルスが クライアントPC に感染した場合には通信が盗み取られるというような場合もあるので、ファイアーウォール（ブロードバンドルータ）で FTP ポートを外部に開放している場合は、FTPS を使用したり、万一サーバーが乗っ取られた場合のことを想定して、FTP に接続するユーザーは、管理者権限をもったユーザーではなく、標準ユーザー（ここでは、ftpuser を使用）にしておいた方がいいでしょう。ユーザーの設定は、「管理ツール」の「コンピュータの管理」の「ローカルユーザーとグループ」でおこなうことができます。</p>
+<p>２－１．インターネット インフォメーション サービス（IIS）マネージャーを起動します。FTP サービスがインストールできている場合は、下の図のように、中央の機能リストににFTP の機能のアイコンが表示されるようになります。まず、FTP サイトを追加するため、左パネルのサーバーアイコンを右クリックして、「FTP サイトの追加」を選択します<br /> <img width="500" height="334" src="/img/m/6524/ftp01_500x334.jpg" alt="ftp01"/></p>
+<p>２－２．「FTP サイトの追加」の設定ウィザードが開始されます。FTP サイト名には適当な名前を入力します。コンテンツディレクトリには、FTP サーバーのデフォルトのディレクトリである C:\inetpub\ftproot を設定していますが他のディレクトリに設定しても支障はありません。<br /> <img width="500" height="448" src="/img/m/6529/ftp02_500x448.jpg" alt="ftp02"/></p>
+<p>２－３．最初のFTPサイトなので、バインドはデフォルトのままにします。SSL は使用しないので、「無し」にします。<br /> <img width="500" height="448" src="/img/m/6534/ftp03_500x448.jpg" alt="ftp03"/></p>
+<p>２－４．認証は必要なので、「基本」にチェックをし、アクセスの許可は、「指定されたユーザー」を選択し、作成しておいたユーザー名を入力します。アクセス許可については、「読み取り」、「書き込み」の両方にチェックをします。<br /> <img width="500" height="448" src="/img/m/6539/ftp04_500x448.jpg" alt="ftp04"/></p>
+<p>２－５．以上で、FTP サイトが作成されたので、Webサーバーのディレクトリを FTP で管理できるように、仮想ディレクトリを作成して追加します。下の図のように、作成した FTP サイトを選択して、右クリックをして、「仮想ディレクトリの追加」を選択します。<br /> <img width="497" height="330" src="/img/m/6544/ftp05_497x330.jpg" alt="ftp05"/></p>
+<p>２－６．「仮想ディレクトリの追加」のダイアログが表示されるので、エイリアスには Web サーバーを区分する適当な名称を、物理パスにはWebサーバーの物理パスを入力して、OK ボタンをクリックします。<br /> <img width="443" height="424" src="/img/m/6549/ftp06.png" alt="ftp06"/></p>
+<p>２－７．仮想ディレクトリの追加が終了したら、FTP のサイトを選択して、中央の機能一覧でで「FTPのディレクトリの参照」をクリックします。以下のような画面が表示されるので、「ディレクトリの表示オプション」で「仮想ディレクトリ」にチェックをします。こう設定すると、FTP クライアントで仮想ディレクトリも一覧表示されるようになります。<br /> <img width="499" height="310" src="/img/m/6554/ftp07_499x310.jpg" alt="ftp07"/></p>
+<p>２－８． アクセス制御リスト（ACL）の設定</p>
+<p>FTP クライアントから接続して、フォルダーの作成やファイルのアップロード等の作業ができるように、ユーザー ftpuser に対して、FTP サイトのルートディレクトリ及び仮想ディレクトリに「変更」のアクセス許可を与えます。基本認証の場合は、ユーザーがローカルマシンを使用したりファイル共有をしたりする場合と同様に、ユーザに対してACLを設定することにより、ファイルやフォルダに対するアクセス権を設定します。</p>
+<p>２－９．以上でFTPサーバーの設定は終了です。FTP サーバーが正常に動作しているか確認します。コマンドプロンプトを起動して、ftp localhost とコマンドを打ち込みます。ユーザーとパスワードの入力を要求してくるので、設置したユーザーとパスワードを入力します。ログインできれば設定の確認が終了です。ftp localhost で接続できない場合、hosts ファイルの設定ができていないことがあるので ftp 127.0.0.1 も試してみてください。<br /> <img width="500" height="353" src="/img/m/6620/ftp07a_500x353.jpg" alt="ftp07a"/></p>
+<p><strong>2-10．Windows ファイアーウォールの設定</strong></p>
+<p>FTP サーバーの設定が終了したら、ファイアウォールを開放してやります。手順については、<a href="/tips/firewall-ftp/">Windows ファイアーウォールの設定 - FTP</a> にメモしました。</p>
+<p><strong>2-11. FTP Service 7.5 のその他の機能</strong><br /> FTP Service 7.5 には多くの機能があり、中央の機能リストから設定をすることができます。例えば、特定の IP からのアクセスのみを許可したい場合は、「FTP IPv4 アドレスとドメインの制限」を使用します（詳細は3-3）。</p>
+<h4>3. ファイル管理用のための FTP サーバーの設定（インターネット経由の場合）</h4>
+<p>自宅サーバーに自宅以外から接続したいというような場合の設定についても基本的には、ローカルエリア内での設定と同じですが、セキュリティの確保のため、次の点を考慮して設定する必要があります。</p>
+<p><strong>3-1. ファイアーウォールの設定と FTP Service の設定（パッシブモードの場合のみ）</strong></p>
+<p>パッシブモードでインターネット経由で接続する場合には、ファイアーウォール（ブロードバンドルータ）にデータ転送用のための動的ポートの開放をする必要があります。その場合に既定の動的ポートの範囲（49152-65535）をすべて開けてしまうのは、気が引けるので、開放するポートを制限するようにします。開放するポートを制限した場合には FTP 7.5 サーバーでは、開放しているポート番号の範囲で待ち受けポートを起動する必要があるので、その範囲を「データーチャンネルのポート範囲」に設定するが必要があります。また、FTPS（FTP over SSL）を使用している場合やファイアーウォールでパケットのフィルター処理をしていない場合は、「ファイアーウォールの外部 IP アドレス」の設定もする必要があります。</p>
+<p>設定の手順としては、IIS マネージャーを起動し、[接続] ウィンドウで、ツリー内のサーバーを選択します。次に、機能一覧で「FTP ファイアウォールのサポート」をダブルクリックします。なお、最初にサイトを選択して起動すると、「データーチャンネルのポート範囲」はサーバー単位での設定項目のため、グレーアウトになり設定の変更はできません。<br /> <img width="750" height="420" src="/img/m/15126/ftp21_750x420.jpg" alt="ftp21"/></p>
+<p>「FTP ファイアウォールのサポート」の設定画面が表示されます。「データーチャンネルのポート範囲」に、ファイアーウォール（ブロードバンドルータ）で開放したポート番号の範囲を入力します。例えば51100から51109までの10ポートを開放したような場合には、以下の図のように入力します。「ファイアーウォールの外部アドレス」については、FTPS（FTP over SSL）を使用している場合やファイアーウォールでパケットのフィルター処理をしていない場合に外部アドレスを入力します。なお、「ファイアーウォールの外部アドレス」の設定で、サイト毎に異なる場合は、サイトを選択後に「FTP ファイアウォールのサポート」の設定画面を表示させるようにします。<br /> <img width="750" height="420" src="/img/m/15131/ftp22_750x420.jpg" alt="ftp22"/></p>
+<p>Filezilla では、コマンドログが左上部に表示されます。その例が以下で、赤字の部分をみるとデータチャンネルの待ち受けポートの確認ができます。Passive Mode (10,160,43,140,192,153) の前４つの数字が IP アドレスなので、10.160.43.140 ということになりローカルのIPアドレスになっているので、このような場合には、「ファイアーウォールの外部アドレス」の設定をします。後ろ２つの数字がポート番号を表し、ポート番号が199×64+156=51100 ということで、ポート番号の設定はできていることがわかります。</p>
+<p style="padding-left: 30px;">状態:    184.72.20.228:21 に接続しています。..<br /> 状態:    接続が確立されました, ウェルカムメッセージを待っています。..<br /> 応答:    220 Microsoft FTP Service<br /> コマンド:    USER ftpuser<br /> 応答:    331 Password required for ftpuser.<br /> コマンド:    PASS ********<br /> 応答:    230 User logged in.<br /> コマンド:    OPTS UTF8 ON<br /> 応答:    200 OPTS UTF8 command successful - UTF8 encoding now ON.<br /> 状態:    接続されました<br /> 状態:    ディレクトリー一覧を読み出しています。..<br /> コマンド:    PWD<br /> 応答:    257 "/" is current directory.<br /> コマンド:    TYPE I<br /> 応答:    200 Type set to I.<br /> コマンド:    PASV<br /> 応答:    <span class="red">227 Entering Passive Mode (10,160,43,140,199,156).</span><br /> 状態:    サーバーは経路設定できないアドレスで受動的な返信を送信しました。代わりにサーバーのアドレスを使っています。<br /> コマンド:    LIST<br /> 応答:    150 Opening BINARY mode data connection.</p>
+<p><strong>3-2. FTPS（FTP over SSL）の使用</strong></p>
+<p>FTPでは、ユーザ名、パスワードが平文（暗号化されていない状態）で送信されるため、第三者に盗聴される危険性があります。FTPSは、通信を SSL で暗号化してその危険性を回避します。</p>
+<p>FTP サービスでは、FTPS の設定を簡単におこなうことができます。設定については、<a href="/personal-site/ftps/">FTP サービスで FTPS を使う</a>にメモしました。</p>
+<p>※Windows 8 及び Windows Server 2012 のFTPサービスにはバグがあって、FileZilla で FTPS を使ってファイルをアップロードするときにエラーが発生します。Microsoft のサポートにHotfix（<a href="http://support.microsoft.com/kb/2888853">http://support.microsoft.com/kb/2888853</a>)があります。Windows 8.1 及び Windows Server 2012 R2 では、SP1でバグ修正がされているので問題なく動作します。</p>
+<p><strong>3-3. 接続可能なアドレスの制限</strong></p>
+<p>FTP サービス では、IPアドレスによるアクセス制限を行うことができます。ファイアーウォールでもアクセス制限を行うことができますが、FTP サービスでも簡単に制限をおこなうことができます。その手順については、以下のとおりです。</p>
+<p>IIS マネージャーを起動し、[接続] ウィンドウで、ツリー内の FTP サイトを選択します。次に、機能一覧で「FTP IPv4 アドレスとドメインの制限」をダブルクリックします。<br /> <img width="750" height="420" src="/img/m/15136/ftp23_750x420.jpg" alt="ftp23"/></p>
+<p>「FTP IPv4 アドレスとドメインの制限」が表示されます。既定ではすべてのアドレスからの接続が許可されるようになっているので、すべてのアドレスからの接続を拒否するようにするため、右側の操作の「機能設定の編集...」をクリックします。<br /> <img width="750" height="420" src="/img/m/15141/ftp24_750x420.jpg" alt="ftp24"/></p>
+<p>以下の画面が表示されるので、「特定できないクライアントへのアクセス」を「許可」から「拒否」に変更して、OK ボタンをクリックします。<br /> <img width="466" height="154" src="/img/m/15146/ftp25.png" alt="ftp25"/></p>
+<p>「FTP IPv4 アドレスとドメインの制限」の表示画面に戻るので、右側の操作の「許可のエントリの追加...」をクリックします。すると以下の画面が表示されるので IP アドレスを入力します。複数のアドレスから接続したい場合は、同じ作業を繰り返します。<br /> <img width="376" height="320" src="/img/m/15151/ftp26.png" alt="ftp26"/></p>
+<p><strong>3-4. 最大接続数の設定</strong></p>
+<p>FTPサイトの同時接続数は、既定では 4294967295 に設定されていますが、普通はそれほど必要がないので、最大同時接続数を必要数分に減らします。ただ、この設定は、セキュリティ上で効果をそれほど期待できるものではありません。</p>
+<p>設定の手順については、IIS マネージャーを起動し、[接続] ウィンドウで、ツリー内の FTP サイトを選択し、右側の「操作」の「FTP サイトの管理」の「詳細設定...」をクリックします。以下の画面が表示されるので、「接続」を展開して、最大接続数の項目に必要数を入力して、OK ボタンをクリックします。<br /> <img width="450" height="550" src="/img/m/15351/ftp37.png" alt="ftp37"/></p>
+<h4>4. ファイル公開用のための FTP サーバーの設定</h4>
+<p>2. 及び 3. で説明した内容が理解できれば、ファイル公開用のための FTP サーバーの設定は簡単だと思います。「3. ファイル管理用のための FTP サーバーの設定（インターネット経由の場合）の場合」との設定の違いは、2-3. だけで、下の図のように、「認証」の欄は「匿名」に、「アクセスの許可」の欄は「匿名ユーザー」に、「アクセス許可」の欄は「読み取り」のみをチェックします。既定の匿名ユーザーは、<a href="/tips/iis_acl/">IIS 7 の場合</a>と同じで IUSR なので、FTP サイトのルートディレクトリ及び仮想ディレクトリにおいて、IUSR に「読み取り」及び「フォルダーの内容の一覧表示」の許可を与えればいいということになりますが、公開データでセキュリティに問題はないので、実務的な設定としては、IUSR が Users 及び Authenticated Users のグループに属することから、そのどちらかにその設定をすればいいことになります（大抵は設定ができています）。また、サーバーのリソース以上のダウンロードが想定される場合には、3-4 の最大接続数の設定をしておきます。<br /> <img width="687" height="617" src="/img/m/15596/ftp38.png" alt="ftp38"/></p>
+<h4>5. FTP クライアント</h4>
+<p>FTP サーバーを利用するためには、FTP クライアントが必要になります。FTP クライアントとしては、<a href="http://filezilla-project.org/">FileZilla</a> が世界的に有名です。FileZilla は、オープンソースのFTP ソフトで高速な転送が可能です。</p>
+<p>エクスプローラも FTP クライアントとして利用することができます。特に、自宅サーバーのように転送速度に問題がない場合は、快適に使用することができます。設定方法を、<a href="/tips/explorer/">エクスプローラで FTP クライアント</a> にメモしておきました。</p>
+<div class="share">
+    <a href="https://twitter.com/intent/tweet?url=https://creativeweb.jp/personal-site/ftp&amp;via=creativewebjp&amp;text=Windows 10/8/7/Vista に FTP サービス をインストール" class="btn btn-twitter" target="_blank"><i class="fa faright fa-twitter"></i>Twitter</a>
+    <a href="https://www.facebook.com/creativewebjp" class="btn btn-facebook" target="_blank"><i class="fa faright fa-facebook"></i>Facebook</a>
+    <a href="https://getpocket.com/edit?url=https://creativeweb.jp/personal-site/ftp&amp;title=Windows 10/8/7/Vista に FTP サービス をインストール" class="btn btn-pocket" target="_blank"><i class="faright icon-pocket"></i>Pocket</a>
+    <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/personal-site/ftp" class="btn btn-hatebu" target="_blank"><i class="faright icon-hatebu"></i>はてなブックマーク</a>
+</div>
+        </div>
+        <div class="col-md-4">
+            <div id="sidebar">
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>マンガ WordPressの危険性編</h3>
+    <p>放置された WordPress サイトに何が起きるか。CMS の保守負担と、静的サイトという解決策を漫画で解説します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-danger" href="/manga/cms-risk/page1/" type="button">第1話を読む</a>
+    </div>
+</div>
+<div class="spacer10"></div>
+<div style="background-color:ghostwhite;padding: 6px 12px 12px 12px">
+    <h3>中高生向けオンラインプログラミング教室</h3>
+    <p>アプリを作ろう！<br />「習うより慣れろ」で、自分でテーマを考えて、人気の Python 又は Flutter でアプリケーションを作るところまで指導します。</p>
+    <div class="text-center" style="background-color:lightgray; padding: 10px">
+        <a class="btn btn-large btn-success" href="/learning/" type="button">　開く　</a>
+    </div>
+</div>
+<p><strong><br />Python 関係リンク</strong></p>
+<p><a href="https://docs.python.org/3/">Python documentation</a></p>
+<p><a href="https://www.py4e.com">Python for Everybody</a></p>
+<p><a href="https://pypi.org">PyPI</a></p>
+<p><a href="https://docs.conda.io/en/latest/">Conda</a></p>
+<p><a href="https://numpy.org/doc/stable/">Numpy Manual</a></p>
+<p><a href="https://pandas.pydata.org/docs/">Pandas documentation</a></p>
+<p><a href="https://docs.scipy.org/doc/scipy/reference/">SciPy tutorial</a></p>
+<p><a href="https://matplotlib.org/contents.html">Matplotlib documentation</a></p>
+<p><a href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a></p>
+<p><a href="https://jakevdp.github.io/PythonDataScienceHandbook/">Python Data Science Handbook</a></p>
+<p><a href="https://github.com/vinta/awesome-python">Awesome Python</a></p>
+<p><a href="https://runestone.academy/runestone/books/published/pythonds/index.html">Algorithms</a></p>
+<p><strong><br />Fluttet 関係リンク</strong></p>
+<p><a href="https://flutter.dev/docs">Flutter documentation</a></p>
+<p><a href="https://dart.dev/guides">Dart documentation</a></p>
+<p><strong><br />デザイン関係リンク</strong></p>
+<p><a href="https://www.google.com/design/">Google Design</a></p>
+<p><a href="https://getbootstrap.com/">Bootstrap</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/HTML">MDN HTML</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS">MDN CSS</a></p>
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">MDN JavaScript</a></p>
+<p><a href="http://sass-lang.com/">Sass</a></p>
+<p><a href="http://www.w3schools.com/">w3schools.com</a></p>
+<p><strong><br />その他 関係リンク</strong></p>
+<p><a href="http://ufcpp.net/study/csharp/" target="_blank">C# によるプログラミング入門</a></p>
+<p><a href="https://docs.microsoft.com/ja-jp/dotnet/" target="_blank">.NET documentation</a></p>
+
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</section>
+
+    <footer class="field dark">
+        <div class="container">
+            <div class="row">
+                <div class="hidden-xs col-sm-3">
+                    <strong>サイトメニュー</strong>
+                    <ul>
+                        <li><a href="/manga/cms-risk/page1/">マンガ WordPressの危険性編</a></li>
+                        <li><a href="/manga/webdesigner/page1/">マンガでなれる？WEBデザイナー講座</a></li>
+                        <li><a href="/aspnet-oss/">プログラム</a></li>
+                        <li><a href="/umb/">Umbraco</a></li>
+                    </ul>
+                </div>
+                <div class="hidden-xs col-sm-3">
+                    <strong>　</strong>
+                    <ul>
+                        <li><a href="/fc/">SQL Server</a></li>
+                        <li><a href="/collaboration/">共同作業</a></li>
+                        <li><a href="/personal-site/">サーバー</a></li>
+                        <li><a href="/blog/">ブログ</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">このサイトについて</strong>
+                    <ul>
+                        <li><a href="/about/">このサイトについて</a></li>
+                        <li><a href="/privacypolicy/">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+                <div class="col-xs-6 col-sm-3">
+                    <strong class="hidden-xs">お問い合わせ</strong>
+                    <ul>
+                        <li><a href="/contacts/">お問い合わせ</a></li>
+                        <li><a href="https://twitter.com/creativewebjp">Twitter</a></li>
+                        <li><a href="https://www.facebook.com/creativewebjp">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:10px">Copyright © 2008 - 2026 creativeweb.jp All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.min.js"></script>
+
+</body>
+</html>
