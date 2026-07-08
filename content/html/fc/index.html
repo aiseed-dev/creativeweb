@@ -1,0 +1,61 @@
+<p>SQL Server Express Edition は、Microsoft が提供する SQL Server の無償バージョンですが、小規模なサーバーであれば十分な能力があります。コア部分については上位製品と共通であり、能力が不足した場合には上位製品へ簡単に移行することができます。管理ツールは、SQL Server Management Studio ( SSMS ) を利用することができ、GUI でデータベースを管理することができます。</p>
+<ul>
+<li><a href="#fc2">対応機種</a></li>
+<li><a href="#fc3">Express Edition の制限</a></li>
+<li><a href="#fc4">Express Edition の構成</a></li>
+<li><a href="#fc5">どの Edition をインストール？</a></li>
+<li><a href="#fc6">インストール</a>
+<ul>
+  <li>Express のインストール <a href="/fc/2016-express">2016</a>  <a href="/fc/2014-express">2014</a>  <a href="/fc/2012-express/">2012</a>  <a href="/fc/2008-r2/">2008 R2</a></li>
+<li>Express with Management Tools のインストール <a href="/fc/2014-exprewt">2014</a> <a href="/fc/2012-exprewt/">2012</a>  <a href="/fc/sql-server-2008-express/">2008 R2</a></li>
+<li>Web Platform Installer によるインストール <a href="/fc/web-pi/">2008 R2</a></li>
+</ul>
+</li>
+<li><a href="#fc7">設定</a>
+<ul>
+<li><a href="/fc/vista-sql-server-settings/" title="vista sql server settings">SQL Server Express の設定</a></li>
+<li><a href="/fc/remote">SQL Server Express にリモート接続</a></li>
+<li><a href="/fc/apppool-identity/" title="apppool identity">ASP.NET で MSSQL に Windows 認証で接続</a></li>
+<li><a href="/fc/ssrs-settings/" title="SSRS settings">レポートサーバーの設定</a></li>
+</ul>
+</li>
+<li><a href="#fc8">アンインストール</a></li>
+</ul>
+<h4><a id="#fc1" name="#fc1"></a>1. Express Edition の歴史</h4>
+<p>Express Edition は、MSDE の後継として、SQL Server 2005 のリリースにあわせて、SQL Server 2005 Express Edition が公開されました。以降、SQL Server のバージョンアップにあわせて公開され、現在の最新のバージョンは、SQL Server 2016 Express です。</p>
+<h4><a id="fc2" name="fc2"></a>2. 対応機種</h4>
+<p>2016 Express をインストールできる機種は、Windows 7 及び Windows Server 2008 以降です。</p>
+<h4><span><a id="fc3" name="fc3"></a>3. Express Edition の制限</span></h4>
+<p><span>Express Edition は</span>、小規模サーバーアプリケーションの構築用のデータベースエンジンで<span>、</span>データベースのサイズが最大 10 GB （2008 Express までは 4GB）までで、使用できる CPU は 1CPU 4コアまで、<span class="sentence">データベース エンジンのインスタンス毎の</span>RAM は 1GB までと制限されています。<span>なお、データベースのサイズが 10GB というのは、</span>全体で 10GB というのではなく、個々のデータベース毎の制限です。2016SP1から、In-memory OLTP、In-memory ColumnStore、Operational Analytics、Always Encrypted 等の機能が利用できるようになりました。データベースのサイズが 10GB 以内であれば問題なく業務用に使えるので、小さな会社であれば、Express Edition でかなりのところまで対応できます。</p>
+<p>管理面では、有償版と違って SQL Agent job スケジューリングサービス等が利用できないので、バックアップ等のバッチ処理をする場合には、バッチファイルやプログラムを作成してタスクスケジューラを使用することになるので少し手間がかかります。個人が使う場合、例えば個人のホームページ用のデータベースとして使用するような場合には、更新頻度がそれほど多くないので SSMSE を使ってバックアップするのでも十分な場合が多いので、<span>Express で始めて、使いづらくなったら上位版にアップグレードすればいいと思います</span>。</p>
+<p>ReportBuilder では、レポートのデータソースにリモート データソースがサポートされず、ローカルの SQL Server のデータベースのみです。また、スケジュールされたレポート処理、キャッシュ、スナップショット、サブスクリプション、および配信はサポートされません。そのためかなり使いづらいので、<a href="https://powerbi.microsoft.com/ja-jp/" target="_blank">Power BI</a>が公開されているのでデータをビジュアル化したい場合はそちらの方を使った方がいいと思います。</p>
+<p>機能制限の詳細は <a href="https://msdn.microsoft.com/en-us/library/cc645993.aspx">MSDN のページ</a>で確認できます。</p>
+<h4><a id="fc4" name="fc4"></a>4. Express の構成</h4>
+<p>SQL Server 2016 Express では、SQL Server Management Studio （SSMS）が分離され、以下の3つのエディションになりました。</p>
+<ul>
+<li>LocalDB ： 開発用です。Express のプログラミング機能をすべて備え、ユーザー モードで実行ができます。</li>
+<li>Express ： SQL Server のデーターベースエンジンのみをインストールします。</li>
+<li>Express with Advanced Services ： Express にフルテキスト検索、Reporting Services の機能が付属したものです。</li>
+</ul>
+<p>SSMS をインストールしたい場合は、<a href="https://msdn.microsoft.com/ja-jp/library/mt238290.aspx" target="_blank">SSMS のページ</a>からダウンロードしてインストールします。全エディションで共通になっています。</p>
+<h4><a id="fc5" name="fc5"></a>5. どの Edition をインストール？</h4>
+<p>2016 の場合は、殆どの場合で Express エディションを選択することになると思います。LocalDB は、Visual Studio をインストールすると一緒にインストールされます。また、Express with Advanced Services の Reporting Services は使いづらいので、2015年に発表された <a href="https://powerbi.microsoft.com/ja-jp/">Power BI</a> の方を使った方がいいと思います。</p>
+<h4><a id="fc6" name="fc6"></a>6. インストール</h4>
+<p>SQL Server 2016 Express 等のインストールの手順については、以下のページにメモをしました。</p>
+<ul>
+<li>Express のインストール <a href="/fc/2016-express">2016</a>  <a href="/fc/2014-express">2014</a>  <a href="/fc/2012-express/">2012</a>  <a href="/fc/2008-r2/">2008 R2</a></li>
+<li>Express with Management Tools、Express with Advanced Services のインストール <a href="/fc/2014-exprewt">2014</a> <a href="/fc/2012-exprewt">2012</a>  <a href="/fc/sql-server-2008-express/">2008 R2</a></li>
+</ul>
+<p>※ Express をインストールした後で、SQL Server Management Studio Express をインストールすることが必要になった場合、2012 以降では簡単に追加することができます。2008 R2 では追加が簡単にできないので、<a href="/fc/ssmse/">SQL Server Management Studio Express の追加インストール</a> にメモをしました。</p>
+<p>Advanced Services をインストールした場合、Reporting Services が利用できますが、それのメモです。<br /> Reporting Services をインストール <a href="/fc/ssrs/" title="SSRS">2008 R2</a></p>
+<h4><span><a id="fc7" name="fc7"></a>7. 設定</span></h4>
+<p>データベース及びログインアカウントの作成については、以下にメモをしました。なお、設定関係については、SQL Server 2008 以降はあまり差がないのでバージョン別にはしていません。</p>
+<p>SQL Server 認証の場合のデータベース及びログインアカウントの作成<br /> <a href="/fc/vista-sql-server-settings/" title="vista sql server settings">SQL Server Express の設定</a></p>
+<p>リモート接続をする場合（事前にリモート接続の設定が必要）<br /> <a href="/fc/remote">SQL Server Express にリモート接続</a></p>
+<p>Windows 認証を利用する場合（ログインアカウントの設定及び接続文字列が違ってきます）<a href="/fc/apppool-identity/" title="apppool identity"><br /> Windows 7/Vista sp2 の ASP.NET で MSSQL に Windows 認証</a></p>
+<p>MDF ファイルのアタッチによるデータベースの作成（データベースの作成に SSMS を使用せず、Visual Sudio を使用します。）<br /> 
+<p>Advanced Services をインストールした場合、Reporting Services が利用できますが、それの設定のメモ<br /> <a href="/fc/ssrs-settings/" title="SSRS settings">レポートサーバーの設定</a></p>
+<h4><a id="fc8" name="fc8"></a>8. アンインストール</h4>
+<p>SQL Server 2016 Express は、コントロールパネルの「プログラムのアンインストールまたは変更」の画面からアンインストールを選択することで問題なくアンインストールすることができます。以前のバージョンではアンインストールに問題があったのですが、2008 R2 Express 以降問題なくアンインストールができています。</p>
+<h4>9. 管理</h4>
+<p>SQL Server Express を運用しているとデータベースのバックアップの処理が必要になります。これについては、SQL Server 2012 自習書シリーズ No.14 「 <a href="https://www.microsoft.com/ja-jp/server-cloud/local/sqlserver/2012/technology/self-learning.aspx"> バックアップと復元</a>」が参考になると思います。</p>

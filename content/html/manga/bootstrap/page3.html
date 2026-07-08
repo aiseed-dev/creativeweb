@@ -1,0 +1,209 @@
+<div class="panel-body">
+  <img src="/img/manga/bootstrap/manga_02_03.jpg" alt="第3話 Bootstrap SassをGUIコンパイラで手軽にカスタマイズ！ | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+Bootstrapをカスタマイズするには下記のいくつかの方法が挙げられます。
+        </p>    </div>
+</div>
+      </div>
+    </div>
+
+<h3 class="text-primary text-center"><i class="right10 fa fa-hand-o-right ">
+</i>Bootstrapのデザインカスタマイズする方法</h3>
+
+<blockquote>
+  <p>1.BootstrapのWebサイトでカスタマイズから設定を変更してダウンロードする</p>
+  <p>2.BootstrapのCSSを別のオリジナルCSSで上書きをする</p>
+ <p>3.LESS/Sassファイルを直接変更、オリジナルスタイルを追加する</p>
+   
+</blockquote>
+
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+へぇ〜、いくつかカスタマイズ方法があるんですね。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+         
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+            <b class="text-warning lead">Bootstrap初心者の人は1か2が簡単なのでおすすめします。</b><br>LP、ワンページサイトのように後からCSSを編集追加する予定のないサイトの場合は従来通りのCSSで問題ないと思います。
+<br><br>
+            しかし、サイト規模が大きい場合は複数の人が後で修正編集することが考えられますから拡張性が高く、更新しやすい<b class="text-warning lead">LESS/Sass</b>で制作を行った方が効率が良いと言えます。
+            <br><br>
+            これからWebデザインを学ぶ人はSassは覚えておいて損はないでしょう。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko03.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+でも設定が難しかったりするんじゃないですか？<br>
+ブログ記事でもエンジニア系の人が書いてあったりして難しい印象あります。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>そんなことないわ。<br>
+現に私は最近までLESSもSassも使ってなかったけどネットや書籍参考にしたら
+基本程度は使えるようになってきたし。<br><br>
+Bootstrapのフレームワークを効率的に使うにはLESS/Sass使う方がいいので覚えた方がいいわよ。
+<br><br>
+            というわけでSassの環境を整える所から始めましょう。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<h4 class="alert alert-dismissible alert-info">1.Preprosをダウンロードする</h4>
+
+<a href="https://prepros.io/downloads">
+<img src="/img/manga/bootstrap/prepros1.png" alt="" class="img-responsive">
+http://getbootstrap.com/getting-started/</a>
+ 
+<h4 class="alert alert-dismissible alert-info">2.Preprosを起動する</h4>
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>下記のような画面が表示されるので
+前回作成したbootstrap-sass-3.3.5ファイルをドラッグ＆ドロップします。 </p>
+    </div>
+</div>
+      </div>
+    </div>
+    <br>
+「bootstrap-sass-3.3.5」ファイルのを矢印のある画面にドラッグ＆ドロップする
+<img src="/img/manga/bootstrap/prepros2.png" alt="" class="img-responsive">
+
+<h4 class="alert alert-dismissible alert-info">3.Preprosの設定は通常はそのままする</h4>
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>基本設定には「Use LibSass」という高速Sassの設定になっています。<br>
+Compassを使う場合はCompassにチェックを入れます。<br>
+（今回は基本設定の状態にします）
+<br><br>
+
+これでSassを使う環境は整いました。</p>
+    </div>
+</div>
+      </div>
+    </div>
+    <br>
+<img src="/img/manga/bootstrap/prepros3.png" alt="" class="img-responsive">
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>後は自分が使ってるエディタソフトを開きコーディングしていきます。<br><br>
+
+私はBracketsの「Brackets SASS」という拡張プラグインを入れています。<br>
+「Brackets SASS」でSassを保存するとコンパイルしてCSSを書き出ししておいてくれるようになるので便利です。</p>
+    </div>
+</div>
+      </div>
+    </div>
+<br>
+                「Brackets SASS」
+                 <a href="https://github.com/jasonsanjose/brackets-sass">https://github.com/jasonsanjose/brackets-sass</a>
+                  <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>Rubyとか黒い画面で操作するイメージがあって苦手意識があったんですけど
+GUIコンパイラを開くだけならデザイナーの人でもできますね。<br>
+HTMLとCSSわかる人なら簡単に導入できそうです。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>SASSを使うためにRubyとか黒 い画面で操作したりする必要があったのは過去の話です。<br>
+            現在、SASSのコンパイラーには、Rubyで 作ったもともとのSassコンパイラーとC/C++製のlibSassの2種類あって、libSass の方だとRubyは 不要で、ライブラリーなので<b class="text-primary lead">Prepros、koala等</b>のGUIコンパイラーに組み込めてしまうので設定がすごく楽になっています。<b class="text-danger lead">従来のRubyよりコンパイルのスピードも10倍ぐらい速くなりました。</b>
+<br><br>
+
+Sassも優秀なGUIコンパイラが普及した事により参入する敷居が低くなったと思います。
+Sass初心者の人もこれを機会にどんどん使いましょう！
+<br><br>
+次回は基本的なSassのコーディング方法とBootstrapをSassでデザイン変更する方法をお教えします。
+
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+</div>
+</div>

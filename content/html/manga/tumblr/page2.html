@@ -1,0 +1,268 @@
+<div class="panel-body">
+  <img src="/img/manga/tumblr-2/tumblr-manga-2-1.png" alt="Tumblrでポートフォリオを作ろう（HTMLの構成〜Tumblrカスタマイズ環境を作る）（２） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>Tumblrテーマの作るには先にサイトの完成に近いHTMLサイトを作ります。<br>
+Tumblrの独自タグを組み込む前に、HTML/CSSコーディングは先に全て完成させておくのが理想です。
+<br><br>
+すでにTumblrのアカウントは作成済みという設定で説明します。
+<br><br>
+先にTumblrの特徴をつかまないとテーマ作りもできないので
+試しに記事を投稿して運用してみるのもオススメです。
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>先週Tumblr使ってみました。<br>
+Tumblrはポートフォリオ以外にもブログとして思いついたことのメモやスクラッチができる点がいいですね。
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　まずは静的HTMLサイトを用意する
+</h4>
+ <div class="col-md-12">
+
+<p>ポートフォリオサイトの場合でもパソコンで閲覧するとは限らないので<br>
+PC・スマホにも対応したレスポンシブサイトで構築する方が良いと思います。<br>
+HTMLもCSSも1ソースで管理できるのでテーマの管理や修正もしやすいです。
+<br><br>
+CSSフレームワーク（Bootstrap、Foundation等）を使用する方法がコーディングを短縮できます。
+<br><br>
+今回はシンプルなシングルページサイトの構成で制作するので<br>
+デザインカンプは作成せずにデザイニング・イン・ブラウザでHTMLサイトを制作するようにしました。
+<br><br>
+サイト構成を考えながらHTML,CSS作成をした方が効率が良いので<br>
+Bootstrap3のHTMLがドラッグ＆ドロップで作成できる「Pingendo」というWebサイトの<br>
+プロトタイプ作成ツールを使用しました。<br><br>
+<a href="http://pingendo.com/" target="_blank">
+  <img src="/img/manga/tumblr-2/tumblr-2-1.png" alt="1.Tumblrとは？" class="img-responsive">http://pingendo.com/</a><br><br>
+「Pingendo」はLESS対応なのでSassで編集できるように自分で後から設定し直しました。<br>
+後からマークアップとデザインのCSSは自分で修正しました。
+</p>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　ポートフォリオとして必要な構成を考える
+</h4>
+
+<p>Tumblrは新しい記事が上に出てくる仕組みになっています。
+<br><br>
+ブログのような縦スクロールのレイアウトは1番上の記事しか目立たないため<br>
+複数の制作実績を見てほしい場合には適していないと考えられます。
+<br><br>
+ポートフォリオのように写真、画像メインのサイトである場合は<br>
+    可変グリッドで記事がグリッド上に並ぶレイアウトが適しています。</p>
+<img src="/img/manga/tumblr-2/tumblr-manga-2-2.png" alt="1.Tumblrとは？" class="img-responsive">
+<br><br>
+<p>人事担当者は忙しいため一人一人のポートフォリオサイトをじっくり見る事は少ないので<br>
+わかりやすい、見やすいレイアウト構成にする必要があります。
+<br><br>
+ポートフォリオサイトは1ページの記事が一覧で並んで表示される可変グリッドが多いです。
+<br><br>
+
+下記は私が作成したポートフォリオ完成図です。
+<br><br>
+文章は長すぎると読むのに疲れますので短くまとめるようにします。<br>
+説明したい内容はアイコン、イラストで表現する工夫をしてみます。
+<br><br>
+（※ポートフォリオに関しては個人の考えで書いていますので絶対ではありません。<br>
+ネットから色々なポートフォリオサイトを見て参考に作ってみてください。）</p>
+<b>■今回作成したポートフォリオサイト</b>
+<div class="row">
+<div class="col-md-4 col-sm-4">
+<a href="http://design-labo-mika-portfolio.tumblr.com/" target="_blank">
+  <img src="/img/manga/tumblr-2/tumblr-2-2.png" alt="1.Tumblrとは？" class="img-responsive">http://design-labo-mika-portfolio.tumblr.com/</a>
+     </div>
+<div class="well col-md-8 col-sm-8">
+    <b>（１）ヘッダー‥</b>
+簡単な自己紹介文章を書きます。<br>
+背景画像はインパクトを出すためCSSでサイト幅いっぱいに表示させています。
+<br><br>
+    <b>（２）メニュー‥</b><br>
+メニューをクリックするとスクロールしてスムーズにコンテンツに移動するようにします。<br>
+（jQueryプラグイン：<a href="https://github.com/inc2734/jquery.smoothScroll" target="_blank">jquery.smooth-scroll</a>）
+<br><br>
+    <b>（３）制作実績‥</b><br>
+一覧で投稿記事が表示されるようにします。<br>（サイト画像はテスト投稿です）
+<br><br>
+投稿記事によって記事の長さが変わるのでカラム落ちさせないためにjQueryで調整しました。<br>
+（jQueryプラグイン：<a href="http://brm.io/jquery-match-height/" target="_blank">jquery-match-height</a>）
+<br><br>
+Tumblrでは無限スクロールを下記のJavaScriptで実装する方法が多いです。<br>
+（jQueryプラグイン：<a href="http://www.infinite-scroll.com/" target="_blank">indinite-scroll</a>）
+<br><br>
+無限スクロールに関しては次回以降に詳しく説明します。
+<br><br>
+
+    <b>（４）サービス内容</b>‥<br>どんな案件を主に受託しているのか、自分が得意としていることを書きます。<br><br>
+Webデザイナーでも説明図にイラスト描いた方がスキルのアピールになると思います。<br>
+多くても4つ〜6つ程度にまとめておきます。<br>
+<br>
+
+    <b>（５）プロフィール‥</b><br><br>
+名前、年齢、職業、出身在住（活動拠点）は基本として書きます。
+<br><br>
+自宅を事務所にしている人はネットで悪用されないために住所、電話番号は書かない方が良いでしょう。<br>
+私は案件を受託した後に住所、電話番号を開示するようにしています。<br>
+<br><br>
+プロフィールには職歴や経歴を書くのも良いと思います。
+<br><br>
+私は内容は最小限にしてフッターに連絡先としてSNS,メールアドレスのリンクを設置しました。
+     </div>
+</div>
+<hr>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.　Tumblrテーマの編集保存をする
+</h4>
+<p>テーマの編集保存の仕方は<br>
+Tumblrの管理画面で1.サイトのテーマのテーマの編集→2.HTMLを編集→3.保存をクリックして保存します。
+</p>
+<img src="/img/manga/tumblr-2/tumblr-2-3.png" alt="1.サイトのテーマのテーマの編集" class="img-responsive"><br>
+<img src="/img/manga/tumblr-2/tumblr-2-4.png" alt="2.HTMLを編集" class="img-responsive"><br>
+<img src="/img/manga/tumblr-2/tumblr-2-5.png" alt="3.保存をクリックして保存" class="img-responsive"><br>
+
+<div class="well">
+<h4 class="text-warning"><i class="fa fa-exclamation-circle"></i>Tumblrテーマカスタマイズ時は仮サーバーへアップする方が効率的！</h4>
+TumblrはWebのデザインカスタマイズ画面からしかテーマの編集ができません。<br>
+テーマのカスタマイズはHTMLをデザインカスタマイズ画面へ貼り付けて保存する、という作業を繰り返し行います。
+<br><br>
+カスタマイズ時はテーマのデザイン画像/CSS/JSファイルは自分が借りている仮サーバーへアップする方が効率的です。
+<br><br>
+Tumblr自体にも静的アップローダーは存在しますが<br>
+テンプレートに使用するファイル以外をアップロードすると規約でアカウントを凍結されることもあります。<br>
+1日15MBという制約もありますので、テーマ作成途中では使用しないほうが良いでしょう。<br><br>
+
+<h4 class="text-warning"><i class="fa fa-exclamation-circle"></i>Tumblrテーマ完成後はテーマアセットからアップする</h4>
+テーマの完成後はTumblrのテーマアセットからファイルのアップロードします。<br>
+ファイルへアクセスするためのURLが発行されます。
+</div>
+<img src="/img/manga/tumblr-2/tumblr-2-6.png" alt="テーマアセットからファイルのアップロード" class="img-responsive"><br>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">4.　独自タグの基本を理解する
+</h4>
+<p>静的HTMLサイトが完成したらTumblrの独自タグを追加していきます。<br>
+独自タグとは{block:Posts}{/block:Posts}のようなタグを指します。<br><br>
+
+詳しくはTumblrの公式ドキュメントでカスタマイズ方法の確認ができます。<br>
+<a href="https://www.tumblr.com/docs/en/custom_themes" target="_blank">https://www.tumblr.com/docs/en/custom_themes</a>
+
+<br><br>
+簡単な基本の独自タグから紹介します。
+</p>
+
+<b>▼タイトルは{Title}を追加</b>
+<pre>
+ <code>&lt;title&gt;</code>Design Labo Mika | フリーランスWebデザイナーMikaのポートフォリオサイトです<code>&lt;/title&gt;</code>
+
+↓
+ <code>&lt;title&gt;</code>{Title}<code>&lt;/title&gt;</code>
+</pre>
+
+<b>▼フッターのコピーライトも{Title}を追加</b>
+<pre>
+ <code>&lt;p class="text-center"&gt;</code>©2015 Design Labo Mika-フリーランスWebデザイナーMikaのポートフォリオサイト <code>&lt;/p&gt;</code>
+
+↓
+
+ <code>&lt;p class="text-center""&gt;</code>©2015 {Title}<code>&lt;/p&gt;</code>
+</pre>
+
+<b>▼ヘッダーのアイコン（ロゴ）</b>
+<p>{PortraitURL-128}はプロフィールアイコンを表示する変数です。</p>
+<pre>
+<code>&lt;a href="/" class="navbar-brand brand-name"&gt;</code><code>&lt;img alt="Design Labo Mika" src="images/siteicon.svg"&gt;</code><code>&lt;/a&gt;</code>
+
+↓
+<code>&lt;a href="/" class="navbar-brand brand-name"&gt;</code><code>&lt;img src="{PortraitURL-128}" alt="{Title}"&gt;</code><code>&lt;/a&gt;</code>
+
+</pre>
+
+<b>▼ヘッダー内のサイト説明文</b>
+
+<pre>
+<code>&lt;header class="container" id="nav1"&gt;</code>
+<code>&lt;div class="row"&gt;</code>
+<code>&lt;div class="col-md-12 text-center wow bounceInDown animated" data-wow-duration="0.5s"&gt;</code>
+<code>&lt;h1&gt;</code>Design Labo Mika<code>&lt;/h1&gt;</code>
+<code>&lt;p&gt;</code>フリーランスWebデザイナーMikaのポートフォリオサイトです。<code>&lt;/p&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/header&gt;</code>
+
+↓
+
+<code>&lt;header class="container" id="nav1"&gt;</code>
+<code>&lt;div class="row"&gt;</code>
+<code>&lt;div class="col-md-12 text-center wow bounceInDown animated" data-wow-duration="0.5s"&gt;</code>
+<code>&lt;h1&gt;</code>{Title}<code>&lt;/h1&gt;</code>
+<code>&lt;p&gt;</code>{Description}<code>&lt;/p&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/div&gt;</code>
+<code>&lt;/header&gt;</code>
+</pre>
+
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>Tumblrの組み込みはWordPressより簡単ですね。<br>
+独自タグも名前で大体意味がわかりますし、初めてでもテーマ作成が難しくないような気がしてきました。
+
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika03.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ふっふっふっ！単純に考えてたら後で痛い目見るわよ。<br>
+これはまだテキストやアイコンを独自タグに変えただけなんだから。
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+<p class="lead text-warning">【次回予告】次回は静的サイトを独自タグで本格的にカスタマイズする方法を紹介します。</p>
+      </div>
+</div>
+</div>

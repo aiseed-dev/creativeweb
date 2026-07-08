@@ -1,0 +1,249 @@
+<div class="panel-body">
+  <img src="/img/manga/tumblr-4/tumblr-manga-4.png" alt="Tumblrでポートフォリオを作ろう（テーマオプションを追加する）（４） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1. テーマオプションの追加方法
+</h4>
+<h5>（１）.headerの背景画像とテキストカラーを管理画面から変更できるようにする</h5>
+ <div class="col-md-12">
+<img src="/img/manga/tumblr-4/tumblr-manga-4-01.png" alt="（１）.headerの背景画像とテキストカラーを管理画面から変更できるようにする" class="img-responsive">
+<br><br>
+
+<p>定期的にヘッダー画像とテキストの色を変更したいので<br>
+管理画面から以下のテーマオプションの独自タグを追加します。
+<br><br>
+
+Tumblrでは<code>&lt;meta name="image:Background Image" content="" /&gt;</code>のように「text:○○○○」の形で
+任意の名前をつけてテーマオプションを作る事が可能です。</p>
+
+<b>▼コード例</b>
+<pre>
+<code>&lt;!-- 背景画像を登録 --&gt;</code>
+<code>&lt;meta name="image:Background Image" content="" /&gt;</code>
+
+<code>&lt;!-- ヘッダーのテキストカラー --&gt;</code>
+<code>&lt;meta name="color:Header Text Color" content="#ffffff"&gt;</code>
+</pre>
+
+<b>▼テーマオプションのスタイルシートはhead内に直接記述します</b>
+
+<pre>
+<code>&lt;style&gt;</code>
+.cover-image {
+background-image: url('{image:Background Image}');
+}
+
+header h1,header p {
+color: {color:Header Text Color};
+}
+<span class="text-danger">{CustomCSS}</span>
+<code>&lt;/style&gt;</code>
+
+</pre>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2. プロフィール画像や情報も管理画面から変更できるようにする
+</h4>
+
+<img src="/img/manga/tumblr-4/tumblr-manga-4-02.png" alt="2. プロフィール画像や情報も管理画面から変更できるようにする" class="img-responsive"><br>
+<br>
+<p>画像やテキストも管理画面から編集できるようにした方が<br>
+下記のようにメンテナンス性と更新性が良いのでテーマオプションを追加するタグを記述します。
+<br><br>
+画像の場合はimage:○○、テキストの場合はtext:○○というタグにします。
+
+</p>
+<b>▼コード参考</b>
+
+<pre>
+<code>
+&lt;!— プロフィール画像 --&gt;
+&lt;meta name="image:Profile Photo" content=""&gt;
+
+&lt;!— プロフィール個人名 --&gt;
+&lt;meta name="text:Profile Name" content=""&gt;
+ 
+&lt;!-- プロフィール個人紹介文 --&gt;
+&lt;meta name="text:Profile Description" content=""&gt;
+
+</code>
+</pre>
+
+<code>&lt;h4&gt;{text:Profile Name}&lt;/h4&gt;</code>とHTMLに入力すると
+プロフィールの名前が表示されます。
+<br><br>
+応用としてサービス内容の部分も<code>&lt;meta&gt;</code>タグでテーマオプションを追加すると
+管理画面で文章と画像の変更が可能になります。
+
+
+
+<pre>
+<code>
+&lt;!-- サービス1画像 --&gt;
+&lt;meta name="image:Service1 Photo" content=""&gt;
+&lt;meta name="text:Service1 Name" content=""&gt;
+&lt;meta name="text:Service1 Description" content=""&gt;
+
+&lt;!-- サービス2画像 --&gt;
+&lt;meta name="image:Service2 Photo" content=""&gt;
+&lt;meta name="text:Service2 Name" content=""&gt;
+&lt;meta name="text:Service2 Description" content=""&gt;
+
+&lt;!-- サービス3画像 --&gt;
+&lt;meta name="image:Service3 Photo" content=""&gt;
+&lt;meta name="text:Service3 Name" content=""&gt;
+&lt;meta name="text:Service3 Description" content=""&gt;
+
+&lt;!-- サービス4画像 --&gt;
+&lt;meta name="image:Service4 Photo" content=""&gt;
+&lt;meta name="text:Service4 Name" content=""&gt;
+&lt;meta name="text:Service4 Description" content=""&gt;
+</code>
+</pre>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3. footerにメールアドレス、Facebook、TwitterなどTumblr以外のリンクをアイコンで表示する
+</h4>
+
+<img src="/img/manga/tumblr-4/tumblr-manga-4-03.png" alt="3. footerにメールアドレス、Facebook、TwitterなどTumblr以外のリンクをアイコンで表示する" class="img-responsive"><br>
+<br>
+<p>
+2.の方法と同じようにアイコンリンクもテーマオプションで作る事が可能です。<br>
+フォームにリンクを入力すると下記の画像のようにアイコンが表示されるようになります。
+<br><br>
+サンプルではWebフォントを使用していますが任意でアイコンはSVG、PNG画像でも自由に設置可能です。
+<br><br>
+<code>{block:If（任意の名前）Link}{/block:If（任意の名前）Link}</code>でリンクを囲み表示させます。
+
+</p>
+
+
+<b>head内の記述例</b>
+<pre><code>
+&lt;!-- リンク表示 --&gt;
+&lt;meta name="text:Website link" content=""/&gt;
+&lt;meta name="text:Facebook link" content=""/&gt;
+&lt;meta name="text:Twitter link" content=""/&gt;
+&lt;meta name="text:Mail link" content=""/&gt;
+</code>
+</pre>
+
+<b>body内の記述例</b>
+<pre><code>
+{block:IfWebsiteLink}
+&lt;a href="{text:Website Link}" target="_blank"&gt;&lt;i class="fa fa-3x fa-fw text-inverse fa-desktop"&gt;&lt;/i&gt;&lt;/a&gt;
+{/block:IfWebsiteLink}
+
+{block:IfTwitterLink}
+&lt;a href="{text:Twitter Link}" target="_blank"&gt;&lt;i class="fa fa-3x fa-fw text-inverse fa-twitter"&gt;&lt;/i&gt;&lt;/a&gt;
+{/block:IfTwitterLink}
+
+{block:IfFacebookLink}
+&lt;a href="{text:Facebook Link}" target="_blank"&gt;&lt;i class="fa fa-3x fa-fw fa-facebook text-inverse"&gt;&lt;/i&gt;&lt;/a&gt;
+{/block:IfFacebookLink}
+
+{block:IfMailLink}
+&lt;a href="mailto:{text:Mail Link}" target="_blank"&gt;&lt;i class="fa fa-3x fa-fw hub text-inverse fa-envelope"&gt;&lt;/i&gt;&lt;/a&gt;
+{/block:IfMailLink}
+
+</code>
+</pre>
+
+<hr>
+<b>以下はテーマとしてHTMLに追加した方が良いと思われるコードや独自タグです。
+</b>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.ファビコン表示
+</h4>
+
+<img src="/img/manga/tumblr-4/tumblr-manga-4-04.png"  class="img-responsive" alt="ウェブクリップアイコンの表示" width="500">
+<p>以下の独自タグ{Favicon}でファビコンの表示ができます。</p>
+<b>▼コード参考（<code>&lt;head&gt;</code>内に以下のコードを記述します）</b>
+<pre><code>
+&lt;link rel="shortcut icon" type="image/x-icon" href="{Favicon}" /&gt;<link rel="shortcut icon" type="image/x-icon" href="{Favicon}" />
+</code>
+</pre>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.記事のタイトルをページ内容に合わせて表示する
+</h4>
+<p>Tumblr編の1話で<code>&lt;title&gt;</code>{Title}<code>&lt;/title&gt;</code>と簡単に記述しましたがこの場合だとサイトのタイトルしか表示されません。
+<br><br>
+検索では記事の内容がわかる方が閲覧者にわかりやすいので以下のコードを追加します。</p>
+<b>▼コード参考（<code>&lt;head&gt;</code>内に以下のコードを記述します）</b>
+<pre><code>
+&lt;title&gt;{block:PostSummary}{PostSummary} | {/block:PostSummary}{Title}&lt;/title&gt;
+</code>
+</pre>
+<p>{block:PostSummary}は投稿でタイトルがあれば抜き出し、
+タイトルのない記事では本文の最初の部分を抜き出してくれます。</p>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.スマホでホーム画面に追加する時にサイトアイコンが表示されるようにする
+</h4>
+<b>▼コード参考（<code>&lt;head&gt;</code>内に以下のコードを記述します）</b>
+<pre><code>
+アプリモードで立ち上げるための設定
+&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;
+
+ウェブクリップアイコンの表示
+&lt;link rel="apple-touch-icon-precomposed" href="{PortraitURL-128}"&gt;
+</code>
+</pre>
+
+<p>iPhoneなどでホームに追加する画面でサイトのアイコン（プロフィール画像）が表示されます。</p>
+
+<img src="/img/manga/tumblr-4/tumblr-manga-4-05.jpg"  class="img-responsive" alt="ウェブクリップアイコンの表示">
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">4.RSSファイルを読み込ませて検索エンジンにインデックスされるようにする
+</h4>
+<b>▼コード参考（<code>&lt;head&gt;</code>内に以下のコードを記述します）</b>
+<pre><code>
+&lt;link rel="alternate" type="application/rss+xml" href="{RSS}"&gt;
+</code>
+</pre>
+<hr>
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>テーマオプションのおかげで管理画面から文章や画像を変更できるようになったのでTumblrでの編集が楽になりました。<br><br>
+あとやっぱり、テーマ作成してて基本的なHTML/CSSの勉強ももっとした方がいいなと思いました。<br>
+根本的な部分でつまづくことが多かったような気がします。
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p><b class="text-warning">HTML/CSS/JSの基本</b>を押さえていればTumblrテーマ制作はできると思います。<br>
+Tumblrは静的サイトをひな形として制作するので<br>
+基本的なコーディング力は必須になってきます。<br><br>
+<b class="lead">次回はJavaScript(jQuery)でTumblrを動的な機能を追加してみる方法も紹介します！
+</b>
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+
+      </div>
+</div>
+</div>

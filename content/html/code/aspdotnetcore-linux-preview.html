@@ -1,0 +1,202 @@
+<p>
+  以下は、project.json プロジェクト形式の ASP.NET Core アプリを Linux サーバーで公開する方法についてのメモです。MsBuild版については。「<a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux サーバーで公開</a>」の方にメモしています。
+</p>
+<p>このメモを書くために、次の資料を参考にしました。</p>
+<p>公式ドキュメント</p>
+<p><a href="https://docs.asp.net/en/latest/publishing/linuxproduction.html">Publish to a Linux Production Environment</a></p>
+<p>Scott Hanselman 氏のブログ</p>
+<p><a href="http://www.hanselman.com/blog/PublishingAnASPNETCoreWebsiteToACheapLinuxVMHost.aspx">Publishing an ASP.NET Core website to a cheap Linux VM host</a></p>
+<h3 id="step-0-web">Step 0 - Web アプリの作成</h3>
+<p>ASP.NET Core のアプリケーションの開発は、テキストエディターのみでも可能です。特に、Visual Studio Code が公開されたことで、C# を容易に編集できるようになりました。</p>
+<p>.NET Core をインストール後に、以下のコマンドで新たな ASP.NET Core のプロジェクトを作成できます。</p>
+<pre><code>$ dotnet new　-t web
+</code></pre>
+<p>それをテキストエディターで編集して、それが完了したら、以下のコマンドで発行します。</p>
+<pre><code>dotnet restore
+dotnet run
+dotnet publish
+</code></pre>
+<p>規模の大きなアプリケーションでは、デバッグやメンテナンスのことを考えると、Visual Stdio を使うのが便利です。個人開発者であれば、Visual studio community 2015 を無償で利用できます。また、Mac の愛好者には、Visual Studio for Mac が発表され現在プレビュー版が公開されています。Visual Studio for Mac では、Xamarin と ASP.NET Core アプリを同時に開発することができます。</p>
+<h3 id="step-0.1-linux-ssh">Step 0.1 - Linux サーバー及び SSH クライアントの準備</h3>
+<p>「さくらの VPS」を使う場合については、<a href="/server/linux-vps">低価格 Linux VPS を使う</a>にメモしました。Amazon EC2、Azure VM を利用する場合は、「さくらの VPS」を使うより簡単です。SSH接続の公開鍵認証については、事前に公開鍵を登録すればデプロイ時に自動で設定してくれるし、ファイアーウォールについてはコントロールパネルで設定できます。</p>
+<h3 id="step-1.net-core">Step 1 .NET Core のインストール</h3>
+<p>.NET Core のインストールは、以下の公式ページを参考にします。</p>
+<p><a href="https://www.microsoft.com/net/core#linuxubuntu">.NET Core installation guide</a></p>
+<p>Ubuntu 16.04 の場合も、リポジトリーを登録するだけなので、インストールは簡単で、次の4行でできてしまいます。</p>
+<pre><code>sudo sh -c 'echo &quot;deb [arch=amd64] https://apt-mo.trafficmanager.net/repos/dotnet-release/ xenial main&quot; &gt; /etc/apt/sources.list.d/dotnetdev.list'
+sudo apt-key adv --keyserver apt-mo.trafficmanager.net --recv-keys 417A0893
+sudo apt-get update
+</code></pre>
+<p>どのバージョンをインストールしたいかによってコマンドが変わります。</p>
+<p>最新版((.NET Core 1.1))をインストールしたい場合は</p>
+<pre><code>sudo apt-get install dotnet-dev-1.0.0-preview2.1-003177
+</code></pre>
+<p>LTS版(.NET Core 1.0.3)をインストールしたい場合は</p>
+<pre><code>sudo apt-get install dotnet-dev-1.0.0-preview2-003156
+</code></pre>
+<p>MSBuild版(VS 2017 RC4 に含まれるもの)をインストールしたい場合は</p>
+<pre><code>sudo apt-get install dotnet-dev-1.0.0-rc4-004771
+</code></pre>
+<p>これらのバージョンは複数インストールしても問題はなく、global.json ファイルがあるかどうかによってMSBuild版かどうかを判断し、従来のものは global.json に記載しているバージョンによって、どのバージョンのものが使われるか判断されます。（参考: <a href="http://www.hanselman.com/blog/WorkingWithMultipleNETCoreSDKsBothProjectjsonAndMsbuildcsproj.aspx"> Scott Hanselman 「Working with Multiple .NET Core SDKs - both project.json and msbuild/csproj」</a> ）</p>
+<p>Ubuntu 14.04 の場合は、2行目で xenial を trusty に変更するだけです。Xenial は Ubuntu 16.04 のコードネームで、Trusty は Ubuntu 14.04 のコードネームです。
+<h3 id="step-2">Step 2 アプリの発行</h3>
+<p>Ubuntu サーバー用のアプリの発行は、Windows PC でも、Ubuntu サーバーのどちらでも可能です。また、発行の方法として、Portable Apps にする方法と Self-contained Apps にする方法の２種類があります。既定では Portable Apps になっていて、その場合は、総てのプラットフォームで共通のバイナリーです。公開環境で使う場合は以下のコマンドで発行します。</p>
+<pre><code>dotnet publish --configuration Release
+</code></pre>
+<p>Self-contained Apps のことについては、最後の補足に書きました。</p>
+<p>発行する場合に注意をしておかないといけないのは、発行したいファイルを以下のように project.json に記述する必要があります。</p>
+<pre><code>&quot;publishOptions&quot;: {
+  &quot;include&quot;: [
+    &quot;wwwroot&quot;,
+    &quot;Views&quot;,
+    &quot;appsettings.json&quot;,
+    &quot;web.config&quot;
+  ]
+}
+</code></pre>
+<h3 id="step-3-kestrel">Step 3 - Kestrel サーバーで公開</h3>
+<p>発行後は、アプリケーションのdll ファイルを<code>dotnet app.dll</code> のように直接指定して実行させます。</p>
+<p>また、Linux サーバーで使う場合に少し注意をしておかないといけないのは、コンソールアプリケーションと違ってWebアプリケーションでは、起動するときにルートディレクトリをカレントディレクトリにしておく必要があることです。Program.cs ファイルを見ると分かるのですが、<code>UseContentRoot(Directory.GetCurrentDirectory())</code>と指定されています。</p>
+<pre><code>public static void Main(string[] args)
+{
+  var host = new WebHostBuilder()
+    .UseKestrel()
+    .UseContentRoot(Directory.GetCurrentDirectory())
+    .UseIISIntegration()
+    .UseStartup&lt;Startup&gt;()
+    .Build();
+
+  host.Run();
+}
+</code></pre>
+<h3 id="step-4-nginx">Step 4 - Nginx でリバースプロキシサーバーをたてる</h3>
+<p>ASP.NET Core は、Kestrel サーバーで動作しますが、Kestrel は単機能のWebサーバーなので、公開時にはWindows サーバーであれば IIS を使いますが、Linux では Nginx をリバースプロキシサーバーにして使用します。</p>
+<p>Nginx をインストールする一番簡単な方法は、<code>sudo apt-get install nginx</code> ですが、かなり古いバージョンがインストールされます。</p>
+<p>新しいバージョンを使いたい場合には、Nginx が提供しているパッケージを使用します。自分の場合は HTTP/2 を使ってみたかったので、最新のMainline バージョンをインストールすることにしました。</p>
+<p>Mainline バージョンを使用する場合は、以下のようにリポジトリを追加することで、Ubuntu のパッケージを利用するのと同じ <code>sudo apt-get install nginx</code> でインストールできるようになります。詳しい説明は、<a href="http://nginx.org/en/linux_packages.html">Nginx の公式ドキュメント</a>を見てください。</p>
+<pre><code>curl http://nginx.org/keys/nginx_signing.key | sudo apt-key add -
+sudo sh -c &quot;echo 'deb http://nginx.org/packages/mainline/ubuntu/ xenial nginx' &gt;&gt; /etc/apt/sources.list&quot;
+sudo sh -c &quot;echo 'deb-src http://nginx.org/packages/mainline/ubuntu/ xenial nginx' &gt;&gt; /etc/apt/sources.list&quot;
+</code></pre>
+<p>ASP.NET Core アプリケーションへのリバースプロキシの設定は基本的には、ASP.NET Core の公式ドキュメントのとおりにしています。ただし、クライアントの IP アドレスを取得したいので、<code>proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</code> を追加しています。</p>
+<p>creativeweb.conf</p>
+<pre><code>  server {
+  listen 80;
+  server_name creativeweb.jp;
+  location / {
+  proxy_pass http://localhost:5001;
+  proxy_http_version 1.1;
+  proxy_set_header Upgrade $http_upgrade;
+  proxy_set_header Connection keep-alive;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header Host $host;
+  proxy_cache_bypass $http_upgrade;
+  }
+}
+</code></pre>
+<p>ASP.NET Core のポート番号を変更したい場合は、以下のように Main 関数の WebHostBuilder で、<code>UseUrls</code> を使って変更します。</p>
+<p>Program.cs</p>
+<pre><code>public static void Main(string[] args)
+{
+  var host = new WebHostBuilder()
+  .UseKestrel()
+  .UseContentRoot(Directory.GetCurrentDirectory())
+  .UseIISIntegration()
+  .UseStartup&lt;Startup&gt;()
+  .UseUrls(&quot;http://127.0.0.1:5001&quot;)
+  .Build();
+
+  host.Run();
+}
+</code></pre>
+<p>そこで、アドレスを localhost ではなくて、127.0.0.1 と指定しているのは、Bash on Ubuntu on Windows で使用するためです（<a href="https://github.com/aspnet/KestrelHttpServer/issues/1035#issuecomment-238312039">参照</a>）。</p>
+<p>nginx の停止と起動は以下のように行います。</p>
+<pre><code>sudo service nginx stop
+sudo service nginx start
+</code></pre>
+<p>nginx の設定を変更したときには、以下のコマンドで設定の検証をして</p>
+<pre><code>sudo nginx -t
+</code></pre>
+<p>結果がOKであれば、以下のコマンドで設定を読み込ませます。そうすれば、nginx を再起動する必要はありません。</p>
+<pre><code>sudo nginx -s reload
+</code></pre>
+<p>Nginx に関しては、サーバ証明書をインストールして、HTTPSを設定しました。また、HTTP/2 も有効にしています。これらのことを書いていると長くなるので別の機会に書きたいと思います。</p>
+<h3 id="step-5-supervisor">Step 5 - Supervisor でデーモン化してモニタリングする</h3>
+<p>IIS と違って Nginx には、Kestrel を管理する機能がありません。そのため、安定した運用していくためには、エラーでサーバーが停止したときに自動的に起動するような仕組みが必要になります。そのためのツールはいろいろあるようですが、今回は、マニュアルのとおり supervisor を利用しました。</p>
+<p>supervisor のインストールは、普通に <code>sudo apt-get install supervisor</code> でおこないました。また、設定ファイルは、以下のようにマニュアルを参考にして設定しています。</p>
+<p>/etc/supervisor/conf.d/ecitzen.conf</p>
+<pre><code>[program:ecitizen]
+directory=/var/aspnet/ecitizen
+command=dotnet /var/aspnet/ecitizen/ecitizen.dll
+autostart=true
+autorestart=true
+stderr_logfile=/var/log/ecitizen.err.log
+stdout_logfile=/var/log/ecitizen.out.log
+environment=Hosting__Environment=Production
+user=www-data
+stopsignal=INT
+</code></pre>
+<p>supervisor の停止と起動は以下のように行います。</p>
+<pre><code>sudo service supervisor stop
+sudo service supervisor start
+</code></pre>
+<p>特定のサービスのみを停止、起動したい場合も多いと思いますが、その場合は、上の例だと以下のコマンドでできます。</p>
+<pre><code>sudo supervisorctl stop ecitizen
+sudo supervisorctl start ecitizen
+</code></pre>
+<p>supervisorctl には他にも便利なコマンドがあります。'supervisorctl help' でコマンドの一覧が表示され <code>supervisorctl help &lt;topic&gt;</code> で各コマンドの説明が表示されます。</p>
+<h3 id="self-contained-apps">補足 - Self-contained Apps を使う</h3>
+<p>Step2 で説明したように .NET Core アプリには、Portable Apps と Self-contained Apps の２種類があり、Self-contained Apps の方は .NET Core ランタイムをアプリ内に含むため独立した環境で動作させることができます。</p>
+<p>Vusial Studio の新規作成でプロジェクトを作成すると Portable Apps になります。Self-contained Apps に変更数するのは簡単で、コンソールアプリケーションであれば、初期状態では project.json は次のようになっています。</p>
+<p>project.json</p>
+<pre><code>{
+  &quot;version&quot;: &quot;1.0.0-*&quot;,
+  &quot;buildOptions&quot;: {
+    &quot;emitEntryPoint&quot;: true
+  },
+
+  &quot;dependencies&quot;: {
+    &quot;Microsoft.NETCore.App&quot;: {
+    　　&quot;type&quot;: &quot;platform&quot;,
+    　　&quot;version&quot;: &quot;1.0.1&quot;
+    }
+  },
+
+  &quot;frameworks&quot;: {
+    &quot;netcoreapp1.0&quot;: {
+      &quot;imports&quot;: &quot;dnxcore50&quot;
+    }
+  }
+}
+</code></pre>
+<p>それを、次のように、&quot;type&quot;: &quot;platform&quot; を消して、その代わりに runtimes を定義します。</p>
+<p>project.json</p>
+<pre><code>{
+  &quot;version&quot;: &quot;1.0.0-*&quot;,
+  &quot;buildOptions&quot;: {
+    &quot;emitEntryPoint&quot;: true
+  },
+
+  &quot;dependencies&quot;: {
+    &quot;Microsoft.NETCore.App&quot;: {
+      &quot;version&quot;: &quot;1.0.1&quot;
+    }
+  },
+
+  &quot;frameworks&quot;: {
+    &quot;netcoreapp1.0&quot;: {
+      &quot;imports&quot;: &quot;dnxcore50&quot;
+    }
+  },
+
+  &quot;runtimes&quot;: {
+    &quot;win7-x64&quot;: {},
+    &quot;win10-x64&quot;: {},
+    &quot;ubuntu.16.04-x64&quot;: {},
+    &quot;centos.7-x64&quot;: {},
+    &quot;osx.10.10-x64&quot;: {}
+  }
+}
+</code></pre>
+<p>Self-contained Apps の場合は、実行ファイルが生成されるので、そのまま実行することができますが OS によって実行ファイルが異なります。.NET Core は、マルチラットフォーム対応なので、例えば Windows PC で Ubuntu 用の Self-contained Apps を作成することができます。</p>
+<p>現状では,Self-contained Apps は、native コンパイルではないので、ファイル数が多く容量も最低でも50MBを超えます。しかし、単体で動作するので、AWS Lambda でも動かすことが可能です。</p>

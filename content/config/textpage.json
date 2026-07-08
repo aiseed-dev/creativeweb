@@ -1,0 +1,1112 @@
+[
+  {
+    "Part": "home",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 1,
+        "Menu": "ホーム",
+        "Title": "アプリケーションを作るということ - 個人開発のすすめ",
+        "RedirectUrl": null,
+        "PublishDate": "2009-06-21T22:42:32",
+        "UpdateDate": "2018-01-30T06:00:00",
+        "WriterID": 0
+      },
+      {
+        "Name": "index1",
+        "NaviHide": 1,
+        "Menu": "ホーム",
+        "Title": "Windows で Web サイトを構築しよう",
+        "RedirectUrl": "/",
+        "PublishDate": "2009-06-21T22:42:32",
+        "UpdateDate": "2013-06-09T20:46:52",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "learning",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 0,
+        "Menu": "プログラミング教室",
+        "Title": "中高生向けオンラインプログラミング教室",
+        "RedirectUrl": null,
+        "PublishDate": "2020-05-15T12:42:32",
+        "UpdateDate": null,
+        "WriterID": 0
+      },
+      {
+        "Name": "essay",
+        "NaviHide": 0,
+        "Menu": "小論文教室",
+        "Title": "小中高生向けオンライン小論文教室",
+        "RedirectUrl": null,
+        "PublishDate": "2020-05-15T12:42:32",
+        "UpdateDate": null,
+        "WriterID": 0
+      },
+      {
+        "Name": "why_learning",
+        "NaviHide": 1,
+        "Menu": "プログラミング教室を始めた理由",
+        "Title": "オンラインプログラミング教室を始めた理由",
+        "RedirectUrl": null,
+        "PublishDate": "2020-05-22T12:42:32",
+        "UpdateDate": null,
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "code",
+    "TextPages": [
+      {
+        "Name": "csharp",
+        "NaviHide": 0,
+        "Menu": "Pythonを使う理由",
+        "Title": "C# を捨てて Python を使うようになった理由",
+        "RedirectUrl": null,
+        "PublishDate": "2015-06-21T14:24:39",
+        "UpdateDate": "2019-04-16T18:35:27",
+        "WriterID": 0
+      },
+      {
+        "Name": "aspdotnetcore-linux",
+        "NaviHide": 0,
+        "Menu": "ASP.NET Core アプリを Linux で公開",
+        "Title": "ASP.NET Core アプリを Linux サーバーで公開",
+        "RedirectUrl": null,
+        "PublishDate": "2017-01-30T13:16:00",
+        "UpdateDate": "2019-02-17T17:02:00",
+        "WriterID": 0
+      },
+      {
+        "Name": "aspdotnetcore-linux-preview",
+        "NaviHide": 1,
+        "Menu": "ASP.NET Core",
+        "Title": "ASP.NET Core アプリを Linux サーバーで公開（project.json 版）",
+        "RedirectUrl": null,
+        "PublishDate": "2016-09-17 11:24:00",
+        "UpdateDate": "2017-01-30 13:16:00",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "aspnet-oss",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 1,
+        "Menu": "C# の OSS について",
+        "Title": "C# のオープンソース・ソフトウェアを使おう",
+        "RedirectUrl": null,
+        "PublishDate": "2009-06-21T22:58:12",
+        "UpdateDate": "2015-08-08T18:35:38",
+        "WriterID": 0
+      },
+      {
+        "Name": "excel-tools",
+        "NaviHide": 0,
+        "Menu": "Excel ファイル操作ライブラリー",
+        "Title": "C# の Excel ファイル操作ライブラリー",
+        "RedirectUrl": null,
+        "PublishDate": "2014-11-30T17:06:03",
+        "UpdateDate": "2015-07-25T20:18:07",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "collaboration",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 1,
+        "Menu": "共同作業",
+        "Title": "共同作業を効率的にするために ",
+        "RedirectUrl": null,
+        "PublishDate": "2013-09-04T14:54:41",
+        "UpdateDate": "2015-08-21T18:32:59",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "intranet",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 1,
+        "Menu": "情報共有",
+        "Title": "情報共有",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-25T22:17:48",
+        "UpdateDate": "2015-08-26T15:56:53",
+        "WriterID": 0
+      },
+      {
+        "Name": "webmatrix",
+        "NaviHide": 1,
+        "Menu": "WebMatrix で公開サーバー",
+        "Title": "WebMatrix (IIS Express)で公開サーバー",
+        "RedirectUrl": "/personal-site/webmatrix",
+        "PublishDate": "2011-02-12T12:58:41",
+        "UpdateDate": "2014-02-13T23:53:30",
+        "WriterID": 0
+      },
+      {
+        "Name": "sugar_crm",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Windows 7/Vista に SugarCRM をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2009-10-25T09:12:39",
+        "UpdateDate": "2015-08-04T13:10:36",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "design",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 1,
+        "Menu": "Web デザイン",
+        "Title": "「マンガでなれる？WEBデザイナー講座」を始めた理由",
+        "RedirectUrl": null,
+        "PublishDate": "2015-07-20T16:35:55",
+        "UpdateDate": "2015-08-30T17:39:37",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "umb",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 0,
+        "Menu": "Umbraco",
+        "Title": "Umbraco CMS でウェブページを作ろう",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:00:07",
+        "UpdateDate": "2015-07-26T15:22:57",
+        "WriterID": 0
+      },
+      {
+        "Name": "umb7azurewebsite",
+        "NaviHide": 0,
+        "Menu": "Azure Web サイトにインストール",
+        "Title": "Umbraco 7 を Azure Web サイトにインストール ",
+        "RedirectUrl": null,
+        "PublishDate": "2014-04-17T00:28:19",
+        "UpdateDate": "2015-07-25T16:00:59",
+        "WriterID": 0
+      },
+      {
+        "Name": "webpi46",
+        "NaviHide": 0,
+        "Menu": "5分間インストール",
+        "Title": "Umbraco の5分間インストール",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-12T22:57:10",
+        "UpdateDate": "2015-07-25T14:06:43",
+        "WriterID": 0
+      },
+      {
+        "Name": "install",
+        "NaviHide": 0,
+        "Menu": "インストール",
+        "Title": "Umbraco のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-15T19:43:50",
+        "UpdateDate": "2015-07-26T15:24:26",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-download",
+        "NaviHide": 1,
+        "Menu": "Umbraco のダウンロード",
+        "Title": "Umbraco のダウンロード",
+        "RedirectUrl": "/umb/vista-iis-settings",
+        "PublishDate": "2010-07-28T11:07:02",
+        "UpdateDate": "2014-04-17T13:38:59",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-iis-settings",
+        "NaviHide": 1,
+        "Menu": "Web サイトの用意",
+        "Title": "Web サイトの用意と Umbraco のダウンロード",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T23:29:51",
+        "UpdateDate": "2015-08-04T13:10:22",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-umbraco-settings",
+        "NaviHide": 1,
+        "Menu": "Umbracoのインストール",
+        "Title": "Umbracoのインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:07:42",
+        "UpdateDate": "2015-08-04T13:10:22",
+        "WriterID": 0
+      },
+      {
+        "Name": "web_pi",
+        "NaviHide": 1,
+        "Menu": "WPI によるインストール",
+        "Title": "Web Platform Installer による Umbraco のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T21:27:59",
+        "UpdateDate": "2015-08-04T13:10:22",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-config-file",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Umbraco の設定ファイル(web.config)の変更",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:08:51",
+        "UpdateDate": "2015-08-04T13:10:23",
+        "WriterID": 0
+      },
+      {
+        "Name": "getting-started",
+        "NaviHide": 0,
+        "Menu": "Web サイトの制作",
+        "Title": "Umbraco で Web サイトを制作 その１",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-21T19:09:36",
+        "UpdateDate": "2015-08-04T13:10:23",
+        "WriterID": 0
+      },
+      {
+        "Name": "settings",
+        "NaviHide": 1,
+        "Menu": "Web サイトの制作",
+        "Title": "Umbraco で Web サイトを制作 その３",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:09:41",
+        "UpdateDate": "2015-08-04T13:10:24",
+        "WriterID": 0
+      },
+      {
+        "Name": "api",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Bing API を使った UserControl の例",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:10:29",
+        "UpdateDate": "2015-08-04T13:10:24",
+        "WriterID": 0
+      },
+      {
+        "Name": "api2",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Bing API を使った UserControl の例",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:10:48",
+        "UpdateDate": "2015-08-04T13:10:25",
+        "WriterID": 0
+      },
+      {
+        "Name": "hosting",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Umbraco を動作させるのにお奨めのレンタルサーバー",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-28T11:11:39",
+        "UpdateDate": "2015-08-04T13:10:25",
+        "WriterID": 0
+      },
+      {
+        "Name": "install47",
+        "NaviHide": 1,
+        "Menu": "Umbracoのインストール",
+        "Title": "Umbracoのインストール",
+        "RedirectUrl": "/umb/install",
+        "PublishDate": "2011-04-09T16:40:37",
+        "UpdateDate": "2015-07-25T23:39:47",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-install",
+        "NaviHide": 1,
+        "Menu": "Windows 7/Vista にインストール",
+        "Title": "Umabraco を Windows 7/Vista にインストール",
+        "RedirectUrl": "/umb/install/",
+        "PublishDate": "2010-07-29T00:43:58",
+        "UpdateDate": "2014-04-17T13:39:00",
+        "WriterID": 0
+      },
+      {
+        "Name": "v40to45",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Umbraco 4.0.x から 4.5.x へのアップグレード",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-05T22:24:36",
+        "UpdateDate": "2015-08-04T13:10:26",
+        "WriterID": 0
+      },
+      {
+        "Name": "getting-start-with-umbraco",
+        "NaviHide": 1,
+        "Menu": "はじめての Umbraco",
+        "Title": "はじめての Umbraco",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-10T16:18:35",
+        "UpdateDate": "2015-08-04T13:10:26",
+        "WriterID": 0
+      },
+      {
+        "Name": "publish",
+        "NaviHide": 0,
+        "Menu": "WebMtrix からの発行",
+        "Title": "Umbraco の WebMtrix からの発行",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-17T19:30:49",
+        "UpdateDate": "2015-08-04T13:10:27",
+        "WriterID": 0
+      },
+      {
+        "Name": "css-settings",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Umbraco で Web サイトを制作 その２",
+        "RedirectUrl": null,
+        "PublishDate": "2011-02-13T16:52:04",
+        "UpdateDate": "2015-08-04T13:10:27",
+        "WriterID": 0
+      },
+      {
+        "Name": "razor",
+        "NaviHide": 0,
+        "Menu": "Razor を使う",
+        "Title": "Umbraco で Razor を使ってプログラミング",
+        "RedirectUrl": null,
+        "PublishDate": "2011-03-03T00:13:21",
+        "UpdateDate": "2015-08-04T13:10:28",
+        "WriterID": 0
+      },
+      {
+        "Name": "webpi5",
+        "NaviHide": 1,
+        "Menu": "5分間インストール",
+        "Title": "Umbraco 5 の5分間インストール",
+        "RedirectUrl": null,
+        "PublishDate": "2012-02-23T16:32:55",
+        "UpdateDate": "2015-08-04T13:10:29",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "server",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 0,
+        "Menu": "サーバーについて",
+        "Title": "サーバー/インフラについて",
+        "RedirectUrl": null,
+        "PublishDate": "2016-09-10T11:44:00",
+        "UpdateDate": null,
+        "WriterID": 0
+      },
+      {
+        "Name": "linux-vps",
+        "NaviHide": 0,
+        "Menu": "Linux VPS",
+        "Title": "低価格 Linux VPS を使う",
+        "RedirectUrl": null,
+        "PublishDate": "2016-09-12T22:52:00",
+        "UpdateDate": null,
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "personal-site",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 0,
+        "Menu": "自宅サーバ",
+        "Title": "Windows 10/8/7/Vista で自宅サーバー",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-19T22:14:37",
+        "UpdateDate": "2015-07-06T23:31:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "server",
+        "NaviHide": 0,
+        "Menu": "自宅サーバーの準備",
+        "Title": "ルータ、サーバ、回線、ドメイン等の用意",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-21T13:19:15",
+        "UpdateDate": "2015-07-01T22:35:08",
+        "WriterID": 0
+      },
+      {
+        "Name": "iis",
+        "NaviHide": 0,
+        "Menu": "IIS のインストール",
+        "Title": "Windows 10/8/7/Vista に IIS をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-22T15:09:27",
+        "UpdateDate": "2015-08-25T23:00:03",
+        "WriterID": 0
+      },
+      {
+        "Name": "2008-r2",
+        "NaviHide": 0,
+        "Menu": "SQL Server のインストール",
+        "Title": "SQL Server 2008 R2 Express のインストール",
+        "RedirectUrl": "/fc/2008-r2",
+        "PublishDate": "2010-04-24T17:28:49",
+        "UpdateDate": "2012-02-04T11:54:43",
+        "WriterID": 0
+      },
+      {
+        "Name": "sql-server-2008",
+        "NaviHide": 1,
+        "Menu": "SQL Server のインストール",
+        "Title": "SQL Server 2008 Express のインストール",
+        "RedirectUrl": "/fc/2008",
+        "PublishDate": "2009-09-22T21:34:11",
+        "UpdateDate": "2012-02-04T11:54:44",
+        "WriterID": 0
+      },
+      {
+        "Name": "php",
+        "NaviHide": 0,
+        "Menu": "PHP のインストール",
+        "Title": "Windows 8/7/Vista に PHP をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-23T22:13:38",
+        "UpdateDate": "2015-08-04T13:10:40",
+        "WriterID": 0
+      },
+      {
+        "Name": "mysql",
+        "NaviHide": 0,
+        "Menu": "MySQL のインストール",
+        "Title": "Windows 8/7/Vista に MySQL をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-09T15:31:57",
+        "UpdateDate": "2015-08-04T13:10:40",
+        "WriterID": 0
+      },
+      {
+        "Name": "mysql51",
+        "NaviHide": 1,
+        "Menu": "MySQL のインストール",
+        "Title": "Windows 8/7/Vista に MySQL をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-27T18:52:47",
+        "UpdateDate": "2015-08-04T13:10:41",
+        "WriterID": 0
+      },
+      {
+        "Name": "ftp",
+        "NaviHide": 0,
+        "Menu": "FTP サービスのインストール",
+        "Title": "Windows 10/8/7/Vista に FTP サービス をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2009-11-08T15:22:01",
+        "UpdateDate": "2015-08-04T13:10:41",
+        "WriterID": 0
+      },
+      {
+        "Name": "web_pi_mysql",
+        "NaviHide": 0,
+        "Menu": "WordPress のインストール",
+        "Title": "Windows 8/7/Vista に Web PI で MySQL をインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2009-10-17T16:09:14",
+        "UpdateDate": "2015-08-04T13:10:42",
+        "WriterID": 0
+      },
+      {
+        "Name": "web-site",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "IIS で Web サイトの追加",
+        "RedirectUrl": null,
+        "PublishDate": "2010-01-22T09:48:25",
+        "UpdateDate": "2015-08-04T13:10:43",
+        "WriterID": 0
+      },
+      {
+        "Name": "application",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "IIS でアプリケーション（仮想ディレクトリ）の追加",
+        "RedirectUrl": null,
+        "PublishDate": "2010-01-22T09:54:36",
+        "UpdateDate": "2015-08-04T13:10:43",
+        "WriterID": 0
+      },
+      {
+        "Name": "router",
+        "NaviHide": 0,
+        "Menu": "ルーターの設定",
+        "Title": "ルーターの設定",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-26T16:53:40",
+        "UpdateDate": "2015-08-04T13:10:44",
+        "WriterID": 0
+      },
+      {
+        "Name": "dynamic-dns",
+        "NaviHide": 0,
+        "Menu": "ダイナミック DNSの設定",
+        "Title": "ダイナミック DNSの設定",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-26T16:54:55",
+        "UpdateDate": "2015-08-04T13:10:45",
+        "WriterID": 0
+      },
+      {
+        "Name": "ftps",
+        "NaviHide": 1,
+        "Menu": "FTPS",
+        "Title": " FTP サービスで FTPS を使う",
+        "RedirectUrl": null,
+        "PublishDate": "2010-09-25T08:10:14",
+        "UpdateDate": "2015-08-04T13:10:45",
+        "WriterID": 0
+      },
+      {
+        "Name": "webmatrix",
+        "NaviHide": 1,
+        "Menu": "WebMatrix で公開サーバー",
+        "Title": "WebMatrix (IIS Express)で公開サーバー",
+        "RedirectUrl": null,
+        "PublishDate": "2011-01-26T22:51:32",
+        "UpdateDate": "2015-08-04T13:10:46",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "hosting",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 0,
+        "Menu": "ホスティング",
+        "Title": "Windows レンタルサーバー（共用サーバー）の比較",
+        "RedirectUrl": null,
+        "PublishDate": "2009-06-22T22:35:25",
+        "UpdateDate": "2015-07-05T19:05:34",
+        "WriterID": 0
+      },
+      {
+        "Name": "windows-vps",
+        "NaviHide": 0,
+        "Menu": "Windows VPS",
+        "Title": "Windows VPS の比較",
+        "RedirectUrl": null,
+        "PublishDate": "2012-01-03T15:54:06",
+        "UpdateDate": "2015-08-04T13:10:47",
+        "WriterID": 0
+      },
+      {
+        "Name": "amazon-ec2",
+        "NaviHide": 0,
+        "Menu": "Amazon EC2",
+        "Title": "Amazon EC2 で Windows サーバーを構築",
+        "RedirectUrl": null,
+        "PublishDate": "2010-09-23T09:14:13",
+        "UpdateDate": "2015-08-04T13:10:47",
+        "WriterID": 0
+      },
+      {
+        "Name": "expressweb",
+        "NaviHide": 0,
+        "Menu": "ExpressWeb",
+        "Title": "ExpressWeb - Windows レンタルサーバーの体験レポート",
+        "RedirectUrl": null,
+        "PublishDate": "2010-07-09T17:12:22",
+        "UpdateDate": "2015-08-04T13:10:48",
+        "WriterID": 0
+      },
+      {
+        "Name": "winserver",
+        "NaviHide": 0,
+        "Menu": "ウィンサーバー VPS",
+        "Title": "ウィンサーバー VPS の体験レポート",
+        "RedirectUrl": null,
+        "PublishDate": "2011-09-19T18:25:26",
+        "UpdateDate": "2015-08-04T13:10:49",
+        "WriterID": 0
+      },
+      {
+        "Name": "activeweb",
+        "NaviHide": 1,
+        "Menu": "ActiveWeb",
+        "Title": "ActiveWeb - Windows レンタルサーバーの体験レポート",
+        "RedirectUrl": null,
+        "PublishDate": "2009-06-23T23:51:49",
+        "UpdateDate": "2015-08-04T13:10:49",
+        "WriterID": 0
+      },
+      {
+        "Name": "ec2-setup",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Amazon EC2 で Windows 環境の構築　その1 リモートデスクトップで接続",
+        "RedirectUrl": null,
+        "PublishDate": "2010-10-16T11:03:09",
+        "UpdateDate": "2015-08-04T13:10:50",
+        "WriterID": 0
+      },
+      {
+        "Name": "ec2-japanese",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Amazon EC2 で Windows 環境の構築　その2 日本語 Windows",
+        "RedirectUrl": null,
+        "PublishDate": "2010-10-14T23:11:34",
+        "UpdateDate": "2015-08-04T13:10:50",
+        "WriterID": 0
+      },
+      {
+        "Name": "iis",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Windows Server 2008 の IIS のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-10-30T15:03:35",
+        "UpdateDate": "2015-08-04T13:10:51",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "fc",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 0,
+        "Menu": "SQL Server",
+        "Title": "SQL Server Express を活用しよう",
+        "RedirectUrl": null,
+        "PublishDate": "2009-06-21T23:11:36",
+        "UpdateDate": "2015-07-01T17:23:53",
+        "WriterID": 0
+      },
+      {
+        "Name": "2016-express",
+        "NaviHide": 0,
+        "Menu": "2016 Express",
+        "Title": "SQL Server 2016 Express のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2016-06-04T12:18:38",
+        "UpdateDate": "2016-06-04T12:18:38",
+        "WriterID": 0
+      },
+      {
+        "Name": "2014-express",
+        "NaviHide": 0,
+        "Menu": "2014 Express",
+        "Title": "SQL Server 2014 Express のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2014-04-02T12:18:38",
+        "UpdateDate": "2015-07-12T13:53:33",
+        "WriterID": 0
+      },
+      {
+        "Name": "2014-exprewt",
+        "NaviHide": 0,
+        "Menu": "2014 Express with Tool",
+        "Title": "SQL Server 2014 Express with Tool のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2014-04-02T16:37:02",
+        "UpdateDate": "2015-07-01T17:53:55",
+        "WriterID": 0
+      },
+      {
+        "Name": "2012-express",
+        "NaviHide": 0,
+        "Menu": "2012 Express",
+        "Title": "SQL Server 2012 Express のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2011-11-27T18:17:08",
+        "UpdateDate": "2015-07-01T17:54:55",
+        "WriterID": 0
+      },
+      {
+        "Name": "2012-exprewt",
+        "NaviHide": 0,
+        "Menu": "2012 Express with Tools",
+        "Title": "SQL Server 2012 Express with Tools のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2012-03-17T20:58:40",
+        "UpdateDate": "2015-07-01T17:56:08",
+        "WriterID": 0
+      },
+      {
+        "Name": "2008-r2",
+        "NaviHide": 0,
+        "Menu": "2008 Express",
+        "Title": "SQL Server 2008 R2 Express のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T17:57:29",
+        "UpdateDate": "2015-07-01T17:57:15",
+        "WriterID": 0
+      },
+      {
+        "Name": "sql-server-2008-express",
+        "NaviHide": 0,
+        "Menu": "2008 Express with Tool",
+        "Title": "SQL Server 2008 R2 Express Edition のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-05-12T20:02:10",
+        "UpdateDate": "2015-07-01T17:58:21",
+        "WriterID": 0
+      },
+      {
+        "Name": "web-pi",
+        "NaviHide": 0,
+        "Menu": "Web PI でインストール",
+        "Title": "SQL Server Express を Web PI でインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-10-31T19:11:12",
+        "UpdateDate": "2015-07-01T18:00:01",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-download",
+        "NaviHide": 1,
+        "Menu": "Umbraco のダウンロード",
+        "Title": "Umbraco のダウンロード",
+        "RedirectUrl": "/umb/vista-iis-settings",
+        "PublishDate": "2009-06-22T23:52:00",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-iis-settings",
+        "NaviHide": 1,
+        "Menu": "IISの設定",
+        "Title": "IISの設定",
+        "RedirectUrl": "/umb/vista-iis-settings",
+        "PublishDate": "2009-06-22T23:53:03",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-sql-server-settings",
+        "NaviHide": 0,
+        "Menu": "SQL Server の設定",
+        "Title": "SQL Server Express の設定",
+        "RedirectUrl": null,
+        "PublishDate": "2009-06-22T23:53:50",
+        "UpdateDate": "2015-08-04T13:10:29",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-umbraco-settings",
+        "NaviHide": 1,
+        "Menu": "Umbracoのインストール",
+        "Title": "Umbracoのインストール",
+        "RedirectUrl": "/umb/vista-umbraco-settings",
+        "PublishDate": "2009-06-22T23:55:06",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-config-file",
+        "NaviHide": 1,
+        "Menu": "",
+        "Title": "Umbraco の設定ファイル(web.config)の変更",
+        "RedirectUrl": "/umb/vista-config-file",
+        "PublishDate": "2009-06-22T23:55:47",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "install",
+        "NaviHide": 1,
+        "Menu": "インストール",
+        "Title": "Umbraco で CMS - インストール",
+        "RedirectUrl": "/umb",
+        "PublishDate": "2009-06-28T16:33:36",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "web_pi",
+        "NaviHide": 1,
+        "Menu": "WPI によるインストール",
+        "Title": "Web Platform Installer による Umbraco のインストール",
+        "RedirectUrl": "/umb/web_pi",
+        "PublishDate": "2009-08-22T23:40:36",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "settings",
+        "NaviHide": 1,
+        "Menu": "初めての Web サイトの作成",
+        "Title": "Umbraco による初めての Web サイトの作成",
+        "RedirectUrl": "/umb/settings",
+        "PublishDate": "2010-01-15T23:34:28",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "vista-install",
+        "NaviHide": 1,
+        "Menu": "Windows 7/Vista にインストール",
+        "Title": "Umabraco を Windows 7/Vista にインストール",
+        "RedirectUrl": "/umb/vista-install",
+        "PublishDate": "2009-06-22T23:15:31",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "api",
+        "NaviHide": 1,
+        "Menu": "",
+        "Title": "Bing API を使った UserControl の例",
+        "RedirectUrl": "/umb/api",
+        "PublishDate": "2010-01-16T22:39:10",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "api2",
+        "NaviHide": 1,
+        "Menu": "",
+        "Title": "Bing API を使った UserControl の例",
+        "RedirectUrl": "/umb/api2",
+        "PublishDate": "2010-01-16T22:47:22",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "2008-express",
+        "NaviHide": 1,
+        "Menu": "SQL Server のインストール",
+        "Title": "SQL Server 2008 Express のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-05-12T20:07:02",
+        "UpdateDate": "2015-08-04T13:10:30",
+        "WriterID": 0
+      },
+      {
+        "Name": "hosting",
+        "NaviHide": 1,
+        "Menu": "",
+        "Title": "Umbraco を動作させるのにお奨めのレンタルサーバー",
+        "RedirectUrl": "/umb/hosting",
+        "PublishDate": "2010-07-11T10:45:58",
+        "UpdateDate": "2014-04-02T17:47:06",
+        "WriterID": 0
+      },
+      {
+        "Name": "user-instance",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "SQL Server Express Edition でのデータベース作成法",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T17:24:22",
+        "UpdateDate": "2015-08-04T13:10:30",
+        "WriterID": 0
+      },
+      {
+        "Name": "sort-order",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "SQL Server の照合順序",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T17:24:44",
+        "UpdateDate": "2015-08-04T13:10:31",
+        "WriterID": 0
+      },
+      {
+        "Name": "remote",
+        "NaviHide": 0,
+        "Menu": "リモート接続",
+        "Title": "SQL Server Express にリモート接続",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T17:25:01",
+        "UpdateDate": "2015-08-04T13:10:31",
+        "WriterID": 0
+      },
+      {
+        "Name": "ssrs",
+        "NaviHide": 1,
+        "Menu": "Reporting Services",
+        "Title": "Reporting Services の追加インストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T17:25:22",
+        "UpdateDate": "2015-08-04T13:10:32",
+        "WriterID": 0
+      },
+      {
+        "Name": "ssrs-settings",
+        "NaviHide": 1,
+        "Menu": "レポートサーバーの設定",
+        "Title": "レポートサーバーの設定",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T17:25:45",
+        "UpdateDate": "2015-08-04T13:10:33",
+        "WriterID": 0
+      },
+      {
+        "Name": "2008",
+        "NaviHide": 1,
+        "Menu": "Express のインストール",
+        "Title": "SQL Server 2008 Express のインストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-01T18:28:38",
+        "UpdateDate": "2015-08-04T13:10:33",
+        "WriterID": 0
+      },
+      {
+        "Name": "apppool-identity",
+        "NaviHide": 0,
+        "Menu": "Windows 認証",
+        "Title": "ASP.NET で MSSQL に Windows 認証で接続",
+        "RedirectUrl": null,
+        "PublishDate": "2010-08-02T22:38:31",
+        "UpdateDate": "2015-08-04T13:10:34",
+        "WriterID": 0
+      },
+      {
+        "Name": "ssmse",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "SQL Server Management Studio Express の追加インストール",
+        "RedirectUrl": null,
+        "PublishDate": "2010-09-20T14:01:10",
+        "UpdateDate": "2015-08-04T13:10:35",
+        "WriterID": 0
+      },
+      {
+        "Name": "sqlserver-2008r2-express",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "SQL Server 2008 R2 Express Edition について",
+        "RedirectUrl": null,
+        "PublishDate": "2012-03-11T19:34:31",
+        "UpdateDate": "2015-08-04T13:10:35",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "tips",
+    "TextPages": [
+      {
+        "Name": "index",
+        "NaviHide": 1,
+        "Menu": " Windows Tips",
+        "Title": " Windows Tips",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-27T08:58:44",
+        "UpdateDate": "2015-08-26T15:58:38",
+        "WriterID": 0
+      },
+      {
+        "Name": "firewall-sql-server",
+        "NaviHide": 0,
+        "Menu": null,
+        "Title": "SQL Server をリモート接続－ファイアウォールの設定",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-28T20:41:17",
+        "UpdateDate": "2015-08-04T13:10:36",
+        "WriterID": 0
+      },
+      {
+        "Name": "iis_acl",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "IIS のアクセス許可",
+        "RedirectUrl": null,
+        "PublishDate": "2009-10-05T00:17:31",
+        "UpdateDate": "2015-08-04T13:10:38",
+        "WriterID": 0
+      },
+      {
+        "Name": "firewall",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Web ページを公開するには - ファイアウォールの設定",
+        "RedirectUrl": null,
+        "PublishDate": "2009-09-27T08:58:59",
+        "UpdateDate": "2015-08-04T13:10:37",
+        "WriterID": 0
+      },
+      {
+        "Name": "apppool-identity",
+        "NaviHide": 1,
+        "Menu": "",
+        "Title": "ASP.NET で SQL Server 2008 Express に Windows 認証",
+        "RedirectUrl": "/fc/apppool-identity",
+        "PublishDate": "2009-10-20T22:41:29",
+        "UpdateDate": "2013-05-20T16:55:59",
+        "WriterID": 0
+      },
+      {
+        "Name": "explorer",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "エクスプローラで FTP クライアント",
+        "RedirectUrl": null,
+        "PublishDate": "2009-11-15T14:19:26",
+        "UpdateDate": "2015-08-04T13:10:38",
+        "WriterID": 0
+      },
+      {
+        "Name": "firewall-ftp",
+        "NaviHide": 1,
+        "Menu": null,
+        "Title": "Windows ファイアーウォールの設定 - FTP",
+        "RedirectUrl": null,
+        "PublishDate": "2010-09-25T12:09:30",
+        "UpdateDate": "2015-08-04T13:10:39",
+        "WriterID": 0
+      }
+    ]
+  },
+  {
+    "Part": "sql-server",
+    "TextPages": [
+      {
+        "Name": "remote",
+        "NaviHide": 1,
+        "RedirectUrl": "/fc/remote/"
+      },
+      {
+        "Name": "2008r2rs",
+        "NaviHide": 1,
+        "RedirectUrl": "/fc/ssrs-settings/"
+      },
+      {
+        "Name": "ssrs",
+        "NaviHide": 1,
+        "RedirectUrl": "/fc/ssrs/"
+      },
+      {
+        "Name": "sort-order",
+        "NaviHide": 1,
+        "RedirectUrl": "/fc/sort-order/"
+      }
+    ]
+  }
+]

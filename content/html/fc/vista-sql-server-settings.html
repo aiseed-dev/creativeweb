@@ -1,0 +1,30 @@
+<div id="ctl01_mainContent_ctl00_divSingleItem">
+<p>SQL Server Express （MSSQLE） の設定は SQL Server Management Studio Express (SSMSE) を使用して作成します。ローカルのサーバーにインストールして使用する場合は、共有メモリ接続により接続するため特に何も設定することなく初期状態で接続できます。</p>
+<p>リモート接続をする場合の設定は、以下のページにメモをしています。<br /> <a href="/sql-server/remote/">SQL Server 2008 Express にリモート接続</a></p>
+<p>SSMSE で ローカルの MSSQL に接続する場合はWindows 認証を使えば手軽にできますが、ASP.NET のアプリケーションから Windows 認証で接続する場合は、ユーザーの登録とマッピングが必要になるので以下のページにメモをました。<a href="/tips/apppool-identity/"><br /> ASP.NET で MSSQL に Windows 認証で接続</a></p>
+<p>MDF ファイルのアタッチによるデータベースの作成につては、以下にメモをしています。<br /> <a href="/sql-server/user-instance/">Express のユーザーインスタンスを利用した作成方法</a></p>
+<h4><strong>データベース及びログインアカウントの作成</strong><strong>の手順</strong></h4>
+<p>以下では、ローカルのサーバーに SQL Server 2008 R2 Express がインストールされ、共有メモリ接続により接続する場合の例で説明しています。ローカルのサーバーへ接続する場合は、サーバー名の他に、(local)、localhost、. （ピリオド） も使用することができます。</p>
+１．「スタート」-&gt;「すべてのプログラム」-&gt;「Microsoft SQL Server 2008 R2」-&gt;「SQL Server Management Studio Express」の順にクリックして、SSMSE を起動します。<br /> ２．SSMSE が起動したら、「サーバーへの接続」のダイアログが表示されるので、サーバー名の項目に、「サーバー名」、「(local)」、「localhost」、「.」のいずれかを入力します。なお、名前付きインスタンスでインストールした場合は、サーバー名の後ろに\インスタンス名を追加します。例えば、インスタンス名を SQLEXPRESSに設定した場合は、「サーバー名\SQLEXPRESS」となります。なお、共有メモリ接続では、サーバー名に IP アドレスを使用することはできません。<br /> 「認証」については、SQL Server の管理者に指定したユーザーでマシンにログインしているのであれば「Windows認証」のままで接続することもできるし、「SQL Server 認証」を選択し、ログインには「sa」と入力し、パスワードはインストールの時に設定したパスワードを入力して接続することもできます。なお、sa は、ビルトインのSQL Server のシステム管理者アカウントです。<br /> <img width="416" height="311" src="/img/m/17148/settings01.png" alt="settings01.png"/><br /> <br /> ３．「接続」ボタンをクリックして、サーバーに接続します。<br /> ４．データベースの接続したら、Umbraco で使用するデータベースを作成します。「データベース」フォルダーを選択して右クリックして、「新しいデータベース」を選択します。<br /> <img width="649" height="465" src="/img/m/17153/settings02_649x465.jpg" alt="settings02.png"/><br /> <br /> ５．データベース名を入力して（ここでは「umbraco」とします)、「OK」ボタンをクリックします。<br /> <img width="649" height="583" src="/img/m/17158/settings03_649x583.jpg" alt="settings03.png"/><br /> <br /> ６．これでデータベースが作成できたので、ログインアカウントを作成します。「セキュリティ」フォルダーを右クリックして、「新規作成」をクリックして、「ログイン」を選択します。<br /> <img width="650" height="465" src="/img/m/17163/settings04_650x465.jpg" alt="settings04.png"/><br />
+<div><br /> ７．「全般」ページを選択します。<br /> 「ログイン名」を入力します（ここでは、umbracouser を使用します）。 SQL Server 認証を選択して、「パスワード」を入力し、「パスワードの確認入力」も入力します。</div>
+<div><img width="649" height="583" src="/img/m/17168/settings05_649x583.jpg" alt="settings05.png"/></div>
+<p>８．「ユーザー マッピング」ページを選択します。先に作成したデータベース（umbraco）の「マップ」の列のボックスをチェックします。 次に、「umbraco のデータベース ロール メンバシップ」で、「db_owner」にチェックを追加します。入力が終わったら、「OK」 ボタンをクリックします。これで、ログインアカウント umbracouser が作成され、umbracouser は、データベースumbraco に関しては db_owner のメンバーとなるため、テーブルの作成、修正、読込、書込等すべての作業を実行できるようになります。<br /> <img width="649" height="583" src="/img/m/17173/settings06_649x583.jpg" alt="settings06.png"/></p>
+<p>９．確認のため作成したログインアカウント（umbracouser）で接続します</p>
+9-1. 「ファイル」メニューをクリックし、「オブジェクト エクスプローラを切断」をクリックして、接続を切断します。<br /> 9-2. 「ファイル」メニューをクリックし、「オブジェクト エクスプローラを接続」をクリックします。<br /> 9-3. 下の図のように「サーバーへの接続」ダイアログが表示されます。「認証」は「SQL Server 認証」を選択し、「ログイン」は作成したログインアカウント（umbracouser）を入力し、「パスワード」は先に設定したパスワードを入力します。<br /> <img width="416" height="311" src="/img/m/17178/settings07.png" alt="settings07.png"/><br /> 9-4. 「接続」ボタンをクリックして、接続できれば SQL Server の設定は完了です。</div>
+<div><br />
+<h6>１０．接続できない場合の対応</h6>
+<p><strong>10-1. ログインアカウント sa で接続できない場合</strong></p>
+<p>10-1-1. SQL Server 認証モードが使用可能になっているか確認するため、Windows 認証でサーバーに接続します。<br /> <img width="416" height="311" src="/img/m/17183/settings08.png" alt="settings08.png"/></p>
+<p>10-1-2. サーバーを右クリックして、プロパティを選択します。<br /> <img width="651" height="466" src="/img/m/17188/settings09_651x466.jpg" alt="settings09.png"/></p>
+<p>10-1-3. 「セキュリティ」ページを選択して、SQL Server 認証モードが使用可能になっているか確認します。<br /> <img width="649" height="583" src="/img/m/17193/settings10_649x583.jpg" alt="settings10.png"/></p>
+<p>10-1-4. 次に、ログインアカウント sa が有効になっているかどうか確認します。「セキュリティ」フォルダを展開して、「ログイン」を展開すると「sa」があるので右クリックして、「プロパティ」を選択します。次に、「状態ページ」を選択して、「データベースエンジンに接続する権限」が「許可」になっているか、「ログイン」が「有効」になっているかどうか確認します。<br /> <img width="649" height="583" src="/img/m/17198/settings11_649x583.jpg" alt="settings11.png"/></p>
+<p>10-1-5. 以上を確認しても原因がわからない場合は、エラーログの確認をします。「管理」フォルダーを展開し、「SQL Server ログ」フォルダーを右クリックし、「表示」をクリックし、「SQL Server ログ」を選択するとログが表示されます。以下のように、ログオンエラーの理由がわかるので、それにより対応します。<br /> 2009-05-25 23:45:55.36 ログオン　　エラー: 18456、重大度: 14、状態: 8。<br /> 2009-05-25 23:45:55.36 ログオン　　Login failed for user 'sa'. 理由: パスワードが、指定されたログインのパスワードと一致しませんでした。 [クライアント: &lt;local machine&gt;]<br /> <img width="650" height="464" src="/img/m/17203/settings12_650x464.jpg" alt="settings12.png"/></p>
+<p><strong>10-2. ログインアカウント sa では接続できるが、umbracouser で接続できない場合</strong><br /> エラーログで理由を確認して対応します。</p>
+<h6 id="ctl01_mainContent_ctl00_divSingleItem"><strong>接続文字列</strong></h6>
+<p>.NET Framework Data Provider for SQL Server（providerName="System.Data.SqlClient"）の場合の接続文字列は、以下のようになります。</p>
+<div><strong>・既定のインスタンスでSQL Server 認証の場合</strong>
+<p>Server=(local);Database=umbraco;<span>User Id</span>=umbracouser;<span>Password</span>=password;<br /> （別の表記）<br /> <span>Data Source</span>=.;<span>Initial Catalog</span>=umbraco;<span>User Id</span>=umbracouser;<span>Password</span>=password;</p>
+<p><strong>・名前付きインスタンス（インスタンス名：SQLEXPRESS）でSQL Server 認証の場合</strong></p>
+<p>Server=.\SQLEXPRESS;Database=umbraco;<span>User Id</span>=umbracouser;<span>Password</span>=password;<br /> （別の表記）<br /> <span>Data Source</span>=locahost\SQLEXPRESS;<span>Initial Catalog</span>=umbraco;<span>User Id</span>=umbracouser;<span>Password</span>=password;</p>
+</div>
+</div>

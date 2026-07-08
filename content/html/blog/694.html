@@ -1,0 +1,81 @@
+<p><a href="http://umbraco.org/">Umbraco CMS</a> の次期バージョンである Umbraco 5 (Jupiter) は ASP.NET MVC 3 ベースで作成される予定であり、<a href="http://orchardproject.net/">Orchard CMS</a> も MVC 3 ベースで開発中なので、ASP.NET MVC を勉強しないといけないと思っていたのですが、11月8日に <a href="http://www.microsoft.com/downloads/en/details.aspx?FamilyID=a920ccee-1397-4feb-824a-2dfefee47d54&amp;displaylang=en">ASP.NET MVC 3 RC</a> が公開されたので、ASP.NET MVC を少し学習しています。</p>
+<h5>1. マニュアルについて</h5>
+<p>Microsoft の <a href="http://msdn.microsoft.com/ja-jp/asp.net/aa336581.aspx">ASP.NET MVC の日本語のページ</a>もかなり充実してきており、<a href="http://msdn.microsoft.com/ja-jp/asp.net/ff630143.aspx">ASP.NET MVC チュートリアル</a>、<a href="http://http//msdn.microsoft.com/ja-jp/asp.net/gg315881.aspx">MVC Music Store チュートリアル</a>の日本語訳ができていて参考になりました。ただし、<a href="http://http//msdn.microsoft.com/ja-jp/asp.net/gg315881.aspx">MVC Music Store チュートリアル</a>については、日本語訳は、バージョンが 0.8 がやっと公開されたところですが、<a href="http://www.asp.net/mvc/tutorials/mvc-music-store-part-1">英語版</a>では Ver 1.0 が 10月 8日に公開されていて内容も Ver 0.8 よりかなり充実しています。これらは ASP.NET MVC 2 についてのものですが、ASP.NET MVC 3 については、CodeZine 等で以下のとおり Scott Guthrie 氏のブログが翻訳されているので、それをみれば理解することはそれほど難しいことではないと思います。</p>
+<ul>
+<li><a href="http://www.atmarkit.co.jp/fdotnet/scottgublog/20100714razor/razor.html">Razorの導入－ASP.NETの新ビューエンジン</a>（7月）</li>
+<li><a href="http://www.atmarkit.co.jp/fdotnet/scottgublog/20100811aspnetmvc3/aspnetmvc3.html">ASP.NET MVC 3 プレビュー1</a>（7月）</li>
+<li><a href="http://weblogs.asp.net/scottgu/archive/2010/10/06/announcing-nupack-asp-net-mvc-3-beta-and-webmatrix-beta-2.aspx">ASP.NET MVC 3 ベータ版</a>（10月）</li>
+<li><a href="http://codezine.jp/article/detail/5549">ASP.NET MVC 3: Razorの@modelキーワード</a>（10月）</li>
+<li><a href="http://codezine.jp/article/detail/5548">ASP.NET MVC 3: Razorでのレイアウト</a>（10月）</li>
+</ul>
+<p>ASP.NET MVC 2 のプロジェクトから ASP.NET MVC 3 へのアップグレードの方法については、<a href="http://www.asp.net/learn/whitepapers/mvc3-release-notes">リリースノート（英文）</a>に、msdn には、<a href="http://msdn.microsoft.com/en-us/library/gg416515%28v=VS.98%29.aspx">ASP.NET MVC 3 のドキュメント（英文）</a>があります。</p>
+<h5>2. MVC 3 の開発環境について</h5>
+<p>ASP.NET 4.0 及び Visual Studio 2010 が必要です。Visual Studio は、Visual Web Developer 2010 Express でも大丈夫なので、無料で環境を構築することができます。Visual Studio 2010 Professional 以上がないと単体テストの作成ができませんが、MVC を学習するのであれば、Web Developer Express でも特に問題はありません。</p>
+<h5>3. MVC 3 Razor について</h5>
+<p>MVC 3 での新機能の目玉の一つは、Razor ビューエンジンです。RC 版では、Visual Studio のインテリセンスの機能も有効になって使いやすくなっています。MVC 3 Razor の機能については、Scott Guthrie 氏のブログでわかりやすく解説されているので理解は容易でした。Razor の売りは、＠文字を先頭につけてコード・ブロックを示し、明示的に閉じる必要がなくなったこと、レイアウトの記述の簡略化、@model キーワードの導入により入力が効率化できるということです。どの程度効率化できるかを具体的に比較するため、MVC Music Store チュートリアルのサンプルを Razor に変換してみました。下の図のようになり、文字数が647文字から348文字に減少し、見た目もかなりすっきりしたので、かなり効果があるのがわかります。少し話はそれるのですが、このような機能は、使う側には簡単になのですが、作る側では構文を自動的に解析するという高い技術力が要求されるし、その手間も相当なものだと思うのですが、このようなものを開発してしまう Microsoft の技術力には感心させられました。</p>
+<p>MVC Music Store チュートリアル英語版 Page 86</p>
+<p><a href="/img/w/2010/12/28f269be43d0_8563/image.png"><img width="615" height="416" src="/img/w/2010/12/28f269be43d0_8563/image_thumb.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>MVC 3 Razor の場合</p>
+<p><a href="/img/w/2010/12/28f269be43d0_8563/image_3.png"><img width="618" height="326" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_3.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<h5>4. パッケージについて</h5>
+<p>ASP.NET MVC では、jQuery 等の javascript のライブラリは使いやすくなったのですが、一方で ASP.NET Form のコンポーネントの多くが使用できなくなりました。開発作業を効率化するためには、OSS や商用のコンポーネントが広く利用できるのは重要なことです。ASP.NET MVC でも MVC 3 になって、このことがかなり考慮されてきているように感じられました。</p>
+<p>まず、MVC 3 をインストールすると NuGet Package Manager が Visual Studio にインストールされるようになりました。Nuget は、プロジェクトにパッケージを簡単にインストールするためのツールで、下の図のように簡単にインストールできるようになります。 <br /><a href="/img/w/2010/12/28f269be43d0_8563/image_4.png"><img width="622" height="403" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_4.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>次に、MVC 3 をインストールすると System.Web.Helpers に以下のようなヘルパーが登録され利用できるようになっています。</p>
+<table border="1" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td width="121" valign="top">
+<p>ヘルパー</p>
+</td>
+<td width="517" valign="top">
+<p>概要</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>Chart</p>
+</td>
+<td width="517" valign="top">
+<p>チャートの描画</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>Crypto</p>
+</td>
+<td width="517" valign="top">
+<p>ハッシュアルゴリズムを使ってパスワードの作成</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>WebGrid</p>
+</td>
+<td width="517" valign="top">
+<p>データベースのデータ等の表の描画。ページングと並べ替えをサポート</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>WebImage</p>
+</td>
+<td width="517" valign="top">
+<p>画像の描画</p>
+</td>
+</tr>
+<tr>
+<td width="121" valign="top">
+<p>WebMail</p>
+</td>
+<td width="517" valign="top">
+<p>電子メールの送信</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>また、WebMatrix では、Twitter.Search や ReCaptcha 等の機能を持つ Microsoft.Web.Helpers.dll というヘルパーが提供されますが、Visual Studio からもこのアセンブリを参照すれば利用することができます。</p>
+<p>例えば、Chart に関していえば、ASP.NET Charting Controls を少し設定をしてやれば（<a href="http://weblogs.asp.net/melvynharbour/archive/2008/11/25/combining-asp-net-mvc-and-asp-net-charting-controls.aspx">参照</a>）、以前から MVC で利用することができましたが、MVC 3 からは正式に対応するということで、設定無しで Razor に直接記述することもできるし、Controllers に記述することができます。</p>
+<p>WebMatrix のチュートリアルにある <a href="http://www.asp.net/webmatrix/tutorials/asp-net-web-pages-api-reference">ASP.NET API Quick Reference</a> にある例では、Razor に記述する場合は、</p>
+<p><a href="/img/w/2010/12/28f269be43d0_8563/image_5.png"><img width="514" height="146" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_5.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>Controllers に記述する場合は、以下のように記述して、Razor に &lt;img src="@Url.Content("~/home/GetChart")" /&gt; というように記述してやれば上と同じように表示されます。 <br /><a href="/img/w/2010/12/28f269be43d0_8563/image_6.png"><img width="516" height="162" src="/img/w/2010/12/28f269be43d0_8563/image_thumb_6.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p>また、Write に代えて Save にすればファイルにグラフのイメージを保存できるし、SaveToCache にすればキャッシュにイメージを保存することができます。Chart については、<a href="http://code.google.com/intl/ja/apis/visualization/documentation/">Google Chart Tools</a> や <a href="http://www.jscharts.com/">JS Chart</a> という選択肢もありますが、Chart にはサーバー側で作成できるという特徴があります。このように、ASP.NET MVC においても、多くのツールが提供されより楽しくプログラミングができるようになることを期待しています。</p>

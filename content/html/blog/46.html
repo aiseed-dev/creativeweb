@@ -1,0 +1,13 @@
+<p>ActiveWebにWordPressをインストールする方法を簡単にメモしておきます。インストールする方法の詳しい解説をブログに書いている方がいますので詳しい解説が必要な場合は <a href="http://www.lightwind.jp/wp/?cat=5" target="_blank" title="WordPressのインストール">WordPressのインストール</a>を見てください。その解説の中にある配置ディレクトリは、作らなくても問題はなく、httpdocsの下にFTPでディレクトリを作成してそこにアップロードするだけ大丈夫です。試してはいませんがルートで運用することも可能なように思います。</p>
+<p><strong>１．データベースの用意</strong></p>
+<p>まず、MySQLのデータベースを用意します。新規に作成するのが原則ですが、Joomla等で使用しているものがあれば、それを使用することも可能です。</p>
+<p><strong>２．WordPressの配置</strong></p>
+<p>次に、WordPressをダウンロードして、エディターでwp-config-sample.phpを編集してデータベースの接続情報を書き、wp-config.phpと名前を変えて保存します。エディターは、UTF-8に対応したものを使用し、BOMをつけないようにします。Windiowsのメモ帳は自動的にBOMをつけてしまうので使用しないようにします。それから、FTP でhttpdocsの下にディレクトリを作成してアップロードします。ブラウザーで http://yourhost/wordpressのインストールディレクトリ/wp-admin/を開くとインストーラーが起動されます。なお、接続のパラメータが間違っていても、下のようなそっけないエラーが表示されるので、よく確認してください。</p>
+<p><a href="http://awoni.net/img/w/2009/04/wordpress0.jpg"><img width="300" height="195" src="http://awoni.net/img/w/2009/04/wordpress0-300x195.jpg" alt="サーバーエラー" class="size-medium wp-image-48"/></a></p>
+<p><strong>３．パーミッションの設定</strong></p>
+<p>このままでWordpressは動作しますが、画像をアップロードしようとすると以下の図のようなエラーが発生します。画像がwp-content フォルダー内に保存ができるようにwp-content フォルダーに編集のパーミッションを与える必要があります。</p>
+<dl id="attachment_49" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="http://awoni.net/img/w/2009/04/wordpress1.jpg"><img width="300" height="227" src="http://awoni.net/img/w/2009/04/wordpress1-300x227.jpg" alt="アップロードエラー" class="size-medium wp-image-49"/></a></dt></dl>
+<p>ActiveWeb のコントロールマネージャのファイルマネージャを使用して以下のように、wp-content フォルダーでPlesk IIS User とPlesk IIS WP User に編集の権限を与えます。</p>
+<p><a href="http://awoni.net/img/w/2009/04/wordpress2.jpg"><img width="300" height="227" src="http://awoni.net/img/w/2009/04/wordpress2-300x227.jpg" alt="アクセスパーミッションを設定" class="size-medium wp-image-52"/></a></p>
+<p><strong>４．パーマリンクの設定</strong></p>
+<p>IIS は、mod_rewrite をサポートしていないため、Apache の場合のように簡単にパーマリンクの設定ができません。設定の方法は、WordPress のドキュメントの<a href="http://wpdocs.sourceforge.jp/%E3%83%91%E3%83%BC%E3%83%9E%E3%83%AA%E3%83%B3%E3%82%AF%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9#mod_rewrite_.E3.81.AA.E3.81.97.E3.81.A7.E3.81.AE.E3.83.91.E3.83.BC.E3.83.9E.E3.83.AA.E3.83.B3.E3.82.AF.E3.81.AE.E8.A8.AD.E5.AE.9A" target="_blank" title="パーマリンクの使い方">パーマリンクの使い方</a>に記載がありますので参考にしてください。</p>

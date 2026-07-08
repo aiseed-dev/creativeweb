@@ -1,0 +1,14 @@
+<p>ASP.NET でローカルホストのSQL Server 2008 Express に 接続する際には Windows 認証を利用することができます。Windows 認証を利用するメリットとしては Web.config にパスワードを記述する必要がなくなるという点があります。</p>
+<p><strong>Windows Vista sp2 及び Windows 7 で Windows 認証を利用する時には、アプリケーションプールのデフォルトの動作アカウントが変更になっているため、SQL Server の権限設定をするアカウントに注意してください。</strong>従前、アプリケーションプールはデフォルトでは、 NETWORK SERVICE のアカウントで動作していましたが、Vista sp2 以降、セキュリティの向上のため、アプリケーションプール固有（Application Pool Identity）のアカウントが使用されるようになりました。アプリケーションプールと同じ名前のアカウントが生成されて、そのアカウントを使用してアプリケーションプールのワーカープロセスが動作します。たとえば、デフォルトのアプリケーションプールである DefaultAppPool の場合は、DefaultAppPool というアカウントでワーカープロセスが動作します。</p>
+<p>ASP.NET アプリケーションで Windows 認証を使用して、SQL Server 2008 Express のデータベースにログインをしたい場合は、IIS AppPool\アプリケーションプールの名前 （DefaultAppPool の場合 IIS AppPool\DefaultAppPool）というログインユーザーをデータベースエンジンに追加し、作成したデータベースに db_owner の権限を付与するようにします。なお、Application Pool Identity は Users グループに属するので、BUILTIN\Users に db_owner の権限を付与することで簡単に設定することができますが、任意のアプリケーションプールから接続できるようになるのでセキュリティ面は弱くなります。また、IIS_IUSRS グループについては、ログインとして登録できません。</p>
+<p>以下は、mojoportal というデータベースに、DefaultAppPool のアカウントに権限を設定する具体的な手順のメモです。</p>
+<p>１．SQL Server Management Studio Express（SSMS）を起動して、データベースエンジンに接続します。オブジェクトエクスプローラで、［セキュリティ］の［ログイン］を選択して右クリックして［新しいログイン(N)...］を選択します。すると次のようにログインの新規作成の入力画面が表示されます。「ログイン名」の項目に、IIS AppPool\DefaultAppPool と入力します。「ログイン名」を入力する場合、検索ボタンから検索して設定をすることが多いとおもいますが、「IIS AppPool\アプリケーションプールの名前」のユーザーアカウントは検索をしても出てきません。直接入力をする必要があります。<br /> <img width="500" height="449" src="/img/m/5571/sql01_500x449.jpg" alt="sql01"/></p>
+<p>２．［ページの選択］でユーザーマッピングを選択し、［このログインにマップされたユーザー］で、作成したデータベース（ここではmojoPortal）を選択て、［mojoPortal のデータベースロールメンバーシップ］でdbo_owner にチェックします。それから、「OK」ボタンをクリックします。<br /> <img width="500" height="449" src="/img/m/5576/sql02_500x449.jpg" alt="sql02"/></p>
+<p>ここまで設定できると、ASP.NET からSQL Server 2008 Express の データベースに dbo_owner の権限でアクセスできるようになります。</p>
+<p>参考にしたページ<br /> <a href="http://learn.iis.net/page.aspx/624/application-pool-identities/"> Application Pool Identities</a></p>
+<p><strong>Windows 認証の場合の接続文字列</strong></p>
+<p>.NET Framework Data Provider for SQL Serve（providerName="System.Data.SqlClient"）の場合の接続文字列は、以下のようになります。</p>
+<p>・名前付きインスタンス（インスタンス名 SQEXPRESS）の場合</p>
+<p>Server=.\SQLEXPRESS;Database=databasename;<span>Integrated Security</span>=<span>True;</span><br /> （別の表記）<br /> <span>Data Source</span>=localhost\SQLEXPRESS;<span>Initial Catalog</span>=databasename;<span>Integrated Security</span>=<span>SSPI;</span></p>
+<p>・既定のインスタンスの場合</p>
+<p>Server=.;Database=databasename;<span>Integrated Security</span>=<span>True;</span><br /> （別の表記）<br /> <span>Data Source</span>=localhost;<span>Initial Catalog</span>=databasename;<span>Integrated Security</span>=<span>SSPI;</span></p>

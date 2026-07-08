@@ -1,0 +1,49 @@
+
+<p>Windows 7/Vista（Home Premium
+以上）のローカルマシンにインストールする場合の手順の説明です。なお、Vista Home Basic と Windows 7
+Starter では、ASP.NET が動作しないため、インストールはできません。</p>
+
+<div><a href="http://umbraco.org/">Umbraco</a>
+をローカルのマシンにインストールする最も簡単な方法は、Microsoft の <a
+href="http://www.microsoft.com/web/downloads/platform.aspx">Web
+Platform Installer</a> （Web PI）を利用する方法です。Web PI を利用すれば、IIS 7、SQL
+Server 2008 R2 Express、SQL Server 2008 R2 Management Studio
+Express（SSMS）のインストールもあわせて簡単にすることができます。なお、Web PI
+を利用すれば、SSMSをインストールしなくても、Umbraco
+をインストールできますが、運用でのデータベースのバックアップ等のことを考慮すれば、他のマシンのSSMSを使用する場合を除いては、インストールしておいた方がいいでしょう。</div>
+
+<ol>
+<li><a href="/fc/web_pi/">Web Platform Installer を使って Umbraco
+をインストール</a></li>
+
+<li><a href="/fc/vista-umbraco-settings/">Umbraco のインストール</a></li>
+
+<li><a href="/fc/vista-config-file/">設定ファイルの変更</a></li>
+
+<li><a href="/tips/firewall/">ファイアウォールの設定</a></li>
+</ol>
+
+<p>Web PIを使用しないインストールの大まかな手順は以下のようになります。他のASP.NET
+のアプリケーションのインストールと同じような手順です。Umbraco そのもののインストールは簡単です。Umbraco 4.0.x
+の場合は、「ウェブサイトのルートディレクトリにインストールする必要がある」という点に注意してください。Umbraco
+4.5.x&nbsp;の場合は、仮想ディレクトリに対応しています。</p>
+
+<ol>
+<li><a href="/fc/vista-iis/">ローカルマシンにIIS 7 をインストール</a></li>
+
+<li><a href="/fc/">ローカルマシンに SQL Server 2008 R2 Express
+をインストール</a></li>
+
+<li><a href="/fc/vista-iis-settings/">Web サイトの用意とUmbraco
+のダウンロード</a></li>
+
+<li><a href="/fc/vista-sql-server-settings/">SQL Server の設定</a></li>
+
+<li><a href="/fc/vista-umbraco-settings/">Umbraco のインストール</a></li>
+
+<li><a href="/fc/vista-config-file/">設定ファイルの変更</a></li>
+
+<li><a href="/tips/firewall/">ファイアウォールの設定</a></li>
+</ol>
+
+<p>なお、当然のことですが、既にIIS及びSQL Serverをインストール済の場合は、それぞれ１及び２の手順は省略します。</p>

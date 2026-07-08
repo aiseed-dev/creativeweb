@@ -1,0 +1,7 @@
+<p><a href="http://www.mojoportal.com/">mojoPortal</a> が2.3.0.8 にバージョンアップされています。新しく追加された機能の概要は以下のようなものです。今回のバージョンアップは、地味な機能ですが、内容は結構いいと思います。</p>
+<p><strong>１．検索機能の改善 <br /></strong>検索機能が改善されて検索結果が見やすくなりました。新検索機能を有効にするには、以下の設定をuser.configに追加して、検索インデックスを更新する必要があります。検索インデックスの更新は、/Data/Sites/[SiteID]/index フォルダー内のファイルを削除してから検索を実行することで行います。 <br />&lt;add key="DisableSearchFeatureFilters" value="false" /&gt; <br />&lt;add key="SearchUseBackwardCompatibilityMode" value="false" /&gt; <br />&lt;add key="EnableSearchResultsHighlighting" value="true" /&gt;</p>
+<p><strong>２．SEO (検索エンジン最適化)の改善 <br /></strong><a href="http://www.iis.net/extensions/SEOToolkit">Microsoft の IIS SEO Toolkit</a> を利用してSEOの改善がなされたそうです。また、ページタイトルのフォーマットの設定及び拡張子(.aspx)なしのURLが使用できるようになりました。ページタイトルについては、今まで、標準で「サイト名－ページ名」で、それ以外のタイトルにしようとするとページタイトル（オーバーライド）で設定する必要があったのを、設定で「ページ名」、「サイト名－ページ名」、「ページ名－サイト名」を標準にできるようになったということです。</p>
+<p><strong>３．コンテンツ・テンプレート・エディター <br /></strong>前回のバージョンアップで、FCKEditor にコンテンツ・テンプレートが登場したが、今回のバージョンアップでは自分でコンテンツ・テンプレートを作成できるようになったというものです。</p>
+<p><strong>４．コンテンツ・スタイル・エディター <br /></strong>FCKeditorのツールバーから、フォントファイス、フォントのサイズ、色、背景の色の設定項目を削除したが不満が多いので、管理者がスタイル・テンプレートを作成して対応するようにしたそうです。</p>
+<p><strong>５．スキンの改善 <br /></strong>スキンの多くが、800×600ドットのスクリーン用であったので幅を広くしたそうです。mitchinson-earthy スキンは、<a href="http://users.tpg.com.au/j_birch/plugins/superfish/">jQuery Superfish</a>メニュー（階層メニュー）を使って改善し、mitchinson-earthy-alt1は、縦のsuperfishメニューを使っているそうです。</p>
+<p><strong>６．その他 <br /></strong>NeatUploadとAjaxControlToolkitを新バージョンにアップグレード</p>

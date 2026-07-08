@@ -1,0 +1,43 @@
+<p>Web アプリでもネイティブアプリのように iPhone や Android のホーム画面に登録できるし、オフラインで動作させることもできるということなので、実際にやってみて、まとめてみました。</p>
+<p>まず、一番最初に準備するのがホーム画面に登録するためのアイコンで、そのサイズは以下のとおりです。</p>
+<ul>
+<li>iPhone (iOS7) 120px × 120px</li>
+<li>iPhone（iPhone 4以降でiOS6まで）114px × 114px</li>
+<li>iPhone（iPhone 3 まで）57px × 57px</li>
+<li>iPad （iOS7）152px × 152px </li>
+<li>iPad （iOS6までのRetina）144px × 144px</li>
+<li>iPad （iOS6までの普通）72px × 72px</li>
+<li>Android 48dp × 48dp</li>
+</ul>
+<p>Android の場合は、Developers の <a href="http://developer.android.com/design/style/iconography.html">Iconography</a> をみると1x、1.5x、2x、3x、4x の機種があるので、48px, 72px, 96px, 144px, 192px のものになりますが、4x の XXXHDPi の機種は現実にはまだ殆ど存在しないはずで、3x と 2x が主流です。</p>
+<p>これだけたくさんの解像度のアイコンを作るのは大変なので、取りあえずは152pxのアイコンを作っておけば、スマートフォン側で自動的に縮小、拡大してくれるので、それで対応することにしました。</p>
+<p>作成したアイコンを表示させるためには、iPhone の場合は、それをPNG画像にして apple-touch-icon.png というファイル名でサイトのルートディレクトリに置いておけばいいだけです。apple-touch-icon-precomposed.png という名前で保存してもいいのですが、この場合は iPhone が自動でハイライト/シャドウを付けなくなります。iOS7からはフラットデザインになってiOS6以前のようなハイライト/シャドウはなくなったので、apple-touch-icon-precomposed.png を使う意味はあまりないと思います。</p>
+<p>サイズを複数設置する場合は以下のようにアイコンのサイズを指定して設置すると、iPhone側で自動的に適当なサイズのものを選択してくれます。</p>
+<p>apple-touch-icon-120x120.png</p>
+<p>Android の場合は、ファイルを設置しただけでは認識してくれないので、以下のように link ダグで指定してやります。この指定の方法は、iOSの場合と同じです。</p>
+<p>&lt;link rel="apple-touch-icon" href="apple-touch-icon.png"&gt;</p>
+<p>アイコンのサイズを指定したい場合は、以下のように sizes プロパティで指定することができます。この指定の方法も、iOSの場合と同じです。</p>
+<p>&lt;link rel="apple-touch-icon-precomposed" sizes="120x120" href="apple-touch-icon-120x120.png"&gt;</p>
+<p>以上で、スマートフォンのホーム画面にアイコンを貼り付けることができるようになります。スマートフォン側でホーム画面にアイコンを貼り付ける操作をどうするかについては省略します。</p>
+<h4>Safari のスタンドアローンモード（フルスクリーンモード）について</h4>
+<p>Safari では、スタンドアローンモード（フルスクリーンモード、Webアプリモード）と呼ばれているモードがあります。このモードに設定して、ホーム画面から起動するとURLバーが無くなってネイティブアプリに近くなります。</p>
+<p>設定は、metaタグを使って以下のようにします。</p>
+<p>&lt;meta name="apple-mobile-web-app-capable" content="yes" /&gt;</p>
+<p>また、以下の設定をすると下側にある Safari のステイタスバーの色を自分のアプリの色に合わせて変更することができます。</p>
+<p>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black"&gt;</p>
+<p>しかし、このモードを実際に使ってみて、注意が必要だと思われる点がありました。具体的には以下のとおりです。</p>
+<p>1. localStorage が mobile Safari とは別になってしまう。</p>
+<p>mobile Safari で設定した内容が使えなくなるので、結構不便だと思いました。</p>
+<p>2. 普通のリンクだと mobile Safari が起動してしまう</p>
+<p>普通にリンクすると mobile Safari が起動して、mobile Safari の該当のページが表示されます。だから、最早スタンドアローンモードはなくなってしまって、簡単に戻ることもできなくなります。これを防ぐためには、リンクをページ内リンクにするか、JavaScript での移動にします。</p>
+<p>下の参考に記載した stackoverflow の Q&amp;A によると下のようなスクリプトを書いてやればいいようです。</p>
+<pre>var a=document.getElementsByTagName("a");
+for(var i=0;i&lt;a.length;i++)<br />{<br />  a[i].onclick=function()<br />  {<br />    window.location='this.getAttribute("href");<br />    return false<br />  }<br />}</pre>
+<p><a href="http://d.hatena.ne.jp/izit_kosuke/20110219/1298073430" title="http://d.hatena.ne.jp/izit_kosuke/20110219/1298073430">http://d.hatena.ne.jp/izit_kosuke/20110219/1298073430</a></p>
+<p><a href="http://stackoverflow.com/questions/2898740/iphone-safari-web-app-opens-links-in-new-window" title="http://stackoverflow.com/questions/2898740/iphone-safari-web-app-opens-links-in-new-window">http://stackoverflow.com/questions/2898740/iphone-safari-web-app-opens-links-in-new-window</a></p>
+<p>3. 処理速度が遅くなる</p>
+<p>スタンドアローンモードにすると、どうも起動時間が遅くなるように感じます。stackoverflow の Q&amp;A にもあって、セキュリティの関係で Nitro という高速のJavaScriptエンジンが使えなくなるためのようです。</p>
+<p><a href="http://stackoverflow.com/questions/13413984/slow-initial-loadingscreen-ios-web-app" title="http://stackoverflow.com/questions/13413984/slow-initial-loadingscreen-ios-web-app">http://stackoverflow.com/questions/13413984/slow-initial-loadingscreen-ios-web-app</a></p>
+<p>Android の場合にどうなるかを Nexus 5 で試してみました。Nexus 5 の場合は、localStorage は同じものを使います。普通のリンクにしておいてもモードが変わることはありません。その代わり、普通のリンクでは外部リンクであっても全画面表示のままになってしまいます。そして、ホーム画面のアイコンから立ち上げた場合、登録したページが表示されるのではなく、直近に表示されていたページがそのまま表示されます。</p>
+<p>スタンドアローンモードを使うと見かけはアプリらしくなるのですが、採用するのがいいのかどうかは結構微妙です。localStorage が mobile Safari とは別になってしまうというのは、利用者にとっては結構戸惑うと思います。自分の場合は、アプリとしての完成度が低いので、当面はスタンドアローンモードを使わないことにしました。</p>
+<p>次回は、Web アプリをオフラインで動作させることに挑戦したいと思っています。</p>

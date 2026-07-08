@@ -1,0 +1,30 @@
+<p>4月の中旬に自宅サーバを Intel D510MO マザー + AOpen S110 ケース + Windows 7 Pro に変更して約３ヶ月が経過しました。最近、気になったことを少しメモしておきます。</p>
+<h5>１．消費電力・発熱について</h5>
+<p><a href="/img/w/2010/07/image4.png"><img width="355" height="370" src="/img/w/2010/07/image_thumb4.png" alt="image" border="0" style="display: inline; margin-left: 0px; margin-right: 0px; border-width: 0px;" align="left"/></a> これから、一年で最も暑い時期になりますが、最近 ATOM の温度を確認したところ、5月の時点と比べると10度ぐらい上昇していました。どのぐらいの温度まで大丈夫なのかが気になり、<a href="http://ark.intel.com/Product.aspx?id=43098&amp;processor=D510&amp;spec-codes=">D510 のスペック</a>を調べてみました。TJUNCTION が100度ということで、まだかなり差があるので安心しました。</p>
+<p>ついでに消費電力について調べて見ました。データシートでのD510 の Max TDP は13Wです。サーバー全体としての消費電力を正確に測定するには、ワットチェッカーが必要なのですが、ワットチェッカーを持っていないので、ホームページで消費電力を測定した事例を調べることにしました。おおよそ 35～40Wのようです。消費電力を40W、電力料金を1kWhにつき23円とすると月額で約660円になります。まあ、妥当なところで、ATOM は自宅サーバー用には最適のCPUです。</p>
+<h5>２．自宅サーバー？共用サーバー？VPS？</h5>
+<p>どれを使うのがいいのかということですが、自宅サーバーも共用サーバーもVPSも最近はかなりコストが下がってきて自由に使えるようになりました。そういう時代だからこそ、自分の趣味にあったものを選択すればいいのではないかと思っています。ソフトやハードを自由にいじりたいのであれば自宅サーバーを選択すれいいし、ホームページを持ちたいだけというのであれば、とりあえずGoogle Site でホームページを作ってみればいいし、ウェブサイトが成長して信頼性が重要になったときには、VPS を検討すればいいと思っています。以下にそれぞれのメリットを書いておきます。</p>
+<table border="1" cellspacing="0" cellpadding="0" style="width: 600px;">
+<tbody>
+<tr>
+<td width="194" valign="top">自宅サーバー</td>
+<td width="404" valign="top">設定を自由にすることができ、デバッグがやりやすい。 <br />容量や負荷に対する制限が少ない。</td>
+</tr>
+<tr>
+<td width="194" valign="top">共用サーバー</td>
+<td width="404" valign="top">ハードウェアを管理する必要がない。 <br />比較的低価格である。 <br />WordPress 等のブログやCMS等のアプリケーションを自由にインストールし設定をすることができる。</td>
+</tr>
+<tr>
+<td width="194" valign="top">Google App Engine</td>
+<td width="404" valign="top">無料（制限あり）で利用できる。 <br />Python、Java でプログラムが可能。 <br />cron を利用したり、制限の範囲内であればバッチ処理も可能。</td>
+</tr>
+<tr>
+<td width="194" valign="top">Google Site、Blogger <br />Office Live Small Business</td>
+<td width="404" valign="top">無料（制限あり）で利用できる。 <br />サイト構築ソフトが提供されるので、すぐにウェブサイトの構築を始めることができる。</td>
+</tr>
+<tr>
+<td width="194" valign="top">VPS</td>
+<td width="404" valign="top">ハードウェアを管理する必要がない。 <br />安定性が高い。</td>
+</tr>
+</tbody>
+</table>

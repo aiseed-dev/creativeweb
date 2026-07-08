@@ -1,0 +1,56 @@
+
+<p>Umbraco 4.0.x を 4.5.x にアップグレードの作業を行いました。以下はその際のメモです。</p>
+
+<p>4.5.x では、xslt が変更されているので、4.0.x をアップグレードした場合に動作しなくなる場合がある。xslt
+を利用している場合は、xlt を4.5.x 形式に書き換えるか、config フォルダーにある
+umbracoSettings.config ファイルで、&lt;UseLegacyXmlSchema&gt; を true
+に設定して、旧形式のものを使用するかしないといけない。また、パッケージを利用している場合は、パッケージが 4.5.x
+に対応しているかどうか、また対応は xslt が新形式なのか旧形式なのかを確認して、UseLegacyXmlSchema
+をどちらに設定するかを決める。</p>
+
+<p>
+１．既存のサイトのすべてのファイルとデータベースをバックアップする。できればローカルでアップグレードのテストをしておくのがよい。特に、パッケージ
+や xslt を使用している場合は、正常に動作するかどうかテストしておくと安心である。</p>
+
+<p>２．Umbraco 4.5.x を <a
+href="http://umbraco.codeplex.com/Release/ProjectReleases.aspx#ReleaseFiles">
+CodePlex
+のダウンロードサイト</a>からダウンロードする。<strong>解凍するときには、エクスプローラ以外の解凍ツールを使用するか、エクスプローラを使用する場合には、プロパティで「ブロックの解除」ボタンをクリックしてから「展開」する。</strong>App_Browsers,
+App_Data, bin, config, install, umbraco, umbraco_client
+のフォルダーのファイルを上書きアップロードする。なお、App_Data については、今回から新たに追加されたフォルダである。</p>
+
+<p>３．Web.config ファイルについては、大きく変更されているので 4.5.x のものを使用する。旧のWeb.config
+ファイルの &lt;appSettings&gt;　セクション等で設定している内容を新の Web.config にコピーする。</p>
+
+<p>４．4.5.x では、パスワードの保存形式が既定で Hashed になっている。4.0.x で Hashed
+形式を使用していない場合は、&lt;membership&gt;セクションで、passwordFormat="Hashed" を
+passwordFormat="Clear"
+に変更する。アップグレード後、管理画面にパスワードエラーでログインできない場合は、これが原因である場合が多い。</p>
+
+<p>５．xslt で旧形式を使用する場合は、umbracoSettings.config
+ファイルで、&lt;UseLegacyXmlSchema&gt; を true に設定する。</p>
+
+<p>６．web.config ファイルをアップロードして、ブラウザで Umbraco をインストールした URL
+にアクセスすると、アップグレードのウィザードが起動する。インストールの時とほぼ同じ画面で操作は簡単である。</p>
+
+<p>７．アップグレード後は、キャッシュの関係で画面が表示されない。管理画面の Content で各ページの Property
+画面を見ると Link to document
+が空白になっていてアップグレードに失敗したのでないかと思っていしまうが、キャッシュがうまくいっていないだけなので、管理画面でコンテンツ（Content）の再発行（Republish
+entire site 下図を参考）を行うと解決する。Umbraco 4.5.x では、App_Data フォルダーの
+umbraco.config にキャッシュされているので、umbraco.config
+を削除して、再発行すればうまくいくケースもある。<br />
+ <img src="/img/m/13887/upgrade01.png" width="317" height="223" alt="upgrade01"/></p>
+
+<p>参考にしたページ</p>
+
+<p><a
+href="http://our.umbraco.org/wiki/install-and-setup/upgrading-an-umbraco-installation">
+Upgrading an umbraco installation</a></p>
+
+<p><a
+href="http://our.umbraco.org/wiki/about/roadmap/umbraco-45/upgrading-to-umbraco-45">
+Upgrading to Umbraco 4.5</a></p>
+
+<p><a
+href="http://www.karlkopp.com/blog/2010/7/27/upgrading-umbraco-40x-to-45x">
+Upgrading Umbraco 4.0.x to 4.5.x</a></p>

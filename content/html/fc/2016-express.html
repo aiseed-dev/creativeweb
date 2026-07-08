@@ -1,0 +1,115 @@
+<p>2016 Express では、SQL Server Management Studio（SSMS）が独立したため、以下の3つのエディションになりました。LocalDB と Express 又は Express with Advanced Services とは共存してインストールでき、Express と Express with Advanced Services は共通のインストーラーになって、オプションの選択の違いだけなので、以前のようにエディションを意識する必要は殆ど無くなりました。</p>
+<ul>
+  <li>LocalDB ： 開発者向けで、ユーザーモードで動作するので必要な時のみ起動します。軽量ですが、T-SQL言語等は上位のものと互換です。2005 Express で導入されたユーザーインスタンスの機能をサポートするので、Access の MDBファイルを扱うのと同じような感覚でデータベースを手軽に扱えます。</li>
+  <li>Express ： SQL Server のデーターベースエンジンのみをインストールします。</li>
+  <li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services の機能が追加されます。</li>
+</ul>
+<p>2016 Express では、Windows 7 及び Windows Server 2008 以降がサポートされます。</p>
+<p>SSMS をインストールしたい場合は、<a href="https://msdn.microsoft.com/en-us/library/mt238290.aspx" target="_blank">SSMS のページ</a>からダウンロードしてインストールします。<a href="https://msdn.microsoft.com/ja-jp/library/mt238290.aspx" target="_blank">日本語版のSSMS のページ</a>もありますが、情報が古い場合が多いので英語版のページを見た方がいいです。</p>
+<p>
+  2016 Express SP1 では、Enterprise エディションでしか使えなかった、In-memory OLTP、In-memory ColumnStore、Operational Analytics、Always Encrypted 等の機能が使えるようになりました。また、2016 Express で以下の新機能が使えるようになっていたので、2008 R2 以降あまり変化がなかった Express 版ですが、やっと改善がなされたようです。
+</p>
+<ul>
+  <li>Stretch Database: SQL Server のテーブルを、Azure の SQL Database に拡張することができる機能です。容量が大きく参照頻度の低いデータをクラウドサービスに移行することが簡単にでき、管理コストや運用コストの削減が期待できます。Express では、データベースのサイズが 10 GB という制限がありますが、この制限が実質的になくなるように思いますが、マイクロソフトとしては、Azure を有料で使ってもらえるようになるのでそれでいいのかもしれないです。</li>
+  <li>Json サポート: Json サポートが追加されました。例えば SQLクエリの最後に FOR JSON AUTO を追加すると JSON 形式の文字列で結果を取得できます。また、JSON_VALUE というビルトイン関数が追加されているので、Jsonをパースし、JSONパスで指定した値を取得できます。</li>
+</ul>
+<p>
+  次期バージョンの注目は、SQL Server on Linux です。2017年の半ばに正式版が公開される予定で、<a href="https://www.microsoft.com/en-us/sql-server/sql-server-2017">SQL Server 2017</a> のページからプレビュー版がダウンロードできます。
+</p>
+
+<p>以下は、Express エディションをインストールする場合のメモです。
+
+<p><strong>１．Express のダウンロード</strong></p>
+<p>
+  SQL Server 2016 Express の Webインストーラーは <a href="https://www.microsoft.com/ja-jp/sql-server/sql-server-downloads" target="_blank"> SQL Server ダウンロード</a>のページからダウンロードできます。2016では、Express のダウンロードファイルが一本化されています。<br />バイナリーファイルからインストールしたい場合は、ダウンロードセンターの<a href="https://www.microsoft.com/ja-jp/download/details.aspx?id=54284">Microsoft SQL Server 2016 Service Pack 1 Express</a>のページからダウンロードできます。こちらも、LocalDB、Express、Express with Advanced Services 共通になっています。
+<p><strong>2. インストールの種類の選択</strong></p>
+ダウンロードしたファイル（SQLServer2016-SSEI-Expr.exe）を起動すると、以下のようにインストールの種類の選択画面が表示されます。インストールの種類は以下の3種類です<br />
+(1) 基本: 既定の構成の Express がインストールされます。<br />
+(2) カスタム： 2014 までのインストーラとほぼ同じで、サーバーの構成の変更等ができます。<br />
+(3) メディアのダウンロード: セットアップファイルがダウンロードできます。<br />
+<a href="/img/i/fc/2016/01.png"><img src="/img/i/fc/2016/01.png" /></a>
+<p>
+  基本をクリックすると、インストールの場所が指定できるだけで、一気に完了（下の図）まで進みます。SSMS やスクリプトを使えば「カスタム」と同じように後から設定は可能（<a href="/fc/remote/">リモート接続</a>を参照）ですが、初心者の場合は「カスタム」で設定した方が楽です。しかし、慣れてくると「基本」でインストールして、スクリプトで設定してしまうというのも一つの手段だと思います。なお、下部にあるボタンは次のとおりで特に機能がある訳ではないです。<br />
+  「カスタマイズ」ボタン: インストールセンターが立ち上がる。<br />
+  「ツールのインストール」ボタン: SSMS のページへのリンク。
+</p>
+<a href="/img/i/fc/2016/05.png"><img src="/img/i/fc/2016/05.png" /></a>
+<p>
+  以下は、「カスタム」を選択した場合のインストールです。
+</p>
+<p><strong>3．インストールセンターの起動</strong></p>
+<p>
+  「カスタム」を選択すると、ファイルのダウンロード後に以下の図のように「インストールセンター」が起動します。「新規インストールを実行するか、既存のインストールに機能を追加します。」を選択します。<br /> <a href="/img/i/fc/2016/11.png"><img src="/img/i/fc/2016/11.png" /></a><br /> <br />
+  <strong>4．ライセンス条項</strong>
+</p>
+<p>
+  ライセンス条項が表示されるので、「ライセンス条項に同意する」にチェックして「次へ」をクリックします。<br /><a href="/img/i/fc/2016/12.png"><img src="/img/i/fc/2016/12.png" /></a><br />
+  <div>5．次に、セットアップサポートルールの画面が表示されます。エラーがなければ、「次へ」をクリックします。</div>
+  <div><a href="/img/i/fc/2016/13.png"><img src="/img/i/fc/2016/13.png" /></a></div>
+  <div><strong>6．「機能の選択」</strong></div>
+  <div>「機能の選択」では、必要な機能を選択します。LocalDB、Express with Advanced Services の機能もここで選択できます。選択が終わると「次へ」をクリックします。<br /> <a href="/img/i/fc/2016/14.png"><img src="/img/i/fc/2016/14.png" /></a></div>
+  <div><strong>7．インスタンスの構成</strong></div>
+  <div>次に、「インスタンスの構成」の画面が表示されます。インスタンスのデフォルトでは「名前付きインスタンス」で、インスタンス名が「SQLExpress」となっています。「名前付きインスタンス」を使うか、「既定のインスタンス」を使うかは悩ましいところです。違いは、SQL サーバーに接続する場合のサーバー名が、「既定のインスタンス」に設定した場合はサーバー名のみですが、「名前付きインスタンス」に設定した場合は、サーバー名\インスタンス名となるので、「既定のインスタンス」を使った方が短い記述で接続することができます。2012から開発用にはLocalDBエディションができて Express のユーザーインスタンスの機能がなくなったので「既定のインスタンス」を使っても問題がないと思います。なお、1台のマシンでExpress の場合は16個のインスタンスをインストールすることができます。<br /> <a href="/img/i/fc/2016/15.png"><img src="/img/i/fc/2016/15.png" /></a></div>
+  <div><strong>8．サーバーの構成</strong></div>
+  <div>
+    SQL Server サービスのアカウントは、デフォルトでは NT SERVICE\MSSQL$(インスタンスID) が選択されており、インスタンス毎に別のアカウントになります。Microsoft はセキュリティを強化するためアカウントを区分する方向に変更しているようで、2008 まではデフォルトでは NETWORK SERVICE でした。特に変更する必要がなければそのままにします。「照合順序」は、デフォルトでは、Japanese_CI_AS となっており、そのままで普通は支障はないしデータベースを作成するときに変更することもできます。。気になる場合は、<a href="/sql-server/sort-order/">照合順序のメモ</a>を参考にしてください。<br /> <a href="/img/i/fc/2016/16.png"><img src="/img/i/fc/2016/16.png" /></a><br /> <br />
+    <strong>9．データベース エンジンの構成</strong>
+  </div>
+  <div>リモートマシンからの接続にはSQL Server 認証を使用する必要（サーバー OS ではドメイン内であれば Windows 認証が可能ですが、10/8/7 のデスクトップPCだけでは Windows 認証できるのはローカルマシンからのみ）があるので、認証モードは混合モードにします。リモートから管理する場合は、ユーザ名が sa で、ここで設定したパスワードで接続しますのでパスワードは忘れないようにしてください。「SQL Server 管理者の指定」は、「現在のユーザー」がデフォルトで入力されているのでそのままにしておきます。ローカルのマシンからアクセスする場合は、「現在のユーザー」であれば管理者権限を持つようになります。「次へ」をクリックします。なお、<span class="highlight">FILE</span><span class="highlight">STREAM</span>は、varbinary(max) のデータをデータベース内ではなく、ファイルシステム上のファイルとして保存する機能です。画像等容量の大きいファイルを保存する場合には、データベースのサイズの制約の対象外になりパフォーマンスもいいようなので使用してもいい機能です。<br /> <a href="/img/i/fc/2016/17.png"><img src="/img/i/fc/2016/17.png" /></a></div>
+<p>10. 「次へ」をクリックすると、インストールが始まります。<br /> <a href="/img/i/fc/2016/18.png"><img src="/img/i/fc/2016/18.png" /></a></p>
+<p><strong>11．インストールの完了</strong></p>
+<p>インストールが完了すると以下のような画面が表示されます。この時点で、SQL Server のデータベースは動作しており、ローカルで使うだけであればこれでインストールは終了です。以下はリモート接続が必要な場合の設定で、SQL Server 構成マネージャを使ってTCP/IP接続を有効にする必要があります。<br /> <a href="/img/i/fc/2016/19.png"><img src="/img/i/fc/2016/19.png" /></a></p>
+<div>
+  <div><strong><a id="tcpip" name="tcpip"></a>12．TCP/IPの有効化</strong></div>
+  <div>リモート接続を有効にするためには、SQL Server 構成マネージャを使用します。SQL Server 構成マネージャの起動は、[スタート]-&gt;[すべてのアプリ]-&gt;[Microsoft SQL Server 2016]-&gt;[Sql Server 構成マネージャ]の順にクリックします。構成マネージャが起動すると、「SQL Server ネットワークの構成」の「MSSQLSERVERのプロトコル」（「基本」でインストールした場合と名前付きインスタンスでインストールした場合は「SQLEXPRESSのプロトコル」）を選択し、TCP/IPを選択して右クリックして「有効化」をクリックします。「MSSQLSERVERのプロトコル」の場合は、以上で SQL Server を再起動すれば、固定ポート（ポート番号1433）で接続できます。<br /> <img src="/img/m/42870/2014express11_595x360.jpg" alt="2014Express11" width="595" height="360" /></div>
+  <div>１３．インスタンスの構成で「名前付きインスタンス」を選択した場合やWeb PI でインストールした場合とは、動的ポートがデフォルトになっているので、上の図で、プロパティをクリックします。「TCP/IPのプロパティ」ダイアログが表示されるので、「IPアドレス」タブを選択します。一番下の IPAllで、「TCP ポート」をSQL Server標準の1433に、「TCP 動的ポート」を空白にしてOKボタンをクリックします。SQL-Server を再起動すると設定が有効になり、固定ポートで接続できるようになります。</div>
+  <div><img src="/img/m/42871/2014express12.png" alt="2014Express12" width="428" height="488" /></div>
+  <div><strong>14. ファイアウォールの設定</strong></div>
+  <div>Windows では、デフォルトでファイアウォールがオンになっているので使用するポートを開く必要があります。固定ポートの場合は、TCP 1433 を開放します。ファイアウォールの設定についての具体的な手順は、<a href="/tips/firewall-sql-server/">SQL Server をリモート接続－ファイアウォールの設定</a>にメモをしました。動的ポートを使用する場合等は他のポートも開く必要があります。どのポートが必要になるかは、msdn の <a href="http://msdn.microsoft.com/ja-jp/library/cc646023.aspx#BKMK_dynamic_ports"> SQL Server のアクセスを許可するための Windows ファイアウォールの構成</a>を参照してください。</div>
+  <p>
+    <strong>15. ホスト名・接続文字列</strong><br /> SQL Server Management Studio で接続する時のサーバー名は、接続方法によって異なってきます。ローカルでメモリー接続をする場合は、「既定のインスタンス」の場合は、(local) 又は . になります。また、「名前付きインスタンス」の場合は、(local)\インスタンス名 又は .\インスタンス名となります。例えば、インスタンス名がデフォルトのインスタンス名である SQLExpress の場合 (local)\SQLExpress 又は .\SQLExpress です。<br />
+    接続文字列は以下のようになります。<br />
+
+    .NET の場合
+    <pre>&lt;connectionStrings&gt;
+  &lt;add name=&quot;{接続文字列名}&quot; connectionString=&quot;Data Source=(local)\SQLEXPRESS;Initial Catalog={データベース名};Integrated Security=True;&quot;providerName=&quot;System.Data.SqlClient&quot; /&gt;
+&lt;/connectionStrings&gt;
+</pre>
+    .NET Core の場合
+<pre>"ConnectionStrings": {
+  "DefaultConnection": "Server=(local)\\SQLEXPRESS;Database={データベース名};Trusted_Connection=True;MultipleActiveResultSets=true"
+}
+</pre>
+    固定ポートの場合は、サーバー名,ポート番号 で、インスタンス名は不要です。また、既定のポート番号 1433 の場合は、ポート番号を省略できます。インスタンス名 SQLExpress でインストールした場合でも、ポート番号1433の場合は、192.168.0.3 のように IPアドレスだけで接続できます。ポート番号を14330 でインストールした場合は、 192.168.0.3,14330 というようにします。接続文字列は以下のようになります。<br />
+
+    .NET の場合
+<pre>&lt;connectionStrings&gt;
+  &lt;add name=&quot;{接続文字列名}&quot; connectionString=&quot;Data Source=192.168.0.3,1433;Initial Catalog={データベース名};Integrated Security=True;&quot;providerName=&quot;System.Data.SqlClient&quot; /&gt;
+&lt;/connectionStrings&gt;
+</pre>
+    .NET Core の場合
+<pre>"ConnectionStrings": {
+  "DefaultConnection": "Server=192.168.0.3,1433;Database={データベース名};Trusted_Connection=True;MultipleActiveResultSets=true"
+}
+</pre>
+    動的ポートの場合は、インスタンス名でサーバーがポート番号を識別するので、サーバー名\インスタンス名となります。例えば、192.168.0.3\SQLExpress のようにします。接続文字列は以下のようになります。<br />
+
+    .NET の場合
+<pre>&lt;connectionStrings&gt;
+  &lt;add name=&quot;{接続文字列名}&quot; connectionString=&quot;Data Source=192.168.0.3\SQLEXPRESS;Initial Catalog={データベース名};Integrated Security=True;&quot;providerName=&quot;System.Data.SqlClient&quot; /&gt;
+&lt;/connectionStrings&gt;
+</pre>
+    .NET Core の場合
+<pre>"ConnectionStrings": {
+  "DefaultConnection": "Server=192.168.0.3\\SQLEXPRESS;Database={データベース名};Trusted_Connection=True;MultipleActiveResultSets=true"
+}
+</pre>
+  </p>
+  <p><strong>１６．接続テスト<br /> </strong> クライアントのSSMSを使って接続のテストをします。もし、接続がタイムアウトする場合は、以下の図のようにサーバーのコマンドプロンプトを立ち上げて、netstat -a を実行すれば、ある程度原因がわかります。プロトコルがTCP ローカルアドレス 0.0.0.0:1433 状態 LISTENING の接続が表示されるのであれば、SQL Server 2012 Express のTCP/IP は有効になっていますが、表示されない場合は、TCP/IP が有効になっていないということがわかります。<br /> <img src="/img/m/42872/2014express13_600x405.jpg" alt="2014Express13" width="600" height="405" /></p>
+  <p>また、SQLCMD を利用して接続テストができます。下の図のように TCP/IP 接続が有効になっている場合は、以下のコマンドで SQL Server Express に接続することができます。<br />sqlcmd -S アドレス -U sa -P パスワード<br /><img src="/img/m/42873/2014express14_600x437.jpg" alt="2014Express14" width="600" height="437" /></p>
+  <p>接続は一旦はできるけど拒否される場合は、ログを確認してください。ログは、SSMS をインストールしている場合は、下の図のようにオブジェクト エクスプローラーの一番下にあるので簡単に確認できます。SSMSE をインストールしていない場合には、接続できるまでは、SSMS を使って確認できないので、直接 Log ファイルを確認します。Log ファイルは、SQL Server の Log フォルダーにあり、テキストエディタで開くことができます。既定のインストールでは、「既定のインスタンス」を選択した場合は、C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\Log、「名前付きのインスタンス」を選択した場合は、C:\Program Files\Microsoft SQL Server\MSSQL13.SQLEXPRESS\MSSQL\Log のフォルダーになります。<br /><img src="/img/m/42875/2014express15.png" alt="2014Express15" width="350" height="337" /></p>
+  <p><strong>17．データベース、</strong><strong>ログインアカウント</strong><strong>の作成</strong></p>
+  <p>SQL Server Management Studio (SSMS) を使用して、データベース及びログインアカウントを作成する手順は、<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a>にメモをしています。2008 のものですが、現時点でも殆ど変更はないのでそのままにしています。</p>
+  <div><strong><br /> </strong></div>
+  <p> </p>
+</div>

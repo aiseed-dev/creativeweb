@@ -1,0 +1,15 @@
+<p>ActiveWebにJoomla! 1.5 もインストールしてみました。Joomla! 1.5 のインストールについては、Joomla! Japan のインストールのページが英語のままだったので <a href="http://www.joomlaway.net/" target="_blank" title="Joomla! の道しるべ">Joomla! の道しるべ</a>の<a href="http://www.joomlaway.net/15x-install.html" target="_blank" title="チュートリアル">チュートリアル</a>を参考にしました。</p>
+<p><strong>１．データベースを用意する。</strong></p>
+<p>MySQLのデータベースを用意します。新規に作成してもいいですが、WordPress等で使用しているものがあれば、それを使用することも可能です。</p>
+<p><strong>２．Joomla! のソースのアップロード</strong></p>
+<p>Joomla<strong>!</strong> Japanのパッケージをダウンロード後解凍します。それを、ActiveWeb のサーバーのhttpdocs の下にフォルダーを作成してアップロードします。</p>
+<p>そして、ブラウザーでそのフォルダーにアクセスして、ランゲージを選択すると、次に事前確認の画面になります。デフォルトのままでアップロードした場合は、MB language のデフォルトがいいえと表示されます。IIS は、Apache とちがって .htaccess でPHP の設定をすることができないため、簡単には設定の変更ができません。それで、とりあえずこの点については、無視することにしました。</p>
+<div class="mceTemp"><dl id="attachment_74" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/04/joomla1.jpg"><img width="300" height="226" src="/img/w/2009/04/joomla1-300x226.jpg" alt="Joomla のインストール" class="size-medium wp-image-74"/></a></dt></dl></div>
+<p><strong>３．パーミッションの設定</strong></p>
+<p>configuration.php 書込み可は、「はい」となっていますが、そのまま実行すると最後のところでエラーになってしまいます。あらかじめ、インストールフォルダーのパーミッションを編集可に設定します。それには、ActiveWeb のコントロールマネージャのファイルマネージャを使用して、Plesk IIS User とPlesk IIS WP User に編集の権限を与えます。なお、インストール完了後に、ActiveWeb のコントロールマネージャのファイルマネージャを使用して、インストールフォルダーのPlesk IIS User とPlesk IIS WP User の編集等すべての権限を削除するようにします。</p>
+<p><strong>４．データベースの接続設定</strong></p>
+<p>データベースの接続設定では、データベースの種類は、MySQL を選択し、ホスト名には、ActiveWebのMySQL サーバーは、別サーバーでかつ標準のポートを使用していないので、下の図のようにサーバ名の後ろにコロンをつけてその後ろにポート番号を記載するようにします。</p>
+<div class="mceTemp"><dl id="attachment_76" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/04/joomla02.jpg"><img width="300" height="222" src="/img/w/2009/04/joomla02-300x222.jpg" alt="データベースの接続設定" class="size-medium wp-image-76"/></a></dt></dl></div>
+<p><strong>５．インストール完了</strong></p>
+<p>インストールが成功すると、３で説明したようにインストールフォルダーのパーミッションを書き込みができないように変更しておきます。ファイルをアップロードしたりキャッシュをしたりするフォルダーについては、書き込みができるようにする必要がありますが、管理画面の[ヘルプ]の[システム情報]の[ディレクトリ・パーミッション]のページを開いてください。ステータスは、すべて「書き込み可」となっていますが、実際には書き込みができません。３と同じくこれらのフォルダーにActiveWeb のコントロールマネージャのファイルマネージャを使用してパーミッションの設定をして書き込みができるようにする必要があります。</p>
+<p>インストールしたJoomla! のページ(2010/3/21削除)です。使う予定がないので、当分このまま放置することになると思います。MB language の設定を無視してインストールしているので、日本語だけを使っている場合は問題は少ないと思うのですが、どういうバグがあるのか、テストをした人がいれば結果を教えてください。</p>

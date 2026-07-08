@@ -1,0 +1,10 @@
+<div class="blogtext">
+<p><a href="http://umbraco.org/">Umbraco</a> についてもう少し詳しく調べてみました。Umbraco は、デンマークのNiels Hartvig氏によって2000年に最初のバージョンが作られ、2004年にオープンソースのソフトウェアになったウェブ・アプリケーション・フレーム ワークです。デンマーク、スウェーデン等ヨーロッパでよく使われており、 イギリスの<a href="http://www.packtpub.com/">PACKT社</a>が毎年発表しているオープンソースCMSアワードで2008年にPHP以外のオープンソースCMS部門である「<a href="http://www.packtpub.com/article/best-other-open-source-cms-award-final-umbraco">2008 Best Other Open Source CMS AWARD</a>」で決勝まで残っています。</p>
+<p>昨日のブログで書いたUmbracoの問題点については、以下のように解決が可能なようなので、本格的に触ってみようかと思っています。</p>
+<p><span>1.日本語の入力が文字化けしてしまう。</span></p>
+<p style="margin-left: 40px;">config フォルダーにある <span class="status-body"><span class="entry-content">umbracoSettings.config ファイルの </span></span><span class="status-body"><span class="entry-content">tidyCharEncoding の設定を、RAW から UTF8に修正すればいいということで問題は解決しました。</span></span><br /> なお、Umbraco は、2～3週間以内に、4.02 にアップグレードされる予定で、そのときにバグフィックスされる予定だそうです。</p>
+<p>2.仮想ディレクトリにインストールできず、ルートディレクトリにインストールする必要がある。</p>
+<p style="margin-left: 40px;">正確にはできないのではなく、問題が発生することが多いので、仮想ディレクトリにインストールすることをサポートしていないということだそうです。Active Web もサブフォルダーに対応するようなのでそれを待ちたいと思います。</p>
+<p>3.IIS7 の場合には、クラシックモードしか動作しない。</p>
+<p style="margin-left: 40px;">web.config にIIS 7 Integrated Mode Configuration の記述がありました。コメントをはずすと統合モードで動作しました。</p>
+</div>

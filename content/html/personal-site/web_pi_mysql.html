@@ -1,0 +1,38 @@
+<p><strong>WordPress 日本語版を最も簡単にインストールする方法<br /> </strong></p>
+<p>実は、MySQL も、Microsoft Web Platform Installer（Web PI）でインストールすることができます。MySQL は、Web PI のメニューにはありませんが、MySQL を必要とする Web アプリケーションをインストールすると、一緒にインストールされます。現在 Web PI でインストールできるMySQL は、5.1.57、PHP は、5.2.17 です。Web PI を使えば、IIS、PHP も含めて必要なソフトを同時にインストールできるので WordPress 日本語版を PC にインストールする最も簡単な方法です。</p>
+<p>１．Microsoft Web Platform Installer（Web PI） をインストールしていない場合は、 <a href="http://www.microsoft.com/web/downloads/platform.aspx">Microsoft Web Platform Installer のページ</a>からプログラムをダウンロードしインストールします。</p>
+<p>２．Web PI を起動すると、以下の図のように「おすすめ」が表示されます。その中に「WordPress日本語パッケージ」があれば、それの「追加」ボタンをクリックして選択し、なければ「アプリケーション」タブを選択して、「WordPress日本語パッケージ」をさがして、それの「追加」ボタンをクリックして選択します。次に、使用する Web サーバーを確認するため、下部にある「オプション」をクリックします。<br /> <img width="598" height="414" src="/img/m/19103/wordpress01_598x414.jpg" alt="wordpress01"/></p>
+<p>3. Web サーバーは、IIS Express（WebMatrix）と IIS を選択するようになっています。以下は、IIS Express の場合です。オプションの確認ができたら、「OK」ボタンをクリックして、最初の画面に戻り、「インストール」ボタンをクリックします。<br /> <img width="600" height="411" src="/img/m/19108/wordpress02_600x411.jpg" alt="wordpress02"/></p>
+<p>4．データベースの選択画面が表示されます。データベースは、MySQL しか選択できません。「コンピュータにインストールします。」を選択して、「続行」ボタンをクリックします。<br /> <img width="700" height="480" src="/img/m/1811/wordpress03.png" alt="wordpress03"/></p>
+<p>5．インストールするアプリケーションの一覧が表示されます。WordPress を WebMatrix にインストールするために必要なソフトも一緒に表示されます。ライセンス条項に「同意する」ボタンをクリックします。<br /> <img width="597" height="498" src="/img/m/19118/wordpress04_597x498.jpg" alt="wordpress04"/></p>
+<p>6. MySQL の管理者（root）のパスワードを指定します。root のパスワードは、MySQL にアクセスするときに必要なので覚えておきます。パスワードの指定が終わったら「続行」ボタンをクリックします。<br /> <img width="700" height="536" src="/img/m/1813/wordpress05_700x536.jpg" alt="wordpress05"/></p>
+<p>7．インストールが開始されます。始めて Web サーバー関係のソフトをインストールする場合は、16種類のソフトがインストールされるので時間はかかります。また、ASP.NET 4 をインストールしていない場合は途中で再起動を求められますが、再起動すると自動でインストールを再開し、以後は自動でインストールできます。<br /> <img width="700" height="536" src="/img/m/1814/wordpress06_700x536.jpg" alt="wordpress06"/></p>
+<p>8．「アプリケーション情報の入力」画面が表示されるので、データベースに関する情報を入力してやります。データベース管理者の項目には、root を入力し、データベース管理者のパスワードの項目には、４で指定した管理者（root）のパスワードを入力します。データベースユーザー名とデータベース名については、規定のままでもかまいませんが、好みにより変更もできます。４つのユニークキーの項目については、固有のフレーズを入力してくださいとなっていますが、この項目は記憶しておく必要はないのでできるだけ複雑な文字を入力します。入力が終了したら、「続行」ボタンをクリックします。<br /> <img width="699" height="840" src="/img/m/1815/wordpress07_699x840.jpg" alt="wordpress07"/><br /> <br /> 9．以下の画面が表示されれば、インストールは完了です。WebMatrix の使用を開始するため「起動」をクリックします。<br /> <img width="597" height="450" src="/img/m/19138/wordpress08_597x450.jpg" alt="wordpress08"/></p>
+<p>10. WebMatrix が起動され、WordPress のサイトが開始されます。URLのリンクをクリックして、ブラウザーを起動して、WordPress にアクセスします。<br /> <img width="697" height="469" src="/img/m/1817/wordpress09_697x469.jpg" alt="wordpress09"/></p>
+<p>11. WordPress の設定画面が表示されます。サイトのタイトル、ユーザー名、パスワード、メールアドレス を入力して、「WordPress をインストール」ボタンをクリックします。<br /> <img width="600" height="544" src="/img/m/19148/wordpress10_600x544.jpg" alt="wordpress10"/></p>
+<p>１2．WordPress のインストールの完了画面が表示されます。ログインボタンをクリックします。<br /> <img width="599" height="378" src="/img/m/19153/wordpress11_599x378.jpg" alt="wordpress11"/></p>
+<p>13. ログイン画面が表示されます、ユーザー名は「admin」、パスワードは、12.で表示された仮パスワードを入力して、ログインします。<br /> <img width="700" height="559" src="/img/m/19177/wordpress13_700x559.jpg" alt="Wordpress13"/></p>
+<p>14. 管理画面が表示されます。また、現時点（2012/1/31）ではWordPress の最新版がインストールできますが、もし最新版でなければアップデートもしておきます。保存が必要なデータもこの時点ではないので、自動アップデートを市世すれば簡単にアップデートできます。<br /> <img width="598" height="426" src="/img/m/19158/wordpress12_598x426.jpg" alt="wordpress12"/></p>
+<p>15. WordPress の設定については、上の「新しい WordPress サイトへようこそ！」の画面にそって学習していくか、<a href="http://wpdocs.sourceforge.jp/"><span>WordPress Codex 日本語版</span></a>をご覧ください。WordPress は、日本語マニュアルが充実しているのがいいところです。WordPress のコンテンツの作成が終わったら、公開用のサーバーが必要になります。共用サーバーをレンタルするか、自宅サーバーを立てるかしましょう。</p>
+<p><strong>参考1　MySQL の管理ツール</strong></p>
+<p>MySQL を運用していく場合、GUIで簡単に管理ができるツールが必要になります。<span>MySQL</span>の管理ができるツールで代表的なのは、以下の２つです。</p>
+<p><strong><a href="http://dev.mysql.com/downloads/gui-tools/5.0.html" target="_blank"></a><a href="http://dev.mysql.com/downloads/workbench/5.2.html" target="_blank">MySQL Workbench</a></strong></p>
+<p><a href="http://www.mysql.com/"><span>MySQL</span></a>の開発元 が提供している管理ツールです。</p>
+<p><strong><a href="http://www.phpmyadmin.net/" target="_blank">phpMyAdmin</a></strong></p>
+<p>PHPで動作するWEBアプリケーションで、多くのホスティングサーバーで、MySQL の管理ツールとして使用されています。php MyAdmin を利用する場合は、外部からアクセスされないように注意が必要です。</p>
+<p><strong>参考2 リモート接続</strong></p>
+<p>MySQL を Web PI でインストールした場合、リモート接続をするためには、次の2つの操作が必要になります。</p>
+<p>参考２－１　ユーザー権限の設定</p>
+<p>MySQL では、初期設定では、ローカルホストからしか接続できないようになっています。リモート接続をしたい場合は、ログインの場所を設定して、許可設定を行う必要があります。例えば、root に IPアドレスが192.168.0.2 の PC から パスワード password ですべてのデーターベースのすべてのテーブルにすべての権限を許可する場合は、以下のコマンドで設定します。コマンドの実行には、MySQL Command Line Client を利用すると簡単に実行できます。</p>
+<p>grant all on *.* to root@192.168.0.2 identified by 'password' with grant option;</p>
+<p>参考２－２　ファイアーウォールの開放</p>
+<p>デフォルトでは、Windowsファイアーウォールでブロックされているで、TCP の ポート番号 3306 を開放します。手順は、<a href="/tips/firewall-sql-server/">SQL Server をリモート接続－ファイアウォールの設定</a>でポート番号を1433を3306に読み替えてください。</p>
+<p><strong>参考3 MySQLのコマンド</strong></p>
+<p>MySQL では、MySQL Command Line Client を利用すると簡単にコマンドの実行できます。詳細については、<a href="http://dev.mysql.com/doc/refman/5.1/ja/index.html">MySQL 5.1 リファレンスマニュアル</a>を見てください。</p>
+<p>ヘルプを表示する<br /> HELP;</p>
+<p>データベースを作成する<br /> CREATE DATABASE wordpress;</p>
+<p>データベースの一覧を表示する<br /> SHOW DATABASES;</p>
+<p>データベースを削除する<br /> DROP DATABASE wordpress;</p>
+<p>ユーザーを登録して権限を与える<br /> GRANT ALL ON wordpress.* TO wordpressuser@localhost IDENTIFIED BY 'password';</p>
+<p>ユーザー権限を奪う<br /> REVOKE ALL ON wordpress.* FROM wordpressuser@localhost;</p>
+<p>登録されているユーザーを確認する。<br /> SELECT Host, User, Password FROM mysql.user;</p>

@@ -1,0 +1,40 @@
+<h4><strong>1．Umbraco の稼働環境</strong></h4>
+<p>Umbraco は、基本的に Windows の Interner Information Services （IIS）上で動作します。Umbraco 7 の稼働環境は次のとおりです。</p>
+<p>○ 対応WEBサーバ：</p>
+<ul>
+<li>IIS 7 以上（IIS Express でも動作）</li>
+<li>ASP.NET 4.5 以上で Full Trust が実行可能なサーバ。（ASP.NET 4.0 にしか対応していない場合は、バージョン 6 を、ASP.NET 3.5 にしか対応していない場合は、バージョン 4.5.2 を使用してください。）</li>
+</ul>
+<p>○ 対応RDMS:</p>
+<ul>
+<li>Microsoft SQL Server 2008以降に対応　Express Edition も可。（SQL Server 2005の場合は、バージョン4.7を使用してください。）</li>
+<li>SQL CE 4</li>
+<li>MySQL (case insensitive queries のサポートが必要)</li>
+</ul>
+<p>○ ブラウザー: インストール時や管理画面を使う場合は、Chrome、FireFoxの最新版又はIE10以降を使用。</p>
+<p>稼働環境の詳細は、Umbraco ドキュメントの <a href="http://our.umbraco.org/documentation/Installation/system-requirements" target="_blank">System Requirements</a> を参考にしてください。</p>
+<p>ローカル環境等へのインストールは、以下にメモしています。</p>
+<ul>
+<li><a href="/umb/webpi46/">5分間インストール</a></li>
+<li><a href="/umb/umb7azurewebsite/">Microsoft Azure Webアプリへのインストール</a></li>
+</ul>
+<h4>2．IIS + SQL Server 環境へのインストール手順</h4>
+<p>Umnraco で本格的なサイトを運用する場合は IIS + SQL Server 環境にインストールします。SQL Server については、SQL Server Express でもある程度の規模までは対応することが出来ます。自分の場合も、SQL Server Express を使っていますが、月数百万PVであれば問題なく対応出来ると感じています。</p>
+<p>IIS + SQL Server 環境でのインストールの手順の概要は以下のようになります。</p>
+<h5>2-1. Webサーバー及びデータベースの準備</h5>
+<p>IIS 7 以上の Windiws サーバーと 2008以降のSQL Server を準備します。Windows PC の IIS や SQL Server Express でも動作するので、コストをかけられない場合でも対応出来ます。</p>
+<h5>2-2. .NET Framework 4.5 のインストール</h5>
+<p>.NET Framework 4.5 がインストールされていない環境（例えばWindows 7 や Windows Server 2008 の初期状態）であれば、ASP.NET 4.5 が使用できるようにインストールしておきます。<strong><br /> </strong> レンタルサーバーを利用する場合については、Windows のレンタルサーバーが必要になります。主な <a href="/hosting/">Windoiws レンタルサーバーの一覧</a>です。</p>
+<h5>2-3. Umbraco のバイナリーの入手、サーバーにアップロード。</h5>
+<p>Our Umbraco の<a href="https://our.umbraco.org/contribute/releases/">リリースのページ</a>から最新版のUmbracoをダウンロードします。それを展開してサーバーにアップロードします。</p>
+<p><span class="red"><strong>※解凍する手順に注意が必要。エクスプローラ以外の解凍ツールを使用するか、エクスプローラを使用する場合には、プロパティで「ブロックの解除」ボタンをクリックしてから「展開」する必要があります。</strong></span>そうしないと一部のファイルの解凍がブロックされて、インストール後に管理画面のツリーが空白なるというエラーが発生します。</p>
+<h5>2-4. フォルダー・ファイルのアクセス許可の変更</h5>
+<p>Umbraco がファイルの変更を行うので、フォルダー・ファイルのアクセス許可の設定をする必要があります。最近のサーバーでは、「IIS_IUSRS」 グループにアクセス許可の設定をします。詳しくは「<a href="/tips/iis_acl/">IIS のアクセス許可</a>」にメモもしています。アクセス許可が必要なフォルダー・ファイルの詳細は、OurUmbraco の「<a href="https://our.umbraco.org/documentation/Getting-Started/Setup/Server-Setup/permissions">File and folder permissions</a>」のページを参照してください。</p>
+<p>常に「変更」以上のアクセス許可が必要なフォルダー<br />/App_Code /App_Data /Css /Masterpages /Media /Scripts /Views /Xslt</p>
+<p>インストールやアップグレードの時やパッケージのインストール時に「変更」以上のアクセス許可が必要なフォルダー<br />/Web.config /Bin /Config /Umbraco /Umbraco_client /UserControls</p>
+<p>注意: Windows サーバーでは、FTP クライアントからファイルのアクセス許可を変更することができません。共用レンタルサーバーの場合はコントロールパネルのファイルマネージャから操作するようになりますが、具体的な操作については、各ホスティングサービスによって異なるので、マニュアル等で確認してください。</p>
+<h5>2-5. インストールしたサイトにブラウザーでアクセスして、Umbracoのインストール</h5>
+<p>インストールしたサイトにブラウザーでアクセスして、Umbracoのインストール</p>
+<h6>2-6. 設定フィルの変更</h6>
+<p>必要があれば設定ファイルを変更します。Rich Text Editor 関係の問題は、設定ファイルで修正できることが多いです。設定ファイルのことは、「<a href="/fc/vista-config-file/">設定フィルの変更」</a>にメモしています。</p>
+<p> </p>

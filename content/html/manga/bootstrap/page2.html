@@ -1,0 +1,499 @@
+<div class="panel-body">
+  <img src="/img/manga/bootstrap/manga_02_02.jpg" alt="第2話  Bootstrapで骨組みのHTMLを作ろう! | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+今回はBootstrap公式サイトからダウンロードしてHTMLサイトを作成する手順を紹介します。
+        </p>    </div>
+</div>
+      </div>
+    </div>
+
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+いよいよ、本題のコーディングに入るわけですね！
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+<h4 class="alert alert-dismissible alert-info">1.公式サイトからBootstrapファイル一式をダウンロードする</h4>
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+下記のサイトからBootstrapファイルをダウンロードします。
+今回は後でSassからデザインをカスタマイズしたいので<b class="text-warning lead">「Download Sass」</b>をクリックします。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+<a href="http://getbootstrap.com/getting-started/">
+<img src="/img/manga/bootstrap/gettingbootstrap.png" alt="" class="img-responsive">
+http://getbootstrap.com/getting-started/</a>
+ 
+<h4 class="alert alert-dismissible alert-info">2.ダウンロードしたフォルダを解凍後、「assets」ファイルの中に「index.html」を作成する</h4>
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+        私はコーディングの時には「Brackets」（無料オープンソースコードエディター）のソフトを使用しています。<br><br>
+（慣れているエディタソフトで編集してください。）<br><br>
+            <b class="text-success lead">「stylesheets」</b>ファイルの中に<b class="text-warning lead">「style.scss」</b>という名前でファイル作成します。<br>これがBootstrapのCSSを上書きできるSCSSになります。<br>ただしコンパイルしないとSCSSからCSSが作成できません。<br>Sassの基本設定は次回説明します。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+    <br>
+「assets」ファイルの中に「index.html」を作成する
+<img src="/img/manga/bootstrap/bootstrap_file.png" alt="" class="img-responsive"><br>
+「stylesheets」ファイルの中に「style.scss」という名前でファイル作成
+<img src="/img/manga/bootstrap/sass-css.png" alt="" class="img-responsive">
+「Brackets」
+<a href="http://brackets.io/">
+<img src="/img/manga/bootstrap/brackets.png" alt="" class="img-responsive">
+http://brackets.io/</a>
+         
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko03.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+<span class="lead">コンパイル？？？</span><br>なんかプログラム言語な感じですねっ！！
+プログラム知識のないデザイナーでも使えるのでしょうか？
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+       SassもLessも初歩的なCSSを書くだけでスタイル変更ができます。そのため初心者でもCSSが自分で書ける人はSass,Lessは使えると思います。<br><br>
+Bootstrapの場合はあらかじめSass,Lessが用意されていますのでBootstrapの作法に従って元からあるCSSスタイルをカスタマイズすれば初心者でも扱えるとは思います。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+ほっ、安心しました。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+<h4 class="alert alert-dismissible alert-info">3.作成した「index.html」にBootstrapサイトの雛形HTMLを作成する</h4>
+サンプル雛形HTML
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta http-equiv="X-UA-Compatible" content="IE=edge"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;
+        サンプルページ
+    &lt;/title&gt;
+    &lt;link href="stylesheets/style.css" rel="stylesheet"&gt;
+    &lt;!--[if lt IE 9]&gt;
+  &lt;script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"&gt;&lt;/script&gt;
+&lt;![endif]--&gt;
+&lt;/head&gt;
+
+
+&lt;body&gt;
+
+
+
+    &lt;!-- SCRIPTS --&gt;
+    &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"&gt;&lt;/script&gt;
+    &lt;script src="javascripts/bootstrap.js"&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+    </pre>
+
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+        Bootstrap3ではjQueryを必要とします。<br>
+jQueryにはバージョン1.x系をダウンロードします。<br>
+ダウンロードしたjQueryは「javascripts」フォルダへ入れます。<br><br>
+       サンプルではIE8に対応させるためのソースも記載しています。<br>
+       （ &lt;!--[if lt IE 9]&gt;の箇所）<br><br>
+       ‥これでBootstrapでサイトを作る準備が整いました。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+jQuery入手先→
+<a href="http://jquery.com/download/">http://jquery.com/download/</a>
+<br><br>
+      <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+前回のデザインを見て必要なBootstrapのコンポーネント（Webパーツ）を公式サイトからコピペしましょう。
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+    <br><br>
+    前回の講座のデザインカンプ画像
+<img src="/img/manga/bootstrap/camp.png" alt="" class="img-responsive">
+
+<h4 class="alert alert-dismissible alert-info">1.header（ヘッダー）のHTMLを入手する</h4>
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+            <b class="text-warning lead">Navbar</b>の<b class="text-primary lead">Brand image</b>のソースをコピー＆ペーストします。<br>
+            (<span class="text-danger">赤文字</span>の所は変更追記したHTMLです)
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<a href="http://getbootstrap.com/components/#navbar-brand-image">http://getbootstrap.com/components/#navbar-brand-image</a>
+<br><br>
+<img src="/img/manga/bootstrap/bootstrap_01.png" alt="" class="img-responsive">
+<br>
+<pre>&lt;nav class="navbar navbar-default"&gt;
+  &lt;div class="container-fluid"&gt;
+    &lt;div class="navbar-header"&gt;
+      &lt;a class="navbar-brand" href="#"&gt;
+        &lt;img alt="Brand" src="<span class="text-danger">image/logo.png</span>"&gt;
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</pre>
+
+<h4 class="alert alert-dismissible alert-info">2.トップ画像のHTMLを入手する</h4>
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+            <b class="text-warning lead">Jumbotron</b>のソースをコピー＆ペーストします。<br>
+            (<span class="text-danger">赤文字</span>の所は変更追記したHTMLです)
+            <br><br>
+            マークアップで<b class="text-primary lead">header</b>を追加します。
+文章はデザインカンプの物に変更します。ここでは前回と文章は変更して「サイトのキャッチコピーが入ります」にしました。<br><br>
+           
+            サイトのタイトルや文章は中央寄せにしたいので<b class="text-warning lead">text-center</b>のclassを追加します。
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<a href="http://getbootstrap.com/components/#jumbotron">http://getbootstrap.com/components/#jumbotron</a>
+<br><br>
+<img src="/img/manga/bootstrap/bootstrap_02.png" alt="" class="img-responsive">
+<br>
+         <pre>&lt;<span class="text-danger">header</span> class="jumbotron <span class="text-danger">text-center</span>"&gt;
+  &lt;h1&gt;Single Page&lt;/h1&gt;
+  &lt;p&gt;<span class="text-danger">サイトのキャッチコピーが入りますサイトのキャッチコピーが入りますサイトのキャッチコピーが入りますサイトのキャッチコピーが入ります</span>&lt;/p&gt;
+  &lt;p&gt;&lt;a class="btn btn-primary btn-lg" href="#" role="button"&gt;Get Started Now!!&lt;/a&gt;&lt;/p&gt;
+    &lt;<span class="text-danger">/header</span>&gt;
+</pre>
+
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko01.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+画像やテキストを左寄せや右寄せにするためのclassはありますか？
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+Bootstrapのclassにはテキストの左寄せ（text-left）右寄せ（text-right）があらかじめ用意されています。
+<br><br>
+公式サイトの下記のページが参考になります。
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+    <a href="http://getbootstrap.com/css/#type-alignment">http://getbootstrap.com/css/#type-alignment</a>
+    
+<h4 class="alert alert-dismissible alert-info">3.「Concept」の見出しのHTMLを入手する</h4>
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+            <b class="text-warning lead">Page header</b>のソースをコピー＆ペーストします。<br>
+            (<span class="text-danger">赤文字</span>の所は変更追記したHTMLです)
+            <br><br>
+            small（小見出し）は今回のデザインでは必要ではないので削除します。<br>Bootstrapではコンテンツは<b class="text-primary lead">container</b>と<b class="text-warning lead">row</b>で囲みます。<br>
+（※containerがないと幅100%に表示されます）
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<a href="http://getbootstrap.com/components/#page-header">http://getbootstrap.com/components/#page-header</a>
+<br><br>
+<img src="/img/manga/bootstrap/bootstrap_03.png" alt="" class="img-responsive">
+<br>
+<pre><span class="text-danger">&lt;div class="container"&gt;</span>
+   <span class="text-danger"> &lt;div class="row"&gt;</span>
+&lt;div class="page-header"&gt;
+  &lt;h1 <span class="text-danger">class="text-center"</span>&gt;Concept&lt;/h1&gt;
+&lt;/div&gt;
+    <span class="text-danger">&lt;/div&gt;
+&lt;/div&gt;</span>
+</pre>
+
+<h4 class="alert alert-dismissible alert-info">4.画像が3列に並ぶようにサムネイルのHTMLを入手する</h4>
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+            <b class="text-warning lead">Thumbnails</b>のHTMLは下記から入手します。<br>
+            (<span class="text-danger">赤文字</span>の所は変更追記したHTMLです)
+            <br><br>
+ ボタンとthumbnailは今回のデザインには必要ないのでソースを削除します。<br>
+文章も画像も中央寄せにしたいのでtext-centerのclassを追加します。<br>
+            また、スマホでは1カラム表示、 PCでは3カラム表示にしたいので <b class="text-primary lead">col-xs-12、col-md-4</b>のclassを追加します。
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<a href="http://getbootstrap.com/components/#thumbnails">http://getbootstrap.com/components/#thumbnails</a>
+<br><br>
+<img src="/img/manga/bootstrap/bootstrap_04.png" alt="" class="img-responsive">
+<br>
+         <pre>&lt;div class="<span class="text-danger">col-xs-12 col-md-4 text-center</span>"&gt;
+    &lt;<span class="text-danger">img src="image/photo02.png</span>" alt="..."&gt;
+    &lt;div class="caption"&gt;
+        &lt;h3&gt;Heading&lt;/h3&gt;
+        &lt;p&gt;サイトのコンセプト文章が入ります。&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="<span class="text-danger">col-xs-12 col-md-4 text-center</span>"&gt;
+    &lt;<span class="text-danger">img src="image/photo03.png</span>" alt="..."&gt;
+    &lt;div class="caption"&gt;
+        &lt;h3&gt;Heading&lt;/h3&gt;
+        &lt;p&gt;サイトのコンセプト文章が入ります。&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="<span class="text-danger">col-xs-12 col-md-4 text-center</span>"&gt;
+    &lt;<span class="text-danger">img src="image/photo04.png</span>" alt="..."&gt;
+    &lt;div class="caption"&gt;
+        &lt;h3&gt;Heading&lt;/h3&gt;
+        &lt;p&gt;サイトのコンセプト文章が入ります。&lt;/p&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+
+
+<h4 class="alert alert-dismissible alert-info">5.footer（フッター）のHTMLを入手する</h4>
+
+     <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>footerは
+            <b class="text-warning lead">「Examples」</b>の<b class="text-success lead">「Sticky footer」</b>のソースを参考にコピー＆ペーストします。<br>
+これでfooterが追加されました。
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<a href="http://getbootstrap.com/getting-started/#examples">http://getbootstrap.com/getting-started/#examples</a>
+<br><br>
+<img src="/img/manga/bootstrap/bootstrap_05.png" alt="" class="img-responsive">
+<br>
+         <pre>       &lt;footer class="footer"&gt;
+      &lt;div class="container"&gt;
+        &lt;p class="text-muted"&gt;<span class="text-danger">copyright © sample</span>&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+</pre>
+
+    <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>これでHTMLでレイアウトは完成しました！！
+<br><br>
+            <b class="lead">Bootstrapは元からレスポンシブ仕様</b>なのでHTMLコーディングするだけで<b class="lead">PC・タブレット・スマホにデバイス幅が対応します。</b><br><br>
+           私はデバイス毎のグリットレイアウトの表示を <b class="text-warning lead">「Adobe Edge InspectCC」</b>で確認しています。<br><br><b class="text-primary lead">「Brackets」</b>に<b class="text-success lead">「Edge Inspect extension for Brackets and Edge Code」プラグイン</b>を入れる事によって「Adobe Edge InspectCC」が使用できます。
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+    <br>
+▼Adobe Edge InspectCCの入手先<br>
+<a href="https://creative.adobe.com/ja/products/inspect">
+<img src="/img/manga/bootstrap/inspect_700_400.png" alt="" class="img-responsive">
+https://creative.adobe.com/ja/products/inspect</a>
+
+<br><br>
+▼詳しい使い方は下記のサイトで紹介されているので参考にしてください。<br><br>
+
+マルチデバイス対応のウェブ開発を効率化する「Adobe Edge Inspect」の使い方<br>
+<a href="http://codezine.jp/article/detail/7131">http://codezine.jp/article/detail/7131</a>
+
+    <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>デザインカンプ通りにデザインを調節、色付けするために
+次回はSassでデザインカスタマイズする方法を紹介します。<br><br>
+           今回のサンプルHTMLは下記ボタンから「サンプル.ZIPをダウンロードする」、「JSFiddleでコードを確認する」で確認してください。
+            </p>
+    </div>
+</div>
+      </div>
+    </div>
+<br>
+<div class="text-center">
+<a href="/zip/sample_site.zip" class="btn btn-success"><i class="right10 fa fa-download"></i>サンプル.ZIPをダウンロードする</a>
+<a href="https://jsfiddle.net/fbxr177n/1/" class="btn btn-warning"><i class="right10 fa fa-download"></i>JSFiddleでコードを確認する</a>
+         </div>
+          <div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko"  class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+Sassかぁ〜。難しそうだけど、頑張ります！
+        </p>
+    </div>
+</div>
+      </div>
+    </div>
+
+</div>
+</div>

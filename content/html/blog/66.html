@@ -1,0 +1,15 @@
+<p>ActiveWebにWordPressをインストールしたので、Drupal もインストールしてみました。Drupal のインストールについては、<a href="http://drupal.jp/" target="_blank" title="Drupal Japan">Drupal Japan</a> に <a href="http://drupal.jp/drupal6/quick_start" target="_blank" title="Drupal 6 クイックスタートページ">Drupal 6 クイックスタートページ</a>があるのでそれを参考にしました。ActiveWeb で特に設定が必要なところだけを以下で説明します。</p>
+<p><strong>１．.htaccess の《 おまじない 》の設定</strong></p>
+<p>IIS は、Apache とちがって .htaccess でPHP の設定をすることができません。したっがって、Drupal Japan の手順でインストールすると下の図のように Multibyte string 関係の設定が適当でないというエラーが発生します。ActiveWeb では、ini_set 関数を使用して PHP の設定オプションの値を変更することができました。</p>
+<div class="mceTemp"><dl id="attachment_67" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/04/drupal2.jpg"><img width="300" height="210" src="/img/w/2009/04/drupal2-300x210.jpg" alt="mbstring 設定エラー" class="size-medium wp-image-67"/></a></dt></dl></div>
+<p>/sites/default/ フォルダーにある、default.settings.php に以下のini_set を追加します。この設定項目については、Drupal Japan の解説で、タイプC の場合のphp.ini への《おまじない》の記入と同じ設定をおこなっています。</p>
+<p>ini_set(‘mbstring.language’, ‘neutral’);<br /> ini_set(‘mbstring.http_input’, ‘pass’);<br /> ini_set(‘mbstring.http_output’, ‘pass’);<br /> ini_set(‘mbstring.encoding_translation’, ‘off’);<br /> ini_set(‘mbstring.func_overload’, 0);<br /> ini_set(‘mbstring.internal_encoding’, ‘UTF-8′);</p>
+<p><strong>２．パーミッションの設定</strong></p>
+<p>以下のファイルとディレクトリを書き込み可能にします。</p>
+<p>sites/default/settings.php<br /> sites/default/files ディレクトリ<br /> sites/default/files 以下にある全てのディレクトリ(color, css, js, languages, pictures, tmp)</p>
+<p>書き込み可能にするには、ActiveWeb のコントロールマネージャのファイルマネージャを使用してsites/defaults ディレクトリに対するPlesk IIS User とPlesk IIS WP User に編集の権限を与えます。なお、インストール完了後には、ActiveWeb のコントロールマネージャのファイルマネージャを使用して、sites/defaults ディレクトリに対するPlesk IIS User とPlesk IIS WP User の編集等すべての権限を削除しておきます。</p>
+<div class="mceTemp"><dl id="attachment_68" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/04/drupal5.jpg"><img width="300" height="206" src="/img/w/2009/04/drupal5-300x206.jpg" alt="パーミッションの変更" class="size-medium wp-image-68"/></a></dt></dl></div>
+<p><strong>３．データベースの設定</strong></p>
+<p>Drupalをインストールしたサイトのアドレスへアクセスすると順調にいけば、データベースの設定の画面になりますが、高度なオプションをクリックしてください。ActiveWeb のデータベースサーバーはWeb サーバーとは別でポート番号も変更しているので、「データベースサーバのホスト名」と「データベースサーバのポート番号：」に入力が必要です。<br /> また、データベースを他のアプリケーションと共用する場合には、アプリケーションで区別するために、プレフィックス（データベーステーブル名の先頭に付加する文字列）を指定しておくと便利です</p>
+<p>４．インストール完了</p>
+<p>インストールしたDrupal のページ(2010/3/21削除)です。このサイトはmojoPortal で作成していて Drupal を使う予定がないので、当分このまま放置することになると思います。</p>

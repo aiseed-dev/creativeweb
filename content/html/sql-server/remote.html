@@ -1,0 +1,88 @@
+
+<p>SQL Server 2008 Express は、標準設定のままだと別のPCから接続することができません。SQL Server
+2008 Management Studio Express (SSMSE) を使用してリモート接続の許可をしてやるとともに、SQL
+Server 構成マネージャを使ってプロトコルの設定をしてやる必要があります。SQL Server
+構成マネージャでの設定の方法は2通りあって、一つは、SQL
+Serverが標準で使っている固定ポートを使用する方法と、もう一つは、動的ポートを使用し SQL Server Browser
+を有効にして外部からの接続にポートを教えてやって接続できるようにする方法です。個人が使う範囲ではどちらを使ってもいいのですが、ファイアーウォールの設定を必要とする場合には、固定ポートを使用した方がポート番号の設定が簡単になります。</p>
+
+<div><strong>１．リモート接続の許可</strong></div>
+
+<p>インストールの設定によっては、標準設定でリモート接続が許可されている場合がありますが、確認のため以下の操作をします。SSMSE
+で管理者権限のあるユーザーでログインし、オブジェクトエクスプローラでサーバーを右クリックして、プロパティを選択します。「サーバーの
+プロパティ」ダイアログが表示されるので、ページの選択で「接続」を選択します。下の図の画面が表示されるので、リモートサーバー接続で、「このサーバー
+へのリモート接続を許可する」にチェックがついていない場合は、チェックをします。<br />
+ <img src="/img/m/820/sqlserver-settings27_500x449.jpg" width="500" height="449" alt="sqlserver-settings27"/></p>
+
+<p><strong>２．TCP/IPの有効化<br />
+</strong> 「スタート」ボタン、「すべてのプログラム」、「Microsoft SQL Server
+2008」、「構成ツール」、「Sql Server 構成マネージャ」の順にクリックして、Sql Server
+構成マネージャを立ち上げます。「SQL Server
+ネットワークの構成」の「SQLEXPRESSのプロトコル」（既定のインスタンスの場合は「MSSQLSERVERのプロトコル」）を選択します。TCP/IPを選択して右クリックをして「有効化」をクリックします。</p>
+
+<p><img src="/img/m/825/sqlserver-settings28_500x348.jpg" width="500" height="348" alt="sqlserver-settings28"/></p>
+
+<div><strong>○　固定ポートを使用の場合</strong></div>
+
+<div>
+デフォルトでは、「既定のインスタンス」に設定した場合は、固定ポートに設定されていますが、「名前付きインスタンス」に設定した場合は、動的ポートに設定されています。動的ポートに設定されている場合は、固定ポートに設定を変更します。変更の手順は、上の図で、プロパティをクリックすると「TCP/IPのプロパティ」ダイアログが表示されるので、「IPアドレス」タブを選択します。一番下のIPAllで、「TCP
+ポート」をSQL Server標準の1433に、「TCP 動的ポート」を空白にしてOKボタンをクリックします。SQL-Server
+を再起動すると設定が有効になり、固定ポートで接続できるようになります。</div>
+
+<div><img src="/img/m/830/sqlserver-settings29.jpg" width="469" height="468" alt="sqlserver-settings29"/></div>
+
+<div><br />
+ <strong>○ 動的ポートを使用する場合</strong></div>
+
+<p>「SQL Server 構成マネージャ」を動作させる必要があります。手順は「SQL Serverサービス」をクリックし「SQL
+Server Browser」を選択し、右クリックして、プロパティを選択します。<br />
+ <img src="/img/m/835/sqlserver-settings30_500x349.jpg" width="500" height="349" alt="sqlserver-settings30"/><br />
+ 「サービス」タブを選択し、「開始モード」を自動に設定してOKボタンをクリックします。これで次回のWindows起動時から自動でSQL
+Server Browserが起動します。上の画面で「SQL Server
+Browser」を選択し、右クリックすると今回は「開始」が有効になっているので、「開始」をクリックするとSQL Server
+Browserが起動します。<br />
+ <img src="/img/m/840/sqlserver-settings31.jpg" width="469" height="470" alt="sqlserver-settings31"/><br />
+ なお、「既定のインスタンス」に設定した場合にも、動的ポートを使用することは可能ですが、「TCP/IPのプロパティ」で「TCP
+ポート」を空白に、「TCP 動的ポート」を 0 に設定して、動的ポートを利用できるようにする必要があります。</p>
+
+<p><strong>3.ファイアウォールの設定</strong></p>
+
+<p>Windows Vista、Windows 7
+では、デフォルトでファイアウォールがオンになっているので使用するポートを開く必要があります。固定ポートの場合は、TCP 1433
+の受信を許可するようにします。ファイアウォールの設定についての具体的な手順は、<a
+href="/tips/firewall-sql-server/">SQL Server
+をリモート接続－ファイアウォールの設定</a>にメモをしました。動的ポートの場合は、UTP 1433 と TCP 1433
+の受信を許可するようにしますが、複数のインスタンスがインストールされている場合は、動的にポートが使用されるようになるため、ファイアウォールの構成が難しくなります。<br />
+ 参考リンク：MSDN ライブラリ <a
+href="http://msdn.microsoft.com/ja-jp/library/cc646023.aspx#BKMK_dynamic_ports">
+SQL Server のアクセスを許可するための Windows ファイアウォールの構成</a></p>
+
+<p><strong>4. 接続文字列（ホスト名）</strong></p>
+
+<p>接続する時のサーバー名は、名前付きインスタンスの場合は、サーバー名\インスタンス名となります。SQL Server 2008
+Express の場合デフォルトのインストールでは、servername\SQLEXPRESS
+となります。もちろんIPアドレスで、192.168.0.3\SQLEXPRESS
+のように接続することもできます。なお、固定ポートを使用した場合で、192.168.0.3\SQLEXPRESS
+で接続できない時には、192.168.0.3\SQLEXPRESS,1433
+のようにコンマの後ろにポート番号を追加してポート番号を指定すると接続できるようになる場合があります。</p>
+
+<p>リモート接続の場合、Windows 7/Vista では、Windows 認証を利用することはできません。.NET
+Framework Data Provider for SQL Serve の場合の接続文字列は、以下のようになります。</p>
+
+<p>・名前付きインスタンス（インスタンス名 SQEXPRESS）の場合</p>
+
+<p>Server=servername\SQLEXPRESS;Database=databasename;<span>User
+Id</span>=user;<span>Password</span>=password;<br />
+ （別の表記）<br />
+ <span>Data Source</span>=IPAddress\SQLEXPRESS;<span>Initial
+Catalog</span>=databasename;<span>User
+Id</span>=user;<span>Password</span>=password;</p>
+
+<p>・既定のインスタンスの場合</p>
+
+<p>Server=servername;Database=databasename;<span>User
+Id</span>=user;<span>Password</span>=password;<br />
+ （別の表記）<br />
+ <span>Data Source</span>=IPAddress;<span>Initial
+Catalog</span>=databasename;<span>User
+Id</span>=user;<span>Password</span>=password;</p>

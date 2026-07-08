@@ -1,0 +1,92 @@
+<p>Windows PC + IIS のクライアント版で自宅サーバーを構築してみるという話です。Windows XP から windows Vista になって、IIS のクライアント版の制限（<a href="/personal-site/iis/">IIS の機能制限</a>）が少なくなり、小規模な Web サーバーであれば問題なく動作させることができるようになりました。また、目立たない部分ですが、ファイアウォール、タスクスケジューラという Web サーバーで利用する機能も大きく進歩して運用もしやすくなっています。ハードウェア面でも、Intel Atom や省電力版 Core i の出現で低消費電力にかかわらず小規模な Web サーバーに必要十分な性能を持ったマシンを入手することも容易になりました（私が運用している<a href="/Blog?label=自宅サーバー">自宅サーバーについてのメモ</a>）。日本は、電力や通信回線のインフラは安定しているので、windows PC + IIS で自宅（自社）サーバーを構築してしまうのも一つの方法だと思うので、検討した内容や具体的な操作の手順をメモしておきました。</p>
+<p>最近は、Microsoft Azure や Amazon Web Service 等のクラウドサービスやホスティングサーバーが整ってきたので、自宅サーバーのメリットも減少してきました。また、Visual Studio や WebMatrix を使えば IIS をインストールしなくても Web サイトの開発が可能ですが、windows PC の IIS は、基本的には Windows Server に付属している IIS と同じなので、その経験は、Windows Server を使う場合に活かすことができます。</p>
+<p>自宅（自社）サーバーの設定手順は、以下のようになりますが、イントラネットサーバーと比較して、ネットワークとセキュリティ設定の知識が少し必要なだけだというのがわかりました。Windows PC + IIS を使用して、自宅（自社）サーバーにすれば、日頃から使い慣れているOSを利用するので、新たに覚えなければいけないことが少なくなるというのは大きなメリットです。</p>
+<ol>
+<li><a href="/personal-site/server/" title="server">ルータ、サーバ、回線、ドメイン等の用意</a></li>
+<li><a href="/personal-site/iis/" title="iis">IIS をインストール</a></li>
+<li><a href="/fc/" title="sql server express">SQL Server Express のインストール</a></li>
+<li><a href="/personal-site/php/" title="php">PHP のインストール</a></li>
+<li><a href="/personal-site/mysql/">MySQL のインストール</a></li>
+<li><a href="/personal-site/ftp/">FTP サーバーのインストール</a></li>
+<li><a href="/umb/">Umbracoのインストール</a></li>
+<li><a href="/personal-site/router/">ルータの設定</a></li>
+<li><a href="/personal-site/dynamic-dns/">Dynamic DNSの設定</a></li>
+</ol>
+
+<p>以下に、Windows PC で自宅（自社）サーバーが可能かどうか調べた内容を書いておきます。</p>
+<h2>1. Windows 10/8/7/Vista のIISで自宅サーバを構築しても大丈夫？</h2>
+<p>Windows PC で自宅（自社）サーバを構築する場合には、マイクロソフトのライセンスに違反しないかどうかということと、セキュリティ面で問題がないかということの２点が問題になると思います。</p>
+<p>まず、ライセンスの問題ですが、Windows ライセンスを読むと、インターネットの情報サービスに該当すると考えられ、接続台数がWindows 8 / 7 の場合は20台、Vista は10台（Vista Home Basic は5台）までであれば問題はありません。なお、商用のホスティングサービスをすることは、禁止されています。アクセスの多いサイトでなければ、同時接続台数が20台を超えるようになることはないので安心して自宅サーバーを構築できます。Windows/日本語/無料で始める自宅サーバーの<a href="http://mizushima.ne.jp/Windows/license.php">Windowsサーバーとライセンス</a>に明確な説明があるので参考にしてください。</p>
+<p>Home Server 2011 を使うという選択肢もあるのですが、Windows 8 / 7 の場合と違って、10個の指定されたアカウントにアクセスの許可が与えられているので、不特定多数からのアクセスをさせてもいいという解釈は難しいので公開用サーバーとして利用するのは難しいと思います。1万円以下で購入でき、ビデオや音楽の共有が簡単にできるというメリットがあるので、家族や少数の友人と情報を共有したい場合には勧められると思います。</p>
+<p>次にセキュリティ面ですが、Vista SP2 以降であれば、Windows Server 2008 と基本的に同じモジュールを使用しており、サーバー機能が最適化されていないため、性能は劣るものの、基本機能は同じになので、セキュリティ的にレベルが低いということは考えられません（ <a href="http://technet.microsoft.com/ja-jp/library/cc753473%28WS.10%29.aspx"> Windows 7 で利用できる Webサーバの役割サービス</a> <a href="http://learn.iis.net/page.aspx/479/iis-70-features-and-vista-editions/"> IIS 7.0 Features and Vista Editions</a>、 <a href="http://www.atmarkit.co.jp/fwin2k/winsv2008/04iis7_01/04iis7_01_01.html"> 柔軟性と機能性を大幅に高めたIIS 7.0</a> 、 <a href="http://www.atmarkit.co.jp/fwin2k/win2ktips/207rest_iis_pro/rest_iis_pro.html"> クライアント版Windowsに付属するIISの制限</a>を参照）。ということで、現時点では、もはや Windows PC のIISがセキュリティ面で劣っているということはありません。ただし、注意したいのは、Windows PC の IIS 自体がもともと開発者向けの機能であり、セキュリティを確保するためにはそれ相応の技術力が必要になるということです。</p>
+<p>※Windows 7 使用許諾契約書の抜粋</p>
+<p><strong>ユーザーの数</strong> 本ライセンス条項に別途規定されている場合を除き、本ソフトウェアは一度に 1 人のユーザーに限り使用することができます。</p>
+<p><strong>デバイスの接続</strong> お客様は、ファイルサービス、プリントサービス、<strong>インターネットの情報サービス</strong>、インターネット接続共有サービスおよびテレフォニーサービスのみを利用するために、ライセンスを取得したコンピューターにインストールされた本ソフトウェアに対し <strong>、最大 20 台の他のデバイスからの接続を許可</strong>することができます。</p>
+<p>※Windows Home Server 2011 使用許諾契約書の抜粋</p>
+<p><strong>サーバー ソフトウェアの使用</strong>。お客様は、最大 10 個のアカウントを使用することができます。各アカウントでは、指定されたユーザーによる当該サーバー上のサーバー ソフトウェアへのアクセスおよびその使用を許可します。</p>
+<p><strong>サーバーの役割</strong>。お客様は、サーバー セットアップ プロセス時に既に有効にされている役割を除き、サーバーの役割を使用できません。</p>
+<h2>2. ホスティングサーバーと自宅サーバーのどちらを選択すべき</h2>
+<p>WordPress でホームページを作りたいというような通常の利用では、廉価な共用ホスティングサーバー（レンタルサーバー）を利用することをお勧めします。</p>
+<p>また、Microsoft Azure では、Web アプリを 10 個まで無料で利用することができます。独自ドメインは利用できませんが、始めて Web サイトを立ち上げた時のテストに利用するのであれば十分だと思います。また、起業したときには Microsoft BizSpark を利用すれば 3年間無料で Windows Azure を毎月 15,000円分利用することができます。</p>
+<p>一方、安価な共用サーバーでは、自分の好きな実行ファイルを走らせるというようなことはできないので、そういう場合でクラウドや仮想（VPS）サーバーのコストを負担するだけの余裕がない場合には、Windows PC による自宅（自社）サーバーを選択するメリットがあります。</p>
+<p>セキュリティ面でホスティングサーバーが優れているという意見がありますが、ASP.NET や PHP を使用するのであれば、ホスティングサーバーの場合でもアプリケーションのセキュリティには十分に注意が必要です。自宅サーバーの場合、ホスティングサーバーと比較して余計に注意する必要があるのは、以下のような点だと思うので、HTMLの静的ファイルのみのでサーバーを構築する場合は別にして、ホスティングサーバーの方が相当優れているというわけではありません。</p>
+<ul>
+<li>ルータのポートフォワーディング機能を利用して、外部からの接続はHTTP(必要であればHTTPS)のポートだけを公開する。</li>
+<li>サーバーのファイアーウォール機能も有効にしておき、必要なポートのみを開くようにする。</li>
+<li>動作しているサービスを確認し、不要なものは動かさないようにする。</li>
+<li>OS、アプリケーションのアップデートをこまめにおこなう。</li>
+<li>ログを見る習慣をつける。</li>
+<li>ウィルス対策ソフトをインストールしておく。</li>
+<li>サーバーには、公開用以外の余分なファイルを置かない。</li>
+<li>サーバーが故障した場合に直ぐに対応できるように事前に準備しておく。</li>
+</ul>
+<p>共用のホスティングサーバーと比較して自宅サーバーのメリットとして、以下のような点があります。自宅サーバーの管理は大変ですが、その分楽しみも多くあります。</p>
+<ul>
+<li>ファイルのアップロードやバックアップのスピードが速い。</li>
+<li>ホスティングサーバーでは業者の設定したコントロールパネルを使用して設定をする必要があるが、自宅サーバーではローカルで作業ができるので、レスポンスがよいし、多様なツールが利用可能である。</li>
+<li>自分で環境を設定できるので、最新の環境を利用したり、共用サーバーではあまり対応していない JAVA、GIS サーバー等自分の使いたいアプリケーションが自由に使える。</li>
+<li>タスク スケジューラやローカルのプログラムを自由に利用することができる。</li>
+</ul>
+<h2>3. Linux サーバを使うのがいいのではないですか</h2>
+<p>日本のホスティング・サービスの主流はLinuxです。コスト的にいえば、Windows の場合はライセンス料が必要なので、Linux の方が有利です。例えば、Amazon EC2 では、サーバー利用料は、Windows の方が Linux よりも、25% ～ 100% 高くなっています。コストを重視する場合は、Linux を選択する方がいいでしょう。また、Microsoft の方針の変更に振りまわされなくなるというのも、Linux のメリットです。しかし、すでにWindows のシステムに慣れているという場合には、時は金なりです。人件費と比較するとサーバーのランニングコストの比重は小さいと思います。</p>
+<p>以下に、Windows PC を Linux と比較してメリットとデメリットを比較してみました。自宅サーバーの場合は、日頃から使用しているOSなので、Linux を使用するよりはるかにハードルが低いと思うので、Windows PC を使ったサーバーを検討してみる価値はあると思います。</p>
+<p>メリット</p>
+<ul>
+<li>使い慣れている OS を使用するので新たに覚えることが少ない。</li>
+<li>多くのの設定を、画面から GUI で行うことができる。</li>
+<li>Microsoft Web Platform Installer を利用すれば、ウエブアプリケーションを容易にインストールできる。</li>
+</ul>
+<p>デメリット</p>
+<ul>
+<li>利用許諾契約書から同時利用台数は、20台（Vista は10台）という制限がある。また、インターネットインフォーメーションサービス（IIS）に機能制限がなされており、同時処理数が10（8 では無印、7及びVista では Home Premium の場合は3）に制限されている。本格的な運用になると、Windows Web Server を購入する必要がありコストが必要になる。</li>
+<li>PC の要求スペックが高い。</li>
+<li>標準では、メールサーバー、DNS サーバー、DHCP サーバー、LDAP（アクティブディレクトリ）サーバー等の機能がない。</li>
+</ul>
+<h2>4. 自宅サーバーに IIS を使うべきでないとあるのですが</h2>
+<p>日本のホームページでは、IIS を使っている例はあまりみられないし、ライセンス違反であるというような記述があるページがかなりあります。<br /> 例えば、村上俊一 著 「安全自宅サーバー活用ガイドブック for Windows XP」では、IIS を避けた理由について、以下の3点を挙げています。</p>
+<ol>
+<li>サーバー版ではないWindowsでIISをインターネットのような不特定多数のアクセスがあるサーバーとして運用することは、ライセンス違反になる。</li>
+<li>標準インストールの状態ではセキュリティホールが多く、セキュリティバッチを多数当てる必要がある。</li>
+<li>IISのセキュリティホールを狙う攻撃が多いため、ハッキングされやすい。</li>
+</ol>
+<p>また、日経ネットワークの<a href="http://itpro.nikkeibp.co.jp/article/COLUMN/20060811/245694/">Windows XPをサーバーに使う際の制限は？</a>では、「例えば，データベースと組み合わせた独自のファイル・サーバーやアプリケーションを搭載したサーバーは，Windows XPでは利用できません。」という記述があります。</p>
+<p>確かにIISは攻撃対象になりやすいという面はあるようですが、ライセンスの問題とセキュリティホールの記述には納得がいきません。使用許諾契約書を見れば、Apache も IIS も同じく最大20台（Vistaの場合は10台）までの接続が条件のはずです。使用許諾契約書を見ても、MSDN の <a href="http://msdn.microsoft.com/ja-jp/magazine/cc163453.aspx">Windows Vista 用 Web サーバーの新機能</a> を読んでも、IIS をインターネットで公開したらいけないという記載はありません。</p>
+<p>また、セキュリティホールついても過去の話であって、IIS 6 以降では、Apache と差はありません。</p>
+<h2><a id="pageview" name="pageview"></a>4. どの程度のウェブサイトであれば使用できますか</h2>
+<p>使用許諾契約で、同時接続台数が20台（Vista Home Premium 以上 10台）となっています。この制約は、Webアプリケーションにとって非常に厳しい制限というわけではなく、平均サイト滞在時間を2分（1回につき2.5ページビュー）とすれば、1時間で最大600セッション（2.4秒に1回のページビュー）の処理ができます。特定の時間だけにアクセスが集中するのでなければ、 1日に2千セッション、5千ページビューであれば対応できるでしょう。接続が増加して同時接続台数で問題になるようであれば、keep alive の時間を短縮したり解除したりして調整することができます。サーバーも平均で2.4秒に1回のアクセスであれば、最終的にはアプリケーション次第になるのですが、通常であれば十分処理できると思われます。</p>
+<p>一方で、Webブラウザは、css、javascript、画像などの複数の要素からなるWebページを表示する時には、並行してダウンロードするようになっているため、複数のTCP接続が開始します。このため、Webサーバに接続しているユーザー数がわずかでも、多数のTCP接続が開始されることになります。そういう点からいえば、IISの同時処理数の制限の方が厳しいと考えられます。Windows Vista の場合、IISの最大同時処理数は、Business 以上が10、Home Premium が3となっています。Windows 7 の最大同時処理数については、公式サイトでは記載されていませんが、実際にIISを立ち上げて調べたところでは、Vista と同じく、Pro以上が10、Home Premium が3、であると思われます。</p>
+<p>なお、Windows XP Pro では、機能制限が多く、最大同時接続数は10ですが、それ以上の接続があると接続が拒否されていました。自宅サーバーに IIS を使うべきではないという評価が広がった一つの要因になっていると思われます。</p>
+<p>Windows Server と Windows 7 の両方の OS を使っていて、Windows 7 は、多数のファイルの読み書きがある場合の処理は、Windows Server よりかなり処理が遅いように感じています。清水 理史氏の <a href="http://bb.watch.impress.co.jp/docs/series/shimizu/20091027_324526.html"> イニシャルB</a>でも、「複数ユーザーから同時にアクセスした場合の処理などは低くなりがちだ。」といっています。処理速度の面からも、1日に5千ページビュー程度になれば、Server 版の Windows を使った方がいいと思います。</p>
+<p>※個人のサイトで、1日5千ページビューのアクセスがあるサイトにまで成長させるのは相当骨がおれると思います。そういうことで、サイトの立ち上げ当初は、Windows PC で十分対応できます。そして、Windows PC で対応できなくなれば、クラウドサービスに移行すればいいし、その際には、特に変更することなくWindows PC で築いた資産を使用することができます。そして1日に5千ページビューのアクセスがあるようになれば、クラウドサービスへの投資も十分に元が取れるようになっていると思います。</p>
+<h2>５．ベンチマークの結果</h2>
+<p>Apache に付属するベンチマークソフト ab を使って、実際に IIS の処理速度を計測してみました。ab は、一つのファイルのみにアクセスするので、精度には限界があるかもしれませんが、簡単に使えるのでどの程度動作するかを調べるのには便利です。（操作についての参考、 <a href="http://www.atmarkit.co.jp/flinux/rensai/apache2_02/apache02b.html"> ApacheBenchによる単純ベンチマーク測定</a>）<br /> 以下で使用したパソコンのCPUは、Core 2 Duo E6300（1.86GHz）です。</p>
+<p>まず、発行リクエスト数1000、同時リクエスト数 10 で通常のhtmlファイルでテストしました。1秒間に794リクエストの処理ができています。いずれにしても、小規模なサイトでは十分な処理能力です。</p>
+<p>Server Software:        Microsoft-IIS/7.5<br /> Server Hostname:        192.168.0.3<br /> Server Port:            80<br /> <br /> Document Path:          /ap/list<br /> Document Length:        1610 bytes<br /> <br /> Concurrency Level:      10<br /> Time taken for tests:   1.258633 seconds<br /> Complete requests:      1000<br /> Failed requests:        0<br /> Write errors:           0<br /> Non-2xx responses:      1000<br /> Total transferred:      1857000 bytes<br /> HTML transferred:       1610000 bytes<br /> Requests per second:    794.51 [#/sec] (mean)<br /> Time per request:       12.586 [ms] (mean)<br /> Time per request:       1.259 [ms] (mean, across all concurrent requests)<br /> Transfer rate:          1440.45 [Kbytes/sec] received<br /> <br /> Connection Times (ms)<br /> min  mean[+/-sd] median   max<br /> Connect:        0    0   0.9      0       9<br /> Processing:     2   11   6.2     11      66<br /> Waiting:        2   11   6.1     10      66<br /> Total:          2   11   6.2     11      66<br /> <br /> Percentage of the requests served within a certain time (ms)<br /> 50%     11<br /> 66%     13<br /> 75%     14<br /> 80%     15<br /> 90%     18<br /> 95%     22<br /> 98%     28<br /> 99%     39<br /> 100%     66 (longest request)</p>
+<p>次に、Home Premium の処理能力がどの程度になるか確認のため、同時接続数を３に設定しました。同時接続数が10の場合と比較して、処理速度は若干落ちる程度です。Home Premium でも小規模なサイトであれば、十分に自宅サーバーにできると思います。</p>
+<p>Server Software:        Microsoft-IIS/7.5<br /> Server Hostname:        192.168.0.3<br /> Server Port:            80<br /> <br /> Document Path:          /ap/list<br /> Document Length:        1610 bytes<br /> <br /> Concurrency Level:      3<br /> Time taken for tests:   1.337874 seconds<br /> Complete requests:      1000<br /> Failed requests:        0<br /> Write errors:           0<br /> Non-2xx responses:      1000<br /> Total transferred:      1857000 bytes<br /> HTML transferred:       1610000 bytes<br /> Requests per second:    747.45 [#/sec] (mean)<br /> Time per request:       4.014 [ms] (mean)<br /> Time per request:       1.338 [ms] (mean, across all concurrent requests)<br /> Transfer rate:          1355.14 [Kbytes/sec] received<br /> <br /> Connection Times (ms)<br /> min  mean[+/-sd] median   max<br /> Connect:        0    0   0.9      0       9<br /> Processing:     2    3   2.4      3      58<br /> Waiting:        1    2   2.4      2      57<br /> Total:          2    3   2.7      3      62<br /> <br /> Percentage of the requests served within a certain time (ms)<br /> 50%      3<br /> 66%      3<br /> 75%      4<br /> 80%      4<br /> 90%      5<br /> 95%      7<br /> 98%     10<br /> 99%     12<br /> 100%     62 (longest request)</p>
+<p>最後に、WordPress の画面でベンチマークをしてみました。かなり処理速度が落ちて、1秒間に2リクエストしか処理ができなくなりましたが、４で説明した程度のアクセス数であれば十分対応できます。このベンチマークでは、CPUの使用率が100%になっていることから、IIS が原因ではなく、アプリケーションの処理が原因だと思われます。</p>
+<p>Server Software:        Microsoft-IIS/7.5<br /> Server Hostname:        192.168.0.3<br /> Server Port:            80<br /> <br /> Document Path:          /wp/<br /> Document Length:        31338 bytes<br /> <br /> Concurrency Level:      2<br /> Time taken for tests:   489.124540 seconds<br /> Complete requests:      1000<br /> Failed requests:        0<br /> Write errors:           0<br /> Total transferred:      31595000 bytes<br /> HTML transferred:       31338000 bytes<br /> Requests per second:    2.04 [#/sec] (mean)<br /> Time per request:       978.249 [ms] (mean)<br /> Time per request:       489.125 [ms] (mean, across all concurrent requests)<br /> Transfer rate:          63.08 [Kbytes/sec] received<br /> <br /> Connection Times (ms)<br /> min  mean[+/-sd] median   max<br /> Connect:        0    0   0.1      0       1<br /> Processing:   324  977 235.6   1042    1836<br /> Waiting:      320  973 235.5   1039    1832<br /> Total:        325  977 235.6   1042    1836<br /> <br /> Percentage of the requests served within a certain time (ms)<br /> 50%   1042<br /> 66%   1073<br /> 75%   1093<br /> 80%   1114<br /> 90%   1195<br /> 95%   1259<br /> 98%   1387<br /> 99%   1466<br /> 100%   1836 (longest request)</p>
+<h2>6. 結論</h2>
+<p>こうみてくると、Microsoftにとってデスクトップ用のWindowsのIISの扱いはデリケートな問題だということがよくわかりました。デスクトップ用のWindowsのIISの性能を上げると、Windows Server の競争相手になってしまいます。しかし、デスクトップ用 Windows の IIS は、開発者にとってはテスト用として必要なものなので、外すわけにはいかないものなのです。</p>
+<p>利用者としては、デスクトップ用のWindowsのIISであっても、個人サイトや小規模な会社のサイトであれば問題なく利用できること、デスクトップ用のOSにインストールされているIISは、簡易版ではなくサーバー用OSを利用するのと基本的な機能は同じであるが、性能面で制限があるため本格的なサイトになるとServer版のWindowsに移行する必要があることを理解したうえで利用すればいいと思います。</p>
+<p>Webサイトを作ってみたいと思ったときには、普段使っている Windows 8/7/Vista を使ってみてはどうですか。一番手軽に初められると思います。それに、サーバー用 Windows のIISと基本的には全く同一のものなので、Windows 8/7/Vista での自宅サーバーでの運用経験は、Windows Server による Web サイトの運用にそのまま活かせるものなのです。</p>

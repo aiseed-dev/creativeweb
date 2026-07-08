@@ -1,0 +1,25 @@
+<p>Umbraco のインストール画面がかなり古いバージョンのままです。時間ができたら更新します。</p>
+<p>Umbracoのインストールは、ウェブブラウザーでアクセスして、Umbraco の設定ウィザードに従って設定するだけです。</p>
+<ol>
+<li>Web ブラウザーで Umbraco をインストールしたディレクトリにアクセスしてUmbraco の設定ウィザードを起動します。<br /> <img src="/img/m/13710/install01.png" alt="install01" width="750" height="665" /></li>
+<li>Next ボタンをクリックします。</li>
+<li>ライセンスを承認したら Next ボタンをクリックします。<br /> <img src="/img/m/13715/install02.png" alt="install02" width="750" height="665" /></li>
+<li><a id="setting5-2" name="setting5-2"></a>データベースのタイプを選択して、データベースサーバー名、データーベース名、ユーザー名、パスワードを入力します。サーバー名は、ローカルの SQL Server Express でインスタンスがデフォルトのSQLExpress の場合には、デフォルトで表示される .\sqlexpress のままにし、既定のインスタンスの場合は、\sqlexpress を削除して . のみにします 。なお、. はローカルホストを示し、localhost、(local) でも同じになります。<br /> <img src="/img/m/13720/install03.png" alt="install03" width="750" height="667" /><br /> Windows 認証を利用する場合は、Type で「Custom connection」を選択して、Connection String で以下のように入力します。SQL Server Express を既定のインスタンスでインストールした場合は、server=localhost となります。また、画面に記載の例では、datalayer=SqlServerが最初に必要なはずなのですが、それを入力するとエラーになり、以下のように本来の接続文字列だけを入力してやると接続することができました。<br /> server = localhost\SQLExpress; database=データベース名; Integrated Security=SSPI<br /> <img src="/img/m/13725/install04.png" alt="install04" width="750" height="665" /></li>
+<li>Confirm をクリックします。</li>
+<li>Umbraco は、データベースに接続して、データベースの状況を確認します。空のデータベースの場合は、「データベースの接続に成功しました。次のステップで umbraco のテーブルを作成します。」というメッセージが表示されます。<br /> <img src="/img/m/13730/install05.png" alt="install05" width="750" height="667" /></li>
+<li>Install ボタンをクリックします。</li>
+<li>データベースのインストールが成功したというメッセージがでるので、Next ボタンをクリックします。<br /> <img src="/img/m/13738/install06.png" alt="install06" width="750" height="667" /></li>
+<li>Umbraco は、ファイルのアクセス許可が正しく設定されているか確認します。<br /> <img src="/img/m/13743/install07.png" alt="install07" width="750" height="667" /></li>
+<li>Next ボタンをクリックします。</li>
+<li>Umbraco の 'admin' のパスワードを入力します。Umbraco の管理者は Admin でパスワードがここで入力したパスワードになるので忘れないようにしてください。<br /> <img src="/img/m/13748/install08.png" alt="install08" width="750" height="667" /></li>
+<li>Change Password ボタンをクリックします。</li>
+<li>パスワードの設定に成功したら <strong>Next</strong> ボタンをクリックします。</li>
+<li>'Runway' のインストール<br /> 新規ユーザーは、インストールしておくのがおすすめです。後で umbraco のユーザーインターフェースを使ってインストールすることも、消去することもできます。<br /><ol>
+<li>Add 'Runway' を選択して、Next ボタンをクリックします。<strong><br /> <img src="/img/m/13758/install10.png" alt="install10" width="750" height="667" /></strong></li>
+<li>'Runway' のインストールするモジュールを選択してチェックボックスをオンにします。<br /> <img src="/img/m/13771/install11.png" alt="install11" width="750" height="696" /></li>
+<li><strong>Install selected modules</strong> ボタンをクリックします。</li>
+<li>モジュールのインストールが終了したら <strong>Next</strong> ボタンをクリックします。</li>
+</ol></li>
+<li>以上で Umbraco のインストールは完了です。 <strong>Launch Umbraco</strong> をクリックします。<img src="/img/m/13763/install12.png" alt="install12" width="750" height="667" /></li>
+<li>umbraco の管理画面が表示されます。以後、管理画面には、インストールディレクトリ＋/umbraco/ でアクセスします。<br /> <img src="/img/m/13776/install13.png" alt="install13" width="750" height="629" /></li>
+</ol>

@@ -1,0 +1,214 @@
+<div class="panel-body">
+  <img src="/img/manga/bootstrap-3/bootstrap-manga-2-1.png" alt="Bootstrap実践編 基本的な書式、タイポグラフィー、サイトカラーを作成する（２） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+      <!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>骨組みのスケルトンサイトが完成した後はデザインをIllustratorやPhotoshopなどで作成します。
+今回はUIが作りやすいSketch3を使用してデザインをします。<br><br>
+
+下記のBootstrapテンプレート（Illustrator・Sketch対応）を
+ダウンロードしてデザインのベースとして使います。
+Webデザインに使うツールはSketch、Illustrator、Photoshopでも
+自分が使いやすいと思うツールで作成すると良いと思います。
+<br><br>
+ここではツールの操作方法よりもWebデザインの作り込む前の作業を紹介したいと思います。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+    <div class="text-center">
+    Bootstrap3 UIテンプレート配布先<br>
+    <a href="http://bootstrapuikit.com/" target="_blank">http://bootstrapuikit.com/</a>
+</div>
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>よろしくお願いします！今回は実践的なWebデザインのお話ですね。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　サイトカラーを決める
+</h4>
+ <div class="col-md-12">
+  <img src="/img/manga/bootstrap-3/bootstrap-manga-2-2.png" alt="1.　サイトカラーを決める漫画" class="img-thumbnail">
+  
+<p class="col-md-12">どういった内容のサイトか、雰囲気やイメージを膨らませながら
+サイトカラーや使用するフォントを決めます。<br><br>
+
+私はIllustrator、Photoshopなどでカラーを作成する時はAdobe Colorで色見本を作成します。<br><br>
+
+今回はSketchでカラーを作成するので<a href="https://github.com/t32k/material-design-color-palette-sketch-plugin">Material Design Color Palette</a>というプラグインを入れてカラーを作成してみます。<br><br>
+Material Design Colorというサイトから色をコピーすることも可能です。</p>
+<div class="col-md-12">
+<a href="http://www.materialui.co/colors" target="_blank"><img src="/img/manga/bootstrap-3/materialdesigncolors.png" alt="Material Design Colorサイト" class="img-responsive">http://www.materialui.co/colors</a>
+     </div>
+<br>
+マテリアルデザインのカラーなので最近のWebデザインの流行に合わせたカラーが作成できます。
+<br><br>
+色の明度によってもサイトの印象も違ってきますので<br>
+こういったツールを使用すると制作するサイトのカラーを容易に検討することができます。
+<br><br>
+今回制作するサイトはベクター素材を配布するフリー素材サイトなので
+デザイン性のある明るい配色にしたいと思いました。
+<br><br>
+<blockquote>
+  <p class="text-warning"><i class="right10 fa fa-desktop"></i>サイトデザインイメージ</p>
+<p class="fa fa-check">
+マテリアルデザインのカラーを使用
+</p>
+<br>
+<p class="fa fa-check">
+明るくポップで可愛いイメージ</p><br>
+<p class="fa fa-check">
+ベクター素材サイトなのでペンの形をしたデザインをロゴに使用する
+</p><br>
+<p class="fa fa-check">
+ユーザーが気軽に素材をダウンロードしやすいサイトにしたい<br>
+　（わかりやすいUI設計）
+</p>
+</blockquote>
+Material Design Color Palette→Swatchs→PinkとCyanを選ぶと下記のような配色になりました。<br>
+下記のカラーをサイトカラーにします。<br><br><br>
+▼Material Design Color Paletteでサイトカラーを作成した図
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-1.png" alt="Material Design Color Paletteでサイトカラーを作成した図" class="img-responsive">
+<br>
+最初はベクターのイメージでIllustratorのアイコンのような配色にしようとしましたが
+配色が重い感じだったのでボツにしました。
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-2.png" alt="不採用になったカラー" class="img-responsive">
+自動でカラーを作成できるプラグインやツールを使うとこういった色見本を簡単に作成できるので<br>
+デザインに採用するもの、捨てるものの検討も簡単にできます。
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　Bootstrapのスタイルを元にタイポグラフィを整える
+</h4>
+
+  <img src="/img/manga/bootstrap-3/bootstrap-manga-2-3.png" alt="2.　Bootstrapのスタイルを元にタイポグラフィを整える漫画" class="img-thumbnail">
+<br><br>
+<p class="col-md-12">BootstrapのフォントのスタイルはHelvetica Neueのフォントになっています。</p><br><br>
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-3.png" alt="Bootstrapのフォントのスタイル" class="img-responsive">
+初期のBootstrapのフォントでも文字は十分見やすいですがサイトの雰囲気に合わせたフォントスタイルに変更してみます。<br><br>
+
+今回作るサイトは楽しいイメージなのでもう少し柔らかい雰囲気の文字を商用フリーの日本語フォントを探してみました。
+<br><br>
+Webフォントにする際はライセンス規約を確認してからダウンロードして使うことをおすすめします。
+<br><br>
+▼今回使用したフォント<br><br>
+JapanSans <br>
+<a href="http://webfontfan.com/japansans/?p=20" target="_blank">http://webfontfan.com/japansans/?p=20</a>
+<br><br>
+Webフォント設定方法<br>
+<a href="http://webfontfan.com/japansans/?p=6" target="_blank">http://webfontfan.com/japansans/?p=6</a>
+<br><br>
+▼JapanSansのフォントを適用した図<br>
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-4.png" alt="JapanSansのフォントを適用した図" class="img-responsive">
+<br>
+もう少し文章の行間を空けたほうが見やすいので「黄金比」を意識したタイポグラフィにしたいと思います。
+<br>
+縦方向の行間「Vertical Rhythm」を確認できるサイトがあるので参考にします。
+<br>
+<br>
+Glidlover <br>
+<a href="http://www.gridlover.net/" target="_blank">http://www.gridlover.net/</a>
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-5.png" alt="Glidlover " class="img-responsive">
+<br><br>
+黄金比の比率1:1.618なのでドロップリストの「golden section」をクリックします。
+<br><br>
+表示されたCSSの欄を確認し任意の場所へコピーします。<br>
+（私はSketchへCSSをコピーしました）
+<br><br>
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-6.png" alt="" class="img-responsive"><br>
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-7.png" alt="" class="img-responsive">
+<br>
+これで基本のサイトカラー、タイポグラフィが完成しました。
+<br><br>
+▼書式、タイポグラフィー、サイトカラーの見本完成図
+<br>
+<img src="/img/manga/bootstrap-3/bootstrap-2-1-8.png" alt="サイトカラー見本と文字のタイポグラフィ" class="img-responsive">
+<br>
+サイトカラー見本と文字のタイポグラフィを先に作成する事でデザインのイメージがわかりやすくなります。
+<br>
+デザインに慣れていない人は前行程のデザインの骨格の作成を飛ばしていきなり<br>
+デザインを作り込んでしまうため受託案件でデザインがボツになったり、作り直しも多くなります。
+<br><br>
+私は上記のような基礎のサイトカラーと書式を主にIllustratorで作成しています。<br>
+今回はUI設計を重点的にしているサイトだったのでSketchで制作しています。
+<br><br>
+コーディングは自分で行う事が多いので簡易的なスタイルガイドを作成しました。
+<br><br>
+サイトを制作する途中でデザインの修正も求められるため調整、修正のしやすいデータを作ることを意識します。<br>
+（ビットマップではなくベクター中心のデザインにするなど）
+<br><br>
+
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ざっくりとですがWebデザインの基礎の行程<b>「基本的な書式、タイポグラフィー、サイトカラーを作成する」</b>の説明は以上です。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko03.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>うぅ！私は黄金比とか気にせずWebサイト作成していました。<br>今思えば恥ずかしいです。</p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>最近はレスポンシブサイトの制作が増えてきて
+昔は画像で作成していたWebサイトの見出し文字も
+最近ではHTMLテキストが使われる事が多くなりました。
+<br><br>
+そのため<b class="lead">文字の縦横幅、行間、マージン、パディングの統一されたタイポグラフィ</b>が以前より求められていると思います。
+<br><br>
+サイトカラーも重要ですがタイポグラフィを意識したいですね。</p>
+        </div>
+</div>
+      </div>
+    </div>
+      </div>
+</div>
+</div>

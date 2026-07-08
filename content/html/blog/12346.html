@@ -1,0 +1,15 @@
+<p><span>ASP.NET 5 Beta 7 </span>が公開されましたが、<a href="http://blogs.msdn.com/b/webdev/archive/2015/09/02/announcing-availability-of-asp-net-5-beta7.aspx">公式ブログ</a><span>で Mono なしで動作するということだったので Ubuntu Server に実際にインストールしてみました。</span></p>
+<p><span>Ubuntu Server につては、Microsoft Azure でイメージは Ubuntu Server 14.04 LTS を使用しています。 <br /></span></p>
+<p><span>インストールについては、ASP.NET 5 の公式マニュアルの</span> <a href="http://docs.asp.net/en/latest/getting-started/installing-on-linux.html#installing-on-debian-ubuntu-and-derivatives"><span>Installing ASP.NET 5 On Linux </span></a><span>のページを見てしました。最初は、注意を読んでなくて dnvm をインストールすると、下の図のように「dnvm needs unzip to proceed.」というメッセージが出ました。マニュアルをちゃんと見ると note に dnvm のインストールには unzip が必要と言うことが書いてありました。<br /></span></p>
+<p><img class="img-thumbnail" src="/img/i/blog/aspnet5/ubuntu01.png" alt="ubuntu01.png" /></p>
+<p>DNX とlibuv については、マニュアルどおりにインストールしました。</p>
+<p>実際の動作のテストは、VS 2015 で作成した ASP.NET 5 プレビューテンプレートの Web Application を使ったものを使用しました。修正点は、Kestrel サーバーが動作するように project.json に以下の項目を追加しました。</p>
+<p>"dependencies" に追加<br /> "Microsoft.AspNet.Server.Kestrel": "1.0.0-beta7"</p>
+<p>"commands" に追加<br /> "kestrel": "Microsoft.AspNet.Hosting --server Microsoft.AspNet.Server.Kestrel --server.urls http://localhost:8000"</p>
+<p>それで、「dnu restore」で依存パッケージを取得して、「dnx kestrel」で kestrel を起動するととアプリが動作しました。意外にあっけなく動作させることができました。</p>
+<p><img class="img-thumbnail" src="/img/i/blog/aspnet5/ubuntu02.png" alt="ubuntu02.png" /></p>
+<p>Qiitaの「<a href="http://qiita.com/TsuyoshiUshio@github/items/00514b98dc584128f235">ASP.NET5 クロスプラットフォームでアプリケーションの動作環境を構築する</a>」という記事では、「Ubuntuは、手順にある通りではうまくいきません。」と書かれていますが、それから比べると <span>ASP.NET 5</span> の Linux 対応もかなり進んだと思います。</p>
+<p>kestrel のポート番号を80に設定して起動するとチェックでエラーになります。本番環境での運用は、Nginx をリバースプロキシサーバーして使うようになるケースが多いような気もします。</p>
+<p>コンソールアプリケーションの方もテストしてみました。ローカルディスクへの保存の処理を書いてみたのですが、このあたりは、DNX 4.5.1 と DNX Core 5.0 でライブラリーに変更があるのでコードの修正が必要になってきます。こういうケースでは、"frameworks"の設定は、VS だとどちらかでエラーがあるとコンパイルしないしエラーの表示もよく分からないものが表示されるので、使わない方の"framework"を削除しておいた方がいいようです。この関係を調べていて、<a href="https://dotnet.readthedocs.org/en/latest/index.html">.Net Core のドキュメントのページ</a>ができているのに気がつきました。ただし、まだほとんどのページが作成中で使える状態にはなっていません。</p>
+<p>以上テストをしてきて、<span>ASP.NET 5</span> が Linux で実用的に使えるようになる日がかなり近づいていると感じました。</p>
+<p> </p>

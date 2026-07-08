@@ -1,0 +1,138 @@
+
+<p><strong>１．Reporting Services (SSRS) について</strong></p>
+
+<p>SSRS は、一言でいうとグラフを Web で公開するためのツールです。リポートビルダー 3.0 や Business
+Intelligence Development Studio を利用してグラフを作成し、それを SSRS
+で公開することができます。2008 までは、作成できるグラフがExcel で作成できるものとそれほど大差はなかったのですが、2008
+R2 では、下の図のようなマッピングの機能が追加されているので、SSRS を使ってみようかと思っています。</p>
+
+<p>SSRS 2005 では、インストールの要件として Vista Business 以上が必要で、インストールの前に
+ASP.NET および IIS を有効にする必要があるとなっていましたが、 SSRS 2008 では、Windows 7 Home
+Premium にインストールしても動作しました。MSDN の SQL Server オンラインブックの <a
+href="http://msdn.microsoft.com/ja-jp/library/ms143506(SQL.105).aspx#Express32">
+SQL Server 2008 R2 のインストールに必要なハードウェアおよびソフトウェアのExpress with Advanced
+Services</a> によると Windows XP SP3 以降であれば Home
+等でも動作すると記載されています。また、2008 以降は、IIS を有効にしていない状態でも、SSRS
+をインストールすることができるようになっています（SQL Server 2008 オンラインブック 「<a
+href="http://msdn.microsoft.com/ja-jp/library/bb522676.aspx">最初のインストール
+(Reporting Services)</a>」を参照）。</p>
+
+<p><img src="/img/w/2010/03/image_thumb3.png" alt="mapping"/></p>
+
+<p><strong>２．Express 版 SSRS の制限</strong></p>
+
+<p>Express 版のSSRS の制限で最も厳しいのは、レポートのデータソースに、リモート
+データソースがサポートされず、ローカルの SQL Server のデータベースのみであることです。Express
+版のデータベースのサイズが 10GB（2008 では 4GB）に制限されているること、レポートの作成は結構負荷がかかる処理なのですが、
+Express 版のデータベースは、利用できるリソースがメモリ 1G
+に制限されているため、会社で本格的に活用する場合は能力不足です。しかし、個人やスモールオフィスで使う分にはアクセス数はそれほど多くないのが普通なので、Express
+版でもかなりのケースで対応できると思います。</p>
+
+<p>制限の詳細については、SQL Server 2008 R2 オンライン ブックの <a
+href="http://msdn.microsoft.com/ja-jp/library/cc281020%28SQL.105%29.aspx">
+SQL Server Express の Reporting Services
+でサポートされる機能</a>を見てください。なお、2008 オンライン ブックにはレポートビルダー 2.0
+はサポートされないと書かれていますが、実際にはレポートビルダー 2.0 を SSRS で使用することができました。最近の R2
+オンラインブックではサポートされないという記述が削除されています。</p>
+
+<p><strong>3.SSRS のインストールについて</strong></p>
+
+<p>新規でデータベースエンジンも含めてインストールする場合は、<a href="/sql-server/ssas/"
+title="sql server 2008 express">SQL Server 2008 R2 Express
+をインストール</a>を参考にしてください。また、設定の手順につては、<a
+href="/sql-server/2008r2rs/">レポートサーバーの設定</a>に メモをしておきました。</p>
+
+<p>以下は、既に Express または Express with Management Tools がインストール済で、それに
+Reporting Services を追加する場合の手順のメモです。Express または Express with
+Management Tools
+がインストール済の場合のポイントは、インストールセンターの「メンテナンス」の「エディションのアップグレード」でまずアップグレードをするということです。2008
+では、アップグレードができていたのですが、<span class="red">自分のマシンでは2008 R2 RTM
+版の場合はエディションのアップグレードで以下の図のように「コントロールで Invoke または BeginInvoke
+を呼び出せません」というエラーになってしまいます。</span>インターネットで調べると、このタイプのエラーはよくあるケースのようですが解決方法は探せていません。そういうことで以下のメモは
+2008
+用のものです。アップグレードできない場合でも、別のインスタンスであればインストールは可能だし、データベースをバックアップした後にExpress
+を削除し、Express with Advanced Services を新規にインストールすることはできます。<br />
+ <img src="/img/m/11709/as50.png" width="621" height="158" alt="as50"/></p>
+
+<p><strong>3-1. SQL Server 2008 Express with Advanced Services
+のダウンロード</strong></p>
+
+<p>SSRS は、SQL Server 2008 Express with Advanced Services
+に含まれているため、Microsoft のダウンロードセンターの <a
+href="http://www.microsoft.com/downloads/details.aspx?familyid=B5D1B8C3-FDA5-4508-B0D0-1311D670E336&amp;displaylang=ja">
+SQL Server 2008 Express with Advanced Services
+のページ</a>からダウンロードして保存します。ファイルサイズが、32 Bit 用の SQLEXPRADV_x86_JPN.exe で
+556MB、64 Bit 用の SQLEXPRADV_x64_JPN.exe で 603.4 MB
+あるので、ダウンロードには時間がかかります。</p>
+
+<p><strong>3-2.エディションのアップグレード</strong></p>
+
+<p>エディションのアップグレードをしてやらないと、インストール済のインスタンスに SSRS
+を追加することができないので、最初にアップグレードの処理をします</p>
+
+<p>3-2-1.ダウンロードした SQL Server 2008 Express with Advanced Services
+を起動します。以下のメッセージが表示されますが、プログラムを実行するをクリックします。以降も何度かこのメッセージが表示されますがインストール中は無視をして、インストールが終了後
+SP1 を適用するようにします。</p>
+
+<p>3-2-2.SQL Server インストールセンターが立ち上がります。左メニューでメンテナンスをクリックします。<br />
+ <img src="/img/m/10154/ssrs02_750x584.jpg" width="750" height="584" alt="ssrs02"/></p>
+
+<p>3-2-3.「エディションのアップグレード」をクリックします。<br />
+ <img src="/img/m/10159/ssrs03_750x584.jpg" width="750" height="584" alt="ssrs03"/></p>
+
+<p>
+3-2-4.セットアップサポートルールが起動して、エラーがなければ下のような画面が表示されます。（参考のため、詳細の表示にしています。以下同じ）「OK」ボタンをクリックします。<br />
+ <img src="/img/m/10164/ssrs04_749x562.jpg" width="749" height="562" alt="ssrs04"/></p>
+
+<p>3-2-5.エディションのアップグレードの処理が始まります。エラーがなければ、「次へ」をクリックします。<br />
+ <img src="/img/m/10169/ssrs05_749x562.jpg" width="749" height="562" alt="ssrs05"/></p>
+
+<p>3-2-6.「次へ」をクリックします。<br />
+ <img src="/img/m/10174/ssrs06_749x562.jpg" width="749" height="562" alt="ssrs06"/></p>
+
+<p>3-2-7.使用許諾契約書に同意するのチェックをオンにして、「次へ」をクリックします。<br />
+ <img src="/img/m/10179/ssrs07_749x562.jpg" width="749" height="562" alt="ssrs07"/></p>
+
+<p>3-2-8.インスタンスは、SQLEXPRESS が自動で表示されるので、表示を確認して「次へ」をクリックします。<br />
+ <img src="/img/m/10184/ssrs08_749x562.jpg" width="749" height="562" alt="ssrs08"/></p>
+
+<p>3-2-9.アップグレードの検証の処理がおこなわれます。失敗がなければ「次へ」をクリックします。<br />
+ <img src="/img/m/10190/ssrs09_749x562.jpg" width="749" height="562" alt="ssrs09"/></p>
+
+<p>3-2-10.アップグレードの準備が完了します。「アップグレード」をクリックします。<img src="/img/m/10195/ssrs10_749x562.jpg" width="749" height="562" alt="ssrs10"/></p>
+
+<p>3-2-11.アップグレードの処理が完了すると以下の画面が表示されます。<br />
+ <img src="/img/m/10200/ssrs11_749x562.jpg" width="749" height="562" alt="ssrs11"/></p>
+
+<p><strong>3-3.機能の追加</strong></p>
+
+<p>左パネルの「インストール」を選択し、「SQL Server
+の新規スタンドアロンインストールまたは既存のインストールへの機能の追加」を選択します。<br />
+ <img src="/img/m/10206/ssrs12_347x270.jpg" width="347" height="270" alt="ssrs12"/> <img src="/img/m/10211/ssrs13_360x270.jpg" width="360" height="270" alt="ssrs13"/> <img src="/img/m/10216/ssrs14_360x270.jpg" width="360" height="270" alt="ssrs14"/> <img src="/img/m/10221/ssrs15_341x270.jpg" width="341" height="270" alt="ssrs15"/></p>
+
+<p>「インストールの種類」の画面で、「既存の SQL Server 2008
+インスタンスに機能を追加する」を選択します。次の「機能の選択」の画面では、「Reporting
+Services」にチェックをしてインストールするようにします。また、必要であれば、「フルテキスト検索」、「Business
+Intelligence Development Studio」（Visual studio
+環境でレポートを作成するために使用するツール）、「Microsoft Synk
+Framework」等についてもインストールするようにします。<br />
+ <img src="/img/m/10226/ssrs16_360x264.jpg" width="360" height="264" alt="ssrs16"/> <img src="/img/m/10231/ssrs17_360x262.jpg" width="360" height="262" alt="ssrs17"/></p>
+
+<p>「サーバーの構成」の画面で、「SQL Server Reporting
+Services」のサービスのアカウントは、NETWORK SERVICE で特に支障はありません。<br />
+ <img src="/img/m/10236/ssrs18_360x262.jpg" width="360" height="262" alt="ssrs18"/> <img src="/img/m/10241/ssrs19_360x262.jpg" width="360" height="262" alt="ssrs19"/></p>
+
+<p>「Reporting Services
+の構成」の画面では、「ネイティブモードの既存の構成をインストールする。」を選択します。ただし、環境によっては、選択ができない場合があるので、その場合は、「レポートサーバーを構成せずにインストールする。」を選択して、後で構成をおこないます。<br />
+ <img src="/img/m/10246/ssrs20_360x262.jpg" width="360" height="262" alt="ssrs20"/> <img src="/img/m/10251/ssrs21_360x262.jpg" width="360" height="262" alt="ssrs21"/> <img src="/img/m/10271/ssrs25_360x270.jpg" width="360" height="270" alt="ssrs25"/> <img src="/img/m/10276/ssrs26_360x270.jpg" width="360" height="270" alt="ssrs26"/></p>
+
+<p>以上で、SSRS のインストールは完了ですが、SP1 にアップグレードしておきます。ファイルは、Microsoft
+のダウンロード センターから <a
+href="http://www.microsoft.com/downloads/details.aspx?familyid=66AB3DBB-BF3E-4F46-9559-CCC6A4F9DC19&amp;displaylang=ja">
+SQL Server 2008 Service Pack 1</a> をダウンロードします。</p>
+
+<h5><strong>４．レポートサーバーの設定</strong></h5>
+
+<p>以上で Report Services
+のインストールは完了ですが、レポートサーバーを利用するためには最初に設定をする必要があります。設定の手順につては、<a
+href="/sql-server/2008r2rs/">レポートサーバーの設定</a>にメモをしました。</p>

@@ -1,0 +1,43 @@
+﻿<p><a href="https://data.e-stat.go.jp/lodw/">統計LOD</a>の「<a href="https://data.e-stat.go.jp/lodw/data/sac/">統計に用いる標準地域コード</a>」を使っていて面白いバグを見つけたのでメモしておきます。</p>
+<p>沖縄県では、北部が本土に近いので国頭（くにがみ）郡で、南部はシマの尻となるので島尻郡です。それにもかかわらず、沖縄県の最も北に位置し東シナ海上に浮かぶ伊平屋村及び伊是名村は国頭郡ではなくて島尻郡に属しています。</p>
+<p>伊平屋島は、琉球王朝の第一尚氏縁の地であり、伊是名島は、第二尚氏縁の地です。そのため琉球王朝の時代には直轄地だったという歴史があり、その後の経過を経て島尻郡に属するようになったようです。</p>
+<p>具体的な統計 LOD のバグの内容ですが <a href="http://data.e-stat.go.jp/lod/sparql/">検索用画面</a>で以下の Query を実行してみてください。</p>
+<pre><code>PREFIX rdf:&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;
+PREFIX rdfs:&lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX org:&lt;http://www.w3.org/ns/org#&gt;
+PREFIX dcterms:&lt;http://purl.org/dc/terms/&gt;
+PREFIX sacs:&lt;http://data.e-stat.go.jp/lod/terms/sacs#&gt;
+PREFIX sac:&lt;http://data.e-stat.go.jp/lod/sac/&gt;
+PREFIX sace:&lt;http://data.e-stat.go.jp/lod/sace/&gt;
+PREFIX sacr:&lt;http://data.e-stat.go.jp/lod/sacr/&gt;
+
+SELECT ?p ?o WHERE { 
+  sace:C394 ?p ?o .  
+}
+</code></pre>
+<p>Output を Text にすると次のように検索結果が返されます。</p>
+<pre><code>-------------------------------------------------------------------------------------------------
+| p                         | o                                                                 |
+=============================================================================
+| rdf:type                  | sacs:CodeChangeEvent                                              |
+| org:resultingOrganization | sac:C47361-20020401                                               |
+| org:resultingOrganization | sac:C47352-20020401                                               |
+| org:resultingOrganization | sac:C47351-20020401                                               |
+| dcterms:description       | &quot;Nakazato-son(47351) and Gushikawa-son(47352) are merged, and Kumejima-cho(47361) in Shimajiri-gun is newly established.&quot;@en |
+| dcterms:description       | &quot;仲里村(47351)、具志川村(47352)が合併し、久米島町(47361)を新設&quot;@ja|
+| org:originalOrganization  | sac:C47352-20001222                                               |
+| org:originalOrganization  | sac:C47361-19720607                                               |
+| org:originalOrganization  | sac:C47351-20001222                                               |
+| dcterms:identifier        | &quot;394&quot;                                                             |
+| sacs:reasonForChange      | sacr:establishmentOfNewMunicipalityByMmerging                |
+| dcterms:date              | &quot;2002-04-01&quot;^^&lt;http://www.w3.org/2001/XMLSchema#date&gt;       |
+-------------------------------------------------------------------------------------------------
+</code></pre>
+<p>org:originalOrganization（変更前の期間つき標準地域コードのリソース）に、sac:C47361-19720607 があります。確かに 47361 は現在の久米島町の市町村コードではありますが、1972年には久米島町はなかったはずです。実は C47361-19720607 は、宮古郡城辺町（現宮古市）の昔の市町村コードです。47361 という市町村コードは使い回しされていたのです。</p>
+<p>市町村コードは廃止されたコードは欠番とされ、新たなコードとして別の自治体に交付しないという原則に例外があったのです。恐らくそのことを知らないエンジニアが間違ったプログラムを書いたのですが、影響はあまりないのでそのままになっていると思います。</p>
+<p>なぜこういうことが発生したのか、まず、<a href="https://www.e-stat.go.jp/SG1/estat/GL08020103.do?_toGL08020103_&amp;tclassID=000001028027&amp;cycleCode=0&amp;requestSender=search">1965年（昭和40年）の沖縄県の国勢調査の結果</a>をみてみると、以下の図のように琉球政府の時代には郡は使わずに北部地区という名称を使っていたようです。</p>
+<p><img src="/img/blog/20170118/image1.png" alt="1965年の沖縄県の国勢調査のの画像" /></p>
+<p><a href="https://www.e-stat.go.jp/SG1/estat/GL08020103.do?_toGL08020103_&amp;tclassID=000001026765&amp;cycleCode=0&amp;requestSender=search">1970年（昭和45年）の沖縄県の国勢調査の結果</a>をみると、復帰前ですが本土と同じように市町村コードが振られて郡が復活しています。その際に北部地区をそのまま国頭郡にしてしまったようです。</p>
+<p><img src="/img/blog/20170118/image2.png" alt="1970年の沖縄県の国勢調査のの画像" /></p>
+<p>本土復帰後になって、伊平屋村及び伊是名村が島尻郡に属していることがわかり修正しようとしたのですが、運悪く島尻郡に属する町村が多すぎて伊是名村が47360というコードになり宮古郡のコードと衝突してしまったのです。それで宮古郡のコードを47370に変更し、宮古郡に属する町村のコードも変更せざるを得なくなったようです。そして、合併で久米島町ができたときに 47361 になり城辺町の昔のコードを使い回してしまったということのようです。</p>
+<p>統計LODから取得した標準地域コードを利用して、<a href="https://ecitizen.jp/">統計メモ帳</a>のページを追加中なので、完成したらそのページの方も紹介したいと思います。</p>

@@ -1,0 +1,46 @@
+<p>Microsoft SQL Server 2008 R2 Express Edition には、以下の4つのエディションがあります。エディションの構成は、2008 Express Edition とは少しだけ名称は変わっていますがほぼ同じとなっています。</p>
+<p>※ <span>2008 R2 SP1が公開されていますので、 <a href="http://www.microsoft.com/downloads/ja-jp/details.aspx?familyid=ff38db3d-b0fb-4dad-bcd4-e9a4c509b017&amp;displaylang=ja-nec"> こちら</a>からダウンロードしてください。なお、以下の「ダウンロードページ」は、2008 R2がダウンロードされますが、R2 をインストール後 Windows Update で 2008 R2 SP1 に更新することができます。</span></p>
+<ul>
+<li>Express ： SQL Server のデーターベースエンジンのみをインストールします。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=8b3695d9-415e-41f0-a079-25ab0412424b"> ダウンロードページ</a>）</li>
+<li>Express with Management Tools ： Express に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=967225eb-207b-4950-91df-eeb5f35a80ee"> ダウンロードページ</a>）</li>
+<li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services の機能及び管理ツール SSMSE が付属しています。（ <a href="http://www.microsoft.com/downloads/details.aspx?familyid=E08766CE-FC9D-448F-9E98-FE84AD61F135&amp;displaylang=ja"> ダウンロードページ</a>）</li>
+<li>Management Studio Express ： 管理ツール SSMSE のみをインストールします。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=56ad557c-03e6-4369-9c1d-e81b33d8026b"> ダウンロードページ</a>）</li>
+</ul>
+<p>以下は、Express をインストールする場合のメモです。SSMSE を同時にインストールする場合は、<a href="/fc/sql-server-2008-express/">こちらにメモ</a>をしてあります。Express Edition の<a href="/fc/#fc2">対応機種</a>、<a href="/fc/#fc3">機能制限</a>等については、<a href="/fc/">SQL Server Express を活用しよう</a>にメモをしてあります。</p>
+<p><strong>１．Express のダウンロード</strong></p>
+<p>まず、SQL Server 2008 R2 の Express を Microsoft の <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=8b3695d9-415e-41f0-a079-25ab0412424b"> ダウンロードのページ</a>からダウンロードします。今回のケースでは、SQL Server 2008 R2 の設定に必要な SQL Server 2008 R2 Management Studio Express (SSMSE) は、リモートのPCにインストールしたものを利用することにします。</p>
+<p>なお、Windows Vista、Windows XP の場合は、 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=AB99342F-5D1A-413D-8319-81DA479AB0D7&amp;displaylang=ja"> .NET Framework 3.5 SP1</a> 又は <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=9cfb2d51-5ff4-4491-b0e5-b386f32c0992"> .NET Framework 4</a> と <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=5a58b56f-60b6-4412-95b9-54d056d6f9f4"> Windows インストーラ 4.5</a>を事前にインストールしておきます。</p>
+<p><strong>２．インストールセンターの起動</strong></p>
+<p>インストーラを起動して、インストールセンターを立ち上げます。「インストール」フォルダーを選択して（2008 R2 では、「インストール」フォルダーを選択しなくても起動後「インストール」画面が表示される）、「新規インストールを実行するか、既存のインストールに機能を追加します。」を選択します。<br /> <img src="/img/m/10573/2008r2_01_650x428.jpg" alt="2008r2_01" width="650" height="428" /><br /> <br /> <strong>３．ライセンス条項</strong></p>
+<p>セットアップサポートルールが表示されますが、エラーがなければ自動的にライセンス条項の画面に移動します。エラーがあればあれば修正して再実行します。ライセンス条項が表示されるので、「ライセンス条項に同意する」にチェックして「次へ」をクリックします。<br /> <img src="/img/m/10578/2008r2_02_649x487.jpg" alt="2008r2_02" width="649" height="487" /><br /> <br /> ４．次に、セットアップサポートルールの画面が表示されますが、エラーがなければ、「機能の選択」の画面に自動的に移動します。<br /> <img src="/img/m/10583/2008r2_03_649x487.jpg" alt="2008r2_03" width="649" height="487" /></p>
+<div><strong>５．「機能の選択」</strong></div>
+<div>「機能の選択」では、必要な機能を選択します。選択が終わると「次へ」をクリックします。<br /> <img src="/img/m/10588/2008r2_04_651x488.jpg" alt="2008r2_04" width="651" height="488" /></div>
+<div><strong>６．インスタンスの構成</strong></div>
+<div>次に、「インスタンスの構成」の画面が表示されます。インスタンスは、「既定のインスタンス」か「名前付きインスタンス」を選択することができます。デフォルトは「名前付きインスタンス」で、インスタンス名が「SQLExpress」となっています。「名前付きインスタンス」を使うか、「既定のインスタンス」を使うかの違いは、SQL サーバーに接続する場合のサーバー名が、「既定のインスタンス」に設定した場合はサーバー名のみですが、「名前付きインスタンス」に設定した場合は、サーバー名\インスタンス名となるので、「既定のインスタンス」を使った方が短い記述で接続することができます。ただし、既定のインスタンスに設定した場合で、ローカルデータベースファイル（*.mdf）を使用する場合には、IIS マネージャーで接続文字列の設定の変更（<a href="/#ref1">※1</a>）をしておく必要があります。Web PI でインストールした場合にどうなっているかというと、共有メモリ接続では名前付きインスタンスでインスタンス名が「SQLExpress」 、TCP/IP 接続では既定のインスタンスとなっており、実務的なおもしろい設定になります。なお、1台のマシンでExpress の場合は16個のインスタンスをインストールすることができます。<br /> <img src="/img/m/10593/2008r2_06_649x487.jpg" alt="2008r2_06" width="649" height="487" /></div>
+<div><strong>７．サーバーの構成</strong></div>
+<div>SQL Server サービスのアカウントは、NETWORK SERVICE が選択されているので特に変更する必要がなければそのままにします。「照合順序」は、デフォルトのままで支障ありませんが、気になる場合は、<a href="/sql-server/sort-order/">照合順序のメモ</a>を参考にしてください。<br /> <img src="/img/m/10598/2008r2_07_649x487.jpg" alt="2008r2_07" width="649" height="487" /><br /> <br /> <strong>８．データベース エンジンの構成</strong></div>
+<div>リモートマシンからの接続にはSQL Server 認証を使用する必要（サーバー OS ではドメイン内であれば Windows 認証が可能ですが、7/Vista ではWindows 認証はローカルマシンからのみ）があるので、認証モードは混合モードにします。リモートから管理する場合は、ユーザ名が sa で、ここで設定したパスワードで接続しますのでパスワードは忘れないようにしてください。「SQL Server 管理者の指定」は、「現在のユーザー」がデフォルトで入力されているのでそのままにしておきます。ローカルのマシンからアクセスする場合は、「現在のユーザー」であれば管理者権限を持つようになります。「次へ」をクリックします。<br /> <img src="/img/m/10603/2008r2_08_649x487.jpg" alt="2008r2_08" width="649" height="487" /></div>
+<p><strong>９．エラーリポート</strong></p>
+<p>エラーリポートが表示されます。「次へ」をクリックすると、インストールが始まります。<br /> <img src="/img/m/10608/2008r2_09_651x488.jpg" alt="2008r2_09" width="651" height="488" /></p>
+<p><strong>１０．インストールの完了</strong></p>
+<p>インストールが完了すると以下のような画面が表示されます。この時点で、SQL Server のデータベースは動作していますが、リモート接続のためには、SQL Server 構成マネージャを使ってTCP/IP接続を有効にする必要があります。<br /> <strong><img src="/img/m/10618/2008r2_11_649x487.jpg" alt="2008r2_11" width="649" height="487" /><br /> </strong></p>
+<div>
+<div><strong><a id="tcpip" name="tcpip"></a>１２．TCP/IPの有効化</strong></div>
+<div>リモート接続を有効にするためには、SQL Server 構成マネージャを使用します。SQL Server 構成マネージャの起動は、[スタート]-&gt;[すべてのプログラム]-&gt;[Microsoft SQL Server 2008 R2]-&gt;[構成ツール]-&gt;[Sql Server 構成マネージャ]の順にクリックします。構成マネージャが起動すると、「SQL Server ネットワークの構成」の「MSSQLSERVERのプロトコル」（Web PI でインストールした場合と名前付きインスタンスでインストールした場合は「SQLEXPRESSのプロトコル」）を選択し、TCP/IPを選択して右クリックして「有効化」をクリックします。「MSSQLSERVERのプロトコル」の場合は、以上で SQL Server を再起動すれば、固定ポート（ポート番号1433）で接続できます。<br /> <img src="/img/m/825/remote01.png" alt="sqlserver-settings28" width="653" height="444" /></div>
+<br />
+<div>１３．Web PI でインストールした場合とインスタンスの構成で「名前付きインスタンス」を選択した場合は、動的ポートがデフォルトになっているので、上の図で、プロパティをクリックします。「TCP/IPのプロパティ」ダイアログが表示されるので、「IPアドレス」タブを選択します。一番下の IPAllで、「TCP ポート」をSQL Server標準の1433に、「TCP 動的ポート」を空白にしてOKボタンをクリックします。SQL-Server を再起動すると設定が有効になり、固定ポートで接続できるようになります。</div>
+<div><img src="/img/m/830/sqlserver-settings29.jpg" alt="sqlserver-settings29" width="469" height="468" /></div>
+<div><strong><br /> １４.ファイアウォールの設定</strong></div>
+<div>Windows 7では、デフォルトでファイアウォールがオンになっているので使用するポートを開く必要があります。固定ポートの場合は、TCP 1433 を開放します。ファイアウォールの設定についての具体的な手順は、<a href="/tips/firewall-sql-server/">SQL Server をリモート接続－ファイアウォールの設定</a>にメモをしました。動的ポートを使用する場合等は他のポートも開く必要があります。どのポートが必要になるかは、msdn の <a href="http://msdn.microsoft.com/ja-jp/library/cc646023.aspx#BKMK_dynamic_ports"> SQL Server のアクセスを許可するための Windows ファイアウォールの構成</a>を参照してください。</div>
+<p><strong>１５. ホスト名<br /> </strong> SQL Server Management Studio で接続する時のサーバー名は、「既定のインスタンス」の場合は、サーバー名のみになります。Web PI でインストールした場合、現在は既定のインスタンスになりますが、以前（2010年9月ぐらいまで）は名前付きインスタンスでインスタンス名が SQLExpress だったので注意してください。「名前付きインスタンス」の場合は、サーバー名\インスタンス名となります。例えば、インスタンス名がデフォルトのインスタンス名である SQLExpress の場合 servername\SQLExpress となります。もちろんIPアドレスで、192.168.0.3\SQLExpress のように接続することもできます。192.168.0.3\SQLExpress で接続できない場合、ポート番号を指定して 192.168.0.3\SQLExpress,1433 で接続するとうまく接続できる場合があります。</p>
+<p><strong>１６．接続テスト<br /> </strong> クライアントのSSMSを使って接続のテストをします。もし、接続がタイムアウトする場合は、以下の図のようにサーバーのコマンドプロンプトを立ち上げて、netstat -a を実行すれば、ある程度原因がわかります。プロトコルがTCP ローカルアドレス 0.0.0.0:1433 状態 LISTENING の接続が表示されるのであれば、SQL Server 2008 Express のTCP/IP は有効になっていますが、表示されない場合は、TCP/IP が有効になっていないということがわかります。<br /> <strong><img src="/img/m/2397/sql19_499x363.jpg" alt="sql19.png" width="499" height="363" /></strong></p>
+<p>接続はできるけど接続を拒否される場合は、Log ファイルを確認してください。Log ファイルは、SQL Server の Log フォルダーにあり、テキストエディタで開くことができます。既定のインストールでは、「既定のインスタンス」を選択した場合は、C:\Program Files\Microsoft SQL Server\MSSQL10_50.MSSQLSERVER\MSSQL\Log、「名前付きのインスタンス」を選択した場合は、C:\Program Files\Microsoft SQL Server\MSSQL10_50.SQLEXPRESS\MSSQL\Log のフォルダーです。</p>
+<p><strong>１７．データベース、</strong><strong>ログインアカウント</strong><strong>の作成</strong></p>
+<p>SQL Server Management Studio Express (SSMS) を使用して、データベース及びログインアカウントを作成する手順は、<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a>にメモをしています。</p>
+<div><strong><a id="ref1" name="ref1"></a>注1.</strong> SQL Server Express を既定のインスタンスでインストールした場合には、IIS マネージャーで接続文字列の変更をしておくようにします。設定の手順は、以下の通りです。</div>
+<div>IIS マネージャーを起動すると下の図のような画面が表示されるので、サーバーを選択してから、中央の「ASP.NET」 に「接続文字列」があるのでそれをダブルクリックします。</div>
+<div>接続文字列の機能の画面が表示されるので、LocalSqlServer の接続文字列は、以下のようになっているので、\SQLEXPRESS （赤字部分）を削除します。</div>
+<div>data source=.<span class="red">\SQLEXPRESS</span>;Integrated Security=SSPI;AttachDBFilename=|DataDirectory|aspnetdb.mdf;User Instance=true</div>
+<div><img src="/img/m/17544/2008r2_12_660x441.jpg" alt="2008r2_12" width="660" height="441" /></div>
+<p> </p>
+</div>

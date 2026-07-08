@@ -1,0 +1,70 @@
+<p>「AWS は、さくらのクラウド、Azure より10倍価格性能比が悪い？」というブログを書いた後に、Amazon EC2 では、t2 インスタンスが提供されました。t2 インスタンスは、低価格帯のインスタンスでバースト機能をがあるのが特徴です。</p>
+<p>そこで、t2 インスタンスを使って、前回と同じテストをしてみました。テストしたタイプは以下のとおりで、OSは Windows 2012-R2 です。今回は、価格的には「さくらのクラウド」とほぼ同じになっています。</p>
+<ul>
+<li>さくらのクラウド：2コア, メモリ4GB, SSDプラン 100GB、石狩</li>
+<li>Amazon EC2: t2.medium (2vCPU, 4GBメモリ), GP (SSD) 100GB、東京リージョン </li>
+</ul>
+<p>コスト（月あたり・円） データ転送量は80GBで計算</p>
+<table border="0" cellspacing="0" cellpadding="2" class="table">
+<tbody>
+<tr>
+<td width="138" valign="top"> </td>
+<td width="86" align="center" valign="top">
+<div align="center">CPU</div>
+</td>
+<td width="85" align="center" valign="top">
+<div align="center">ディスク</div>
+</td>
+<td width="94" align="center" valign="top">
+<div align="center">データ転送</div>
+</td>
+<td width="76" align="center" valign="top">
+<div align="center">計</div>
+</td>
+<td width="197" align="center" valign="top">
+<div align="center">ディスク単価（GBあたり）</div>
+</td>
+</tr>
+<tr>
+<td width="138" valign="top">さくらのクラウド</td>
+<td width="86" valign="top">
+<div align="right">5,500</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">3,500</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">0</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">9,000</div>
+</td>
+<td width="197" valign="top">20円、SSD 35円</td>
+</tr>
+<tr>
+<td width="138" valign="top">Amazon EC2</td>
+<td width="86" align="right" valign="top">
+<div align="right">5,626</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">1,260</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">1,688</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">8,574</div>
+</td>
+<td width="197" valign="top">8.4円、SSD 12.6円</td>
+</tr>
+</tbody>
+</table>
+<p>※Amzon EC2 はドル建てなので 1ドル=105円で</p>
+<p>テストの結果は、下の図のとおりで、Amazon EC2 の t2.medium の方が少し良くなっています。</p>
+<p>t2 インスタンスについて考えてみると、確かに月100万PVのWebページは個人や中小企業のWebページとしてはかなりアクセス数が多い部類になるのですが、それでも平均すると1分間に23回のアクセスしかないので、1回の処理を1秒でできるように作ってあれば動作しているのは23秒だけで残りの37秒は遊んでいるということになります。実際は処理では特定の時間に集中することが多くそれにあわせて処理能力があるサーバーを選択するので、サーバーのCPUの稼働率というのは普段はかなり低いのが一般的です。そういう点ではバースト機能があるというのはコスト的に相当なメリットがあります。</p>
+<p>さくらのクラウドにバースト機能があるかどうかは確認できていません。ただ、フェアシェアのようなCPUを共有する機能は使っていると思います。単価をみると 1Core-2GB 2,139円、2Core-4GB 4,860円、4Core-8GB 11,340円、8Core-16GB 24,300円とコア数が増えるとコア当たりの単価が上がっています。CPUをユーザー毎に完全に独立させているのであれば、Azureのようにコア当たりのコストは上がらないはずです。単価が上がるというのはコア数が多くなると共有が難しくなってくるという事情を考慮した単価設定だと思うのです。</p>
+<p>いずれにしても、CPUの利用の仕方については、さくらのクラウドのほうが先進的であって、AWS が追いついたといえるでしょう。「国産クラウド」を代表する「さくらのクラウド」には今後も頑張って欲しいと思います。</p>
+<p>Amazon EC2 t2.medium</p>
+<p><a href="/img/m/45169/WindowsLiveWriter_AWS_1132_image_2.png"><img width="534" height="484" src="/img/m/45174/WindowsLiveWriter_AWS_1132_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>さくらのクラウド</p>
+<p><img width="534" height="484" src="/img/m/45066/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb.png" alt="image" border="0"/></p>

@@ -1,0 +1,490 @@
+<div class="panel-body">
+  <img src="/img/manga/bootstrap-5/bootstrap-manga-4-1.png" alt="Bootstrap実践編 Sass,CSSを追加してオリジナルデザインにする（４） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+      <!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+        前回からの続きで「Bootstrap実践編 Sass,CSSを追加してオリジナルデザインにする（４）」の説明を始めます。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+    <div class="text-center">
+    「Bootstrap実践編 デザインソフトでデザインを作り込む（３）」<br>
+    <a href="https://creativeweb.jp/manga/bootstrap-2/page3/">https://creativeweb.jp/manga/bootstrap-2/page3/</a>
+</div>
+
+<!--ヨーコ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>よろしくお願いします！いよいよ、Bootstrapをオリジナルデザインへカスタマイズするんですね。</p>
+    </div>
+</div>
+      </div>
+    </div>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　BootstrapをダウンロードしてSassの環境を作る
+</h4>
+ <div class="col-md-12">
+  <img src="/img/manga/bootstrap-5/bootstrap-4-1.png" alt="1.　BootstrapをダウンロードしてSassの環境を作る" class="img-responsive">
+
+<p>BootstrapのSassの設定方法については前回の基礎編で紹介していますので参考にしてください。
+</p>
+<br>
+<h5>第2話 Bootstrapで骨組みのHTMLを作ろう!</h5>
+<a href="https://creativeweb.jp/manga/bootstrap/page2/">https://creativeweb.jp/manga/bootstrap/page2/</a>
+
+<h5>第3話 Bootstrap SassをGUIコンパイラで手軽にカスタマイズ！</h5>
+<a href="https://creativeweb.jp/manga/bootstrap/page3/">https://creativeweb.jp/manga/bootstrap/page3/</a>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　前回のスケルトンサイトHTMLをローカルのBootstrapのファイルとリンクさせる
+</h4>
+
+<b>ヘッダー部分（修正前）</b>
+<div data-height="268" data-theme-id="20150" data-slug-hash="rOpOXy" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;
+&lt;/title&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;meta name=&quot;description&quot; content=&quot;&quot;&gt;
+&lt;meta name=&quot;author&quot; content=&quot;&quot;&gt;
+&lt;link href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css&quot;
+rel=&quot;stylesheet&quot;&gt;
+&lt;link href=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css&quot;
+rel=&quot;stylesheet&quot;&gt;
+&lt;/head&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/rOpOXy/'>ヘッダー部分（修正前）</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+
+<b>ヘッダー部分（修正後）</b>
+<p>カスタマイズSass用がコンパイル後に反映されるようにCSSはstyle.cssを記述します。</p>
+ <div data-height="268" data-theme-id="20150" data-slug-hash="rOpxBy" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;&lt;/title&gt;
+&lt;link href=&quot;stylesheets/style.css&quot; rel=&quot;stylesheet&quot;&gt;
+
+&lt;!--[if lt IE 9]&gt;
+&lt;script src=&quot;https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://oss.maxcdn.com/respond/1.4.2/respond.min.js&quot;&gt;&lt;/script&gt;
+&lt;![endif]--&gt;
+
+&lt;/head&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/rOpxBy/'>ヘッダー部分（修正後）</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+<hr>
+
+  <b>body下のJS部分（修正前）</b>
+<div data-height="268" data-theme-id="20150" data-slug-hash="rOpxNm" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;body&gt;
+&lt;script src=&quot;https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js&quot;&gt;
+&lt;/script&gt;
+&lt;script src=&quot;https://netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js&quot;&gt;
+&lt;/script&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/rOpxNm/'>body下のJS部分（修正前）</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+<b>body下のJS部分（修正後）</b>
+<p>軽量版のbootstrap.min.jsを指定します。<br>
+Javascriptは最後に読むこむ方が良いのでbody終了前に移動させます。
+</p>
+<div data-height="268" data-theme-id="20150" data-slug-hash="Qjaywj" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;script src=&quot;https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;javascripts/bootstrap.min.js&quot;&gt;
+&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/Qjaywj/'>body下のJS部分（修正後）</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.　スケルトンサイトHTMLのナビに修正を加える
+</h4>
+<img src="/img/manga/bootstrap-5/bootstrap-4-2.png" alt="3.　スケルトンサイトHTMLのナビに修正を加える" class="img-responsive">
+
+<p>jetstrapで生成されたHTMLはナビゲーションのスマホ用のHTMLが抜けてしまっているので追加します。</p>
+<hr>
+<b>▼jetstrapのコード（修正前）</b>
+<div data-height="268" data-theme-id="20150" data-slug-hash="JYMGdp" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;div class=&quot;container&quot;&gt;
+&lt;nav class=&quot;navbar navbar-default&quot; role=&quot;navigation&quot;&gt;
+&lt;div class=&quot;navbar-header&quot;&gt;
+&lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;Icon free design&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+&lt;ul class=&quot;nav navbar-nav&quot;&gt;
+&lt;li class=&quot;active&quot;&gt;
+&lt;a href=&quot;#&quot;&gt;このサイトについて&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;素材の使い方&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;素材のライセンス&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;Link&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/JYMGdp/'>▼jetstrapのコード（修正前）</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+<b>▼jetstrapのコード（修正後）</b>
+<div data-height="268" data-theme-id="20150" data-slug-hash="gaoPpy" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;div class=&quot;container&quot;&gt;
+&lt;nav class=&quot;navbar navbar-default&quot; role=&quot;navigation&quot;&gt;
+&lt;div class=&quot;navbar-header&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-collapse&quot;&gt;
+&lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+&lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;Icon free design&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse&quot;&gt;
+&lt;ul class=&quot;nav navbar-nav&quot;&gt;
+&lt;li class=&quot;active&quot;&gt;
+&lt;a href=&quot;#&quot;&gt;このサイトについて&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;素材の使い方&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;素材のライセンス&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;Link&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/gaoPpy/'>▼jetstrapのコード（修正後）</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+<p>BootstrapのオリジナルCSSに影響を与えないように
+カスタマイズ用のSassファイルは別途用意します。<br><br>
+
+メンテナンス性を考慮してBootsrapのセレクタ名に任意の接頭辞をつけたセレクタを別途作成してスタイルを定義します。
+
+<br><br>
+Bootstrapがバージョンアップした時の事を考えて
+Bootstrap本体のスタイルに自分のスタイルを上書きする事は控えましょう。
+</p>
+<pre>
+<b>Bootstrapのスタイル接頭辞の例</b>
+<img src="/img/manga/bootstrap-5/bootstrap-4-3.png" alt="Bootstrapのスタイル接頭辞の例" class="img-responsive">
+&lt;button type="button" class="<span class="text-warning">btn btn-primary</span>"&gt;Primary&lt;/button&gt;
+
+Bootstrapではbtnの基本スタイルの後にbtn-primary（青色）のclassを追加する事によって
+ボタンの色変更ができるようになっています。
+
+このルールを参考にBootstrapにオリジナルデザインのclassを作成しスタイルを指定していきます。
+</pre>
+
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">5.　カスタマイズ用のSassのセッティング
+</h4>
+<p>まず、下記のようにカスタマイズ用style.scssに_bootstrap.scssのソースを全部コピー＆ペーストします。</p>
+<img src="/img/manga/bootstrap-5/bootstrap-4-4.png" alt="5.　カスタマイズ用のSassのセッティング" class="img-responsive">
+<br><br>
+<p>今回のサイトデザインであればBootstrapのWebフォントアイコンは使用しないので下記のファイルは削除します。
+</p>
+<pre>@import "bootstrap/glyphicons";
+</pre>
+
+<p>JavaScriptに使われているコンポーネントのCSSも使わないので削除します。</p>
+<pre>// Components w/ JavaScript
+@import "bootstrap/modals";
+@import "bootstrap/tooltip";
+@import "bootstrap/popovers";
+@import "bootstrap/carousel";
+</pre>
+
+ <p>Bootstrapの基本パーツのスタイルの基本となる変数が集まっている_variables.scssのソースからカスタマイズしたい部分をstyle.scssにコピー＆ペーストします。<br>
+style.scssの_variables.scssの必要なコンポーネントのスタイルを利用してデザインのカスタマイズを行います。</p>
+
+<img src="/img/manga/bootstrap-5/bootstrap-4-5.png" alt="style.scssの_variables.scss" class="img-responsive">
+<br>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">6.　タイポグラフィをカスタマイズする
+</h4>
+<p>今回は下記のWebフォントをサイト全体に使用するので
+style.scssの_variables.scssに下記のソースを追加します。<br><br>
+PCのフォルダ内にWebフォントのファイルを入れて準備しておきます。
+</p>
+<pre>
+// Web font style
+@font-face {
+font-family: 'JapanSans70';
+src: url('../font/JapanSans70.eot');
+src: url('../font/JapanSans70.eot?#iefix') format('embedded-opentype'),
+url('../font/JapanSans70.woff') format('woff'),
+url('../font/JapanSans70.ttf') format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+</pre>
+
+<p>_variables.scssのTypographyに変更したいWebフォントに書き換えます。<br>
+Bootstrapではデフォルトではfont-family-sans-serif（ゴシック体）を読み込むのでそこを書き換えると好みのフォントへ変更することが可能です。<br>
+$font-size-base: と$line-height-base: も好みの数値に変更します。</p>
+<pre>
+//== Typography
+//
+//## Font, line-height, and color for body text, headings, and more.
+
+$font-family-sans-serif:<span class="text-danger">'JapanSans70','ヒラギノ角ゴ Pro W3','Hiragino Kaku  Pro','メイリオ',Meiryo,'ＭＳ Ｐゴシック','MS PGothic',sans-serif; //"Helvetica Neue", Helvetica, Arial, sans-serif !default;</span>
+
+〜中略〜
+
+<span class="text-danger">$font-size-base: 16px; //14px !default;</span>
+$font-size-large: ceil(($font-size-base * 1.25)) !default; // ~18px
+$font-size-small: ceil(($font-size-base * 0.85)) !default; // ~12px
+
+$font-size-h1: floor(($font-size-base * 2.6)) !default; // ~36px
+$font-size-h2: floor(($font-size-base * 2.15)) !default; // ~30px
+$font-size-h3: ceil(($font-size-base * 1.7)) !default; // ~24px
+$font-size-h4: ceil(($font-size-base * 1.25)) !default; // ~18px
+$font-size-h5: $font-size-base !default;
+$font-size-h6: ceil(($font-size-base * 0.85)) !default; // ~12px
+
+//** Unit-less `line-height` for use in components like buttons.
+<span class="text-danger">$line-height-base: 1.5; //1.428571429 !default; // 20/14</span>
+
+</pre>
+<p>下記のようにWebフォントのスタイルがサイト全体に適用されました。</p>
+<img src="/img/manga/bootstrap-5/bootstrap-4-6.png" alt="Webフォント適用例" class="img-responsive">
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">7.　ヘッダーのスタイルをカスタマイズする
+</h4>
+<img src="/img/manga/bootstrap-5/bootstrap-4-7.png" alt="7.　ヘッダーのスタイルをカスタマイズする" class="img-responsive">
+<p>デザインカンプと同じデザインになるようにカスタマイズします。
+<br><br>
+style.scssから_variables.scssのNavbarを探して下記の赤文字の部分を変更します。</p>
+ <pre>
+//== Navbar
+//
+//##
+
+// Basics of a navbar
+$navbar-height: 50px !default;
+$navbar-margin-bottom: $line-height-computed !default;
+$navbar-border-radius: $border-radius-base !default;
+$navbar-padding-horizontal: floor(($grid-gutter-width / 2)) !default;
+$navbar-padding-vertical: (($navbar-height - $line-height-computed) / 2) !default;
+$navbar-collapse-max-height: 340px !default;
+
+$navbar-default-color: #777 !default;
+<span class="text-danger">$navbar-default-bg: #FFF; //#f8f8f8 !default;</span>
+$navbar-default-border: darken($navbar-default-bg, 6.5%) !default;
+
+// Navbar links
+$navbar-default-link-color: #777 !default;
+$navbar-default-link-hover-color: #333 !default;
+$navbar-default-link-hover-bg: transparent !default;
+$navbar-default-link-active-color: #555 !default;
+<span class="text-danger">$navbar-default-link-active-bg: lighten($navbar-default-bg, 0); //darken($navbar-default-bg, 6.5%) !default;</span>
+$navbar-default-link-disabled-color: #ccc !default;
+$navbar-default-link-disabled-bg: transparent !default;
+
+// Navbar brand label
+$navbar-default-brand-color: $navbar-default-link-color !default;
+$navbar-default-brand-hover-color: darken($navbar-default-brand-color, 10%) !default;
+$navbar-default-brand-hover-bg: transparent !default;
+
+// Navbar toggle
+$navbar-default-toggle-hover-bg: #FFF !default;
+<span class="text-danger">$navbar-default-toggle-icon-bar-bg: $brand-success; //#888 !default;</span>
+$navbar-default-toggle-border-color: #FFF !default;
+</pre>
+     <p>変数$navbar-border-radiusで使用している変数$border-radius-baseは、Componentsのセクションで定義されています。Componentsのセクションを変更の必要がないため削除した場合、このままだと変数$border-radius-baseが定義されていない状態になるためコンパイルエラーになりますので、こちらの方も削除かコメントアウトします。</p>
+<hr>
+
+<p>リンクや文字色もデザインカンプの色を適用させるために
+$brand-primary、$brand-successの色を変更します。
+Navbarのデザインも$brand-primaryの変数を利用して色を変えていきます。
+</p>
+
+<pre>
+//== Colors
+//
+//## Gray and brand colors for use across Bootstrap.
+
+$gray-base: #000 !default;
+$gray-darker: lighten($gray-base, 13.5%) !default; // #222
+$gray-dark: lighten($gray-base, 20%) !default; // #333
+$gray: lighten($gray-base, 33.5%) !default; // #555
+$gray-light: lighten($gray-base, 46.7%) !default; // #777
+$gray-lighter: lighten($gray-base, 93.5%) !default; // #eee
+
+<span class="text-danger">$brand-primary: darken(#00BCD4, 6.5%); //darken(#428bca, 6.5%) !default;// #337ab7</span>
+<span class="text-danger">$brand-success: #FF4081; //#5cb85c !default;</span>
+$brand-info: #5bc0de !default;
+$brand-warning: #f0ad4e !default;
+$brand-danger: #d9534f !default;
+</pre>
+
+<hr>
+<p>ナビのHTMLに接頭辞で追加するようにオリジナルスタイル（my-navbar、my-navbar-right）のclassを作成して追加します。</p>
+<div data-height="268" data-theme-id="20150" data-slug-hash="epyJWE" data-default-tab="html" data-user="mikakurimoto" class='codepen'><pre><code>&lt;div class=&quot;container&quot;&gt;
+&lt;nav class=&quot;navbar navbar-default my-navbar&quot; role=&quot;navigation&quot;&gt;
+&lt;div class=&quot;navbar-header&quot;&gt;
+&lt;button type=&quot;button&quot; class=&quot;navbar-toggle&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.navbar-collapse&quot;&gt;
+&lt;span class=&quot;sr-only&quot;&gt;Toggle navigation&lt;/span&gt;
+&lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;icon-bar&quot;&gt;&lt;/span&gt;
+&lt;/button&gt;
+&lt;a class=&quot;navbar-brand&quot; href=&quot;#&quot;&gt;&lt;img src=&quot;images/iconpen.svg&quot; alt=&quot;Free Vector フリーベクター&quot;&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;div class=&quot;collapse navbar-collapse navbar-ex1-collapse my-navbar-right&quot;&gt;
+&lt;ul class=&quot;nav navbar-nav my-navbar-nav&quot;&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;このサイトについて&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;素材の使い方&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;素材のライセンス&lt;/a&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;a href=&quot;#&quot;&gt;Link&lt;/a&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+<p>See the Pen <a href='http://codepen.io/mikakurimoto/pen/epyJWE/'>ナビのHTMLに接頭辞</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+</div><script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+<hr>
+<b>カスタマイズ用Sassに追加したナビのスタイル</b>
+<p>@media (min-width: $grid-float-breakpoint) は@media (min-width: 768px)以上の画面幅になると適用されるメディアクエリです。</p>
+<pre>
+    // Nav mystyle
+// --------------------------------------------------
+.navbar-header {
+    margin-bottom: 3px;
+}
+.navbar.my-navbar{
+     border-bottom: solid 3px #EAEAEA;
+}
+  @media (min-width: $grid-float-breakpoint) {
+.my-navbar-right {
+    float: right
+}
+.my-navbar-nav {
+    li{
+        a:hover{
+        border-bottom:solid 3px $brand-success;
+    }
+    }
+}
+  }
+.navbar .navbar-brand {
+padding: 0px;
+}
+.navbar img {
+    width: 48px;
+    height: auto;
+}
+</pre>
+<hr>
+<p>カスタマイズSass（style.scss）をコンパイルすると下記の画像のようにヘッダーとナビのCSSがコンパイルされてオリジナルスタイルが適用されました。
+</p>
+
+ <b>▼サンプルサイトのHTML/Sassです</b>
+     <p>
+         <a href=http://sassmeister.com/gist/de47733fe15be0610080 class="btn btn-warning .btn-lg"><i class="right10 fa fa-download"></i>SassMeisterでコードを確認する</a>
+     </p>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>今回は全てのカスタマイズを説明すると長くなるため
+ヘッダー、ナビのカスタマイズの説明のみで割愛させていただきます。
+<br><br>
+あとは自分でカスタマイズ用のSassの中にオリジナルデザインのスタイルを下記のような形で追加していきBootstrapの基本デザインに味付けを加えていくようになります。
+</p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+<pre>&lt;nav class="nabber navbar-default my-navbar" role="navigation"&gt;</pre>
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>Bootstrapの基本スタイルには手をつけずにスタイル接頭辞を作って追加する方が簡単にカスタマイズできるんですね！
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+    
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>本体のスタイルは触らずにカスタマイズ用スタイルをclassで追加していく方が
+Bootstrapのバージョンアップに備えたカスタマイズ方法ができます。
+<br><br>
+BootstrapのCSSを基本ベースにすればオリジナルデザインのCSSを50〜100行くらい書くだけで
+レスポンシブサイトが作成可能です。<br><br>
+コーディングの効率化のためにもCSSフレームワークの活用をオススメします♪
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    </div>
+</div>
+</div>

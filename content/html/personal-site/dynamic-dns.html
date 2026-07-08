@@ -1,0 +1,17 @@
+<h5>１．ダイナミックDNSについて</h5>
+<p>家庭用のインターネット回線は、FTTHやADSLによる常時接続が多くなっていますが、その多くは動的IPアドレスを使っていて、接続のたびにIPアドレスが変化してしまいます。動的IPアドレスで独自ドメインを運用したい場合は、ダイナミックDNS（DDNS）を使用します。DDNS を使用すれば、IPアドレスが変更されたときに、DDNSサーバーに通知することによって、ホスト名とIPアドレスを対応させることができるようになります。</p>
+<p>DDNS を使用する場合は、VALUE-DOMAIN がお勧めです。.com .netのgTLDであれば年額990円でドメイン名を取得することができ、それでDDNS サーバーを無料で利用することができるので、非常に安価に独自ドメインを運用することができます。</p>
+<p>サブドメインでいいから、ドメインについても無料にしたいというのであれば、世界的に有名な <a href="http://www.dyndns.com/">DynDNS.com</a>か、日本で無料のサービスを提供している <a href="http://www.mydns.jp">mydns.jp</a> を利用してください。サブドメインでのDynamicDNSのサービスを無料で提供しています。</p>
+<h5>２．DDNSのVALUE-DOMAIN側の設定手順について</h5>
+<p>(1) ドメインの取得</p>
+<p>ドメインの取得方法については、 VALUE-DOMAIN の <a href="https://www.value-domain.com/howto/index.php?action=flow1&amp;noheader=/"> 始めてVALUE-DOMAINをご利用の場合</a>をみてください。マニュアルに従いステップ４「ドメインの登録」までの操作をおこないドメインを取得します。</p>
+<p>(2) DDNS 等の設定</p>
+<p>DDNS等の設定方法については、 VALUE-DOMAIN の<a href="https://www.value-domain.com/howto/?action=ddns/">ダイナミックDNS機能のご利用方法</a>をみてください。マニュアルに従いDNS機能を有効にします。</p>
+<p>参考までに、Gmail を独自ドメインで利用する場合の、DNS設定の設定フィールドについてメモをしておきます。<a href="http://www.google.com/apps/intl/ja/business/">Google Apps</a> に登録すると、Gmail を独自ドメインで利用することができるようになります。</p>
+<p style="padding-left: 30px;">a * XX.XX.XX.XX<br /> mx ASPMX.L.GOOGLE.COM. 10<br /> mx ALT1.ASPMX.L.GOOGLE.COM. 20<br /> mx ALT2.ASPMX.L.GOOGLE.COM. 20<br /> mx ASPMX2.GOOGLEMAIL.COM. 30<br /> mx ASPMX3.GOOGLEMAIL.COM. 30<br /> mx ASPMX4.GOOGLEMAIL.COM. 30<br /> mx ASPMX5.GOOGLEMAIL.COM. 30<br /> txt @ v=spf1 include:aspmx.googlemail.com ~all</p>
+<p>最後の行の txt 以下は、SPFレコードの設定で迷惑メール防止のためのものだそうで、Google Apps 管理者用ヘルプの <a href="https://www.google.com/support/a/bin/answer.py?answer=33786&amp;topic=9196/"> SPF レコードの設定</a>に記載のように設定しました。この設定には、あまり自信がなかったのですが、<a href="http://www.espcoalition.org/">ESPC</a>で、SPF の設定が正しいかどうかのチェックをしてくれるサービスがあるということがわかったので、チェックしてみました。手順は、<a href="http://www.espcoalition.org/senderid/">Check That Your Email is Compliant</a> のページに記載がありますが、メールを<a href="mailto:check-auth@verifier.port25.com/">check-auth@verifier.port25.com</a>に送信するだけで、チェックの結果が返信されます。なお、ここでの設定については、 <a href="http://webos-goodies.jp/categories/google-apps-for-your-domain.html"> Google Apps for Your Domain による独自ドメインの活用</a>を参考にさせてもらいました。</p>
+<h5>３．DDNS 更新ツールのインストール</h5>
+<p>DDNSを使うには変動するIPアドレスをDDNSサーバへ通知させるツールを常駐させる必要があります。とりえず <a href="http://www.hi-ho.ne.jp/yoshihiro_e/dice/">Dice</a> を使用しましたが、無料版はアプリケーションを立ち上げておかないといけないので、PowerShell 用のスクリプトを自分で書きました。スクリプトについては、<a href="/wp/?p=362/">PowerShell スクリプトで VALUE-DOMAIN の DDNS を更新</a>にメモをしておきました。</p>
+<p>設定が終了したら、外部から接続できているかどうかの確認をします。インターネットの回線が複数あれば確認は簡単なのですが、１本しかない場合は簡単にチェックができません。その場合は、一般的には公開プロキシーサーバーを経由してアクセスして確認することになるのですが、 <a href="http://translate.google.co.jp/translate_t?hl=ja&amp;sl=ja&amp;tl=en"> Google 翻訳</a>等のWeb翻訳のサイトを利用しても簡単にチェックできます。</p>
+<p> </p>
+<p> </p>

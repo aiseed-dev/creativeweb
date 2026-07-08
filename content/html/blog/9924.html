@@ -1,0 +1,54 @@
+<p>JavaScript の処理速度が予想以上に速くなってきている。最近、スマートフォン用のアプリケーションをどうするか試行錯誤していたがその際の正直な実感だ。熾烈なブラウザー競争の結果 JavaScript の JIT コンパイラーが優秀になってきているのが原因だろう。</p>
+<p>「<a href="http://maplesystems.co.jp/blog/all/programming/2015">俺の言語がこんなに遅いわけがない！？ 〜C, Java, PHP, Python, Rubyによるプログラミング言語 速度比較〜</a>」というブログの記事の結果に、C# と JavaScript の処理時間を追加すると以下のようなグラフになる。プログラム言語の処理速度は、C &lt; C# ≒ Java &lt; JavaScript &lt;&lt; PHP のようだ。</p>
+<p><a href="/img/m/44903/WindowsLiveWriter_JavaScriptPHP_133E_image_2.png"><img width="491" height="317" src="/img/m/44908/WindowsLiveWriter_JavaScriptPHP_133E_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> </p>
+<p>JavaScript に数値を入れていないのは、同じ計測方法がとれなかったためで、概略で図を描いたもので詳しくは下で説明している。この結果は、プログラミング言語についての計算速度を測定するサイトである <a href="http://benchmarksgame.alioth.debian.org/u32/which-programs-are-fastest.php">Computer Language Benchmarks Game</a> の JavaScript と PHP を比較したデータを一番下に示しているが、処理速度に大きな差があるので概略値としては間違っていないと思っている。</p>
+<p>普通の Web サイトでは、数値計算を大量にすることは殆どなくて、データベースとのやり取りや文字列処理が中心なので、PHP 等のスクリプト言語でも十分に実用的である。しかし、ユーザーインターフェースを本当によくしようと思えば、計算量が飛躍的に増大するので、プログラム言語の選択は重要になってきている。</p>
+<p>巷では PHP が人気のようだが、これから新しくプログラム言語を覚えるのであれば JavaScript の方がお勧めだと思うのだがどうだろうか。JavaScript の方が速度的にも遙かに優位だし、PHPだけではリッチなクライアントのプログラムをすることは不可能で、結局は JavaScript を使わないといけなくなる。一方、JavaScript だとクライアントでの親和性は抜群だし、サーバー側でも node.js を使えるので、JavaScript だけを覚えればサーバー側もクライアント側もそれだけで処理ができてしまう。</p>
+<p>そういえば、PHP も JIT を実装する方向で動いているようだ。やはり処理速度は重要だということだろう。</p>
+<ul>
+<li>マイナビニュース: <a href="http://news.mynavi.jp/news/2014/05/28/293/">PHP、"次世代PHP"の開発を開始 - JIT実装に向けコアAPIも変更</a></li>
+<li>PHP.net: <a href="http://php.net/archive/2014.php#id2014-05-27-1">PHP Next Generation</a></li>
+</ul>
+<p>最後に処理時間の計測方法についてメモしておく。C#については、「<a href="http://maplesystems.co.jp/blog/all/programming/2015">俺の言語がこんなに遅いわけがない！？ 〜C, Java, PHP, Python, Rubyによるプログラミング言語 速度比較〜</a>」の例にならって、以下のコンソールアプリケーションのプログラムを書いた。</p>
+<pre>class Program
+{
+    private const int N = 10000;
+    static void Main(string[] args)
+    {
+        Console.WriteLine("C# start.");
+        var sw = new Stopwatch();
+        sw.Start();
+        var result = new int[N];
+        for (int count = 1; count &lt;= N; count++)
+            result[count - 1] = SumUp(count);
+        sw.Stop();
+        Console.WriteLine(sw.ElapsedMilliseconds + "ミリ秒");
+        Console.WriteLine("C# end.");
+    }
+
+    static int SumUp(int n)
+    {
+        int sum = 0;
+        for (int i = 1; i &lt;= n; i++)
+            sum += i;
+        return sum;
+    }
+}</pre>
+<p>C#は、マイクロソフトが開発したプログラム言語で、Java や Delphi の影響を受けているといわれており 2000年に登場した比較的新しい言語である。マイクロソフトの言語と思われているが、ISO で標準化されており、最近では、Mono や Xamarin によって、Linux、Mac、iPhone、Android 等でも動作する。</p>
+<p>テスト環境は、例と同じくアマゾン・ウェブサービス(AWS)の t1.micro インスタンスを使ったが、Linux ではなくて、Windows Sever 2008 の 32ビット版を使用した。Linux のように単純に time コマンドで時間を計測はできないので、PowerShell のスクリプトを次のように作成して起動させて時間を計測した。</p>
+<pre>$wmi = Get-WmiObject -Class Win32_OperatingSystem
+echo $wmi.LocalDateTime
+.\ProgramTest.exe
+$wmi = Get-WmiObject -Class Win32_OperatingSystem
+echo $wmi.LocalDateTime</pre>
+<p>測定結果は、実行時間が161ミリ秒で、計算部分だけだと53ミリ秒だった。例のJavaの場合、集計に long を使っているので、C# でも sum を int から long に変更すると、実行時間が187ミリ秒になり、Java より少し遅いという結果になった。C# と Java は処理方法が似ているので実行時間もほぼ同じということになると思われる。</p>
+<p>次に、JavaScript の実行時間の計測だが、例の方法に準じてテストをするには node.js をインストールしてテストするのがいいと思ったが、今興味があるのはブラウザーでの処理なので、計算部分の処理時間だけで C# と比較することにした。</p>
+<p>JavaScript に関しては、以下のページに公開しているので、ソースはそちらを見てください。また、実際にテストもできます。</p>
+<ul>
+<li><a href="http://www.awoni.net/utils/Home/JavaScriptTest" title="http://www.awoni.net/utils/Home/JavaScriptTest">http://www.awoni.net/utils/Home/JavaScriptTest</a></li>
+</ul>
+<p>自分のPCだと計算時間は、C#の場合で13ミリ秒、Chrome、IE11はともに 42ミリ秒～100ミリ秒で計算時間は安定していない。iPhone の場合は、C#73ミリ秒、Safari は約282ミリ秒だった。計算部分の処理時間については、概ねC#の4倍といったところだと思う。JavaScriptの場合は、計算部分の前後の処理については、下にPCの場合のタイムラインを表示しておくけどそれほど時間は要さないと考えられる。</p>
+<p><a href="/img/m/44913/WindowsLiveWriter_JavaScriptPHP_133E_image_4.png"><img width="644" height="160" src="/img/m/44918/WindowsLiveWriter_JavaScriptPHP_133E_image_thumb_1.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>なお、例の方のグラフでは、C の実行時間は255ミリ秒となっているが、Cで最適化オプションをつけてコンパイルすると58ミリ秒になったという記載があるのでそちらを採用している。</p>
+<p><a href="http://benchmarksgame.alioth.debian.org/u32/which-programs-are-fastest.php">Computer Language Benchmarks Game</a> での JavaScript と PHP の処理時間の比較</p>
+<p><a href="/img/m/44923/WindowsLiveWriter_JavaScriptPHP_133E_image_6.png"><img width="554" height="710" src="/img/m/44928/WindowsLiveWriter_JavaScriptPHP_133E_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>

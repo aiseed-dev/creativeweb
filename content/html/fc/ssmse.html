@@ -1,0 +1,17 @@
+<p>SQL Server 2008 R2 Express をインストール後に、SQL Server 2008 R2 Management Studio Express ( SSMSE ) が必要になった場合は、以下の手順に SSMSE を追加インストールできます。また、初めから Web Platform Installer（Web PI ）を使ってインストールすれば簡単にインストールすることができます。</p>
+<h4><span>1．インストールの準備</span></h4>
+<p>Windows 7 の場合は、標準でインストール済なのですが、Vista や XP　の場合には、Windows PowerShell をインストールしていなければ、インストールしておきます。</p>
+<div>
+<ul>
+<li><a href="http://www.microsoft.com/japan/technet/scriptcenter/hubs/msh.mspx"> Windows PowerShell 1.0</a> （Windows PowerShell 2.0 がWindows Management Framework Core の一部として公開されていますので、そちらをインストールします。ダウンロード先 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=F2FA1227-9A34-4E29-AA03-62F5C00E16F2&amp;displaylang=ja"> Vista</a> <a href="http://www.microsoft.com/downloads/details.aspx?familyid=60CB5B6C-6532-45E0-AB0F-A94AE9ABABF5&amp;displaylang=ja"> Xp</a>）</li>
+</ul>
+</div>
+<h5><span><span>2．SSMSE の追加インストールの手順</span></span></h5>
+<p><span>2-1．ソフトのダウンロード</span><br />   SQL Server 2008 R2 - Management Studio Express を Microsoft のダウンロードセンター（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=56ad557c-03e6-4369-9c1d-e81b33d8026b"> ダウンロードページ</a>）からダウンロードします。</p>
+<p><span>2-2．インストールセンターの立ち上げ</span><br /> ダウンロードした Management Studio Express を起動して、インストールセンターを立ち上げます。「新規インストールを実行するか、既存のインストールに機能を追加します。」を選択します。<br /> <img width="732" height="470" src="/img/m/14818/ssms00.png" alt="ssms00.png"/></p>
+<p><span>2-3．ライセンス条項</span><br /> セットアップサポートルールが表示されますが、エラーがなければ自動的にライセンス条項の画面に移動します。エラーがあればあれば修正して再実行します。ライセンス条項が表示されるので、「ライセンス条項に同意する」にチェックして「次へ」をクリックします。<br /> <img width="749" height="562" src="/img/m/14828/ssms01a_749x562.jpg" alt="ssms01a.png"/></p>
+<p><span>3-3. インストールの種類</span><br /> インストールの種類で、「新規インストールを実行するか共有機能を追加する」を選択し「次へ」ボタンをクリックします。「既存の SQL Server 2008 R2 インスタンスに機能を追加する」を選択して「次へ」ボタンをクリックするとインストーラのバグで Management Studio Express の起動からやり直しになります。<br /> <img width="749" height="562" src="/img/m/14823/ssms01_749x562.jpg" alt="ssms01.png"/></p>
+<p><span>3-4. 機能の選択</span><br /> 共有機能の「管理ツール - 基本」をチェックして、「次へ」ボタンをクリックします。これでインストールが開始されます。以降の説明は省略します。<br /> <img width="749" height="562" src="/img/m/14833/ssms02_749x562.jpg" alt="ssms02.png"/></p>
+<p><span>3-4. 機能の選択に失敗</span><br /> 3-3 でも説明したのですが、「既存の SQL Server 2008 R2 インスタンスに機能を追加する」を選択して「次へ」ボタンをクリックすると、以下のような画面になってインストールができません。一度クリックしてしまうとインストーラのバグでこれ以上進めなくなるので、Management Studio Express の起動からやり直します。もし、インストールの種類で、「新規インストールを実行するか共有機能を追加する」を選択し「次へ」ボタンをクリックしてもこの画面になる場合は、追加インストールができません。このような場合は、Web PI でインストールします（3-5で説明）。<br /> <img width="749" height="562" src="/img/m/14843/ssms03_749x562.jpg" alt="ssms03.png"/></p>
+<p><span>3-5. Web PI によるインストール</span><br /> SSMSE を追加インストールができない場合は、Web Platform Installer（Web PI） を使ってインストールします。まだ、Web PI をインストールしていない場合は、Microsoft の<a href="http://www.microsoft.com/web/downloads/platform.aspx">Web Platform Installer</a> のページからダウンロードして Web PI をインストールします。Web PI を起動して、左メニューで「Web プラットフォーム」を選択すると以下の図のような画面が表示されます。次に、「データベース」の「カスタマイズ」をクリックします。<br /> <img width="748" height="555" src="/img/m/14906/ssms04_748x555.jpg" alt="ssms04.png"/></p>
+<p>以下の画面が表示されるので「SQL Server 2008 R2 Management Studio Express」にチェックをして、「インストール」ボタンをクリックします。以上で SSMSE がインストールされます。Web PI を利用すれば簡単に SSMSE を追加インストールできます。<br /> <img width="748" height="555" src="/img/m/14911/ssms05_748x555.jpg" alt="ssms05.png"/></p>

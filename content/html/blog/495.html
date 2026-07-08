@@ -1,0 +1,27 @@
+<p>自宅サーバーとして Dell Inspiron Mini 10v を使用していましたが、Mini 10v は、ファンレスでかなり熱くなるので今の設置場所では夏を乗り切るのは無理だと思って、本来のネットブックとして利用することにしました。そのかわりに、ATOM マザーボートである Intel の D510MO を使ってマシンを作成しました。コスト的には、全部で5万円以内でできたのですが、その40％弱を Windows 7 Professional が占めるということで Windows の価格の高さを痛感し是非マザーボードなみの値段にしてほしいと思いました。Home Premium にすれば少しは安価になるのですが、Professional はリモートデスクトップが使えるため、メインマシンですべての作業ができ作業効率がいいし、サーバーにはディスプレイもキーボードも普段は不要なので場所をとらないというメリットを考えれば、やはり Professional ということになってしまいます。 今回の自宅サーバーの構成は、以下のとおりです。</p>
+<ul>
+<li>マザーボード（CPUを含む）：Intel マザーボード D510MO</li>
+<li>ケース：AOpen Mini-ITXケース S110 BLACK</li>
+<li>メモリー：DDR2 800 2GB</li>
+<li>HDD：2.5インチ SATA 250GB HTS545025B9A300</li>
+<li>ファン：ainex CF-60SS</li>
+<li>OS：Microsoft Windows 7 Professional 64 ビット DSP版</li>
+</ul>
+<p>組み立ては比較的簡単でしたが、問題点としては、S110 の電源は20 ピンのみで、一方 D510MO の電源のコネクターは24ピンなのですが、D510MO の消費電力は小さいので問題になることはないだろうということで、そのまま接続しています。また、S110 、D510MO はどちらもファンレスなのですが、CPU のヒートシンクとケースの間がちょうど10mmの隙間があるので、排熱対策として ainex CF-60SS を差し込むことにしました。</p>
+<p>性能はどうかというと、ATOM D510 は Dual Core なので、Mini 10v よりは処理が早くなり、普通に使うのであればそれほどストレスが感じない程度に動作するので、自宅サーバーとしてはとりあえず処理能力に問題はないし、消費電力がかなり少ないことを考慮すれば、自宅サーバー用には最適だと思います。</p>
+<p>以下の図が、D510 を S110 のトレイに取り付けて配線した時の状態で、HDD はトレイの下側に取り付けます。</p>
+<p><a href="/img/w/2010/04/image.png"><img width="308" height="325" src="/img/w/2010/04/image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>最後に、Windows を USB フラッシュメモリーを使ってインストールする場合のメモをしておきます。</p>
+<ul>
+<li>[スタート] メニューで「<strong>diskpart</strong>」と入力して、DiskPart ユーティリティを起動します。</li>
+<li>次に、<strong>list disk</strong> コマンドを実行して、ドライブの状態を確認し、USB メモリーのディスク番号をメモします。</li>
+<li><strong>select disk</strong> x（ディスク番号）コマンドを実行して、USB メモリを選択します。x はディスク番号で上でメモした番号です。</li>
+<li><strong>clean</strong> コマンドを実行します。</li>
+<li>USB メモリーの内容が消去されたら、<strong>create partition primary</strong> コマンドを実行します。</li>
+<li>パーティションをアクティブにするために、<strong>active</strong> コマンドを実行します。</li>
+<li>次に、ドライブをフォーマットする必要があります。それには、<strong>format fs=fat32 quick</strong> コマンドを実行します (quick で、処理を迅速化するためにクイック フォーマットを実行するように指定します)。</li>
+<li>USB メモリーにドライブ文字を割り当てて、Windows エクスプローラーから簡単にアクセスできるように、<strong>assign</strong> コマンドを実行します。</li>
+<li>次に、Windows 7 インストール DVD の内容をすべて USB キーにコピーします (単純なドラッグ アンド ドロップでかまいません)。</li>
+<li>Windows 7 をインストールするシステムにUSB メモリを挿入し、システムを起動します。</li>
+</ul>
+<p>以上は、<a href="http://technet.microsoft.com/en-us/magazine/dd535816.aspx">Technet の英語版</a>の翻訳です。<a href="http://technet.microsoft.com/ja-jp/windows/dd876759.aspx">日本語版のTips</a> では、「コピーが終わったら、<strong>E:\Boot\Bootsect /nt60 E:\</strong> コマンドを実行します。」となっていますが、この処理をしなくても動作します。今使っているメインマシンが32ビットですが、32ビット版のマシンで64ビット版のDVDを使って上のコマンドを実行するとエラーが発生してしまいます。メインマシンに64ビット版をインストールしないといけないのでは困ったなと思ったのですが、その処理をしなくても大丈夫だということがわかりほっとしました。</p>

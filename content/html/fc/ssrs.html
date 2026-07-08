@@ -1,0 +1,27 @@
+<p>Express または Express with Management Tools をインストールしていて、後になって Reporting Services<br /> や フルテキスト検索の機能が必要になった場合にどうしたらいいかという問題があります。SQL Server 2008 Express では、始めにインストールセンターの「メンテナンス」の「エディションのアップグレード」でアップグレードをするということで、追加インストールができていました。</p>
+<p>しかし、SQL Server 2008 R2 の場合は、自分のマシンでは、同じ手順で操作するとアップグレードの完了後、<span class="red">以下の図のように「コントロールで Invoke または BeginInvoke を呼び出せません」というエラーになってしまいます。</span><br /> <img width="621" height="158" src="/img/m/11709/as50.png" alt="as50"/></p>
+<p>そういうことで、Reporting Services 等を追加インストールすることができません。こういう場合には、サーバーを停止することができるのであれば、必要なデータベースをバックアップ後、Express を削除して Adavanced Services を新規にインストールするのが単純な解決方法です。ただし、SQL Server の削除とインストールには結構時間がかかります。サーバーを停止したくないという場合には、別のインスタンスで新規インストールするようにします。</p>
+<p>以下は、SQL Server 2008 Express の場合に Reporting Services を追加する場合の手順のメモです。</p>
+<h4><span>1. SQL Server 2008 Express with Advanced Services のダウンロード</span></h4>
+<p>SSRS は、SQL Server 2008 Express with Advanced Services に含まれているため、Microsoft のダウンロードセンターの <a href="http://www.microsoft.com/downloads/details.aspx?familyid=B5D1B8C3-FDA5-4508-B0D0-1311D670E336&amp;displaylang=ja"> SQL Server 2008 Express with Advanced Services のページ</a>からダウンロードして保存します。ファイルサイズが、32 Bit 用の SQLEXPRADV_x86_JPN.exe で 556MB、64 Bit 用の SQLEXPRADV_x64_JPN.exe で 603.4 MB あるので、ダウンロードには時間がかかります。</p>
+<h4><span>2. エディションのアップグレード</span></h4>
+<p>エディションのアップグレードをしてやらないと、インストール済のインスタンスに SSRS を追加することができないので、最初にアップグレードの処理をします</p>
+<p>2-1.ダウンロードした SQL Server 2008 Express with Advanced Services を起動します。以下のメッセージが表示されますが、プログラムを実行するをクリックします。以降も何度かこのメッセージが表示されますがインストール中は無視をして、インストールが終了後 SP1 を適用するようにします。</p>
+<p>2-2.SQL Server インストールセンターが立ち上がります。左メニューでメンテナンスをクリックします。<br /> <img width="650" height="506" src="/img/m/10154/ssrs02_650x506.jpg" alt="ssrs02"/></p>
+<p>2-3.「エディションのアップグレード」をクリックします。<br /> <img width="650" height="506" src="/img/m/10159/ssrs03_650x506.jpg" alt="ssrs03"/></p>
+<p>2-4.セットアップサポートルールが起動して、エラーがなければ下のような画面が表示されます。（参考のため、詳細の表示にしています。以下同じ）「OK」ボタンをクリックします。<br /> <img width="651" height="488" src="/img/m/10164/ssrs04_651x488.jpg" alt="ssrs04"/></p>
+<p>2-5.エディションのアップグレードの処理が始まります。エラーがなければ、「次へ」をクリックします。<br /> <img width="649" height="487" src="/img/m/10169/ssrs05_649x487.jpg" alt="ssrs05"/></p>
+<p>2-6.「次へ」をクリックします。<br /> <img width="651" height="488" src="/img/m/10174/ssrs06_651x488.jpg" alt="ssrs06"/></p>
+<p>2-7.使用許諾契約書に同意するのチェックをオンにして、「次へ」をクリックします。<br /> <img width="649" height="487" src="/img/m/10179/ssrs07_649x487.jpg" alt="ssrs07"/></p>
+<p>2-8.インスタンスは、SQLEXPRESS が自動で表示されるので、表示を確認して「次へ」をクリックします。<br /> <img width="651" height="488" src="/img/m/10184/ssrs08_651x488.jpg" alt="ssrs08"/></p>
+<p>2-9.アップグレードの検証の処理がおこなわれます。失敗がなければ「次へ」をクリックします。<br /> <img width="651" height="488" src="/img/m/10190/ssrs09_651x488.jpg" alt="ssrs09"/></p>
+<p>2-10.アップグレードの準備が完了します。「アップグレード」をクリックします。<img width="649" height="487" src="/img/m/10195/ssrs10_649x487.jpg" alt="ssrs10"/></p>
+<p>2-11.アップグレードの処理が完了すると以下の画面が表示されます。<br /> <img width="651" height="488" src="/img/m/10200/ssrs11_651x488.jpg" alt="ssrs11"/></p>
+<p><span>3.機能の追加</span></p>
+<p>左パネルの「インストール」を選択し、「SQL Server の新規スタンドアロンインストールまたは既存のインストールへの機能の追加」を選択します。<br /> <img width="347" height="270" src="/img/m/10206/ssrs12_347x270.jpg" alt="ssrs12"/> <img width="360" height="270" src="/img/m/10211/ssrs13_360x270.jpg" alt="ssrs13"/> <img width="360" height="270" src="/img/m/10216/ssrs14_360x270.jpg" alt="ssrs14"/> <img width="341" height="270" src="/img/m/10221/ssrs15_341x270.jpg" alt="ssrs15"/></p>
+<p>「インストールの種類」の画面で、「既存の SQL Server 2008 インスタンスに機能を追加する」を選択します。次の「機能の選択」の画面では、「Reporting Services」にチェックをしてインストールするようにします。また、必要であれば、「フルテキスト検索」、「Business Intelligence Development Studio」（Visual studio 環境でレポートを作成するために使用するツール）、「Microsoft Synk Framework」等についてもインストールするようにします。<br /> <img width="360" height="264" src="/img/m/10226/ssrs16_360x264.jpg" alt="ssrs16"/> <img width="360" height="262" src="/img/m/10231/ssrs17_360x262.jpg" alt="ssrs17"/></p>
+<p>「サーバーの構成」の画面で、「SQL Server Reporting Services」のサービスのアカウントは、NETWORK SERVICE で特に支障はありません。<br /> <img width="360" height="262" src="/img/m/10236/ssrs18_360x262.jpg" alt="ssrs18"/> <img width="360" height="262" src="/img/m/10241/ssrs19_360x262.jpg" alt="ssrs19"/></p>
+<p>「Reporting Services の構成」の画面では、「ネイティブモードの既存の構成をインストールする。」を選択します。ただし、環境によっては、選択ができない場合があるので、その場合は、「レポートサーバーを構成せずにインストールする。」を選択して、後で構成をおこないます。<br /> <img width="360" height="262" src="/img/m/10246/ssrs20_360x262.jpg" alt="ssrs20"/> <img width="360" height="262" src="/img/m/10251/ssrs21_360x262.jpg" alt="ssrs21"/> <img width="360" height="270" src="/img/m/10271/ssrs25_360x270.jpg" alt="ssrs25"/> <img width="360" height="270" src="/img/m/10276/ssrs26_360x270.jpg" alt="ssrs26"/></p>
+<p>以上で、SSRS のインストールは完了ですが、SP1 にアップグレードしておきます。ファイルは、Microsoft のダウンロード センターから <a href="http://www.microsoft.com/downloads/details.aspx?familyid=66AB3DBB-BF3E-4F46-9559-CCC6A4F9DC19&amp;displaylang=ja"> SQL Server 2008 Service Pack 1</a> をダウンロードします。</p>
+<h5><span>3．レポートサーバーの設定</span></h5>
+<p>以上で Report Services のインストールは完了ですが、レポートサーバーを利用するためには最初に設定をする必要があります。設定の手順につては、<a href="/sql-server/2008r2rs/">レポートサーバーの設定</a>にメモをしました。</p>

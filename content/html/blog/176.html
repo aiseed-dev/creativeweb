@@ -1,0 +1,33 @@
+<p>その１で作成したコントロールは、英語から日本語にしか翻訳ができまませんでしたが、ここでは、プロパティを利用して、翻訳元と翻訳先の言語をコンテンツの作成画面で自由に変更できるようにします。作成したWebページは、<a href="/umb/api2/">日本語→英語の翻訳のページ</a>です。</p>
+<p>１．まず、BingApi.ascx.cs のコードを以下のように変更（赤字部分が変更したところ）します。なお、下のプロパティの表記はVS2008用の「プロパティの自動実装」機能による記述です。VS2005の場合は修正が必要です。<br /> コードの修正が終わったら、その１の手順で発行までおこないます。<br /> BingApi.ascx.cs</p>
+<table border="0" cellspacing="0" cellpadding="2" style="width: 579px;">
+<tbody>
+<tr>
+<td width="577" valign="top">using System;<br /> using UmbracoModules.net.live.search.api;namespace UmbracoModules<br /> {<br /> public partial class BingApi : System.Web.UI.UserControl<br /> {<br /> const string AppId = “XXXXX”;<span style="color: #ff0000;">public string SourceLanguage { get; set; }</span><br /> <span style="color: #ff0000;">public string TargetLanguage { get; set; }</span>
+<p>protected void Page_Load(object sender, EventArgs e)<br /> {</p>
+<p>}</p>
+<p>protected void Button1_Click(object sender, EventArgs e)<br /> {<br /> // LiveSearchServiceオブジェクトの生成<br /> using (LiveSearchService service = new LiveSearchService())<br /> {<br /> SearchRequest request = BuildRequest();</p>
+<p>// リクエストの送信及び表示<br /> SearchResponse response = service.Search(request);<br /> DisplayResponse(response);<br /> }<br /> }</p>
+<p>private SearchRequest BuildRequest()<br /> {<br /> SearchRequest request = new SearchRequest();</p>
+<p>// requestフィールドの設定<br /> request.AppId = AppId;<br /> request.Query = TextBox1.Text;<br /> request.Sources = new SourceType[] { SourceType.Translation };</p>
+<p>// 翻訳元及び先の言語の設定<br /> request.Translation = new TranslationRequest();<br /> request.Translation.SourceLanguage = <span style="color: #ff0000;">SourceLanguage</span>;<br /> request.Translation.TargetLanguage = <span style="color: #ff0000;">TargetLanguage</span>;</p>
+<p>//Translation は、バージョン2.2からサポートされている。<br /> request.Version = “2.2″;</p>
+<p>return request;<br /> }</p>
+<p>private void DisplayResponse(SearchResponse response)<br /> {</p>
+<p>// 翻訳結果をTextBoxに表示<br /> TextBox2.Text = “”;<br /> foreach (TranslationResult result in response.Translation.Results)<br /> {<br /> TextBox2.Text += result.TranslatedTerm;</p>
+<p>}<br /> }<br /> }<br /> }</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>２．マクロの作成をし左上のFDのマークをクリックしてデータを保存するところまでは同じです。マクロを保存すると、or .NET Control の選択したコントロールの下に、「Browse properties」というボタンが新たに表示されています。そのボタンをクリックします。</p>
+<p><a href="/img/w/2009/06/image7.png"><img width="549" height="420" src="/img/w/2009/06/image-thumb7.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>３．ユーザーコントロールの１で設定した公開プロパティが自動的に読み込まれています。「Save Propertis」ボタンをクリックします。</p>
+<p><a href="/img/w/2009/06/image8.png"><img width="547" height="418" src="/img/w/2009/06/image-thumb8.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>４．以下のようなダイアログが表示されたマクロのパラメータが追加されたことが表示されます。</p>
+<p><a href="/img/w/2009/06/image9.png"><img width="549" height="419" src="/img/w/2009/06/image-thumb9.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>５．ダイアログを閉じて、「Parameters」タブをクリックすると以下のようにパラメータが保存できているのが確認できます。「Name」の項目は自由に設定することができ、日本語名で例えば翻訳元言語と翻訳先言語というようにすることもできます。設定が終了するとFDマークをクリックして設定を保存します。</p>
+<p><a href="/img/w/2009/06/image10.png"><img width="558" height="426" src="/img/w/2009/06/image-thumb10.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>６．コンテンツセクションに戻って、コンテンツでMacro（黄色の波線で囲われている部分）を選択してから、umbracoMacroボタン<a href="/img/w/2009/06/image6.png"><img width="26" height="23" src="/img/w/2009/06/image-thumb6.png" alt="image" border="0"/></a>をクリックすると以下のようにパラメータを入力する画面が表示されます。日本語から英語に翻訳したいのであれば以下の図のように入力します。</p>
+<p><a href="/img/w/2009/06/image11.png"><img width="515" height="528" src="/img/w/2009/06/image-thumb11.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>７．以上で、コンテンツのパラメータの入力画面で自分の翻訳したい言語を選択できるようになりました。<a href="http://umbraco.org/">Umbraco</a> は、こういうことがユーザーインターフェースを使って容易にできるということが大きな特徴です。</p>

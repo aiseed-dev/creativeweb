@@ -1,0 +1,13 @@
+<p>４月にオープンソースライセンスとしてバージョン１が正式にリリースされた ASP.NET MVC をホスティングサーバーで使おうと思ってテストをしてみました。ほとんどのホスティングサーバーで簡単に利用できることがわかりました。</p>
+<p>ローカルマシンに、ASP.NET MVCをインストールして、ASP.NET MVC のサンプルをコンパイルして、ホスティングサーバーにアップロードしました。サーバーにASP.NET MVCがインストールされていない場合は、以下の図のように「ファイルまたはアセンブリ ‘System.Web.Mvc, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35′、またはその依存関係の 1 つが読み込めませんでした。」というエラーが発生します。</p>
+<p><a href="/img/w/2009/07/image7.png"><img width="566" height="287" src="/img/w/2009/07/image_thumb7.png" alt="image" border="0" style="border-width: 0px;"/></a></p>
+<p>サーバーに、ASP.NET MVC がインストールされていない場合、VS2010 Beta のドキュメント<a href="http://msdn.microsoft.com/ja-jp/library/dd410407%28VS.100%29.aspx" title="http://msdn.microsoft.com/ja-jp/library/dd410407%28VS.100%29.aspx">方法：ASP.NET の MVCアプリケーションの発行</a>を見ていると、Bin フォルダーに必要なアセンブリをアップロードすれば大丈夫ということです。ASP.NET 3.5 SP1 以上の環境が必要だと書いてある資料もあるのですが、ASP.NET 3.5以前の場合でも動作するし、mono でも動作するようです。ASP.NET 3.5 SP1 の場合には、System.Web.Mvc のみを、ASP.NET 3.5 以前の場合には、以下の３種類のアセンブリをBin フォルダーにアップロードします。また、これらのセンブリは、信頼レベルが中（Medium Trust）で動作するということなので、殆どのホスティングサーバーで対応していると思います。</p>
+<ul>
+<li>System.Web.Mvc （ASP.NET MVC アセンブリ）</li>
+<li>System.Web.Routing （ASP.NET MVC が必要とする .NET Framework アセンブリ）</li>
+<li>System.Web.Abstractions （ASP.NET MVC が必要とする .NET Framework アセンブリ）</li>
+</ul>
+<p>アセンブリをアップロードするためには、発行の前に、以下の設定をしておくのが簡単です。ソリューション エクスプローラで参照設定を展開して、System.Web.Mvc、System.Web.Routing、System.Web.Abstractions（ASP.NET 3.5 SP1 の場合には、System.Web.Mvc のみで可） を選択して右クリックしてプロパーティを選択し、プロパティ ウィンドウで、ローカルコピーをTrueに設定します。</p>
+<p><a href="/img/w/2009/07/image8.png"><img width="331" height="482" src="/img/w/2009/07/image_thumb8.png" alt="image" border="0" style="border-width: 0px;"/></a></p>
+<h3>ASP.NET MVC 関係リンク</h3>
+<p>Microsoft <a href="http://www.asp.net/MVC/">ASP.NET のMVCのページ</a> <br />MSDN マガジン 2008年3月 <a href="http://msdn.microsoft.com/ja-jp/magazine/cc337884.aspx">ASP.NET MVC: Web フォームを使用しないで Web アプリケーションを作成する</a> <br />IIS/Windows サーバー徹底解説 <a href="http://keicode.com/dotnet/aspnet-mvc101-what-is-mvc.php">ASP.NET MVC 入門</a> <br />@IT Inside.NET <a href="http://www.atmarkit.co.jp/fdotnet/scottgublog/nerddinner/intro.html">NerdDinnerチュートリアル</a> <br />@IT Inside.NET <a href="http://www.atmarkit.co.jp/fdotnet/aspnetmvc/index/">ASP.NET MVC入門</a> <br />CodeZine <a href="http://codezine.jp/article/detail/2748">もう一つのASP.NET「ASP.NET MVC」を知る</a> <br />マイコミジャーナル <a href="http://journal.mycom.co.jp/articles/2009/04/16/aspnmvc/index.html">一体何が新しいの？ 新フレームワーク「ASP.NET MVC」の勘所をおさえる</a></p>

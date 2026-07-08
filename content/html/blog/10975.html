@@ -1,0 +1,10 @@
+<p>Xamarin.Forms は、iPhone と Android の両方のアプリが一つのソースで作れるという魅力的な開発ツールです。それで、アプリを作ろうと思って試してみました。</p>
+<p>自分にとっての一番の問題点は、Xamarin.Forms の画面表示が意外と遅いことです。Grid と Label を使って、カレンダー1年分の表示をする下の図のようなプログラムを作って、Nexus 5 で表示させてみたら、ボタンを押してから表示されるまでに3秒以上かかりました。iPhone 5s だとそれよりはかなり早くなりますが、それでも1秒以上かかっている感じです。</p>
+<p>今回のカレンダーだと日付だけですが、実際のアプリにするためには、さらに色を変えたりアイコンを追加したりする処理が必要なので、日付だけでこれだけ時間が掛かってしまうと厳しいと思います。</p>
+<p>ところが、WebView を使って HTML の Table でカレンダーを作ってみると、今度はほとんど遅延せずに動作します。Grid+Label より WebView の方が遙かに早いようで、Android では特にその傾向が強いように見えます。</p>
+<p>なお、プログラムは、GitHub の方に <a href="https://github.com/awoni/SpeedTest">SpeedTest</a> として公開していますので、興味のある方は実際に試して見てください。</p>
+<p><a href="/img/m/46656/WindowsLiveWriter_Xamarin.Forms_20C9_01cfb898adea3aa4e34d8c5afecf4798d870b486c9_2.jpg"><img width="274" height="484" src="/img/m/46661/WindowsLiveWriter_Xamarin.Forms_20C9_01cfb898adea3aa4e34d8c5afecf4798d870b486c9_thumb.jpg" alt="01cfb898adea3aa4e34d8c5afecf4798d870b486c9" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>Xamarin.Forms の Grid+Label を使った画面表示が遅い原因を調べてみると、stackoverflowに <a href="http://stackoverflow.com/questions/26364509/why-is-xamarin-forms-so-slow-when-displaying-a-few-labels-especially-on-android">Why is Xamarin.Forms so slow when displaying a few labels (especially on Android)?</a> という質問があって、どうも Label の表示が遅いようです。</p>
+<p>stackoverflow 方では、40個のLabelで、表示に 100ms 以上かかり、Android の場合は約300ms かかるとなっています。今回のカレンダーの場合は、約460個のLabelをつかっていて stackoverflow の約10倍なので話としては一致しています。</p>
+<p>stackoverflow には、改善策も書いてあます。Xamarin.Forms で処理を速くする方法としては、UI にはできるだけネイティブを使えばいいようです。</p>
+<p>自分の場合は、Web の方を主力にしたいので、UI にネイティブを使うのは時間的にはかなり厳しいです。それで、当面は WebView を使ったハイブリッドアプリを検討していこうと思っています。そして、Xamarin.Forms の処理が早くなることに期待したいと思います。</p>

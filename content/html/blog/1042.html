@@ -1,0 +1,16 @@
+<p>iPhone や Andoroid のスマートフォンの画面確認に便利なのが Ripple エミュレーター（現在は、<a href="http://ripple.incubator.apache.org/">Apache Ripple</a> として開発中）です。Chrome の拡張機能ですが、下の図のように機種を選択すると機種の枠が表示されるし、ボタン一つで縦横も変更できるので、画面デザインの調整にはとても便利です。ただし、便利に使うためには、下の方に記載しましたが、インストールに注意が必要です。</p>
+<p>WEB サービスの作成では、スマートフォンへの対応は大きな課題ですが、iPhone, iPad, Andoroido 等いろいろな機種があり、それに画面サイズも多く縦にでも横でも使えるので対応は結構大変です。今まで Andoroid での表示の確認には、Android SDK のエミュレターを使っていましたが、相当に重いソフトです。自分の場合 Andoroid アプリを作るわけではなく、画面の表示の確認ができればいいだけなので、適当なエミュレータを探していました。</p>
+<p>Ripple エミュレーターが対応している機種は、iPhone 3G/3Gs, iPhone 4/4s, iPad, iPad 3, Nexus (Galaxy), Nexus 4, Nexus 7 (Tablet), Nexus One, Nexus S 等でとりあえず一通りの確認ができます。また、機能面では Geo Location や Cordova / PhoneGap にも対応しています。</p>
+<p><a href="/img/w/2013/05/image.png"><img width="535" height="606" src="/img/w/2013/05/image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a></p>
+<h3>インストールに注意！</h3>
+<p>Ripple エミュレーターについては、<a href="http://gihyo.jp/dev/serial/01/phonegap_tips/0002">Gihyo.jp</a> や <a href="http://post.logown.com/2011/09/94/">KLOG</a> でも紹介されていますが、普通に Chrome ウェブストアからインストールすると、<a href="http://post.logown.com/2011/09/94/">KLOG</a> に書いてあるように、Googleを表示してみても、モバイル用の画面が表示されません。</p>
+<p>それではかなり不便なので、どうしたらいいかというと、<a href="https://developer.blackberry.com/html5/download/">HTML5 WebWorks のページ</a>から Ripple Emulator をダウンロードして、手動でインストールすればいいということです。そうやってインストールすると、Google を表示したら、上の図のようにモバイル用の画面がちゃんと表示されるようになります。</p>
+<p>なぜこういうことになるかというと、Chrome ウェブストアで配布されている Ripple エミュレーターでは、機種を設定しても User Agent が Chrome のまま変更されないためです。その理由は Google のマニフェストにある偽装の禁止のためだ（<a href="https://github.com/blackberry/Ripple-UI/issues/614">詳細</a> 英文）ということです。</p>
+<p>Ripple Emulator は、現在は、Apache のインキュベーションとして開発されており将来性のあるソフトウェアです。<a href="https://developer.blackberry.com/html5/download/">HTML5 WebWorks のページ</a>からダウンロードしたものだと、機種を設定するだけで画面サイズ等が設定でき、モバイルの画面の確認が便利なので、是非、使ってみてください。</p>
+<p>最後に Chrome の拡張機能の手動でのインストールについてメモしておきます。 <br />手動インストールのためには、拡張機能の設定画面を表示させます。その操作としては、以下のどちらかでできます。</p>
+<ul>
+<li>1. アドレスバーに、<a href="chrome://extensions/">chrome://extensions/</a> と入力して Enter キーを押す。</li>
+<li>2. 左上の Chrome 設定ボタンを押して、「設定(S)」を選択して、設定の画面を表示して、右メニューにある「拡張機能」を選択する。</li>
+</ul>
+<p>拡張機能の設定画面になったら、その画面にダウンロードしたファイルをドラッグ&amp;ドロップします。 <br />以下のようなダイアログが表示されるので、「追加」ボタンをクリックします。</p>
+<p><a href="/img/w/2013/05/image1.png"><img width="314" height="173" src="/img/w/2013/05/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a></p>

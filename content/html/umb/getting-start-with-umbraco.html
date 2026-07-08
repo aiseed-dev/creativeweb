@@ -1,0 +1,105 @@
+
+<h4>Simple website をブラウズしよう</h4>
+
+<p><a href="/umb/webpi46/">Umbraco
+の5分間インストール</a>でインストールが完了したら、自由にブラウズしたり、管理画面で操作を経験してみましょう。Simple
+website は、4ページで作成されている単純なウェブサイトですが、これを出発点に複雑なサイトも作ることができます。</p>
+
+<h4>管理画面をみてみよう</h4>
+
+<p>まず、Umbraco の管理画面にログインしよう。http://localhost:8080/umbraco/
+でアクセス。</p>
+
+<p>管理画面には、６つのセクション（Sections）がある。</p>
+
+<ul>
+<li>Content: ページの作成、編集</li>
+
+<li>Media: 画像、映像、ファイルの管理</li>
+
+<li>Users: サイトの管理者、編集者、投稿者の管理</li>
+
+<li>Settings: スタイルシート、テンプレート、Document Types の管理</li>
+
+<li>Developer: マクロ、パッケージの管理</li>
+</ul>
+
+<h4>サイトを作ってみよう</h4>
+
+<p>Umbraco でサイトを作る場合は、まずテンプレートを用意します。Umbraco は、普通のHTML
+テンプレートでいいので、作ったものがあれば使えるし、ダウンロードして使うこともできるんだ。</p>
+
+<p>最初は、以下の単純な XHTML を使ってサイトを作ってみましょう。</p>
+
+<p style="padding-left: 30px;"><span
+class="xml-text">&lt;!</span><span class="xml-text">DOCTYPE html
+PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"&gt;</span><br />
+ <span class="xml-punctuation">&lt;</span><span
+class="xml-tagname">html</span> <span
+class="xml-attname">xmlns</span><span
+class="xml-punctuation">=</span><span
+class="xml-attribute">"http://www.w3.org/1999/xhtml"</span><span
+class="xml-punctuation">&gt;</span><br />
+ <span class="xml-punctuation">&lt;</span><span
+class="xml-tagname">head</span><span
+class="xml-punctuation">&gt;</span><br />
+ <span class="xml-punctuation">&lt;</span><span
+class="xml-tagname">meta</span> <span
+class="xml-attname">http-equiv</span><span
+class="xml-punctuation">=</span><span
+class="xml-attribute">"Content-Type"</span> <span
+class="xml-attname">content</span><span
+class="xml-punctuation">=</span><span
+class="xml-attribute">"text/html; charset=utf-8"</span> <span
+class="xml-punctuation">/&gt;<br />
+ &lt;</span><span class="xml-tagname">title</span><span
+class="xml-punctuation">&gt;</span><span class="xml-text">Hello
+World</span><span class="xml-punctuation">&lt;/</span><span
+class="xml-tagname">title</span><span
+class="xml-punctuation">&gt;</span><span
+class="xml-punctuation"><br />
+ &lt;/</span><span class="xml-tagname">head</span><span
+class="xml-punctuation">&gt;<br />
+</span> <span class="xml-punctuation">&lt;</span><span
+class="xml-tagname">body</span><span
+class="xml-punctuation">&gt;<br />
+</span> <span class="xml-punctuation">&lt;</span><span
+class="xml-tagname">h1</span><span
+class="xml-punctuation">&gt;</span><span class="xml-text">Hello
+World</span><span class="xml-punctuation">&lt;/</span><span
+class="xml-tagname">h1</span><span
+class="xml-punctuation">&gt;</span><span
+class="xml-text">&nbsp;</span> <span class="xml-text">&nbsp;</span>
+<span class="xml-punctuation"><br />
+</span> <span class="xml-punctuation">&lt;</span><span
+class="xml-tagname">h2</span><span
+class="xml-punctuation">&gt;</span><span class="xml-text">Hello
+World</span><span class="xml-punctuation">&lt;/</span><span
+class="xml-tagname">h2</span><span
+class="xml-punctuation">&gt;<br />
+</span> &lt;p&gt;Hello World&lt;/p&gt;<br />
+ &lt;/body&gt;<br />
+ &lt;/html&gt;</p>
+
+<p><span class="xml-punctuation">テンプレートは、Settings
+セクションで設定するので、</span><span class="xml-punctuation">Settings
+セクションに移動します。</span><span class="xml-punctuation">左の図のように、Templates
+を選択して右クリックして、Create をクリックします。</span>すると、下の右図のように名前を入力して<br />
+ <span class="xml-punctuation"><img src="/img/m/1773/start03a.png" width="281" height="202" alt="start03a.png" style="float: left;"/></span> <span class="xml-punctuation"><img src="/img/m/1774/start04.png" width="432" height="285" alt="start04.png"/></span></p>
+
+<p><span class="xml-punctuation">下の図のようにテンプレートの編集画面が表示されます。<br />
+ <img src="/img/m/1775/start05.png" width="648" height="177" alt="start05.png"/></span></p>
+
+<p><span class="xml-punctuation">上のXTML を asp:Content
+タグの間に挿入します。<br />
+ <img src="/img/m/1776/start06.png" width="660" height="400" alt="start06.png"/><br />
+</span></p>
+
+<h4>Document Types の設定をしよう</h4>
+
+<p>ここでは、Documents Types で、プロパティを一つだけ設定します。</p>
+
+<h4>テンプレートの修正しよう</h4>
+
+<p>Document Types の設定ができたら、設定したプロパティをテンプレートで出力するように修正をするんだ。</p>

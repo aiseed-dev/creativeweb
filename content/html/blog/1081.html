@@ -1,0 +1,24 @@
+<p>プログラムの実行状態をログで記録したいという場合には、ログの数が少ないうちは StreamWriter を使って自作してもそれほど手間はかからないのですが、Web サイトでアクセス数が多くなってくると、少なくとも次の２点を考慮する必要がでてきます。</p>
+<ul>
+<li>ファイルが大きくなり過ぎないように、ログファイルのローテートをする。</li>
+<li>同時アクセスがあった場合の対応が必要である。</li>
+</ul>
+<p>それではということで、ロギングライブラリーを探してみたら、C#用には、<a href="http://www.nlog-project.org/">NLog</a> と <a href="http://logging.apache.org/log4net/">Log4Net</a> というライブラリーがありました。比較すると <a href="http://www.nlog-project.org/">NLog</a> の方が活動が活発で使い方も簡単そうだったので、<a href="http://www.nlog-project.org/">NLog</a> を使うことにしました。</p>
+<p>ソースコードとマニュアルは、<a href="https://github.com/NLog/NLog">GitHub</a> にホストされています。マニュアルによると、ログの出力先にはファイルだけでなく、データベースやメールやWebサービスが選択できます。重大な障害が発生したときには、メールで通知できるのは便利ですね。</p>
+<p>Visual Studio へのインストールには NuGet が利用できます。NuGet パッケージの管理で NLog で検索すると以下のようなパッケージが表示されます。NLog には多くの拡張パッケージがあって多くのところで利用されているのがわかります。NuGet では NLog だけでなく、NLog Configuration もインストールします。</p>
+<p><a href="/img/w/2013/06/image.png"><img width="634" height="401" src="/img/w/2013/06/image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border-width: 0px;"/></a></p>
+<p>インストールが完了すると、NLog.config という設定ファイルのひな形が以下のように作成されています。ひな形をみれば、NLog.config では、ターゲット（targets）とルール（rules）を設定をしたらいいということのようです。</p>
+<p>&lt;?xml version="1.0" encoding="utf-8" ?&gt; <br />&lt;nlog xmlns="<a href="http://www.nlog-project.org/schemas/NLog.xsd&quot;">http://www.nlog-project.org/schemas/NLog.xsd"</a> <br />      xmlns:xsi="<a href="http://www.w3.org/2001/XMLSchema-instance&quot;">http://www.w3.org/2001/XMLSchema-instance"</a>&gt;</p>
+<p>  &lt;!– <br />  See <a href="http://nlog-project.org/wiki/Configuration_file">http://nlog-project.org/wiki/Configuration_file</a> <br />  for information on customizing logging rules and outputs. <br />   –&gt; <br />  &lt;targets&gt; <br />    &lt;!– add your targets here –&gt; <br />    <br />    &lt;!– <br />    &lt;target xsi:type="File" name="f" fileName="${basedir}/logs/${shortdate}.log" <br />            layout="${longdate} ${uppercase:${level}} ${message}" /&gt; <br />    –&gt; <br />  &lt;/targets&gt;</p>
+<p>  &lt;rules&gt; <br />    &lt;!– add your logging rules here –&gt; <br />    <br />    &lt;!– <br />    &lt;logger name="*" minlevel="Trace" writeTo="f" /&gt; <br />    –&gt; <br />  &lt;/rules&gt; <br />&lt;/nlog&gt;</p>
+<p>通常のログファイルだったらひな形がそのまま使えます。ターゲットが複数利用できるので、メール用のターゲットとルールを以下のように追加すると致命的エラーの時にメールを送るようにすることができます。</p>
+<p>ターゲットの追加</p>
+<p>&lt;target xsi:type="Mail" name="m" <br />    subject="エラーの発生" <br />    from=<a href="mailto:admin@example.com">admin@example.com</a> <br />    to="niji@yniji.net" <br />    header="エラーが発生しました。${newline}" <br />    body="${message}" <br />    smtpServer="mail.example.com" <br />    smtpPort="587" <br />    smtpUserName=<a href="mailto:smtpUserName=admin@example.com">admin@example.com</a>  <br />    enableSsl=”False”  <br />    smtpPassword="password" <br />    smtpAuthentication=”Basic” /&gt;</p>
+<p>ルールの追加</p>
+<p>&lt;logger name="*" minlevel="Fatal" writeTo="m" /&gt;</p>
+<p>ログを出力するコードを書くのは比較的簡単で、ASP.NET MVC の場合であれば、モデルに次のようなルーチンを作っておけば、他のモデルやコントローラーから呼び出して使えます。</p>
+<p>using NLog;</p>
+<p>public class LoggerClass <br />{ <br />    private static Logger Logger = LogManager.GetCurrentClassLogger();</p>
+<p>    public static void NLogInfo(string message) <br />    { <br />        Logger.Info(message); <br />    }</p>
+<p>    public static void NLogFatal(string message) <br />    { <br />        Logger.Fatal(message); <br />    } <br />}</p>
+<p>NLogを使うことで簡単にログを出力できるようになるので、現状のログに不満がある人は試してみてください。</p>

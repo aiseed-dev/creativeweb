@@ -1,0 +1,12 @@
+<p>SQL Server 2008 R2 Express エディションのインストールは、Web Platform Installer（Web PI） を使うと簡単にできます。インストールできるのは、Express と 管理ツールの Management Studio Express で、Express with Advanced Services をインストールすることはできません。</p>
+<p><strong>１．Microsoft Web Platform Installer のインストール</strong></p>
+<p>Microsoft Web Platform Installer（Web PI） をインストールしていない場合は、 <a href="http://www.microsoft.com/web/downloads/platform.aspx">Microsoft Web Platform Installer のページ</a>からプログラムをダウンロードしインストールします。</p>
+<p><strong>２．SQL Server 2008 R2 Express のインストール</strong></p>
+<p>２－１．Web PI を起動して、「Web プラットフォーム」をクリックすると、以下の図のような画面が表示されます。「データベース」の「カスタマイズをクリックします。<br /> <img src="/img/m/17054/webpi01_599x444.jpg" alt="webpi01" width="599" height="444" /></p>
+<p>2-2. データベースのカスタマイズの画面が表示されます。SQL Server Express 2008 R2 を選択します。SQL Server 2008 R2 Management Studio Express も必要であれば選択します。「インストール」ボタンをクリックします。<br /> <img src="/img/m/17059/webpi02_599x444.jpg" alt="webpi02" width="599" height="444" /></p>
+<p>2-3. インストールするアプリケーションの一覧が表示されます。一覧を確認して、ライセンス条項に「同意する」ボタンをクリックします。<br /> <img src="/img/m/17064/webpi03_650x446.jpg" alt="webpi03" width="650" height="446" /></p>
+<p>2-4. SQL Server 認証モードについて尋ねてきます。混在モード認証を選択して、管理者（sa）のパスワードを指定します。パスワードの指定が終わったら「続行」ボタンをクリックします。<br /> <img src="/img/m/17069/webpi04_650x446.jpg" alt="webpi04" width="650" height="446" /></p>
+<p>2-5. インストールが開始されます。時間はかかりますが、インストールは自動でできます。<br /> <img src="/img/m/17074/webpi05_650x446.jpg" alt="webpi05" width="650" height="446" /></p>
+<p>2-6. インストールが完了したら、以下の画面が表示されます。これで、SQL Server Express がインストールされ動作しています。<br /> <img src="/img/m/17079/webpi06_650x446.jpg" alt="webpi06" width="650" height="446" /></p>
+<p>2-7. 注意!! Web PI でインストールした場合は、共有メモリ接続ではインスタンス名が SQLEXPRESS で、TCP/IP 接続では既定のインスタンスとなっているので接続の時にインスタンス名を追加する必要はありません。そういうことで、ローカルでの接続ではは、サーバー名に \SQLEXPRESS をつけてもつけなくても接続でき、リモートからはインスタンス名をつけない場合のみ接続が可能な状態になっています。普通に考えれば変な設定ですが、リモートからの接続以外では、インスタンス名 \SQLEXPRESS をつけてもつけなくても動作するし、Visual Studio でアタッチファイルも正常に動作するのでおもしろい設定だと思っています。なお、最近までは、すべて名前付きインスタンスでインスタンス名が SQLEXPRESS でした。</p>
+<p>Express のみをインストールした場合で、リモートから接続したい場合は、<a href="/fc/2008-r2/">Express のインストール</a>の<a href="/fc/2008-r2/#tcpip">１２．TCP/IPの有効化</a>以降を参考にしてください。また、SQL Server 2008 R2 Management Studio Express を同時にインストールした場合で、データベースの作成等をしたい場合には、<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a>を参考にしてください。</p>

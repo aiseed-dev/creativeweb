@@ -1,0 +1,41 @@
+
+<p>設定ファイルの変更をします。</p>
+
+<h4><span class="status-body"><span
+class="entry-content">1．Web.config ファイルの変更</span></span></h4>
+
+<p style="margin-left: 40px;">
+下の太字の部分を修正してメールサーバーの設定をします。&nbsp;<br />
+ &lt;!-- This Replaces the old umbracoSmptpServer
+config--&gt;<br />
+ &lt;system.net&gt;<br />
+ &lt;mailSettings&gt;<br />
+ &lt;smtp&gt;<br />
+ &lt;network host=<span>"<strong>127.0.0.1</strong>"</span>
+userName=<span>"<strong>username</strong>"</span>
+password=<span>"<strong>password</strong>"</span> /&gt;<br />
+ &lt;/smtp&gt;<br />
+ &lt;/mailSettings&gt;<br />
+ &lt;/system.net&gt;</p>
+
+<h4>2．<span class="status-body"><span
+class="entry-content">umbracoSettings.config
+ファイルの変更</span></span></h4>
+
+<p style="margin-left: 40px;"><strong><span>Umbraco 4.0.2.1
+以降では、デフォルトでUTF8 に設定されているため修正の必要ありません。以下は、Umbraco 4.0.1
+の場合にのみ必要となる修正です。</span></strong></p>
+
+<p style="margin-left: 40px;"><span class="status-body"><span
+class="entry-content">日本語の入力が文字化けしないように、</span></span>config
+フォルダーにある <span class="status-body"><span
+class="entry-content">umbracoSettings.config ファイルの</span></span>
+<span class="status-body"><span
+class="entry-content">tidyCharEncoding の設定を、RAW から
+UTF8に修正します。</span></span></p>
+
+<p style="margin-left: 40px;"><span class="status-body"><span
+class="entry-content">&lt;!-- the encoding type for tidy. Default
+is Raw, options are ASCII, Raw, Latin1, UTF8, ISO2022,
+MacroMan--&gt;<br />
+ &lt;TidyCharEncoding&gt;<strong><span>UTF8</span></strong>&lt;/TidyCharEncoding&gt;</span></span></p>

@@ -1,0 +1,142 @@
+<div class="panel-body">
+  <img src="/img/manga/tumblr-5/tumblr-manga-5.png" alt="Tumblrでポートフォリオを作ろう（JavaScript(jQuery)でTumblrに動的な機能を追加してみる）（５） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　タグでカテゴリ分けして記事を表示する
+</h4>
+ <div class="col-md-12">
+
+<h5>（１）タグ一覧を表示する方法</h5>
+<p>Tumblrにはタグを一覧で表示させる機能がありません。
+そこで外部サイト（<a href="http://post-theory.com/tumblr-tag-cloud-javascript" target="_blank">「Tumblr Tag Cloud Widget」</a>等）を利用してJavaScriptタグをテーマに埋め込みます。
+</p>
+<img src="/img/manga/tumblr-5/tumblr-manga-5_01.png" alt="「Tumblr Tag Cloud Widget」" class="img-responsive">
+<br><br>
+<p>今回は固定ページを作成してタグ一覧を表示させる方法を紹介します。</p>
+<br><br>
+<hr>
+
+<h5>（２）テンプレート編集→ページの追加でタグ一覧ページを作成する</h5>
+<a href="http://post-theory.com/tumblr-tag-cloud-javascript" target="_blank">「Tumblr Tag Cloud Widget」</a>で出力されたコードを
+新規でページ追加します。<br>
+赤枠の箇所にコードをペーストして保存します。
+<img src="/img/manga/tumblr-5/tumblr-manga-5_02.png" alt="「Tumblr Tag Cloud Widget」" class="img-responsive">
+<p>メニューでタグ一覧をクリックすると下記の画像のように
+タグが表示されます。</p>
+<img src="/img/manga/tumblr-5/tumblr-manga-5_03.png" alt="「Tumblr Tag Cloud Widget」（２）テンプレート編集→ページの追加でタグ一覧ページを作成する" class="img-responsive">
+<hr>
+
+<h5>（３）タグのタイトルの表示させる方法</h5>
+
+<p>indexページ内でタグのタイトルがないと<br>
+訪問者に現在開いているカテゴリーがよくわからないので<br>
+独自タグを入れてタグのタイトルを表示させます。
+<br><br>
+
+タグをクリックして一覧表示した際のタイトルは下記のように<code>&lt;{block:TagPage}{/block:TagPage}&gt;</code>で囲みます。<br><br>
+日本語の場合は「○○」タグが付けられている投稿が表示されます。
+</p>
+
+<b>▼コード参考</b>
+<pre>
+{block:TagPage}
+&lt;h3 class="text-center"&gt;{lang:Posts tagged Tag}&lt;/h3&gt;
+&lt;hr&gt;
+{/block:TagPage}
+</pre>
+
+<img src="/img/manga/tumblr-5/tumblr-manga-5_04.png" alt="「Tumblr Tag Cloud Widget」タグのタイトルの表示させる方法" class="img-responsive">
+<hr>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　パーマリンクページ（記事ページ）の下部に関連記事を表示させる
+</h4>
+
+<img src="/img/manga/tumblr-5/tumblr-manga-5_05.png" alt="パーマリンクページ（記事ページ）の下部に関連記事を表示させる" class="img-responsive">
+<br><br>
+<p>ポートフォリオサイトでもブログサイトと同じように
+関連記事を表示させると別の実績ページを見てもらえる期待は高まります。
+<br><br>
+<b>JS配布元サイト</b>
+<a href="https://code.google.com/p/tumblr-in-link/wiki/Install" target="_blank">https://code.google.com/p/tumblr-in-link/wiki/Install</a><br>
+（jQueryのバージョンが1.5以上でないと動作しない点を注意します）</p>
+
+<b>▼コード参考</b>
+<pre>{block:Permalink}
+{block:HasTags}
+
+&lt;!― Start In-Link widget ―&gt;
+&lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"&gt;&lt;/script&gt;
+&lt;script src="http://tumblr-in-link.googlecode.com/svn/branches/Version 2.0/js/tumblr-in-link.2.0.js?num=5&len=60&css=dark&title=Related Posts&tags={block:Tags}{Tag},{/block:Tags}" type="text/javascript"&gt;&lt;/script&gt;
+
+&lt;!― End In-Link widget ―&gt;
+
+{/block:HasTags}
+{/block:Permalink}
+</pre>
+
+<p>上記の他にも<a href="http://recommend.shinobi.jp/" target="_blank">「忍者画像RSS」</a>というサービスもあります。（デザインの調整可能）</p>
+<hr>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.　ページの宣伝をしてもらえるようにSNSボタンを設置する
+</h4>
+
+<img src="/img/manga/tumblr-5/tumblr-manga-5_06.png" alt="3.　ページの宣伝をしてもらえるようにSNSボタンを設置する" class="img-responsive"><br>
+<br>
+<p>
+Tumblrで記事を作成したら各記事をSNSボタンで拡散してもらった方がサイトの宣伝になります。<br><br>
+各ソーシャルサイトに専用のコードは配布されていますがボタンの大きさが違うのでそのままボタンを設置してもズレたりします。
+<br><br>
+このWebデザイナー講座サイトのようにソーシャルボタンをCSSで制作する事も可能ですが手間はかかるとは思います。
+<br><br>
+ソーシャルボタン作成の作業を時短化するために自分用のサイトなら<a href="http://www.ninja.co.jp/omatome/" target="_blank">「忍者おまとめボタン」</a>を利用するのもオススメです。
+<br><br>
+会員登録するだけで追加したいSNSボタンを選び設置する事ができます。レスポンシブ対応もしています。
+</p>
+<hr>
+
+
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>
+        <span class="lead">おぉ！？</span>Tumblrサイトにブログみたいな機能が追加されましたね？
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ふーっ。このくらい機能あれば文句ないでしょ？<br>
+　　　無限スクロールのJSの実装まで紹介すると長くなるので、来週説明させていただきます。<br><br>
+
+<b class="lead">次回はサイトの最終的な仕上げとして独自ドメイン設定、Googleアナリティクス、問い合わせフォーム等、追加していく方法をお教えします！</b>
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+
+      </div>
+</div>
+</div>

@@ -1,0 +1,15 @@
+<p><strong>ユーザーインスタンスの機能を利用した MDF ファイルの作成と配布</strong></p>
+<p>SQL Server 2005 Express Edition では、Access の MDB ファイルを扱うのと同じような感覚でデータベースを手軽に扱えるようにとユーザーインスタンスの機能が導入されました。ユーザーインスタンスの機能は、管理者以外のユーザーでも自分のアカウントで SQL Server のプロセスを起動して実行できるようにする機能で、MDF ファイルを動的にアタッチすることができます。また、自動デタッチ機能も備えており、アプリケーションが終了すると自動的にMDF ファイルをデタッチするので、ユーザーがデタッチの操作をすることなくデータベースのコピーが可能になります。</p>
+<p><strong>※注意！</strong><br /> Windows 7 と Vista sp2 以降では、IIS のアプリケーションプールのデフォルトのワーカープロセス ID （<a href="/tips/iis_acl/">IIS 7 のアクセス許可を参照</a>）では、以下の図のように「クライアントの権限借用中のエラーにより、SQL Server のユーザー インスタンスを生成できませんでした。接続は閉じられます。」というエラーが発生して、ユーザーインスタンスを生成できません。ワーカープロセス ID を ApplicationPoolIdentity から NETWORK SERVICE 等に変更すれば、接続ができるようになりますが、セキュリティ的にはかなりレベルが下がります。Visual Studio の開発サーバー上では問題なく動作するので、開発中の利用には問題はありませんが、運用を始める時には、通常の方法でデータベースをアタッチしてユーザーも設定するようにして使用するのが確実です。また、「SQL Server オンライン ブック」の<a href="http://msdn.microsoft.com/ja-jp/library/ms143684.aspx">ユーザー インスタンス</a>の説明では、「この機能は、将来のバージョンの Microsoft SQL Server では削除される予定です。」となっており、そういう点でも運用サーバーではおすすめの方法ではありません。<br /> <img width="734" height="147" src="/img/m/7317/express00_734x147.jpg" alt="express00"/></p>
+<p>以下、簡単に設定の手順をメモしておきます。</p>
+<p><strong>１． 空のデーターベース (.mdf ファイル)を作成</strong><br /> １－１ Visual Studio を立ち上げて、Web アプリケーションを作成する。<br /> １－２ ソリューション エクスプローラの App_Data フォルダーを右クリックして、 「追加」、「新規項目」をクリックします。<br /> <img width="415" height="389" src="/img/m/7327/express02_415x389.jpg" alt="express02"/></p>
+<p>１－３　「SQL Server データベース」を選択し、ファイル名（ここでは、Umbraco.mdf）を入力します。<br /> <img width="608" height="434" src="/img/m/7332/express03_608x434.jpg" alt="express03"/></p>
+<p>１－４ エクスプローラでデータベースファイルを表示する。 (Visual Studio で App_Data を右クリックして、「エクスプローラでフォルダを開く」を選択すれば表示できます)<br /> １－５ Visual Studio を終了して、データベースを閉じた状態にする。</p>
+<p><strong>2. アプリケーションでの使用</strong></p>
+<p>２－１ インストールフォルダに、App_Data フォルダを作成する。<br /> ２－２　作成した .mdf ファイル（ここでは Umbraco.mdf） を App_Data フォルダにコピーします。 (ログファイル Umbraco_log.LDF はコピーしなくても作成されます。）</p>
+<p>２－３　名前付きインスタンス（インスタンス名 SQLEXPRESS）の場合、接続文字列を以下のように設定します。（既定のインスタンスの場合、Data Source の \SQLEXPRESS を省略します）<br /> Data Source=.\SQLEXPRESS;AttachDbFilename=|DataDirectory|\Umbraco.mdf;Integrated Security=True;User Instance=True;</p>
+<p>Umbraco の場合は、Web.config の編集をしなくても、設定ウィザードで接続文字列の設定ができます。<a href="/fc/vista-umbraco-settings/#setting5-2">設定ウィザードの 2/5</a> で、Type を 「Custom connection」 に設定して、Connection string を以下のように設定します。</p>
+<p>datalayer=SqlServer;Data Source=.\SQLEXPRESS;AttachDbFilename=|DataDirectory|\Umbraco.mdf;Integrated Security=True;User Instance=True;<br /> <span><img width="694" height="361" src="/img/m/7414/express04.png" alt="express04"/></span></p>
+<p><span><strong>※Umbraco の場合の注意！</strong><br /> </span></p>
+<p>Windows 7 と Vista sp2 以降で、アプリケーションプールのワーカープロセス ID が ApplicationPoolIdentity になっていた場合にも、「Database connection initialisation failed. The installer cannot connect to the databese. 」というエラーメッセージが設定ウィザードの画面に表示されるだけなので、接続文字列の入力ミスとの区別ができません。</p>
+<p> </p>

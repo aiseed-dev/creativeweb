@@ -1,0 +1,59 @@
+<p>WordPress、Joomla、Drupal 等の PHP ウェブアプリケーションを利用する場合、データベースエンジンに <a href="http://www.mysql.com/">MySQL</a> を使用することが必要になります。MySQL は、世界で最もよく利用されているオープンソースのリレーショナルデータベースです。</p>
+<p>MYSQL のインストールには、バイナリファイルからインストールする他に、Microsoft Web Platform Installer (Web PI) でもインストールすることができます。単にアプリケーションを動作させたいというだけの場合には、Web PI でインストールするのが一番簡単です。現在Web PI でインストールできる日本語版は、WordPress、SugarCRM、XOOPS Cube Legacy、EC-CUBE、Geeklog となっています。それ以外の場合で日本語版を使いたいという場合には、後で日本語リソース等を追加する必要がある場合が多いので、日本語版のバイナリファイルをインストールした方がいい場合もあります。</p>
+<p><a href="/personal-site/web_pi_mysql/">Web PI を利用して MySQL をインストールする方法</a></p>
+<p><strong>バイナリファイルでのインストール</strong></p>
+<p>１．MysQLは現時点では、バージョン 5.5 が最新の安定版です。MySQL の Community Server の<a href="http://dev.mysql.com/downloads/mysql/">ダウンロードのページ</a>から、MySQL Community Server の Windows 版の MSI Installer をダウンロードします。32-bit と 64-bit 版があるので使用している Windows にあわせてダウンロードします。なお、こちらに<a href="/personal-site/mysql51/" title="mysql51">バージョン 5.1 の時のメモ</a>を残しています。</p>
+<p>２．ダウンロードしたバイナリファイルをダブルクリックして起動します。セットアップウィザードが初期画面が表示されるので、「Next」ボタンをクリックします。<br /> <img width="499" height="388" src="/img/m/1717/mysql01.png" alt="mysql01"/></p>
+<p>3. 次にライセンスが表示されるので、ライセンス条項に同意するをチェックして、「Next」ボタンをクリックします。<br /> <img width="499" height="388" src="/img/m/1718/mysql02.png" alt="mysql02"/></p>
+<p>4．セットアップのタイプの選択画面が表示されます。通常は、「Typical」を選択しますが、C ドライブ以外にインストールしたいような場合は、「Custom」を選択します。タイプの選択が終了したら「Next」ボタンをクリックします。<br /> <img width="499" height="388" src="/img/m/1719/mysql03.png" alt="mysql03"/></p>
+<p>5．インストールの準備が完了したという画面が表示されます。問題がなければ、「Install」ボタンをクリックします。<br /> <img width="499" height="388" src="/img/m/1720/mysql04.png" alt="mysql04"/></p>
+<p>6．インストールが開始されます。<br /> <img width="499" height="388" src="/img/m/1721/mysql05.png" alt="mysql05"/></p>
+<p>7．次に Enterprise 版の宣伝の画面が表示されますが「Next」ボタンをクリックします。以下の画面が表示されると MySQL のインストールは完了です。引き続いて MySQL のインスタンスの設定をする必要があるので「Launch the MySQL Instance Configuration Wizard」のチェックはそのままオンにしておいて「Finish」ボタンをクリックします。<br /> <img width="499" height="388" src="/img/m/1723/mysql07.png" alt="mysql07"/></p>
+<p>8．MySQLのインスタンスの設定ウィザードが表示されます。「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1724/mysql08_500x379.jpg" alt="mysql08"/></p>
+<p>9．設定ウィザードでできるだけ設定をおこなってしまうので、「Detailed Configuration」を選択して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1725/mysql09_500x379.jpg" alt="mysql09"/></p>
+<p>10．サーバー用であれば「Server Machine」を選択します。開発用やサーバー用でもメモリが少なくアクセス数も少ない場合は、「developer Machene」を選択します。選択したら「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1726/mysql10_500x379.jpg" alt="mysql10"/></p>
+<p>11. WordPress を動作させたいだけであれば、「Non-Transactional Database Only」で十分ですが、ディスクに余裕があれば「Multifunctional Database」を選択して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1727/mysql11_500x379.jpg" alt="mysql11"/></p>
+<p>12. 「Multifunctional Database」を選択した場合は、InnoDBの保存場所を尋ねてきます。適当な場所を設定して、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1728/mysql12_500x379.jpg" alt="mysql12"/></p>
+<p>13. 同時接続数の選択画面が表示されます。デフォルトの「Decision Support(DSS)/OLAP」で特に問題はないと思いますが、メモリに余裕がなければ「Manual Serring」で同時接続数を少なくしてもいいと思います。選択が終了したら、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1729/mysql13_500x379.jpg" alt="mysql13"/></p>
+<p>14. リモート接続する必要がある場合は、「Enable TCP/IP Networking」にチェックし、ローカルで運用する場合は、チェックをはずします。リモート接続する場合は、ファイアウォールを開放してやる必要があるので、「Add firewall exception for this port」にチェックをします。選択が終了したら、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1730/mysql14_500x379.jpg" alt="mysql14"/></p>
+<p>15. デフォルトの文字コードの設定画面です。日本語で使用する場合は、「Best Support For Multilingualism」を選択します。デフォルトの文字コードは、UTF8 になります。設定が終了したら、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1731/mysql15_500x379.jpg" alt="mysql15"/></p>
+<p>16. Windows サービスとしてインストールするかと MYSQL の Bin ディレクトリをWindows PATH に含めるかどうかの選択画面です。両方にチェックをして、「Next」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1732/mysql16_500x379.jpg" alt="mysql16"/></p>
+<p>17. 管理者のパスワードの設定画面です。適正なパスワードを入力します。MySQLの場合、管理者のIDは、root です。別のマシンからコントロールしたい場合は、「Enable root access from remote machines」にチェックをし、そうでない場合は、チェックをはずします。「Next」ボタンをクリックします。<br /> 注意：以前のバージョンで 「Enable root access from remote machines」にチェックをするとインストールの最後で Error Nr. 1364 「Field 'authentication-string' doesn't have a default value」というエラーが発生するバグがありましたが、最近のバージョンでは解消されています。<br /> <img width="504" height="382" src="/img/m/1733/mysql17.png" alt="mysql17"/></p>
+<p>18. 以上で MySQL の設定項目の入力が完了し、設定の準備ができたという画面が表示されます。「Execute」ボタンをクリックします。<br /> <img width="500" height="379" src="/img/m/1734/mysql18_500x379.jpg" alt="mysql18"/></p>
+<p>19. 設定の完了画面です。<br /> <img width="500" height="379" src="/img/m/1735/mysql19_500x379.jpg" alt="mysql19"/></p>
+<p>20. 接続の確認をします。「スタート」-&gt;「すべてのプログラム」-&gt;「アクセサリ」-&gt;「コマンドプロンプト」の順でクリックして「コマンド プロンプト」を起動させます。起動すると以下のとおり入力して Enter キーを押します。</p>
+<p style="padding-left: 30px;">mysql -u root -p</p>
+<p>Enter password: とパスワードを尋ねてくるので 17.で設定した root のパスワードを入力して Enter キーを押します。<br /> なお、16. で、「MYSQL の Bin ディレクトリをWindows PATH に含める」という選択をしなかった場合は、mysql の前に Bin ディレクトリのフルパスをつける必要があります。標準のインストールでは、以下のようになります。</p>
+<p style="padding-left: 30px;">C:\Program Files\MySQL\MySQL Server 5.5\bin\mysql -u root -p</p>
+<p><br /> <img width="500" height="363" src="/img/m/1737/mysql21_500x363.jpg" alt="mysql21"/></p>
+<p>21. 以下の画面が表示されれば、データベース管理者である root で接続できることが確認できました。<br /> <img width="499" height="363" src="/img/m/17938/mysql22_499x363.jpg" alt="mysql22"/></p>
+<p>22. リモート接続をしたい場合で、17. でリモート接続の設定をしていない場合には、上のコマンド プロンプトの画面でmysql&gt; 以下に以下のコマンドを入力して Enter キーを押します。なお、password の部分については適当なパスワードを入力してください。このコマンドが成功すれば、root でリモート接続できるようになります。</p>
+<p style="padding-left: 30px;">grant all on *.* to root@"%" identified by 'password' with grant option;</p>
+<p>23. リモート接続をする場合には、Windows ファイアウォールを開く必要がありますが、14.で「Add firewall exception for this port」にチェックをしてあれば、MySQL Server の受信の規則が作成されて有効になっています。もし、MySQL Server の受信の規則が作成されていない場合は、「スタート」-&gt;「すべてのプログラム」-&gt;「管理ツール」-&gt;「セキュリティが強化された Windows ファイアウォール」の順にクリックして、「セキュリティが強化された Windows ファイアウォール」を立ち上げます。左メニューで「監視」の「ファイアウォール」を選択すると、有効なファイアウォールの一覧が表示されます。「受信の規則」で、プロトコルTCP-IP、ポート番号（デフォルトは3306）の受信の規則を作成して有効にします。</p>
+<p>24. リモート接続が特定のPCのみからアクセスする場合は、ファイアウォールのスコープを設定するとセキュリティが強化されます。設定の手順は、「スタート」-&gt;「すべてのプログラム」-&gt;「管理ツール」-&gt;「セキュリティが強化された Windows ファイアウォール」の順にクリックして、「セキュリティが強化された Windows ファイアウォール」を立ち上げます。「セキュリティが強化された Windows ファイアウォール」の左メニューで「受信の規則」を選択して、受信の規則の一覧を表示して、「MySQL Server」を選択します。<br /> <img width="500" height="268" src="/img/m/5368/mysql20_500x268.jpg" alt="mysql20"/></p>
+<p>25. 次に右クリックして、プロパティを選択して、プロパティの設定画面を表示して、「スコープ」タブを選択します。「リモート IP アドレス」で「これらの IP アドレス」を選択して、「追加」ボタンをクリックして、接続を予定しているPCのIPアドレスを入力します。<br /> <img width="449" height="547" src="/img/m/5383/mysql24.png" alt="mysql24"/></p>
+<p><strong>26. 管理ツール</strong><br /> 以上で MySQL は動作してますが、MySQL を運用していく場合、GUIで簡単に管理ができるツールが必要になります。<span>MySQL</span>の管理ができるツールで代表的なのは、以下の２つです。</p>
+<p><a href="http://dev.mysql.com/downloads/workbench/5.2.html"><strong>MySQL Workbench</strong></a> <a href="http://dev.mysql.com/downloads/gui-tools/5.0.html" target="_blank"></a>は、<a href="http://www.mysql.com/"><span>MySQL</span></a>の開発元が提供しているデスクトップアプリケーションの管理ツールです。Workbench は、5.2 から管理ツールが付属しています。</p>
+<p><strong><a href="http://www.phpmyadmin.net/" target="_blank">phpMyAdmin</a></strong><br /> PHPで動作するWEBアプリケーションで、多くのホスティングサーバーで、MySQL の管理ツールとして使用されています。php MyAdmin を利用する場合は、外部からアクセスされないように注意が必要です。</p>
+<p><strong>27. トラブルシューティング</strong><br /> <br /> MySQL のインストーラも改善されてインストール時にエラーが発生することも少なくなってきましたが、ここではエラーが発生して MySQL サーバが起動できない場合の対応をメモしておきます。</p>
+<p>まず、MySQL のインストーラについての基本的なこととして、上記の１～６の操作で、MySQL のインストールは完了し、システムテーブルについても作成されているということ、またその時点での管理者(root）のパスワードは設定されていないということです。上記の７以降の設定ウィザードによる操作では、コンフィグの設定、サービスへの登録、root のパスワードの設定をおこなっています。したがって、上記の７以降の操作でキャンセルボタンをクリックしてもコンフィグの設定がキャンセルされるだけで、MySQL やシステムテーブルがアンインストールされるわけではありません。</p>
+<p>７以降の操作については、以下のようにインストーラを使用せずにおこなうことができます。</p>
+<p>・コンフィグの設定<br /> オプションファイル my.ini を編集します。なお、my.ini ファイルは、MySQL のインストールディレクトリにあります。また、エディターは、「管理者として実行」で起動します。</p>
+<p>・サービスのインストール<br /> サービスをインストールするためには、コマンドプロンプトを「管理者として実行」で起動して、デフォルトのディレクトリにインストールしている場合は以下のコマンドを実行します。<br /> "C:\Program Files\MySQL\MySQL Server 5.5\bin\mysqld" --install<br /> サービスを起動するには、以下のコマンドを実行するか、管理ツールの「サービス」から起動します。<br /> NET START MySQL<br /> （管理ツールの「サービス」からの起動）<br /> <img width="498" height="310" src="/img/m/7024/mysql28_498x310.jpg" alt="mysql28"/></p>
+<p>・root のパスワードの設定<br /> 「スタート」ボタン、「すべてのプログラム」、「MySQL」、「MySQL Server 5.1」、「MySQL Command Line Client」を順にクリックして、MySQL Command Line Client を起動します。起動するとパスワードを尋ねられますが、設定をしていない場合は、何も入力せずにリターンキーを入力します。そして、以下のコマンドを実行します。<br /> SET PASSWORD = PASSWORD('******');</p>
+<p><strong>（１）エラーの確認</strong></p>
+<p>MySQL では、エラーに関する情報をエラーログに記録するしているので、エラーログでエラーの確認をすることができます。エラーログは my.ini ファイルで指定したデータ ディレクトリにあります。デフォルトのデータ ディレクトリは C:\ProgramData\MySQL\MySQL Server 5.1\data にあります。なお、C:\ProgramData のディレクトリは、隠しディレクトリになっているので、エクスプローラで表示するためには、「フォルダーオプション」で設定が必要です。</p>
+<p>なお、最近ではインストーラも親切になっており、エラーがあった場合には、以下のようにエラーメッセージが表示されるので、エラーログを見ないとわからないケースが少なくなってきました。下の図の 1045 エラーは、よく発生するエラーで、ファイアーウォールが原因でMySQL が使用する TCP 3306 ポートを使った通信ができなかった場合に発生します。この場合は、ファイアーウォールを停止して再度インストールをおこなうか、MySQLのインストール及びコンフィグの設定は完了しているので、上で説明したインストーラを使用しない方法で、サービスを起動して、root のパスワードを設定してやれば設定を完了することができます。<br /> また、MySQL のサービスが起動しない場合、「NET START MySQL」コマンドを実行するか、管理ツールの「サービス」で開始させると、エラーメッセージが表示されるので、エラーの原因を確認することができます。<br /> <img width="498" height="280" src="/img/m/7046/mysql36_498x280.jpg" alt="mysql36"/></p>
+<p><strong>（２）設定ウィザードによる再設定</strong></p>
+<p>MySQL をインストール後、設定ウィザードは<strong>、</strong>「スタート」ボタン、「すべてのプログラム」、「MySQL」、「MySQL Server 5.5」、「MySQL Server <span>Instance Config Wizard</span>」を順にクリックすれば、いつでも起動して MySQL の再設定をおこなうことができます。</p>
+<p>再設定の場合、ウィザードの画面は、上記の７～１８と基本的には同じですが、違いは、上記８の画面の前に、以下の画面が表示されます。再設定の場合は、「Reconfigure Instance」を選択して、「Next」ボタンをクリックします。<br /> <img width="498" height="380" src="/img/m/7041/mysql30_498x380.jpg" alt="mysql30"/></p>
+<p>また、上記１６の画面では、以下のように、現行のパスワードの入力欄（Current root password:）が追加されます。パスワードの設定をしていない場合は、空白のままにしておきます。<br /> <img width="498" height="380" src="/img/m/7036/mysql34_498x380.jpg" alt="mysql34"/></p>
+<p><strong>（３）MySQL の完全アンインストール<br /> </strong></p>
+<p>再インストールをしたい場合は、以下の手順で、MySQL を完全にアンインストールする必要があります。MySQL は「コントロールパネル」の「プログラムのアンインストール」でアンインストールします。ここで注意しなければいけないのは、MySQL をアンインストールしても、データベース、my.ini ファイルはアンインストールされずに残るということです。それらをアンインストールする手順を以下にまとめました。なお、必要なデータをデータベースに保存している場合は、必ずバックアップをとるようにしてください。</p>
+<p>・ データベースの削除</p>
+<p>my.ini ファイルで指定したデータ ディレクトリにあります。デフォルトのデータ ディレクトリは C:\ProgramData\MySQL\MySQL Server 5.5\data です。システムテーブルは、mysql ディレクトリにあるのでmysql ディレクトリを手動で削除します。なお、エクスプローラで ProgramData フォルダーが表示されない場合は、隠しフォルダーになっているためなので、フォルダーオプションで、隠しフォルダーを表示する設定にします。</p>
+<p>・ my.ini</p>
+<p>my.ini ファイルは、MySQL のインストールディレクトリにあります。手動で名前を変更するか、削除します。</p>
+<p>・ サービスのアンインストール</p>
+<p>MySQL をアンイストールした場合でも、サービスがアンインストールできていない場合があります。この場合には、コマンドプロンプトを「管理者として実行」で起動して、以下のコマンドを実行することで、MySQL のサービスをアンインストールできます。<br /> sc delete mysql</p>
+<p> </p>

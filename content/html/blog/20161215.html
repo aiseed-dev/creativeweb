@@ -1,0 +1,103 @@
+﻿<p>これは <a href="http://qiita.com/advent-calendar/2016/postgresql">PostgreSQL Advent Calendar 2016</a>の15日目の記事です。</p>
+<p>この Web サイトは、今年の4月から ASP.NET を Core の方に更新して Ubuntu サーバーで運用しています。実際に運用してみて、IIS よりも Nginx を使う方が便利だと思うようになってきたので、サーバーはすべて Linux サーバーにする予定です。</p>
+<p>その際の問題は、データベースをどうするかということです。ASP.NET とはなんといっても SQL Server を使うのが定番です。それで、自分も  SQL Server Express を使ってアプリを作っていました。しかし、残念なことに SQL Server が Linux に対応するのは来年の半ばということです。</p>
+<p>最近、PostGIS を使いたいという思惑もあって、PostgreSQL を使ってみたら、結構いけていると感じたので、この記事を書くことにしました。まだ、使い始めて1ヶ月なので、今後問題が見つかるかもしれないので最終的どうなるかはわかりませんが、PostgreSQL を使っていこうと思っています。</p>
+<h2 id="entity-framework-core">Entity Framework Core で使う</h2>
+<p>.NET Core や .NET Framework から、PostgreSQL を使う場合は、<a href="http://www.npgsql.org/index.html">Npgsql</a> というデータプロバイダーを使用します。Npgsql には、Entity Framework Core（EF Core）用のプロバイダーもあるので、EF Core で使っている範囲では、SQL Server を使うのと違いは殆どありません。</p>
+<p>参考 <a href="http://www.npgsql.org/efcore/index.html">Npgsql の EF Core 用のドキュメント</a></p>
+<p>例として、Visual Studio の ASP.NET Core の Web アプリケーションのテンプレートで認証を「個別のユーザーアカウント」にした場合に、EF Core が使用されているので、それを PostgreSQL を使うように修正してみます。</p>
+<ol>
+  <li>
+    <p>Nuget パッケージ の追加 Npgsql.EntityFrameworkCore.PostgreSQL を追加します。</p>
+  </li>
+  <li>
+    <p>
+      Startup.cs の修正
+      以下のように、options.UseSqlServer と SQL Server を使う設定になっているので、
+    </p>
+  </li>
+</ol>
+<pre><code>public void ConfigureServices(IServiceCollection services)
+{
+    // Add framework services.
+    services.AddDbContext&lt;ApplicationDbContext&gt;(options =&gt;
+                options.UseSqlServer(Configuration.GetConnectionString(&quot;DefaultConnection&quot;)));
+    services.AddIdentity&lt;ApplicationUser, IdentityRole&gt;()
+       .AddEntityFrameworkStores&lt;ApplicationDbContext&gt;()
+       .AddDefaultTokenProviders();
+    ------ 以下省略
+}
+</code></pre>
+<p>options.UseNpgsql に変更して、Npgsql を使うようにします。</p>
+<pre><code>public void ConfigureServices(IServiceCollection services)
+{
+    // Add framework services.
+    services.AddDbContext&lt;ApplicationDbContext&gt;(options =&gt;
+                options.UseNpgsql(Configuration.GetConnectionString(&quot;DefaultConnection&quot;)));
+    services.AddIdentity&lt;ApplicationUser, IdentityRole&gt;()
+       .AddEntityFrameworkStores&lt;ApplicationDbContext&gt;()
+       .AddDefaultTokenProviders();
+    ------ 以下省略
+}
+</code></pre>
+<ol start="3">
+  <li>appsettings.json に記載してある接続文字列を修正します。</li>
+</ol>
+<pre><code>{
+  &quot;ConnectionStrings&quot;: {
+    &quot;DefaultConnection&quot;: &quot;Server=localhost;Database=test;Username=postgres;Password=password&quot;
+  },
+------ 以下省略
+}
+</code></pre>
+<p>SQL Server から PostgreSQL を使うように変更するのはそれだけです。</p>
+<p>接続文字列に設定したユーザーが、データベースを作成できる権限を持っているユーザーであれば、これでデータベースも勝手に作ります。もし、そうでなければ事前にデータベースを作っておきます。</p>
+<p>
+  ただし、それで Run して、ユーザーの登録をしようとするとエラーになります。Data ディレクトリに Migration フォルダーが作成されていて、SQL Server 用のものが事前に作られているためです。
+  それで、それらのファイルを削除してからするとちゃんとしたエラーメッセーが出ます。メーセージの通りにマイグレーションをしてやると正常に動くようになります。
+</p>
+<pre><code>A database operation failed while processing the request.
+NpgsqlException: Exception while reading from stream 
+IOException: Unable to read data from the transport connection: 既存の接続はリモート ホストに強制的に切断されました。. 
+SocketException: 既存の接続はリモート ホストに強制的に切断されました。 
+Use migrations to create the database for ApplicationDbContext
+In Visual Studio, use the Package Manager Console to scaffold a new migration and apply it to the database:
+PM&gt; Add-Migration [migration name] 
+PM&gt; Update-Database
+Alternatively, you can scaffold a new migration and apply it from a command prompt at your project directory:
+&gt; dotnet ef migrations add [migration name] 
+&gt; dotnet ef database update
+</code></pre>
+<p>コードファーストで開発する場合は、SQL Server なのか PostgreSQL なのかを気にしなくても開発できると思います。</p>
+<p>細かい点でいうと作成されたテーブルをみると下の図のようにカラム名が Pascal ケースになっています。</p>
+<p><img src="/img/blog/20161215/efcore01.png" alt="AdWordのアカウントのリンクの画像" /></p>
+<p>SQL Server では、カラム名の大文字小文字を区別しないのでPascalケースは便利なのですが、PostgreSQL では、列名の大文字小文字を区別し、SQL文の中の列名は小文字に変換されます。それで、カラム名が「AspNetUsers」だと SQL 文の中では、常に二重引用符でくくって &quot;AspNetUsers&quot; としないといけなくなって結構手間になります。そのまま Pascal ケースで使うのか、それとも fluent API か attributes を使ってスネークケースに変換して使うのか悩ましいところです。自分は EF Core で使うのが主で、生の SQL をあまり使わないので、Pascal ケースのままでもいいのではないかと思っています。</p>
+<p>データベースファーストの場合も、SQL Server を使うのと殆ど違いはなく、<code>Microsoft.EntityFrameworkCore.SqlServer.Design</code> の代わりに <code>Npgsql.EntityFrameworkCore.PostgreSQL.Design</code> を追加し、</p>
+<p>dotnet cli の場合は、</p>
+<pre><code>dotnet ef dbcontext scaffold &quot;Host=localhost;Database=mydatabase;Username=myuser;Password=mypassword&quot; Npgsql.EntityFrameworkCore.PostgreSQL
+</code></pre>
+<p>Powershell の場合は、</p>
+<pre><code>Scaffold-DbContext &quot;Host=localhost;Database=mydatabase;Username=myuser;Password=mypassword&quot; Npgsql.EntityFrameworkCore.PostgreSQL
+</code></pre>
+<p>というように、<code>Microsoft.EntityFrameworkCore.SqlServer</code> を <code>Npgsql.EntityFrameworkCore.PostgreSQL</code> に置き換えてやれば、EF model を作成できます。</p>
+<p>なお、DbContext のプロパティ名はカラム名を Pascal ケースに変換したものになります。</p>
+<p>以上のように EF Core で使う限りにおいては、SQL Server を使うのと差はなく、実際に使っても今のところ大きな問題はでていません。</p>
+<h2 id="postgresql">PostgreSQL を使うメリット、デメリット</h2>
+<p>
+  SQL Server よりも便利な点としては、where 句で下のように正規表現を使うとサーバー側で処理をしてくれるという点です。(
+  参照 <a href="http://www.npgsql.org/efcore/mapping-and-translation.html">ドキュメント</a>)
+</p>
+<pre><code>var customersStartingWithA = context.Customers.Where(c =&gt; Regex.IsMatch(c.CompanyName, &quot;^A&quot;));
+</code></pre>
+<p>まだ使っていませんが、circle 等の幾何データ型、配列型、JSONB型のマッピングは可能なようなので、EF Core でも、これらのデータの取得と更新は可能なようです。</p>
+<p>ただし、PostgreSQL の独自の機能を本格的に使うためには、EF Core ではなくて、Npgsql を直接使う必要があり少し手間がかかります。</p>
+<p>でも、少し調べてみると、.NET で PostgreSQL を Document Db として使うためのソフトとして <a href="http://jasperfx.github.io/marten/documentation/documents/">Marten</a> というソフトが開発されています。まだ使い始めたばかりですが、結構使いやすい感じです。</p>
+<p>PostgreSQL のデメリットといえば、慣れの問題かも分かりませんが pgAdmin よりは、Visual Studio Management Studio の方が使いやすいという点です。</p>
+<h2 id="postgresql-mysql">PostgreSQL にするか MySQL にするか</h2>
+<p>Linux で動作するオープンソースの RDB といえば、PostgreSQL よりも MySQL の方が有名です。</p>
+<p>まず、.NET Core 対応という点で比較すると、PostgreSQL の方は、Npgsql の .NET Core 対応はアルファ版が出てもう1年以上になります。その後も開発が進められてきており、かなり安定してきていると思います。一方、MySQL の方は .NET Core に Connector/Net 7 で対応予定で現在<a href="http://insidemysql.com/mysql-connectornet-7-0-6-m5-development-has-been-released/">開発版</a>が公開されています。</p>
+<p>最近の状況では、ZDNet Japan の<a href="http://japan.zdnet.com/article/35065109/">「PostgreSQL」がスタートアップ企業に選ばれる理由</a>という記事が参考になると思います。以下に最近のデータを載せておきます。</p>
+<p><a href="http://www.ryan-williams.net/hacker-news-hiring-trends/2016/november.html?compare1=Postgresql&amp;compare2=MySQL&amp;compare3=SQL+Server&amp;compare4=">Hacker News Hiring Trends 2016年11月</a>
+<img src="/img/blog/20161215/efcore02.png" alt="Hacker News Hiring Trendsの画像" /></p>
+<p><a href="https://www.indeed.com/jobtrends?q=MySQL%2CPostgreSQL&amp;l=&amp;relative=1">indeed Job Trends</a>
+<img src="/img/blog/20161215/efcore03.png" alt="indeed Job Trendsのリンクの画像" /></p>

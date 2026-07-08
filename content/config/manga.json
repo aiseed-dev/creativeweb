@@ -1,0 +1,244 @@
+[
+  {
+    "Name": "webdesigner",
+    "Title": "ベクターで作るWebデザイン編",
+    "Menu": "ベクターで作るWebデザイン編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "第1話 デバイスの多様化に向けて求められるグラフィックデザイン",
+        "ImageUrl": "comic01top.jpg",
+        "New": false,
+        "PublishDate": "2015-06-22T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "第2話 ベクターデータで作るメリットとIllustratorの基本設定",
+        "ImageUrl": "comic02top.jpg",
+        "New": false,
+        "PublishDate": "2015-06-26T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "第3話 Illustratorで作るレスポンシブWebデザインのワイヤーフレーム",
+        "ImageUrl": "comic03top.jpg",
+        "New": false,
+        "PublishDate": "2015-06-30T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page4",
+        "Title": "第4話 Illustratorのワイヤーフレームからデザインを作る",
+        "ImageUrl": "comic04_top.jpg",
+        "New": false,
+        "PublishDate": "2015-07-07T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page5",
+        "Title": "第5話 Illustratorのデザインカンプから画像を書き出す方法",
+        "ImageUrl": "comic05_top.jpg",
+        "New": false,
+        "PublishDate": "2015-07-14T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  },
+  {
+    "Name": "bootstrap",
+    "Title": "Bootstrap3サイト制作編",
+    "Menu": "Bootstrap3サイト制作編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "第1話  デザイナーもラクできる！Bootstrap3でサイト制作を始めよう",
+        "ImageUrl": "comic02_1_top.jpg",
+        "New": false,
+        "PublishDate": "2015-07-21T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "第2話  Bootstrapで骨組みのHTMLを作ろう!",
+        "ImageUrl": "manga_02_02.jpg",
+        "New": false,
+        "PublishDate": "2015-07-28T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "第3話 Bootstrap SassをGUIコンパイラで手軽にカスタマイズ！",
+        "ImageUrl": "bootstrap/manga_02_03.jpg",
+        "New": false,
+        "PublishDate": "2015-08-11T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page04",
+        "Title": "第4話 BootstrapをSassでデザインカスタマイズしてみよう！",
+        "ImageUrl": "bootstrap/manga_02_04.jpg",
+        "New": false,
+        "PublishDate": "2015-08-25T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  },
+  {
+    "Name": "bootstrap-2",
+    "Title": "Bootstrap実践編",
+    "Menu": "Bootstrap実践編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "Bootstrap実践編 スケルトンサイトから制作するWeb制作短縮方法（１）",
+        "ImageUrl": "bootstrap-2/manga-bootstrap-2-1.png",
+        "New": false,
+        "PublishDate": "2015-09-29T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "Bootstrap実践編 基本的な書式、タイポグラフィー、サイトカラーを作成する（２）",
+        "ImageUrl": "bootstrap-3/bootstrap-manga-2-1.png",
+        "New": false,
+        "PublishDate": "2015-10-06T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "Bootstrap実践編 デザインソフトでデザインを作り込む（３）",
+        "ImageUrl": "bootstrap-4/bootstrap-manga-3-1.png",
+        "New": false,
+        "PublishDate": "2015-10-13T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page4",
+        "Title": "Bootstrap実践編 Sass,CSSを追加してオリジナルデザインにする（４）",
+        "ImageUrl": "bootstrap-5/bootstrap-manga-4-1.png",
+        "New": false,
+        "PublishDate": "2015-10-20T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  },
+  {
+    "Name": "graphics",
+    "Title": "グラフィック編",
+    "Menu": "グラフィック編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "第１話 情報を視覚化するインフォグラフィックスを学ぼう",
+        "ImageUrl": "graphics1/graphics1-manga.jpg",
+        "New": false,
+        "PublishDate": "2015-09-08T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "第２話 軽快なベクターソフトSketch3の紹介",
+        "ImageUrl": "graphics2/manga_03_02.jpg",
+        "New": false,
+        "PublishDate": "2015-09-15T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "第３話 Sketch3でSVGアイコンを作ってみよう！",
+        "ImageUrl": "graphics3/manga_03_03.png",
+        "New": false,
+        "PublishDate": "2015-09-22T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  },
+  {
+    "Name": "tumblr",
+    "Title": "Tumblrでポートフォリオを作ろう",
+    "Menu": "Tumblr編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "第1話 基本編",
+        "ImageUrl": "tumblr-1/tumblr-manga-1-1.png",
+        "New": false,
+        "PublishDate": "2015-10-27T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "第2話 HTMLの構成〜Tumblrカスタマイズ環境を作る",
+        "ImageUrl": "tumblr-2/tumblr-manga-2-1.png",
+        "New": false,
+        "PublishDate": "2015-11-03T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "第3話 indexトップページ,パーマリンク記事ページの振り分ける",
+        "ImageUrl": "tumblr-3/tumblr-manga-3.png",
+        "New": false,
+        "PublishDate": "2015-12-01T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page4",
+        "Title": "第4話 テーマオプションを追加する",
+        "ImageUrl": "tumblr-4/tumblr-manga-4.png",
+        "New": false,
+        "PublishDate": "2015-12-08T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page5",
+        "Title": "第5話 JavaScript(jQuery)でTumblrに動的な機能を追加してみる",
+        "ImageUrl": "tumblr-5/tumblr-manga-5.png",
+        "New": false,
+        "PublishDate": "2015-12-15T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page6",
+        "Title": "第6話 サイトの最終的な仕上げ（独自ドメイン設定、Googleアナリティクス、問い合わせフォーム等）",
+        "ImageUrl": "tumblr-6/tumblr-manga-6.png",
+        "New": false,
+        "PublishDate": "2015-12-22T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  },
+  {
+    "Name": "special",
+    "Title": "番外編",
+    "Menu": "番外編",
+    "MangaPages": [
+      {
+        "Name": "page1",
+        "Title": "番外編1 Bracketsでコーディングのスピードアップ",
+        "ImageUrl": "bangai01/manga_bangai01.png",
+        "New": false,
+        "PublishDate": "2015-08-04T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page2",
+        "Title": "番外編２ 簡単にポートフォリオサイトが作れる無料Webサービスの紹介",
+        "ImageUrl": "bangai02/manga_bangai02.jpg",
+        "New": false,
+        "PublishDate": "2015-08-18T00:00:00",
+        "UpdateDate": null
+      },
+      {
+        "Name": "page3",
+        "Title": "番外編3 Bootstrap初心者でもできる！サイトの色を変える方法",
+        "ImageUrl": "bangai03/manga_bangai03.jpg",
+        "New": false,
+        "PublishDate": "2015-09-01T00:00:00",
+        "UpdateDate": null
+      }
+    ]
+  }
+]

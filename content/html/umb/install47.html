@@ -1,0 +1,21 @@
+<p>Umbracoのインストールは、ウェブブラウザーでアクセスして、Umbraco の設定ウィザードに従って設定するだけです。（旧の<a href="/umb/vista-umbraco-settings/">Umbraco 4.5.x のインストールのメモはこちら</a>）</p>
+<ol>
+<li>Umbraco のインストールの前に、Umbraco をインストールしたサイトのアプリケーションプールの .NET Framework のバージョンが 4.0 になっているかを確認します。確認は、インターネット インフォメーション サービス（IIS）マネージャを使用します。IIS マネージャーを起動して、Umbraco をインストールしたサイトを選択して、「サイトの編集」の「基本設定...」をクリックすると以下のような画面が表示されます。選択ボタンをクリックするとプロパティに .NET Framework のバージョンが 表示されるので確認ができます。<br /> <img src="/img/m/1920/install47_00.png" alt="install47_00.png" width="522" height="333" /></li>
+<li>Web ブラウザーで Umbraco をインストールしたディレクトリにアクセスしてUmbraco の設定ウィザードを起動します。Lets get started! ボタンをクリックします。<img src="/img/m/1908/install47_01_600x461.jpg" alt="install47_01.png" width="600" height="461" /></li>
+<li>ライセンスが表示されます。Umbraco のライセンスは、MIT です。MIT ライセンスを要約すると、再配布時には著作権表示を残すこと、無保障であることの2点です。GPL と違いコピーレフトではなく、この条件を守れば、改変して独占販売してもよいし、ソフトウェアだけ頒布してソースを非公開にしてもよいので、制約の非常に少ないライセンスです。確認が終わったら「Accept and Continue」ボタンをクリックします。<br /> <img src="/img/m/1909/install47_02_600x483.jpg" alt="install47_02.png" width="600" height="483" /></li>
+<li><a id="setting5-2" name="setting5-2"></a>Web PI でインストールした場合には、入力項目が設定済なので、そのまま「Install」ボタンをクリックします。マニュアルでインストールした場合には、データベースのタイプを選択して、データベースサーバー名、データーベース名、ユーザー名、パスワードを入力します。サーバー名は、ローカルの SQL Server Express でインスタンス名がSQLExpress の場合には、デフォルトで表示される .\sqlexpress のままにし、既定のインスタンスの場合は、\sqlexpress を削除して . のみにします 。なお、. はローカルホストを示し、localhost、(local) でも同じになります。<br /> <img src="/img/m/1910/install47_03_600x533.jpg" alt="install47_03.png" width="600" height="533" /><br /> Windows 認証を利用する場合は、Type で「Custom connection」を選択して、インスタンス名がSQLExpress の場合には、Connection String に以下のように入力します。<br /> server=(local)\SQLExpress; database=データベース名; Integrated Security=SSPI<br /> SQL Server Express を既定のインスタンスでインストールした場合は、server=(local)\SQLExpress を server=(local) にします。なお、画面の記載例では、datalayer=SqlServerが最初に必要なはずなのですが、それを入力するとエラーになり、本来の接続文字列だけを入力してやると接続することができます。<br /> <img src="/img/m/1911/install47_04_600x507.jpg" alt="install47_04.png" width="600" height="507" /></li>
+<li>データベースへの接続のための項目の入力が終了したら Install ボタンをクリックします。するとデータベースのインストールが開始され、終了すると以下のような画面が表示されます。Continue ボタンをクリックします。<br /> <img src="/img/m/1912/install47_05_600x507.jpg" alt="install47_05.png" width="600" height="507" /></li>
+<li>次は、ユーザーの作成画面で、ここでは管理者を作成しておきます。Username と Password は、以後管理画面にログインするときに必要になるので忘れないようにしてください。入力が終わったら、Create User ボタンをクリックします。<br /> <img src="/img/m/1913/install47_06_600x533.jpg" alt="install47_06.png" width="600" height="533" /></li>
+<li>'Starter kits' のインストール<br /> SQL Server を使用する場合には、どれを選択しても問題なくインストールできています。Blog はあまり使いやすくないので、最初は Simple がおすすめです。Do NOT install という選択もあります。インストールしたい Starter kits の 「Install this kit」をクリックします。<br /> <img src="/img/m/1914/install47_07_600x533.jpg" alt="install47_07.png" width="600" height="533" /></li>
+<li>スキンのインストール画面です。スキンは、後からでも簡単に変更できます。好みのスキンを選択して「Install」ボタンをクリックします。<br /> <img src="/img/m/1915/install47_08_600x533.jpg" alt="install47_08.png" width="600" height="533" /></li>
+<li>以上で Umbraco のインストールは完了です。 <strong>Launch Umbraco</strong> をクリックします。<br /> <img src="/img/m/1916/install47_09_600x533.jpg" alt="install47_09.png" width="600" height="533" /></li>
+<li>Preview your new website ボタンをクリックすると、以下のようにスキンの設定画面が表示されます。スキンの設定を行うと画面はキャンバス編集モードといって、ページの本文をクリックする、本文を編集することができたり、上部のボタンをクリックすると新規ページを作成したりすることができます。<br /> <img src="/img/m/1917/install47_10_600x507.jpg" alt="install47_10.png" width="600" height="507" /></li>
+<li>Set up your new website ボタンをクリックすると、以下のように管理画面が表示されます。<br /> <img src="/img/m/1919/install47_11_600x431.jpg" alt="install47_11.png" width="600" height="431" /></li>
+<li>インストールが完了したら、自由にブラウズしたり、管理画面でいろいろな操作を経験してみましょう。<br /> また、Umbraco でどうやって Web サイトを構築するかについて、以下のようなメモを作成していますので参考にしてください。<br />
+<ul>
+<li><a href="/umb/getting-started/">Umbraco で Web サイトを制作 その１</a></li>
+<li><a href="/umb/settings/" title="settings">Umbraco で Web サイトを制作 その３</a></li>
+<li><a href="/umb/razor/">Umbraco で Razor を使ってプログラミング</a></li>
+</ul>
+</li>
+</ol>

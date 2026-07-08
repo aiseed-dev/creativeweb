@@ -1,0 +1,29 @@
+﻿<p>Bootstrap 4 Alpha 6 が1月6日に公開されました。今回のバージョンでかなり完成に近づいたと思うので、テスト的に使ってみました。次は、Beta になる予定で、残っている Issues の数もそれほど多くないので、基本的な所での変更はあまりないだろうと思っています。</p>
+<p>自分の場合は、Visual Studio 2015 を使っていて ASP.NET Core で Web アプリケーションを作ることが多いので、最初に Visual Studio の ASP.NET Core Web Application のテンプレートを使って試してみました。</p>
+<p>Bootstrap 4 に更新するためには、bower.json を以下のように変更します。bootstrap のバージョンを変更し、ツールチップの表示に Tether という JavaScript のライブラリーを利用するため、そのライブラリーを追加するだけです。</p>
+<pre><code>{
+  &quot;name&quot;: &quot;asp.net&quot;,
+  &quot;private&quot;: true,
+  &quot;dependencies&quot;: {
+    &quot;bootstrap&quot;: &quot;4.0.0-alpha.6&quot;,
+    &quot;jquery&quot;: &quot;3.1.1&quot;,
+    &quot;jquery-validation&quot;: &quot;1.14.0&quot;,
+    &quot;jquery-validation-unobtrusive&quot;: &quot;3.2.6&quot;,
+    &quot;tether&quot;: &quot;1.4.0&quot;
+  }
+}
+</code></pre>
+<p>インストールするだけであれば簡単なのですが、実行させてみると完全にレイアウトが崩れてしまいます。Ver3 から Ver4 への変更は影響がかなり大きいことがわかります。</p>
+<p>どのような修正が必要になるのかについては、そのテンプレートを、取りあえず動くようにしたものを <a href="https://github.com/creativewebjp/WebAppBp4">GitHub</a> の方に公開していますので参考にしてください。Navbar や Carousel にもかなり修正が入っています。</p>
+<p>それで、公式ドキュメントを結構真面目に読んでいます。英語がそれほど得意でないので、前回のブログで紹介した<a href="http://bootstrap.pp22.net/">「Google ウェブサイト翻訳ツール」プラグインをつけたドキュメントのページ</a>が結構役に立っています。</p>
+<p>それらの作業をして、公式ドキュメントの <a href="http://bootstrap.pp22.net/migration/">Migrating to v4</a> を読んだところでは、Ver4 の特徴は、HTML5、CSS3 の機能をフルに活用するようになったということのようです。</p>
+<p>自分としては、Bootstrap 4 は以前よりかなり良くなっていると思うので、積極的に使っていきたいです。でも、class 名が結構変わっているので、既存のWebサイトを Bootstrap 4 にバージョンアップしようとすると修正箇所が多くなるので、手間を考えると少し憂鬱ですが、時間をかけて更新していくつもりです。</p>
+<p>なお、Ver4 の主な変更点は、以下のようなところです。</p>
+<ul>
+<li>IE8 と IE9 のサポートの廃止</li>
+<li>Flexbox によるレイアウト</li>
+<li>Less から Sass へ</li>
+<li>標準のフォントサイズは 16px</li>
+<li>使う単位を px から rem に変更</li>
+<li>ブレークポイントに576pxを追加</li>
+</ul>

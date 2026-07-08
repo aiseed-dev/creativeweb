@@ -1,0 +1,36 @@
+<p>2012 Express には、以下の5つのエディションがあり、2008 Express のエディションと比較すると LocalDB が追加されてエディションが1つ増加しています。</p>
+<ul>
+<li>LocalDB ： 2005 Express で導入されたユーザーインスタンスの機能をサポートします。Access の MDBファイルを扱うのと同じような感覚でデータベースを手軽に扱えるので、開発用に適しています。</li>
+<li>Express ： SQL Server のデーターベースエンジンのみをインストールします。</li>
+<li>Express with Tools ： Express に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。</li>
+<li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services の機能及び管理ツール SSMSE が付属しています。</li>
+<li>Management Studio Express ： 管理ツール SSMSE のみをインストールします。</li>
+</ul>
+<p>2012 Express では、Windows XP 及び Windows Server 2003 が<span>サポートされなくなっています。また、</span>デー タベースエンジンには大きな変更はありませんが、SSMSE はダウンロードファイルのサイズが640MB余りと巨大になっています。SSMSE は、クエリーをソリューションとして管理できるなど確かに便利になっています。このようなことから、サーバーの場合には Express エディションでデーターベースエンジンのみをインストールして、SSMSE は管理用のPCにのみインストールすることをお勧めします。</p>
+<p>以下は、Express with Tools をインストールする場合のメモです。2012 Express では、必要になれば Advanced Services や SSMSE を簡単に機能追加できるので、どのエディションがいいのか迷うときには Express をインストールして、必要になればその時に必要な機能を追加するということで対応できます。</p>
+<p>2008 R2 Express with tools のインストールについてのメモは <a href="/fc/sql-server-2008-express/">SQL Server 2008 R2 Express Edition のインストール</a>にメモをしてあります。</p>
+<h4><strong>1．インストールの準備</strong></h4>
+<p>Windows 7 の場合は、SP1に更新し <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=9cfb2d51-5ff4-4491-b0e5-b386f32c0992"> .NET Framework 4</a> をインストールしておきます。Windows Vista の場合は、SP2 更新し、それに加えて以下のソフトウェアをインストールしておく必要があります。</p>
+<div>
+<ul>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?familyid=AB99342F-5D1A-413D-8319-81DA479AB0D7&amp;displaylang=ja"> .NET Framework 3.5 SP1</a> と <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=9cfb2d51-5ff4-4491-b0e5-b386f32c0992"> .NET Framework 4</a> の両方</li>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=5a58b56f-60b6-4412-95b9-54d056d6f9f4"> Windows インストーラ 4.5</a></li>
+<li>Windows PowerShell 2.0 （ダウンロード <a href="http://www.microsoft.com/downloads/ja-jp/details.aspx?familyid=f2fa1227-9a34-4e29-aa03-62f5c00e16f2"> Vista 32bit</a> <a href="http://www.microsoft.com/downloads/ja-jp/details.aspx?FamilyID=0F73EFA2-F8D6-45F3-A8F8-5CDC205B119A"> Vista 64bit</a>）</li>
+</ul>
+</div>
+<h5><strong><strong>2．SQL Server 2012 Express with Tool のインストールの手順</strong></strong></h5>
+<p><strong>2－１．ソフトのダウンロード</strong><br /> SQL Server 2012 Express with Tool を Microsoft のダウンロードセンターの <a href="http://www.microsoft.com/downloads/ja-jp/details.aspx?FamilyID=C3A54822-F858-494A-9D74-B811E29179E7"> SQL Server 2012 Express のダウンロードのページ</a>から、OSが64bitの場合は、JPN\x64\SQLEXPRWT_x64_JPN.exe を、OSが32bitの場合は、JPN\x86\SQLEXPRWT_x86_JPN.exe をダウンロードします</p>
+<p><strong>2－２．インストールセンターの起動</strong><br /> インストーラを起動して、インストールセンターを立ち上げます。「SQL Server の新規スタンドアロン インストールを実行するか、既存のインストールに機能を追加します」を選択します。<br /> <img src="/img/m/1986/exprwt01_600x401.jpg" alt="exprwt01.png" width="600" height="401" /></p>
+<div id="ctl01_mainContent_ctl00_divSingleItem"><strong>2－３．ライセンス条項</strong><br /> セットアップサポートルールが表示されますが、エラーがなければ自動的にライセンス条項の画面に移動します。エラーがあればあれば修正して再実行します。ライセンス条項が表示されるので、「ライセンス条項に同意する」にチェックして「次へ」をクリックします。<br /> <img src="/img/m/1987/exprwt02_600x450.jpg" alt="exprwt02.png" width="600" height="450" /><br /> <br /> 2－4．次に、セットアップサポートファイルの画面が表示されますが、エラーがなければ、「機能の選択」の画面に自動的に移動します。<br /> <img src="/img/m/1988/exprwt03_600x450.jpg" alt="exprwt03.png" width="600" height="450" /></div>
+<p><strong>2－５．「機能の選択」</strong><br /> 「機能の選択」では、必要な機能を選択します。選択が終わると「次へ」をクリックします。<br /> <img src="/img/m/1989/exprwt04_600x450.jpg" alt="exprwt04.png" width="600" height="450" /></p>
+<p><strong>2－６．インスタンスの構成</strong></p>
+<div>次に、「インスタンスの構成」の画面が表示されます。インスタンスは、「既定のインスタンス」か「名前付きインスタンス」を選択することができます。デフォルトは「名前付きインスタンス」で、インスタンス名が「SQLExpress」となっています。「名前付きインスタンス」を使うか、「既定のインスタ ンス」を使うかの違いは、SQL サーバーに接続する場合のサーバー名が、「既定のインスタンス」に設定した場合はサーバー名のみですが、「名前付きインスタンス」に設定した場合は、サー バー名\インスタンス名となるので、「既定のインスタンス」を使った方が短い記述で接続することができます。なお、1台のマシンで16個のインスタンスをインストールすることができます。<br /> <img src="/img/m/1990/exprwt05_600x450.jpg" alt="exprwt05.png" width="600" height="450" /></div>
+<p><strong>2－７．サーバーの構成</strong><br /> SQL Server サービスのアカウントは、デフォルトでは NT SERVICE\MSSQL$(インスタンスID) が選択されており、インスタンス毎に別のアカウントになります。Microsoft はセキュリティを強化するためアカウントを区分する方向に変更しているようで、2008 まではデフォルトでは NETWORK SERVICE でした。特に変更する必要がなければそのままにします。「照合順序」は、デフォルトのままで支障ありませんが、気になる場合は、<a href="/sql-server/sort-order/">照合順序のメモ</a>を参考にしてください。<br /> <img src="/img/m/1991/exprwt06_600x450.jpg" alt="exprwt06.png" width="600" height="450" /></p>
+<p><strong>2－８．データベース エンジンの構成<br /> </strong> アプリケーションでは SQL Server 認証を使用するのが簡単な場合があるので、認証モードは混合モードにしておきす。アプリケーションの設定でデータベースの管理者の入力を求められる場合がありますが、ユーザ名が sa で、パスワードはここで設定したパスワードとなりますので忘れないようにしてください。 「SQL Server 管理者の指定」は、「現在のユーザー」がデフォルトで入力されているのでそのままにしておきます。ローカルのマシンからアクセスする場合は、「現在のユーザー」であれば管理者権限を持つようになります。設定が終わると「次へ」ボタンをクリックします。<br /> <img src="/img/m/1992/exprwt07_599x413.jpg" alt="exprwt07.png" width="599" height="413" /> </p>
+<p><strong>2－９．エラーリポート</strong><br /> エラーリポートが表示されます。「次へ」をクリックすると、インストールが始まります。<br /> <img src="/img/m/1993/exprwt08_599x413.jpg" alt="exprwt08.png" width="599" height="413" /></p>
+<p><strong>2－１０．インストールの完了</strong><br /> インストールが完了すると以下のような画面が表示されます。この時点で、SQL Server のデータベースは動作しています。<br /> <img src="/img/m/1995/exprwt10_599x413.jpg" alt="exprwt10.png" width="599" height="413" /></p>
+<p><strong>２－１１．SSMS での接続<br /> </strong> SQL Server Management Studio を起動して SQL Server に接続すれば、SQL Server の設定や管理を GUI で行うことができます。ローカルでのサーバーへの接続については、以下の図のように Windows 接続を利用するのが簡単です（2-8.で「現在のユーザー」が管理者に指定されている）。サーバー名については、インスタンス名を「SQLExpress」に設定した場合には、(local)\SQLExpress 又は .\SQLExpress と、既定のインスタンスを選択した場合は、(local) 又は . と入力します。<br /> <img src="/img/m/1996/exprwt11_416x287.jpg" alt="exprwt11.png" width="416" height="287" /><strong><br /> </strong></p>
+<p> </p>
+<h5>3．<strong>SQL Server の設定</strong></h5>
+<p>以上で、ローカルでの接続はできますが、他のマシンからの接続はできません。他のマシンから接続できるようにするのは、SQL Server 構成マネージャを使用して TCP/IP 接続を有効にするとともに、ファイアーウォールのポートを開く必要があります。詳しくは、<a href="/fc/2012-express/">SQL Server 2012 Express のインストール</a>の方にメモしています。</p>
+<p>データベース及びログインアカウントを SQL Server Management Studio Express (SSMSE) を使用して作成する手順については、<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a>にメモをしました。なお、2012 と 2008 では、設定に関しては大きな違いはありません。</p>

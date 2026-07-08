@@ -1,0 +1,28 @@
+<p><span style="color: #ff0000;">nopCommerce の日本語パッケージが公開されています。詳しくは、<a href="/wp/archives/936">nopCommerce を使ってみる</a> をご覧ください。</span></p>
+<p><a href="http://www.nopcommerce.com/">nopCommerce</a> は、ロシアで開発されたオープンソースのショッピングカートのプログラムで、2008年10月に初版が公開された新進気鋭のソフトウェアです。nopCommerce だけでオンラインショップを立ち上げることはできますが、日本語化はできていません。ランゲージパックがあるので、日本語のランゲージパックを作ってくれる人がいるといいなと思っています。日本人の場合は日本語で使いたいという場合が多いと思いいます。こちらがインストールした<a href="http://pp22.net/shop/">nopCommerceのデモのページ</a>です。（2010年7月25日一部修正）</p>
+<h5>１．動作条件</h5>
+<ul>
+<li>ASP.NET 4.0 (ver 1.70)  、ASP.NET 3.5 (ver 1.60以前）</li>
+<li>MS SQL Server 2005以上</li>
+</ul>
+<h5>２．インストール</h5>
+<p>インストールの手順の概要は、次のとおりで、インスト―ルは簡単です。</p>
+<h6>２－１．データベースの用意</h6>
+<p>MS SQL Server 2005 または MS SQL Server 2008 のデータベースを用意します。作成するテーブル等には、接頭辞Nop_がつけられるので他のアプリケーションと共用は可能です。ActiveWeb の場合は、DotNetNukeインストールマニュアルの<a href="http://www.activeweb.jp/tabid/146/Default.aspx" title="http://www.activeweb.jp/tabid/146/Default.aspx">2.SQLデータベースの設置</a>をご覧ください。</p>
+<h6>２－２．仮想ディレクトリの設置</h6>
+<p>nopCommerseをインストールする仮想ディレクトリを作成します。ActiveWeb の場合は、DotNetNukeインストールマニュアルの<a href="http://www.activeweb.jp/tabid/147/Default.aspx" title="http://www.activeweb.jp/tabid/147/Default.aspx">3.仮想ディレクトリの設置</a>をご覧ください。仮想ディレクトリを、IISから変更できるように権限を設定します。ActiveWebの場合は、マニュアルに記載のようにパーミッション設定画面で、「Plesk IIS User」と「Plesk IIS WP User」にそれぞれ編集の権限を付与します。</p>
+<h6>２－3．nopCommerce のダウンロードする。</h6>
+<p><a href="http://www.nopcommerce.com/Downloads.aspx">nopCommerce のダウンロードのページ</a>から、ダウンロードします。プログラムをしないのであれば、no sourceの方を選択します。ダウンロードのためにはユーザー登録を求められます。</p>
+<p><a href="/img/w/2009/07/image.png"><img width="582" height="500" src="/img/w/2009/07/image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>２－４．ファイルの解凍及びアップロード</h6>
+<p>ダウンロードしたnopCommerceを解凍して、サーバーにアップロードします。rarで圧縮されているので、rarに対応した解凍ソフトを用意します。</p>
+<h6>２－５．インストーラの起動</h6>
+<p>インストールしたディレクトリにアクセスします。インストーラが起動して、下のような画面が立ち上がります。<br /> <a href="/img/w/2009/07/image1.png"><img width="574" height="443" src="/img/w/2009/07/image_thumb1.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>２－６．インストール作業</h6>
+<p>インストールの２の画面でSQL Server の設定をします。サーバー名を入力し、「Use SQL Server account」を選択して、２－１で設定したデータベースのユーザー名とパスワードを入力します。</p>
+<p><a href="/img/w/2009/07/image2.png"><img width="586" height="457" src="/img/w/2009/07/image_thumb2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>インストールの３の画面では、データベースの入力をします。データベースは作成済なので、「Use an existing empty database」を選択して、２－１で作成したデータベース名を入力します。empty となっていますが、使用中のデータベースを利用しても、問題はありませんでした。</p>
+<p><a href="/img/w/2009/07/image3.png"><img width="590" height="460" src="/img/w/2009/07/image_thumb3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h6>２－７．インストール完了</h6>
+<p>以下のような画面がでれば、インストールは完了です。Adminの初期設定は、以下のとおりです。ログインしてパスワードの変更をしておきましょう。<br /> E-Mail Address: admin@yourstore.com<br /> Password: admin</p>
+<p><a href="/img/w/2009/07/image4.png"><img width="590" height="461" src="/img/w/2009/07/image_thumb4.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>

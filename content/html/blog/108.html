@@ -1,0 +1,40 @@
+<p>mojoPortal で、画面のカラーやフォントの種類やサイズを変更したいと思ったことはありませんか？ mojoPortal は、スキンを修正することで、結構簡単に画面周りを変更することができます。</p>
+<p><strong>１．スキンフォルダー</strong></p>
+<p>スキンに関するファイルは、次の箇所にあります。</p>
+<p>(1) /Data/sites/(SiteID)/skins フォルダー（サイト毎）<br /> (SiteID) はサイト番号です。シングルサイトの場合は、/Data/sites/1/skins になります。このフォルダーには、andreasviklund-02 から始まって30を超えるスキンフォルダーがあります。スキンを修正したい場合は、選択したスキンフォルダー内の該当のファイルを修正します。</p>
+<p>(2) /Data/skins フォルダー<br /> リリースファイルでは、この フォルダーにスキンファイルが置かれています。サイトがを作成されたとき、このフォルダーから/Data/sites/(SiteID)/skinsにスキンファイルがコピーされます。</p>
+<p><strong>２．スキンフォルダー内のスキンファイルの概要</strong></p>
+<p><strong>ver 2.3.1.7 以降の構成</strong>（2009/9/14　一部修正）</p>
+<ul>
+<li>layout.Master（ASP.NET マスターページ）</li>
+<li>theme.skin （スキンファイル。利用はできるがスタイルの設定のためには使用しない方がよい）</li>
+<li>style.config （css ファイルの一覧を含む設定ファイル）</li>
+<li>style.css</li>
+<li>stylemenu.css</li>
+<li>styletreeview.css</li>
+<li>styleblog.css</li>
+<li>styleforum.css</li>
+<li>stylefeedmanager.css</li>
+<li>styleformwizard.css</li>
+<li>stylewebstore.css</li>
+<li>styleaspcalendar.css</li>
+<li>styledatacalendar.css</li>
+<li>IESpecific.css （Internet Explorer 6 以下専用ののスタイルの指定）</li>
+<li>IE7Specific.css （Internet Explorer 7 専用のスタイルの指定）</li>
+</ul>
+<p><strong>ver 2.3.1.6 以前の構成<br /> </strong></p>
+<ul>
+<li>layout.Master（ASP.NET マスターページ）</li>
+<li>theme.skin （スキンファイル。利用はできるがスタイルの設定のためには使用しない方がよい）</li>
+<li>style.config （css ファイルの一覧を含む設定ファイル）</li>
+<li>stylelayout.css（位置指定、マージン、パディング等の設定）</li>
+<li>stylecolors.css（色の指定）</li>
+<li>styleborders.css（枠線の指定）</li>
+<li>styleimages.css（画像及び背景画像の指定）</li>
+<li>styletext.css（テキストの指定）</li>
+<li>IESpecific.css （Internet Explorer 6 以下専用ののスタイルの指定）</li>
+<li>IE7Specific.css （Internet Explorer 7 専用のスタイルの指定）</li>
+</ul>
+<p><strong>３　フォントやフォントのサイズの変更</strong></p>
+<p>フォントやフォントのサイズを変更したい場合は、<strong>ver 2.3.1.6 以前</strong>はstyletext.css を、<strong>ver 2.3.1.7 以降</strong>は style.css を編集します。<strong>ver 2.3.3.2 以降</strong> style.css が整理されて、以下のようになっています。（2009/12/26　一部修正）</p>
+<p>body { font-family:tahoma, verdana, sans-serif; font-size:13px; margin:0; padding:0; }　<span style="color: #ff0000;">本文のフォント、サイズの指定</span><br /> .pagebody, .topnav { background:#e0e0e0; color:#303030; }<br /> html { height:100%; }<br /> 中略<br /> /* Headings */<br /> h1 { font-family:arial, sans-serif; font-size:108%; }　<span style="color: #ff0000;">h1 のフォント、サイズ等の指定</span><br /> h2 { color:#505050; font-size:100%; margin:0;} <span style="color: #ff0000;"> h2 のフォント、サイズ等の指定</span><br /> h3 { font-size:16px; color:#656C4A; }  <span style="color: #ff0000;">h3 のフォント、サイズ等の指定</span><br /> h1.siteheading { font-size:2.2em; font-weight:400; margin:0; padding:10px 0 0 19px; }<br /> .siteheading { font-size:130%; text-decoration:none; }  <span style="color: #ff0000;">サイトヘッダーのフォントのサイズ等の指定</span><br /> h2.moduletitle { clear:both; color:#505050; margin:0; padding:0 0 0 7px; font-size:1.8em; font-weight:400; }<br /> 以下略</p>

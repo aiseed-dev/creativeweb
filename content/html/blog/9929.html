@@ -1,0 +1,10 @@
+<p>最近、テレビ番組のクイズの関係で自分の Webサーバーに短時間で大量のアクセスがあったので、その時の様子を参考までにメモをしておきます。アクセスについてはスマートフォンからが殆どで、テレビを見ながらスマートフォンを使っている人が多いようです。</p>
+<p>下の図がそのアクセスの状況をグラフにしたもので21時56分には、1分間で3,500PVもの処理をしていました。時間に直すと21万PVなので、月1千万PVのアクセスにも余裕で対応できそうです。</p>
+<p><a href="/img/m/44987/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_4.png"><img width="584" height="432" src="/img/m/44992/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p> </p>
+<p>最近は、スマートフォーンの普及でいつどこからでもアクセスできるようになったので、テレビやSNSで話題になったことをすぐにアクセスする人が増えており、短時間にアクセスが集中する傾向が強くなっています。</p>
+<p>こういうアクセスにどう対応するかですが、今回も2分間だけのアクセスなので、あらゆる場合に対応するというのはコストからいって無理なように思います。でも、短時間で多くのアクセスが一気に来るような事態は今後増加していくと思うので、レスポンスタイムを短くするとか、時間のかかる処理を改善しておくとかいう日頃の努力が重要だと思っています。</p>
+<h4>サーバー等のスペック</h4>
+<p>サーバー: AWS m1.medium <br />サーバーOS: Windows Server 2012 <br />使用しているソフトウェア: ASP.NET MVC 4, Umbraco</p>
+<p>この時の CPU の負荷を CloudWatch で見ると最大で70%になっています。</p>
+<p><a href="/img/m/44997/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_6.png"><img width="644" height="307" src="/img/m/45002/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>

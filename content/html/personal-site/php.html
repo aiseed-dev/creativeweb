@@ -1,0 +1,40 @@
+<p>IISにPHPをインストールする手順のメモです。Microsoft が <a href="http://technet.microsoft.com/ja-jp/iis/ee794964.aspx">PHP on IIS</a> というページを作っているので、そちらの方も参考にしてください。</p>
+<p>PHPのインストールには、FastCGI 版を使用します。なぜかといと、Windows版のPHPは、過去にはCGI版とISAPI版がありましたが、CGI版は、ユーザーから要求がある度に、プロセスの生成と破棄が行われるため、パフォーマンスが悪いという欠点がありました。一方ISAPI版は、DLL形式のプログラムで、起動時に1回読むだけで、使い回しができるため、パフォーマンスの面で優れていましたが、一部のライブラリでスレッドセーフを保証できないなど、安全性及び安定性に問題がありました。そのため、FastCGI版が、パフォーマンスも信頼性も高く動作させる方法として開発されたという経緯があります。</p>
+<p>FastCGI 版のPHPのインストールには、以下の2通りの方法があります。</p>
+<p><a href="#webpi"><strong>１　Web Platform Installer を利用する方法</strong></a><br /> <a href="#binary"><strong>２　PHPバイナリを入手してインストールする方法</strong></a></p>
+<p>以下は、インストールのメモ書きです。</p>
+<h5><strong><a id="webpi" name="webpi"></a>１　Web Platform Installer を利用する方法</strong><a href="http://www.microsoft.com/web/downloads/platform.aspx"></a></h5>
+<p><a href="http://www.microsoft.com/web/downloads/platform.aspx">Web Platform Installer</a> （Web PI）を利用するとPHPをワンクリックでインストールすることができます。なお、IIS Express（WebMatrix）を使用する場合は、WebMatrix の方からもインストールできます。</p>
+<p>１－１．Microsoft Web Platform Installer（Web PI） をインストールしていない場合は、 <a href="http://www.microsoft.com/web/downloads/platform.aspx">Microsoft Web Platform Installer のページ</a>からプログラムをダウンロードしインストールします。</p>
+<p>１－２．Web PI を起動します。Webサーバーとして、IIS Express（WebMatrix）を使用するか、IIS を使用するかの設定を確認するため、下部にある「オプション」をクリックします。<br /> <img width="699" height="483" src="/img/m/3727/webpi01_699x483.jpg" alt="php01"/></p>
+<p>1-3. 「どの Web サーバーを使用しますか?」で使いたい方のサーバーを選択し、「OK」ボタンをクリックします。選択した Web サーバーがインストールされていない場合は、PHP と一緒に Web サーバーもインストールされます。<br /> <img width="700" height="480" src="/img/m/3732/webpi02.png" alt="php02"/></p>
+<p>1-4. 「製品」の「フレームワーク」を選択すると、以下のような画面になります。Web PI 3.0 では、PHP の 5.3 と 5.2 を選択してインストールできるようになっています。PHP Manager for IIS を使用すれば、各サイトのアプリケーション毎に使用する PHP のバージョンを 5.2 に設定したり 5.3 に設定したりすることもできます。PHP 5.3 では、ディレクトリ毎に設定の変更ができる user.ini がサポートされ、Windows のサポートが向上しているので、ソフト側が対応しているのであれば、5.3 をインストールするようにします。<br /> Web サーバーに IIS を選択した場合、Windows Cache Extension 1.1 for PHP は、PHP バイトコードをメモリー内にキャッシュして PHP アプリケーションのパフォーマンス向上させる拡張機能なのでクリックして選択するようにします。また、PHP を選択すると PHP Manager for IIS も自動的に選択されます。PHP Manager for IISは、IIS マネージャーから PHP の設定を変更できる便利なツールです。<br /> 以上の「追加」ボタンの設定が終わったら「インストール」ボタンをクリックします。<br /> <img width="699" height="483" src="/img/m/3737/webpi03_699x483.jpg" alt="php03"/></p>
+<p>1-5. インストールするアプリケーションの一覧が表示されます。Web サーバーをインストールしていない場合は同時にインストールされます。Web PI は、依存関係にあるソフトウェアを自動でインストールしてくれるのが便利です。ライセンス条項に「同意する」ボタンをクリックします。<br /> <img width="700" height="480" src="/img/m/19047/webpi04.png" alt="php04"/></p>
+<p>1-6．インストールが開始されます。<br /> <img width="700" height="480" src="/img/m/3742/webpi05.png" alt="php05"/></p>
+<p>1-7．インストールが完了したら、以下の画面が表示されます。<br /> <img width="700" height="480" src="/img/m/3747/webpi06.png" alt="php06"/></p>
+<p>1-8. PHP Manager for IIS をインストールしてあれば、IIS マネージャーを起動すると、以下の図のように、IIS セクションに PHP Manager のアイコンが表示されるます。<br /> <img width="500" height="298" src="/img/m/17662/php08_500x298.jpg" alt="php08"/></p>
+<p>1-9. PHP Manager を起動すると、以下の図のように PHP の各種の設定をきます。<br /> <img width="699" height="567" src="/img/m/17667/webpi09_699x567.jpg" alt="php09"/></p>
+<h5><strong><a id="binary" name="binary"></a>２　PHPバイナリを入手してインストールする方法</strong></h5>
+<p>PHPバイナリを入手してインストールする方法でも、実は簡単にインストールできます。簡単にインストールしたい場合は、Windows インストーラ形式のものを選択してください。なお、複数のバージョンの PHP をインストールする場合は、Windows インストーラ形式のものだと先にインストールしているバージョンを削除してしまうので、 zip 形式のものをダウンロードして、インストールフォルダに解凍すて使用するようにします。</p>
+<h6>２－１ IIS で CGI の機能を有効化します。</h6>
+<p>FastCGI 版のPHP を利用する場合は、IIS の CGI の機能を有効にします。「コントロールパネル」、「プログラム」、「Windows の機能の有効化または無効化」で「Windows の機能」の設定画面を立ち上げます。次に、「インターネット インフォメーション サービス」、「World Wide Web サービス」、「アプリケーション開発機能」の順に機能を展開すると、下の図のように「CGI」が表示されるので、チェックボックスをオンにして、「OK」ボタンをクリックします。<br /> <img width="500" height="344" src="/img/m/3845/windows01_500x344.jpg" alt="windows01"/></p>
+<h5>２－２． PHPバイナリの入手</h5>
+<p>Windows 版の PHP バイナリは、<a href="http://windows.php.net/download/">PHP For Windows</a> のページで取得できます、</p>
+<p>(1) PHP 5.4 の場合<br /> PHP 5.4 は、2012年3月1日に公開された最新の安定版です。現時点（2012年3月17日）では、Zip ファイルのものしか公開されていません。したがって、マニュアルでインストールする必要があります。インストールについては、PHP のドキュメントの「<a href="http://www.php.net/manual/ja/install.windows.manual.php">手動でのインストール</a>」及び「<a href="http://www.php.net/manual/ja/install.windows.iis7.php">Microsoft IIS 7.0 以降</a>」を参考にしてください。時間ができたらメモを作成します。</p>
+<p>(2) PHP 5.3 の場合<br /> <strong>左メニューの、Which version do I choose?</strong>の記載に従って、PHPのバイナリの内、VC9版のNon Thread Safe版を選択します。Windows インストーラ形式とzip形式が選択できますが、インストールの容易なインストーラ形式のものを選択します（ダウンロードファイル名 php-5.3.10-nts-Win32-VC9-x86.msi）。</p>
+<p>VC9版なので、Microsoft 2008 C++ Runtime が必要になります。OS に合わせて <a href="http://www.microsoft.com/downloads/thankyou.aspx?familyId=9b2da534-3e03-4391-8a4d-074b9f2bc1bf&amp;displayLang=ja"> Microsoft 2008 C++ Runtime (x86)</a> または <a href="http://www.microsoft.com/downloads/details.aspx?familyid=BD2A6171-E2D6-4230-B809-9A8D7548C1B6&amp;displaylang=ja"> Microsoft 2008 C++ Runtime (x64)</a> をダウンロードして、事前にインストールしてください。</p>
+<p>(3) PHP 5.2の場合<br /> <a href="http://windows.php.net/download/"></a>VC6 x86 Non Thread Safe 版のInstaller 版をダウンロードします。</p>
+<h5>２－３．PHP バイナリの起動</h5>
+<p>ダウンロードした PHP バイナリを起動します。設定ウィザードが起動されるので、「Next」ボタンをクリックします。（PHP の現在の最新版は 5.3.10 ですが、以下の図は、特に変更はないのでバージョンが 5.3.0 のままにしています。）</p>
+<p><img width="499" height="390" src="/img/m/2575/php01_499x390.jpg" alt="php01.png"/></p>
+<p>２－４．ライセンス条項が表示されます。ライセンス条項に同意するにチェックして、「Next」ボタンをクリックします。<br /> <img width="499" height="390" src="/img/m/2580/php02_499x390.jpg" alt="php02.png"/></p>
+<p>２－５．インストールフォルダーの設定画面が表示されます。変更の必要があれば変更して、「Next」ボタンをクリックします。<br /> <img width="499" height="390" src="/img/m/2585/php03_499x390.jpg" alt="php03.png"/></p>
+<p>２－６．ウェブサーバーの選択画面が表示されるので、IIS FastCGI を選択し、「Next」ボタンをクリックします。<br /> <img width="499" height="390" src="/img/m/2590/php04_499x390.jpg" alt="php04.png"/></p>
+<p>２－７．拡張モジュールの選択画面が表示されます。5.3 ではデフォルトでよく利用される拡張モジュールがインストールされるようになっています。5.2 では、デフォルトでは拡張モジュールがインストールされないようになっているので、適宜必要な拡張モジュール（5.3でデフォルトでインストールされる拡張モジュールは、Curl, GD2, Gettext, Multi-Byte-String, MySQL, MySQLi, OpenSSL, SOAP, SQLite 3, XML-RPC です）を選択してインストールするようにします。PHP Manager for IIS を使用する場合には、多くの拡張モジュールをインストールするようにして必要のないモジュールを無効にしておくのも一つの方法です。<br /> なお、後から追加、削除したい場合は、「コントロールパネル」、「プログラム」、「プログラムのアンインストール」の順で設定画面を立ち上げて、PHP を選択して、変更をクリックします。<br /> <img width="499" height="390" src="/img/m/2595/php05_499x390.jpg" alt="php05.png"/></p>
+<p>２－８．インストールの準備が完了の画面が表示されるので、「Install」ボタンをクリックします。<br /> <img width="499" height="390" src="/img/m/2600/php06_499x390.jpg" alt="php06.png"/></p>
+<p>２－９．インストールが開始されます。<br /> <img width="499" height="390" src="/img/m/2605/php07_499x390.jpg" alt="php07.png"/></p>
+<p>２－１０．以上でインストールは完了です。この時点で PHP は動作しています。<br /> <img width="499" height="390" src="/img/m/4053/php08_499x390.jpg" alt="php08.png"/></p>
+<h6>2-11. Windows Cache Extension for PHP 及び PHP Manager for IIS のインストール</h6>
+<p>Windows Cache Extension for PHP は、PHP バイトコードをメモリー内にキャッシュして PHP アプリケーションのパフォーマンス向上させる拡張機能です。PHP Manager for IIS は、IIS マネージャーから PHP の設定を変更できる便利なツールです。各サイトのアプリケーション毎に使用する PHP のバージョンを 5.2 に設定したり 5.3 に設定したりすることもできます。どちらも非常に役立つツールなのでインストールするようにします。</p>
+<p>Windows Cache Extension for PHP は、IIS.NET の <a href="http://www.iis.net/download/wincacheforphp">Windows Cache Extension for PHP のページ</a> からダウンロードできます。</p>
+<p>また、PHP Manager for IIS は、<a href="http://phpmanager.codeplex.com/">CodePlex の PHP Manager for IIS のページ</a>からダウンロードできます。</p>

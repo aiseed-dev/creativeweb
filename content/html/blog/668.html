@@ -1,0 +1,6 @@
+<p>最近このサイトでエラーがよく発生するようになったので、customErrors mode を Off にすると、以下の図のように Validation of viewstate MAC failed というエラーが発生していました。</p>
+<p><a href="/img/w/2010/10/activeweb11.png"><img width="457" height="113" src="/img/w/2010/10/activeweb11_thumb.png" alt="activeweb11" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>このエラーは、以前に紹介した <a href="/wp/?cat=18">ExpressWeb の注意！</a>と同じで、ActiveWeb も Webファームに移行したようです。</p>
+<p>対策については、ルートディレクトリのweb.config ファイルに、&lt;machineKey&gt;タグを以下のように &lt;system.web&gt; タグ内に記述してやります。なお、&lt;machineKey&gt;タグは、<a href="http://aspnetresources.com/tools/keycreator.aspx">http://aspnetresources.com/tools/keycreator.aspx</a> で作成することができます。</p>
+<p>&lt;system.web&gt; <br />… <br />&lt;machineKey validationKey="xxxx" decryptionKey="xxxx" validation="SHA1" decryption="AES" /&gt; <br />&lt;/system.web&gt;</p>
+<p>※補足 <br /><a href="/wp/?cat=18">ExpressWeb の注意！</a>でもう一つの system.weServer セクションの handlers セクションが削除される問題についても改善できてません。日本の Windows の共用サーバーの利用者が少数なのでというあたりがあるのかなと思います。</p>

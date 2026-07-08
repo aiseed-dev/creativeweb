@@ -1,0 +1,17 @@
+<p><span style="color: #ff0000;">この件につては、2011年10月12日に修正が完了済だそうです。</span></p>
+<p>Windows レンタルサーバー ExpressWeb は、 ディスク容量 30GB、マルチドメイン/サブドメイン無制限、メールアドレス無制限で、ASP.NET 4.0に対応し、信頼レベル （trust level）も Full Trust で、SQL Server のデータベースも3個提供されデータ領域が300MBあり、それでいて、年額3150円の超お得なレンタルサーバーです。</p>
+<p>ExpressWeb で DotNetNuke、Umbraco、N2CMS 等の ASP.NET アプリケーションをインストールして、うまく動作しなかったという経験はありませんか。自分も悪戦苦闘してしまいました。悪戦苦闘の結果、ASP.NET のアプリケーションを動作させる場合に注意しないといけないポイントが2点あるということがわかりました。初心者には非常にわかりづらい問題点なので、長時間悩んだ末に放置している人もいるのではないかと思ってメモを公開します。この問題点がわかってからは、ASP.NET のアプリケーションも快調に動作するようになりました。ExpressWeb は、日本では非常に少ない Windows レンタルサーバーで、海外のホスティングと比較しても十分にお得なレンタルサーバなので、このメモを参考にして、有効に活用する人が増えてほしいと思っています。なお、この問題は、WordPress 等のPHP で作成されているアプリケーションには無関係です。</p>
+<h5>１．machineKey の設定が必要</h5>
+<h6>・現象及び原因</h6>
+<p>突然「アプリケーションでサーバー エラーが発生しました。」というメッセージがでるランタイムエラーが発生します。customErrors の mode を “Off” にすると、「Web Farm またはクラスタによってホストされている場合、&lt;machineKey&gt; 構成が同一の validationKey および検証アルゴリズムを指定していることを確認してください。」というエラーメッセージが出るので原因がわかります。<span style="text-decoration: line-through;">そして、</span><a href="http://webboar.com/" title="http://webboar.com/"><span style="text-decoration: line-through;">http://webboar.com/</span></a><span style="text-decoration: line-through;"> で自分の Domain を調べて理由は納得しました。同一 IP アドレスを約 35000 ドメインが使っていました。machine.config で対応できるのであれば、個々のアプリケーションでいちいち設定しなくてもいいようにしてほしいものです。</span>（2010/1/5追加　サイト毎に machineKey を設定した方が、セキュリティ的に望ましいようなので、各サイトのルートディレクトリのweb.configで以下のように、&lt;machineKey&gt;タグを設定するようにします。）</p>
+<h6>・対応策</h6>
+<p>&lt;machineKey&gt;タグを以下のように web.config ファイルの &lt;system.web&gt; タグに記述してやれば解消します。なお、&lt;machineKey&gt;タグは、<a href="http://aspnetresources.com/tools/keycreator.aspx">http://aspnetresources.com/tools/keycreator.aspx</a> で作成することができます。</p>
+<p>&lt;system.web&gt;<br /> …<br /> <span style="color: #ff0000;">&lt;machineKey validationKey="xxxx" decryptionKey="xxxx" validation="SHA1" decryption="AES" /&gt;<br /> </span>&lt;/system.web&gt;</p>
+<h5>２．Web.config の Handler セクションが削除されることがある</h5>
+<h6>・現象及び原因</h6>
+<p>統合モードの場合に影響があります。といっても、ASP.NET 2.0 の統合モードが現在のASP.NETのアプリケーションの主流だし、ExpressWebでもデフォルトの設定です。「アプリケーションギャラリー」からアプリケーションをインストールした場合と下の図のように「Web サイトプロパティ」や 「仮想ディレクトリプロパティ」で、「ホームフォルダー」、「エクステンション」、「カスタムエラー」等のタブ（すべて確認したわけではありませんがほとんどのタブです）で「更新」ボタンをクリックした場合に発生します。</p>
+<p><a href="/img/w/2010/07/image8.png"><img width="467" height="335" src="/img/w/2010/07/image_thumb8.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>上の操作をすると、Web.config ファイルで、system.weServer セクションの handlers セクション（下の図の赤枠で囲んだ部分）が削除されてしまいます。このため、アプリケーションによっては、404 エラーが発生したり、javascript が正常に動作しなくなったりします。アプリケーションギャラリーからインストールすれば、正常に動作するものだと思い込みがちですが、アプリケーションのそれも一部だけが正常に動作しないので、結構いやらしいエラーです。これは、DotNetPanel のバグかそれの設定ミスだと思うので早くなおしてほしいと思っています。（2010/1/5 最近テストをするとかなり改善されていました。追加 アプリケーションギャラリーを利用したインストールは正常に動作するようになっています。また、バグが発生するケースはかなり少なくなっていますが、ルートディレクトリの場合は削除されるケースがあります。Web.config ファイルは必ずバックアップしておくようにしましょう。）</p>
+<p><a href="/img/w/2010/07/image9.png"><img width="543" height="163" src="/img/w/2010/07/image_thumb9.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<h6>・対応策</h6>
+<p>Web.config に &lt;handlers&gt;セクションを追加します。&lt;handlers&gt;セクションの内容はアプリケーションによってことなるので、自分でインストールした場合は、インストール完了後にweb.config をバックアップしておくようにします。また、アプリケーションギャラリーからインストールした場合は、Web Platform Installer を使って該当ファイルをダウンロードするか、ローカルでインストールして、Web.config ファイルを取得し &lt;handlers&gt; セクションの内容を確認して追加するのが確実です。</p>

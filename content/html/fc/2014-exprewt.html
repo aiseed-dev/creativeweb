@@ -1,0 +1,33 @@
+<p>2014 Express には、以下の5つのエディションがあり、2012 Express のエディションと同じです。</p>
+<ul>
+<li>LocalDB ： 2005 Express で導入されたユーザーインスタンスの機能をサポートします。Access の MDBファイルを扱うのと同じような感覚でデータベースを手軽に扱えるので、開発用に適しています。</li>
+<li>Express ： SQL Server のデーターベースエンジンのみをインストールします。</li>
+<li>Express with Tools ： Express に管理ツール SQL Server 2014 Management Studio Express ( SSMSE ) が付属したものです。</li>
+<li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services の機能及び管理ツール SSMSE が付属しています。</li>
+<li>Management Studio Express ： 管理ツール SSMSE のみをインストールします。</li>
+</ul>
+<p>2014 Express では、Windows 7 及び Windows Server 2008 R2以降が<span>サポートされています。また、インメモリ機能等が大きく宣伝されていますがExpressでは対応していないので2012Expressと</span>大きな違いはありませんが、SSMSE はダウンロードファイルのサイズが約720MBとまた巨大になっています。SSMSE は、クエリーをソリューションとして管理できるなど確かに便利にです。このようなことから、サーバーの場合には Express エディションでデーターベースエンジンのみをインストールして、SSMSE は管理用のPCにのみインストールすることをお勧めします。</p>
+<p>以下は、Express with Tools をインストールする場合のメモです。2014 Express では、必要になれば Advanced Services や SSMSE を簡単に機能追加できるので、どのエディションがいいのか迷うときには Express をインストールして、必要になればその時に必要な機能を追加するということで対応できます。</p>
+<h4><strong>1．インストールの準備</strong></h4>
+<p>Express with Tools をインストールする場合は、.NET Framework 3.5 SP1 と .NET Framework 4 の双方が必要です。Windows 7 の場合は、初期状態では.NET Framework 4 がインストールされていないので、インストールしていなければ SP1に更新し<a href="http://www.microsoft.com/ja-jp/download/details.aspx?id=40773" target="_blank"> .NET Framework 4</a>をインストールしておきます。Windows 8 の場合は、初期状態では .NET Framework 3.5 が有効になっていないので、「コントロールパネル」-&gt;「プログラム」-&gt;「Windows の機能の有効化または無効化」（下の図を参照）で、,NET Framework 3.5 のチェックボックスをオンにして機能を有効にします。<br /><img src="/img/m/42876/wt00.png" alt="Wt00" width="429" height="375" /></p>
+<h5><strong><strong>2．SQL Server 2014 Express with Tool のインストールの手順</strong></strong></h5>
+<p><strong>2－１．ソフトのダウンロード</strong><br /> SQL Server 2014 Express with Tool を Microsoft のダウンロードセンターの <a href="http://www.microsoft.com/ja-jp/download/details.aspx?id=42299"> SQL Server 2014 Express のダウンロードのページ</a>から、OSが64bitの場合は、ExpressAndTools 64BIT\SQLEXPRWT_x64_JPN.exe を、OSが32bitの場合は、ExpressAndTools 32BIT\SQLEXPRWT_x86_JPN.exe をダウンロードします</p>
+<p><strong>2－２．インストールセンターの起動</strong><br /> インストーラを起動して、インストールセンターを立ち上げます。「SQL Server の新規スタンドアロン インストールを実行するか、既存のインストールに機能を追加します」を選択します。<br /> <img src="/img/m/42877/wt01_599x438.jpg" alt="Wt01" width="599" height="438" /></p>
+<div id="ctl01_mainContent_ctl00_divSingleItem"><strong>2－３．ライセンス条項</strong><br /> セットアップサポートルールが表示されますが、エラーがなければ自動的にライセンス条項の画面に移動します。エラーがあればあれば修正して再実行します。ライセンス条項が表示されるので、「ライセンス条項に同意する」にチェックして「次へ」をクリックします。<br /> <img src="/img/m/42878/wt02_600x450.jpg" alt="Wt02" width="600" height="450" /></div>
+<div><strong>2-４．Microsoft Update</strong></div>
+<div>「Microsoft Update を使用して更新プログラムを確認する（推奨）」をチェックしておくと、更新プログラムを自動で確認できるようになるので、チェックをしておきます。これを チェックしておくと、インストール時にはインストール時点までの更新プログラムもインストールされます。</div>
+<div><img src="/img/m/42879/wt03_600x450.jpg" alt="Wt03" width="600" height="450" /></div>
+<div></div>
+<div>2－5．次に、セットアップサポートファイルの画面が表示されますが、エラーがなければ、「機能の選択」の画面に自動的に移動します。<br /> <img src="/img/m/42880/wt04_600x450.jpg" alt="Wt04" width="600" height="450" /></div>
+<p><strong>2－6．「機能の選択」</strong><br /> 「機能の選択」では、必要な機能を選択します。選択が終わると「次へ」をクリックします。<br /> <img src="/img/m/42881/wt05_600x450.jpg" alt="Wt05" width="600" height="450" /></p>
+<p><strong>2－7．インスタンスの構成</strong></p>
+<div>次に、「インスタンスの構成」の画面が表示されます。インスタンスは、「既定のインスタンス」か「名前付きインスタンス」を選択することができます。デフォルトは「名前付きインスタンス」で、インスタンス名が「SQLExpress」となっています。「名前付きインスタンス」を使うか、「既定のインスタ ンス」を使うかの違いは、SQL サーバーに接続する場合のサーバー名が、「既定のインスタンス」に設定した場合はサーバー名のみですが、「名前付きインスタンス」に設定した場合は、サー バー名\インスタンス名となるので、「既定のインスタンス」を使った方が短い記述で接続することができます。なお、1台のマシンで16個のインスタンスをインストールすることができます。<br /> <img src="/img/m/42882/wt06_600x450.jpg" alt="Wt06" width="600" height="450" /></div>
+<p><strong>2－8．サーバーの構成</strong><br /> SQL Server サービスのアカウントは、デフォルトでは NT SERVICE\MSSQL$(インスタンスID) が選択されており、インスタンス毎に別のアカウントになります。Microsoft はセキュリティを強化するためアカウントを区分する方向に変更しているようで、2008 まではデフォルトでは NETWORK SERVICE でした。特に変更する必要がなければそのままにします。「照合順序」は、デフォルトのままで支障ありませんが、気になる場合は、<a href="/sql-server/sort-order/">照合順序のメモ</a>を参考にしてください。<br /> <img src="/img/m/42883/wt07_600x450.jpg" alt="Wt07" width="600" height="450" /></p>
+<p><strong>2－9．データベース エンジンの構成<br /> </strong> アプリケーションでは SQL Server 認証を使用するのが簡単な場合があるので、認証モードは混合モードにしておきす。アプリケーションの設定でデータベースの管理者の入力を求められる場合がありますが、ユーザ名が sa で、パスワードはここで設定したパスワードとなりますので忘れないようにしてください。 「SQL Server 管理者の指定」は、「現在のユーザー」がデフォルトで入力されているのでそのままにしておきます。ローカルのマシンからアクセスする場合は、「現在のユーザー」であれば管理者権限を持つようになります。設定が終わると「次へ」ボタンをクリックします。<br /> <img src="/img/m/42884/wt08_600x450.jpg" alt="Wt08" width="600" height="450" /></p>
+<p>2－10. 「次へ」をクリックすると、インストールが始まります。<br /> <img src="/img/m/42885/wt09_600x450.jpg" alt="Wt09" width="600" height="450" /></p>
+<p><strong>2－11．インストールの完了</strong><br /> インストールが完了すると以下のような画面が表示されます。この時点で、SQL Server のデータベースは動作しています。<br /><img src="/img/m/42888/wt10_600x450.jpg" alt="Wt10" width="600" height="450" /></p>
+<p><strong>２－１１．SSMS での接続<br /> </strong> SQL Server Management Studio を起動して SQL Server に接続すれば、SQL Server の設定や管理を GUI で行うことができます。ローカルでのサーバーへの接続については、以下の図のように Windows 接続を利用するのが簡単です（2-8.で「現在のユーザー」が管理者に指定されている）。サーバー名については、インスタンス名を「SQLExpress」に設定した場合には、(local)\SQLExpress 又は .\SQLExpress と、既定のインスタンスを選択した場合は、(local) 又は . と入力します。<br /> <img src="/img/m/42887/wt11.png" alt="Wt11" width="426" height="300" /><strong><br /> </strong></p>
+<p> </p>
+<h5>3．<strong>SQL Server の設定</strong></h5>
+<p>以上で、ローカルでの接続はできますが、他のマシンからの接続はできません。他のマシンから接続できるようにするのは、SQL Server 構成マネージャを使用して TCP/IP 接続を有効にするとともに、ファイアーウォールのポートを開く必要があります。詳しくは、<a href="/fc/2014-express">SQL Server 2014 Express のインストール</a>の方にメモしています。</p>
+<p>データベース及びログインアカウントを SQL Server Management Studio Express (SSMSE) を使用して作成する手順については、<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a>にメモをしました。なお、2014 と 2008 では、設定に関しては大きな違いはありません。</p>

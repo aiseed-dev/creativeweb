@@ -1,0 +1,70 @@
+<p>Windows では、ファイル・システム上のファイルやフォルダに対して、ユーザーやユーザーグループにアクセス許可を行ってアクセスを制御しています。Windows + IIS に、Wordpress、Umbraco、自分で作成した ASP.NET のアプリケーション等をインストールし公開する場合には、一般のユーザーからアクセスができるように匿名認証（認証という名前はついていますが認証なしで誰でもアクセスできます）を使用します。この場合に、ブラウザーでウェブサイトにアクセスした場合、IIS に URL 等の情報が伝えられて、html や画像ファイルの場合であれば IIS が必要なファイルにアクセスすることになります。その時のユーザーは、匿名ユーザーアカウント（既定では IUSR）です。</p>
+<p>Windows の場合、アクセス許可が複雑になるのは、ASP.NET のプログラムは、アプリケーションプールで実行され、そこからファイルにアクセスする場合には、アプリケーションプールのワーカープロセスアカウント（既定では各アプリケーション プール ID）でアクセスします。そういうことで、Web サイトやアプリケーションのアクセス許可を構成する場合は、匿名ユーザーアカウントとワーカープロセスアカウントの双方に許可を与える必要があります。</p>
+<p><strong>１．IIS の既定の匿名ユーザーID等の歴史</strong></p>
+<p>IIS の既定の匿名ユーザーアカウント、アプリケーションプールのワーカープロセスのアカウントは、セキュリティの強化のため以下の表のように変化してきています。Windows Vista 以降、<span>IUSR</span> ユーザーアカウントをビルトインアカウントとして用意し、これを匿名認証のときに用いるようになりました。また、アプリケーションプールの規定のワーカープロセスについては、Windows Vista sp2 以降 NETWORK SERVISE を使用せず、アプリケーションプール毎にアカウントが生成されるようになっています。各ワーカープロセスのアカウントは、自動的に IIS_IUSRS グループのメンバーになります。ここで注意をしないといけないのは IUSR は名前を見ると IIS_IUSRS のグループに属するようにみえるのですが、実際は属しません。したがって、匿名ユーザーIDのIUSR とワーカープロセス ID 又はワーカープロセスグループのIIS_IUSRS の双方にアクセス許可をする必要があります。</p>
+<table border="1" cellspacing="0" cellpadding="0">
+<tbody>
+<tr>
+<td>
+<p> </p>
+</td>
+<td>Windows Server 2003</td>
+<td>Windows Vista<br /> Windows Server 2008</td>
+<td>Windows 7/Vista sp2<br /> Windows Server 2008 R2</td>
+</tr>
+<tr>
+<td>既定の匿名ユーザーID</td>
+<td>IUSR_&lt;マシン名&gt;</td>
+<td>IUSR</td>
+<td>IUSR</td>
+</tr>
+<tr>
+<td>既定のワーカープロセスID</td>
+<td>NETWORK SERVICE</td>
+<td>NETWORK SERVICE</td>
+<td>アプリケーション プール ID</td>
+</tr>
+<tr>
+<td>ワーカープロセスグループ</td>
+<td>IIS_WPG</td>
+<td>IIS_IUSRS</td>
+<td>IIS_IUSRS</td>
+</tr>
+</tbody>
+</table>
+<p>なお、IUSER 及び ワーカープロセスIDは、Users 及び Authenticated Users のグループに属するので、Users 又はAuthenticated Users に権限を与えることでアクセス許可をすることも可能です。</p>
+<p>※注意！Vista の場合の既定のワーカープロセスアカウントは、sp2 適用以降に新しく作成したアプリケーションプールのみがアプリケーションプール IDで、それ以前に作成したアプリケーションプールは、NETWORK SERVICE のままです。ワーカープロセスアカウントの確認及び変更は、IIS マネージャーで、アプリケーションプールを選択後、右パネルの「アプリケーションプールの編集」の「詳細設定」で、「プロセスモデル」の「ID」で設定を行います（下図）。<br /> <img width="459" height="417" src="/img/m/15577/iis10.png" alt="iis10"/></p>
+<p><strong>２．アクセス権の設定について</strong></p>
+<p>インストールの説明では、Users 又はAuthenticated Users に権限を設定するように説明していますが、フォルダーやファイルのアクセス許可をどう設定すべきかについて、実は悩ましいところがあります。現時点での個人的な結論をいうと次のようになります。</p>
+<p>(１) 管理を1人でする場合<br /> 通常 Users 及び Authenticated Users に「読み取りと実行」の権限が設定されている場合が多いので、そのような場合はアクセス権の設定をしなくてもアプリケーションが動作します。Users 又は Authenticated Users に「読み取りと実行」の権限が許可されていないのであればその許可をします。また、書き込みが必要なフォルダーやファイルに対しては Users 又は Authenticated Users に「変更」の権限を与えることでアクセス許可の設定を行うのが簡便な方法です。</p>
+<p>教科書的に設定方法では、IUSR と IIS_IUSRS に「読み取りと実行」の権限を与え、アプリケーションで書き込みが必要なフォルダーやファイルには、IUSR と IIS_IUSRS に「変更」の権限を与えるようにします。イントラネットで使用する場合のように、Webサーバーで使用しているファイルを、他の一般ユーザーから直接見られたり変更されたりしたら困る場合は、 Users 及び Authenticated Users のアクセス許可は削除するようにします。なお、PHP のアプリケーションの場合は、CGI で実行されるので IUSR のみに「変更」の権限を与えれば書き込み可能になり、ASP.NET のアプリケーションの場合は、ワーカープロセスで実行されるので、IIS_IUSRS のみに「変更」の権限を与えれば、書き込み可能になります。</p>
+<p>（２） （１）以外の場合。<br /> Winodws Vista　sp2 以降、セキュリティの向上のため、デフォルトでアプリケーションプール固有（Application Pool Identity）のアカウントが使用されるようになったという趣旨を踏まえて、アプリケーションプール IDを使用するようにします。アプリケーションプール IDは、IIS AppPool\（アプリケーションプール名）です。エクスプローラーでアクセス許可の設定をするときには、例えば、DefaultAppPool であれば、IIS AppPool\DefaultAppPool と直接入力すれば設定することができます。また、IIS マネージャーを使って、「IIS」の「認証」の「匿名認証」の編集で、匿名ユーザー ID をアプリケーションプール ID に設定すれば既定のIUSR を使用せずに、アプリケーションプール ID のみでアクセス許可の設定ができるようになります。</p>
+<p><strong>３．アプリケーションプール ID のアクセス許可の編集</strong></p>
+<p>以下は、ファイルやディレクトリにアプリケーションプール ID のアクセス許可を追加する手順のメモです。 アプリケーションプールが「DefaultAppPool」の場合を説明します。</p>
+<ol>
+<li>エクスプローラーを開きます。</li>
+<li>設定をしたいファイル又はディレクトリを選択します。</li>
+<li>右クリックをして、プロパティを選択します。</li>
+<li>「セキュリティ」タブを選択します。</li>
+<li>「編集」ボタンをクリックし、次に表示された画面で「追加」ボタンをクリックします。</li>
+<li>「選択するオブジェクト名を入力してください」の欄に「IIS AppPool\DefaultAppPool」と入力します。なお、詳細設定で検索しても、DefaultAppPool は表示されません。</li>
+<li>「名前の確認」ボタンをクリックします。</li>
+<li>下の図のように、名前が確認できたら、「OK｝ボタンをクリックします。<img width="500" height="215" src="/img/m/5875/iis08_500x215.jpg" alt="iis08"/></li>
+<li>以上操作で、以下のように「DefaultAppPool」のID に「読み取りと実行」の権限が与えられています。書き込みをしたい場合は、「変更」に許可のチェックをします。<br /> <img width="435" height="426" src="/img/m/5880/iis09.png" alt="iis09"/></li>
+</ol>
+<p><strong>４．アプリケーション ディレクトリ以外にもアクセスできることに注意</strong></p>
+<p>既定では、ASP.NET や PHP のプログラムから、フォルダーやファイルに、Users、Authenticated Users、IUSR、IIS_IUSRS 等にアクセス権の許可が与えられていた場合は、アプリケーション ディレクトリ以外にあるファイルへのアクセスができることに注意してください。アクセスされたら困るファイルがある場合の対応方法としては、以下の２通りの方法があります。</p>
+<ul>
+<li>アクセスされたら困るフォルダ、ファイルのアクセス許可で、Administarators、SYSTEM 及び個別のユーザー・グループだけに許可をして、Users、Authenticated Users 等のアクセス権については削除する。</li>
+<li>アプリケーションの.NET 信頼レベルを Medium にする。</li>
+</ul>
+<p> .NET 信頼レベルを Medium にする方法は、簡単で確実な方法ですが、アプリケーションによっては動作しなくなるという欠点があります。</p>
+<p>なお、ファイルのアップロードの機能を公開すると、任意のプログラムをアップロードされて外部から実行されてしまう恐れがあるので、要注意です。できれば公開しない方がいいのですが、どうしても必要な機能だという場合はアップロードできるファイルの種類をできるだけ限定し、.php、.aspx、.cgi 等の拡張子の場合はアップロードできないようにします。また、不要なサービスやプログラムをインストールしないということもセキュリティ的には重要です。</p>
+<p><strong>５．参考リンク</strong></p>
+<p>このメモを書くのに参考にした資料です。特に、 <a href="http://learn.iis.net/page.aspx/624/application-pool-identities/"> Application Pool Identities</a> が参考になりました。</p>
+<p><a href="http://technet.microsoft.com/ja-jp/library/dd939088.aspx">ファイルシステム ACL を介した IIS のコンテンツのセキュリティ保護</a></p>
+<p><a href="http://technet.microsoft.com/ja-jp/library/dd939094.aspx">IIS 7.0 での組み込みユーザーとグループ アカウントとは</a></p>
+<p><a href="http://technet.microsoft.com/ja-jp/library/cc771170%28WS.10%29.aspx"> IIS 7.0: アプリケーション プールの ID を指定する</a></p>
+<p><a href="http://www.microsoft.com/japan/serviceproviders/technical/060718_7.mspx"> Microsoft ASP.NET 2.0 ホスティング展開ガイド</a></p>
+<p><a href="http://compnet.jp/index.php/archives/1219">IIS 7.0 でファイルアクセス権を割り当てるべきアカウント</a></p>
+<p><a href="http://learn.iis.net/page.aspx/624/application-pool-identities/"> Application Pool Identities</a></p>

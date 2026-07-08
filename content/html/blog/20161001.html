@@ -1,0 +1,28 @@
+﻿<p>この Web サイトを Ubuntu サーバーで運用を始めて6ヶ月になりました。その間に特に問題はありませんでした。むしろ、Linux サーバーに慣れてきて、テキストベースの設定が結構便利だと思うようになりました。</p>
+<p>それで、格安 VPS を使って、ASP.NET Core アプリを動かしてみました。使ったのは、「さくらの VPS」1G 月額972円で、Webサイトは <a href="https://pp22.net">pp22.net</a> です。サイトの中身は、まだ、このサイトのコピーです。</p>
+<p>さくらの VPS の設定及び ASP.NET Core アプリを Linux で公開する手順については以下のページにメモをしています。</p>
+<ul>
+<li><a href="/server/linux-vps/">低価格 Linux VPS を使う</a></li>
+<li><a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux サーバーで公開</a></li>
+</ul>
+<p>pp22.net の Web サイトが動作し始めたので、<a href="https://www.webpagetest.org/">WebPagetest</a> を使ってスピードテストをしてみました。結果は殆ど差がなく、格安 VPS でも、Web アプリの作り方次第では十分使えることが分かりました。</p>
+<p>creativeweb.jp
+<img src="/img/blog/20161001/sakura01.png" alt="creativeweb.jpのスピードテストの結果の図" /></p>
+<p>pp22.net
+<img src="/img/blog/20161001/sakura02.png" alt="creativeweb.jpのスピードテストの結果の図" /></p>
+<p>なお、pp22.net の方がロード時間が短いのは、下部に Google アドセンスの「関連コンテンツ ユニット」が付いていないことが影響していると思います。</p>
+<p>格安 VPS を実際に使ってみて、ASP.NET Core を使う上での課題は、データベースをどうするかということです。このサイトは、ファイルベースなので問題なくインストールできたのですが、通常の Web アプリではデータベースが必須になる場合が多いと思います。</p>
+<p>ASP.NET Core と親和性が高いのは SQL Sever Express ですが、Linux 版が出るのは来年の中頃です。Linux サーバー以外に Windows サーバーを立てて、そこに SQL Sever Express をインストールすれば動作に問題はないのですが、格安 VPS を使うという趣旨ではどうかと思います。</p>
+<p>Linux で一番使われている RDB である MySQL の場合は、公式ドライバー <a href="http://insidemysql.com/mysql-connectornet-7-0-5-m4-development-release-has-been-released/">MySQL Connector/NET</a> がまだ開発中で安定性に問題があります。</p>
+<p>そういうことで、現時点で格安にしようとすれば PostgreSQL ということになると思って現在テスト中です。PostgreSQL は、.NET Core への対応を積極的に行ってきたこと、また、JSONサポートも積極的に進めているのでスタートアップ向けにはいいのではないかと思っています。</p>
+<p>RDB でなくててもいいのであれば、次のようなドライバーが .NET Core に対応しています。ただし、ServiceStack.Redis の方は、.NET Core 対応についてはアルファ版です。</p>
+<ul>
+<li><a href="https://github.com/mongodb/mongo-csharp-driver">MongoDB C# Driver</a></li>
+<li><a href="https://github.com/ServiceStack/ServiceStack.Redis">ServiceStack.Redis</a></li>
+</ul>
+<p>また、クラウドのストレージを利用する場合は、次のようなツールが .NET Core に対応しているので、主なものは使えるようになっています。</p>
+<ul>
+<li><a href="https://aws.amazon.com/jp/sdk-for-net/">AWS SDK for .NET</a></li>
+<li><a href="https://developers.google.com/api-client-library/dotnet/">Google API Client Library for .NET</a></li>
+<li><a href="https://github.com/Azure/azure-storage-net">Azure Storage SDK for .NET</a></li>
+</ul>

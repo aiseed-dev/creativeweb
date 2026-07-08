@@ -1,0 +1,36 @@
+<p>Umbraco 7.1 を Microsoft Azure Web サイトにインストールする場合のメモです。 Microsoft Azure は、昨年（2014年）の2月に日本に埼玉と大阪の2箇所のデータセンターができたので、Web サイトを Microsoft Azure で運用するのもいい選択肢だと思っています。</p>
+<h3>1. Microsoft Azure の Web サイトを準備する</h3>
+<p>もし、Azure が初めての場合は、<a href="http://azure.microsoft.com/ja-jp/">Azure のページ</a>からユーザー登録をしておきます。</p>
+<p><a href="https://manage.windowsazure.com/" target="_blank">Azure のポータルのページ</a>を表示します。下のような画面が表示されるので、新しい Web サイトを作成する場合は、左下にある「＋新規」ボタンをクリックします。</p>
+<p><img src="/img/m/42895/site01_600x447.jpg" alt="Site01" width="600" height="447" /></p>
+<p>下の図は、<a href="https://portal.azure.com">Preview 版の Azure ポータル</a>です。デザインが綺麗になり、タブレットで使いやすくなっていて、クリックというよりはタップというイメージになっています。</p>
+<p><img src="/img/m/42896/site01n_598x498.jpg" alt="Site01n" width="598" height="498" /></p>
+<p>以下のような選択画面が表示されるので、まず、Web サイトを選択して、次に簡易作成を選択します。あと、自分の好きな URL を入力して、リージョンで日本を選択すれば設定は終了です。右下の「Web サイトの作成」ボタンをクリックします。</p>
+<p><img src="/img/m/42889/site02_598x330.jpg" alt="Site02" width="598" height="330" /></p>
+<p>すると、「Web サイトを作成しています...」というメッセージが表示されます。</p>
+<p><img src="/img/m/42890/site03_599x72.jpg" alt="Site03" width="599" height="72" /></p>
+<p>Web サイトの作成はすぐに完了して、完了すると下の図のように Web サイトの管理画面が表示されます。</p>
+<p><img src="/img/m/42891/site04_600x448.jpg" alt="Site04" width="600" height="448" /></p>
+<p>名前の部分をクリックすると、下の図のように個々のWebサイトの管理画面が表示されます。</p>
+<p><img src="/img/m/42893/site06_600x449.jpg" alt="Site06" width="600" height="449" /></p>
+<p>URL のリンクをクリックすると、作成した Web サイトが表示されます。初期状態だと下の図のように表示されます。</p>
+<p><img src="/img/m/42892/site05_600x334.jpg" alt="Site05" width="600" height="334" /></p>
+<p>Azure の Web サイトは、本の数分で立ち上げることができるので、気軽に試してみてください。</p>
+<h3>2. バイナリーをダウンロードして、Azure Web サイトにアップロードする</h3>
+<p>Azure Web サイトを作成する場合には、上の図でもわかるように「ギャラリーから」というのがあって、そこに Umbraco も登録されているので、それを使えば簡単にインストールすることができますが、ここでは FTP でアップロードする場合をメモしておきます。</p>
+<p>Umbraco のバイナリーファイルは、Umbraco の<a href="http://our.umbraco.org/download">ダウンロードのページ</a>で以前のバージョンを含めて入手することができます。また、英文ですが<a href="http://our.umbraco.org/download">インストールに関するマニュアルのページ</a>もあります。</p>
+<p>バイナリーファイルを入手できたら、次は、Azure Web サイトへのアップロードです。Azure Web サイトは、FTP 及び FTPS に対応しています。FTP（FTPS）の接続に必要な情報を取得するためには、「Web サイトの管理画面」の「ダッシュボード」のページにいきます。下の図のような画面が表示されます。</p>
+<p><img src="/img/m/42894/site07_599x516.jpg" alt="Site07" width="599" height="516" /></p>
+<p>ユーザー名、パスワードは、Azure Web サイトで共通なので、もし他のサイトで作っていればそれを使います。作成したことがなければ、右側の概要の「デプロイ資格情報のりセット」をクリックします。すると、下の図のようなダイアログが表示されます。ユーザー名とパスワードを入力してチェックボタンをクリックすれば完了です。</p>
+<p><img src="/img/m/42897/site08.png" alt="Site08" width="500" height="543" /> </p>
+<p>FTP（FTPS）のURLは、「ダッシュボード」のページの下部（下の図）に記載してあります。少し注意が必要なのは、FTP（FTPS）に接続する場合のユーザー名は、「サイト名\ユーザー名」だということです。「デプロイ / FTP ユーザー」の欄をみればわかります。</p>
+<p><img src="/img/m/42898/site09_599x360.jpg" alt="Site09" width="599" height="360" /> </p>
+<p>以上で、 FTP（FTPS）の設定に必要な情報が得られたので、FTP（FTPS）クライアントを設定して、Umbraco のバイナリーファイルを解凍した後、Azure Web サイトの /site/wwwroot フォルダーにアップロードします。/site/wwwroot が Web サイトのルートディレクトリーになります。</p>
+<h3>3. Umbraco のインストール</h3>
+<p>バイナリーファイルがアップロードできたら、サイトの URL にアクセスします。Name と Email と Password を入力して「Install」ボタンをクリックします。この場合は、データベースとして SQL CE 4 が使用されます。SQL CE 4 は、組み込み型のデータベースなので特に設定は必要がないというのがメリットです。</p>
+<p><img src="/img/m/42899/site11_600x496.jpg" alt="Site11" width="600" height="496" /></p>
+<p>インストールが始まります。</p>
+<p><img src="/img/m/42900/site12_600x521.jpg" alt="Site12" width="600" height="521" /></p>
+<p>1分もすれば、インストールが完了して、管理画面が表示されます。</p>
+<p><img src="/img/m/42901/site13_600x521.jpg" alt="Site13" width="600" height="521" /></p>
+<p>これでインストールは完了です。Umbraco でサイトを作りましょう。以後、管理画面にアクセスしたい場合は、http://(サイトのURL)/umbraco/ です。</p>

@@ -1,0 +1,29 @@
+<p>以下は、SQL Server 2008 Express のバイナリファイルをダウンロードして、インストールする場合のメモです。</p>
+<p>※SQL Server 2008 R2 Express が公開されています。2008 R2 では、インストーラが改善されているので、初めてインストールする場合は、SQL Server 2008 R2 Express を利用することをおすすめします。インストールの手順は、<a href="/sql-server/ssas/">SQL Server 2008 R2 Express のインストール</a>にメモをしておきました。</p>
+<h3><strong>１．準備</strong></h3>
+<p>SQL Server 2008 Express のインストールは、意外に手間がかかります。インストールするファイルの容量がかなり大きい上に、Vista の場合は、まず最初に以下のものをインストールしておく必要があります。Windows 7 の場合は、標準でインストール済です。</p>
+<div>
+<ul>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?familyid=AB99342F-5D1A-413D-8319-81DA479AB0D7&amp;displaylang=ja"> .NET Framework 3.5 SP1</a> <a href="http://www.microsoft.com/downloads/details.aspx?FamilyId=8489ED13-B831-4855-96F7-DD35E4C02A20&amp;displaylang=ja"> </a></li>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=5a58b56f-60b6-4412-95b9-54d056d6f9f4"> Windows インストーラ 4.5</a></li>
+<li><a href="http://www.microsoft.com/japan/technet/scriptcenter/hubs/msh.mspx"> Windows PowerShell 1.0</a> （Windows PowerShell 2.0 がWindows Management Framework Core の一部として公開されていますので、2.0 をインストールしましょう。ダウンロード先 <a href="http://www.microsoft.com/downloads/details.aspx?familyid=F2FA1227-9A34-4E29-AA03-62F5C00E16F2&amp;displaylang=ja"> Vista</a> <a href="http://www.microsoft.com/downloads/details.aspx?familyid=60CB5B6C-6532-45E0-AB0F-A94AE9ABABF5&amp;displaylang=ja"> Xp</a>） SQL Server 2008 Express Edition をインストールする場合は不要ですが、SQL Server 2008 Management Studio Express をインストールする場合に必要になります。</li>
+</ul>
+</div>
+<h3><strong>２．どのエディションをインストール？<br /> </strong></h3>
+<p>準備ができたら、SQL Server 2008 Express をインストールします。SQL Server 2008 Express の設定のために、SQL Server 2008 Management Studio Express (SSMS) も一緒にインストールしておきます。インストールには、何種類かの選択肢がありますが、SP1を直接インストールできる、SQL Server 2008 Express Editin Service Pack 1 をインストールし、その後に SSMS Express をインストールするのが最も簡単で確実な方法です。 <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=7522a683-4cb2-454e-b908-e805e9bd4e28"> </a>SQL Server 2008 Express with Tools には SSMS Express が含まれているのでそれをインストールするのも選択肢の一つなのですが、インストール時にエラーが発生する場合があります※１。また、Reporting Services を使ってみたいという人は、SQL Server 2008 Express with Advanced Services をインストールする方法もありますが、後から Reporting Services 追加でインストールすることもできるので※２、必要になった時にインストールした方が簡単です。 <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=7522a683-4cb2-454e-b908-e805e9bd4e28"> </a></p>
+<ul>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?familyid=01AF61E6-2F63-4291-BCAD-FD500F6027FF&amp;displaylang=ja#filelist"> SQL Server 2008 Express Edition Service Pack 1</a></li>
+<li><a href="http://www.microsoft.com/downloads/info.aspx?na=47&amp;p=1&amp;SrcDisplayLang=ja&amp;SrcCategoryId=&amp;SrcFamilyId=01af61e6-2f63-4291-bcad-fd500f6027ff&amp;u=details.aspx%3ffamilyid%3d08E52AC2-1D62-45F6-9A4A-4B76A8564A2B%26displaylang%3dja"> SQL Server 2008 Management Studio Express</a></li>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=7522a683-4cb2-454e-b908-e805e9bd4e28"> SQL Server 2008 Express with Tools</a></li>
+<li><a href="http://www.microsoft.com/downloads/info.aspx?na=47&amp;p=4&amp;SrcDisplayLang=ja&amp;SrcCategoryId=&amp;SrcFamilyId=01af61e6-2f63-4291-bcad-fd500f6027ff&amp;u=details.aspx%3ffamilyid%3dB5D1B8C3-FDA5-4508-B0D0-1311D670E336%26displaylang%3dja"> SQL Server 2008 Express with Advanced Services</a></li>
+<li><a href="http://www.microsoft.com/downloads/details.aspx?familyid=66AB3DBB-BF3E-4F46-9559-CCC6A4F9DC19&amp;displaylang=ja"> SQL Server Service Pack 1</a></li>
+</ul>
+<p>※１．インストール時の問題<br /> インストールに失敗したという記事が結構あり、その原因で一番多いのが、MSXML6 SP2 がインストールされているとインストールに失敗するという事例です。これの回避策としては、SQL Server 2008 Express SP1 をインストールするというのが最も簡単な方法です。<br /> <a href="http://support.microsoft.com/kb/969672/ja">MSXML Core Services 6.0 用のセキュリティ更新プログラム パッケージ 954459 をインストールした場合、SQL Server 2008 のセットアップが失敗する</a><br /> SQL Server 2008 Exprress では、一度インストールに失敗すると、アンインストールしないと、再度インストールしてもインストールに失敗してしまうということに注意してください。<br /> <a href="http://support.microsoft.com/kb/955404/ja">SQL Server 2008 を再度インストールすると SQL Server のインストールが失敗する</a></p>
+<p>※２．SQL Server 2008 Express と SQL Server 2008 Express with Advanced Services との違いは、フルテキスト検索、Reporting Services　の機能が追加できることと、管理ツールが付属していることです。SQL Server 2008 Express にフルテキスト検索、Reporting Services　の機能を追加したい場合は、SQL Server 2008 Express with Advanced Services をダウンロードして、インストーラを起動し、インストールセンターでエディションのアップグレードをしてから機能を追加するようにします。インストールの詳しい手順については、<a href="/sql-server/ssrs/">SQL Server 2008 Express の Reporting Services をインストール</a>にメモをしました。</p>
+<h3><strong>３．SQL Server 2008 Express のインストールの手順</strong></h3>
+<p>３－１．インストーラを起動すると、インストールセンターが立ち上がります。まず、プランのシステム構成チェッカーで正常にインストールできるかどうかチェックします。</p>
+<div>３－２．「インストール」フォルダーを選択して、「SQL Server の新規スタンドアロンインストールまたは既存のインストールへの機能の追加」を選択します。<br /> <br /> ３－３．セットアップサポートルールが表示されます。エラーがあれば修正して再実行します。エラーがなければ「OK」ボタンをクリックします。<br /> <br /> ３－４．プロダクトキーの画面が表示されますが、入力するところはないので「次へ」をクリックします。次にライセンス条項が表示されます。使用許諾契約書に同意するにチェックして「次へ」をクリックします。次に、セットアップサポートファイルのインストール画面が表示されるので、「インストール」ボタンをクリックします。<br /> <br /> ３－５．次に、セットアップサポートルールの画面が表示されます。「実行」ボタンをクリックします。以下同じように画面にしたがって設定を行っていくので、入力があるところだけ説明します。</div>
+<p>３－６．Umbraco の動作には、データベースエンジンサービスと管理ツール-基本があればいいので、それを選択します。他にも使用するのであれば、すべてインストールしても特に問題はないと思います。</p>
+<p>３-7. インスタンスの構成画面です。標準では名前付きインスタンスで、インスタンス名がSQLExpress となります。</p>
+<p>３－８．SQL Server サービスのアカウントは、標準的な NETWORK SERVICE を選択します。「照合順序」は、デフォルトのままで支障ありませんが、気になる場合は、<a href="/sql-server/sort-order/">照合順序のメモ</a>を参考にしてください。<br /> <br /> ３－９．Umbraco は、SQL Server 認証を使用するのが簡単なので、認証モードは混合モードにします。「SQL Server 管理者の指定」については、「現在のユーザーの追加」ボタンをクリックして自分を管理者にしておきます。そうしておくと、SSMS Express からWindows認証を選択すると直ちにSQL Server に接続することができます。</p>
+<div><strong>４．<a href="/fc/vista-sql-server-settings/">SQL Server 2008 Express の設定</a></strong></div>

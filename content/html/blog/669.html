@@ -1,0 +1,51 @@
+<p>今週、IPv4アドレスのIANAの在庫が5%を切ったというニュースが流れたので、IPv4 のアドレス枯渇の問題を少し調べてみました。IPv4 アドレスについては、IANA が IPv4アドレス空間の全体を256個に分割して、分割した一つを「/8ブロック」と称して（1つのブロックで約 1,677万アドレス）管理しており、各地域インターネットレジストリ （RIR）で不足になれば払い出しをしています。最近の払い出しの状況は、以下のようになっており、アジア・太平洋地域を管轄する APNIC への払い出しが 2007 年以降に急増しています。APNIC は地域内に、人口が多く経済発展が著しい、中国、インドが含まれているため、IP アドレスの使用が急増しているというのも理解できるところです。現時点での在庫残が 12 ブロックで、残が 5 になると各 RIR に一つずつ払い出しをするということなので、実質の残は 7 で、2011 年の第2四半期には、IANA の在庫が枯渇してしまいます。また、APNIC での枯渇は、2012年第1四半期の見込みです。</p>
+<table border="0" class="article">
+<tbody>
+<tr>
+<td width="80" valign="top" style="text-align: center;">年</td>
+<td width="60" style="text-align: center;">2005</td>
+<td width="60" style="text-align: center;">2006</td>
+<td width="60" style="text-align: center;">2007</td>
+<td width="60" style="text-align: center;">2008</td>
+<td width="60" style="text-align: center;">2009</td>
+<td width="60" style="text-align: center;">2010</td>
+</tr>
+<tr>
+<td width="80" valign="top">払出数</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td width="80" valign="top">内APNIC</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td width="80" valign="top">在庫残数</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">7</td>
+</tr>
+</tbody>
+</table>
+<p><a href="http://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xml">IANA IPv4 Address Space Registry</a> による（2010年は<span style="text-decoration: line-through;">10/17現在</span> 12/4現在に修正）</p>
+<p>今後の対応策としては、割り当て済みの IP アドレスの回収等の延命策には限界があり、根本的な解決策としては IPv6 への移行ということになります。特に日本が加入している APNIC では、もともとの割当数が少ないうえに利用が急増していることから最初に IPv4 が不足するリージョンの一つとなると考えられます。</p>
+<p>IPv6 への対応はどうなっているかというと、OS は対応済で、一番遅れているのが家庭用のブロードバンドルータだということです。<a href="http://www.v6pc.jp/jp/entry/wg/2010/08/ipv620_2010729.phtml">IPv6 家庭用ルータガイドライン</a>の2版でも、まだ未検討項目がたくさんあります。東西NTTのNGNサービスのIPv6 対応が2011年4月から開始されるので、その頃には各 ISP 事業者の具体的な接続方式も決まり IPv6 に対応したブロードバンドルータも出そろうのではないかと思います。</p>
+<p>10 年ぐらい前に政府が音頭を取って IPv6 が騒がれた時期がありましたが、結局のところは、IPv4 が枯渇したから移行せざるをえないというのが実態だと思います。IPv4 か IPv6 かは、一般のユーザーにとっては、内部的な問題なのでどちらでもいい問題で、円滑に移行さえできればいいと思います。ただ、自分のように自宅サーバーを立てている場合には、どのように移行していくのか注目をしている必要があります。また、IPv6 によって飛躍的に増大するアドレスの活用を考えていきたいと思っています。</p>
+<p>参考ページ</p>
+<p><a href="http://nro.net/">NRO（Number Resource Organization）</a></p>
+<p><a href="http://www.iana.org/">IANA（Internet Assigned Numbers Authority）</a></p>
+<p><a href="http://www.nic.ad.jp/ja/">日本ネットワークインフォメーションセンター</a></p>
+<p><a href="http://www.kokatsu.jp/blog/ipv4/">IPv4アドレス枯渇対応タスクフォース</a></p>
+<p>最後に、株式会社インテックシステム研究所が、ブログパーツ「IPv4枯渇時計」を作成しているので参考に貼っておきます。<br /> <br /> （2010/12/4 追加） IANA の在庫は、実質2になっており早ければ年内にも枯渇する可能性があります。IPv4枯渇時計でも X-day が3月3日とどんどん近くなってきています。</p>

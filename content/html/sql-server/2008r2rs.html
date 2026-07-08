@@ -1,0 +1,144 @@
+
+<p>レポートサーバーを利用する前に設定をおこなう必要があります。「Reporting Services
+の構成」で、「ネイティブモードの既存の構成をインストールする。」を選択して、インストールが完了した場合は、Reporting
+Services の構成は完了しているので、<a href="/#report_manager">２．レポートマ
+ネージャによる設定</a>に進んでください。Reporting Services
+の設定はブラウザーを使用してレポート・マネージャーでおこなう必要がありますが、最初にレポート・マネージャーにアクセスする時に、管理者権限が必要になるという
+点に注意してください。自分も、2008 R2 CTP をインストールするときに、三日ほど試行錯誤してしまったことがあります。</p>
+
+<p><strong>１．Reporting Services の構成</strong></p>
+
+<p>Reporting Servise の構成をせずにインストールするを選択した場合は、Reporting Services
+構成マネージャーを使って、構成をおこなう必要があります。手順は、以下のようになります。</p>
+
+<p>1-1.「スタート」、「Microsoft SQL Server 2008 R2」、「構成ツール」から、「Reporting
+Services の構成マネージャー」をクリックして起動します。<br />
+ <img src="/img/m/11219/rs01.png" width="317" height="263" alt="rs01"/></p>
+
+<p>1-2.Reporting Services
+構成マネージャーが起動すると、レポートサーバーのインスタンスの選択画面が表示されます。通常は自動的に表示されるので、インスタンスの確認後「接続」ボタンをクリックします。<br />
+ <img src="/img/m/11225/rs02.png" width="536" height="309" alt="rs02"/></p>
+
+<p>
+1-3.レポートサーバーに接続すると以下の画面が表示されます。レポートサービスが開始されていない場合は、「開始」ボタンをクリックして開始しておきます。<br />
+ <img src="/img/m/11230/rs03_750x575.jpg" width="750" height="575" alt="rs03"/></p>
+
+<p>
+1-4.以下は、構成マネージャのメニューに順に設定をおこないます。まず、「サービスアカウント」を選択します。通常は、「ビルトインアカウント」の「NETWORK
+Service」が選択されているので、そのままで特に問題はありません。<br />
+ <img src="/img/m/11235/rs04_749x570.jpg" width="749" height="570" alt="rs04"/></p>
+
+<p>1-5.次に、「Web サービス URL」を選択します。仮想ディレクトリは、既定は <span>ReportServer
+で</span><span>自動的に挿入されています。このままで、</span><span>「適用」ボタンをクリックして</span>サービスを構成します。結果に、下の図のように「URL
+は正常に予約されました。」と表示されれば、成功です。<br />
+ <img src="/img/m/11240/rs05_749x570.jpg" width="749" height="570" alt="rs05"/></p>
+
+<p>1-6.「データベース」を選択すると以下の画面が表示されます。「データベースの変更」ボタンをクリックします。<br />
+ <img src="/img/m/11245/rs06_749x570.jpg" width="749" height="570" alt="rs06"/></p>
+
+<p>1-7.レポート サーバー データーベース構成ウィザードが起動されます。「新しいレポート サーバー
+データベースを作成する」を選択して、「次へ」ボタンをクリックします。<br />
+ <img src="/img/m/11250/rs07.png" width="690" height="466" alt="rs07"/></p>
+
+<p>
+1-8.「サーバー名」の項目に、サーバー名が入力されているので、接続テストで接続できることを確認して、「次へ」ボタンをクリックします。<br />
+ <img src="/img/m/11255/rs08.png" width="690" height="466" alt="rs08"/></p>
+
+<p>1-9. データベース名等は、デフォルトで入力されているので、確認後、「次へ」ボタンをクリックします。<br />
+ <img src="/img/m/11260/rs09.png" width="690" height="466" alt="rs09"/></p>
+
+<p>1-10.認証の種類が「サービス資格情報」になっているのを確認して、「次へ」ボタンをクリックします。<br />
+ <img src="/img/m/11265/rs10.png" width="690" height="466" alt="rs10"/></p>
+
+<p>1-11.情報を確認して、「次へ」ボタンをクリックします。データベースの構成が開始されます。<br />
+ <img src="/img/m/11270/rs11.png" width="690" height="466" alt="rs11"/></p>
+
+<p>1-12.以下の画面が表示されると、データベースの構成が完了です。<br />
+ <img src="/img/m/11275/rs12.png" width="690" height="466" alt="rs12"/></p>
+
+<p>1-13.「レポート マネージャ URL」を選択します。仮想ディレクトリは、既定で <span>Reports
+になっているので</span><span>、「適用」ボタンをクリックして</span>サービスを構成します。以下のように、結果の欄に、「URL
+は正常に予約されました。」と表示されれば、成功です。<br />
+ <img src="/img/m/11280/rs13_750x514.jpg" width="750" height="514" alt="rs13"/></p>
+
+<p>1-14.以上で、Reporting Services
+の基本的な構成は完了です。暗号化キーをバックアップしておきます。<br />
+ <img src="/img/m/11285/rs14_750x514.jpg" width="750" height="514" alt="rs14"/></p>
+
+<p><strong><a id="report_manager"
+name="report_manager"></a>２.レポートマネージャによる設定</strong></p>
+
+<p>Express
+版では、レポートサーバーの設定は、ブラウザーでレポートマネージャに接続しておこなう必要があります。しかし、ブラウザーで普通にレポートマネージャ(デフォルトでは
+http://localhost/Reports ) に接続すると下の図のように「ユーザーXX\XXXX
+に必要なアクセス許可がありません」というエラーになってしまいます。Windows 7/Vista
+では、ユーザーアカウント制御（UAC）の機能が有効になっているため、管理者としてログオンしていても通常は標準ユーザと同じ権限しかないためです。<br />
+ <img src="/img/m/11290/rs21_749x552.jpg" width="749" height="552" alt="rs21"/></p>
+
+<p><strong>2-1.管理者権限での接続</strong><br />
+ 以上のようなエラーが発生する場合は、管理者権限でレポートマネージャー (デフォルトでは
+http://localhost/Reports )
+に接続するようにしなければいけませんが、環境によって認証の方法が変更されるようなので、以下の方法を順に試してみてください。</p>
+
+<p>(1)
+ブラウザーを管理者モードで立ち上げてアクセスする。具体的には、スタートメニューで、ブラウザーを選択して、右クリックすると下の図のようにメニューが表示されるので「管理者として実行」をクリックしてブラウザーを起動させます。<br />
+ <img src="/img/m/10304/ssrs69_305x288.jpg" width="305" height="288" alt="ssrs69"/></p>
+
+<p>(2) (1) の方法でだめな場合は、ビルトインの管理者である Administrator
+でログインするようにします。<br />
+ （参考 <a
+href="http://geekswithblogs.net/bjones/archive/2005/05/01/38818.aspx">
+http://geekswithblogs.net/bjones/archive/2005/05/01/38818.aspx</a>）<br />
+ Windows 7/Vista の通常の設定では、Administrator
+は、無効になっているので、有効にしてやる必要があります。その手順については以下の通りです。</p>
+
+<p>・タスクバーのコンピュータを右クリックすると以下のような画面が表示されるので、「管理」を選択します。<br />
+ <img src="/img/m/10443/ssrs80.png" width="671" height="482" alt="ssrs80"/></p>
+
+<p>
+・コンピュータの管理が起動されるので、「システムツール」の「ローカルユーザーとグループ」の「ユーザー」を選択します。ユーザーの一覧が表示されるので、Administrator
+を選択して、右クリックして、「プロパティ」を選択します。<br />
+ <img src="/img/m/10448/ssrs81_746x608.jpg" width="746" height="608" alt="ssrs81"/></p>
+
+<p>
+・Administratorのプロパティが表示されるので、「アカウントを無効にする」のチェックを外して「OK」ボタンをクリックします。<br />
+ <img src="/img/m/10453/ssrs82.png" width="479" height="430" alt="ssrs82"/></p>
+
+<p>・コンピュータの管理の画面に戻りますが、Administrator
+を選択して、右クリックして、今回は「パスワードの設定」を選択します。すると以下のワーニングの画面が表示されますが、無視をして「続行」ボタンをクリックします。<br />
+ <img src="/img/m/10458/ssrs83.png" width="583" height="253" alt="ssrs83"/></p>
+
+<p>・Administrator のパスワードを入力して「OK」ボタンをクリックします。以上で、Administrator の ID
+が有効になり、パスワードも設定されました。<br />
+ <img src="/img/m/10463/ssrs84.png" width="457" height="239" alt="ssrs84"/><br />
+<br />
+</p>
+
+<p><strong>2-2.レポートマネージャによるロールの割り当て</strong></p>
+
+<p>
+レポートマネージャに接続して、以下の図のような画面が表示されば正常にアクセスできています。ブラウザーを管理者モードで起動したり、Administrator
+でログインしたりしなくてもレポートマネージャーにアクセスできるよう、普段使っている自分のユーザーID
+をコンテンツマネージャとして登録するためには、右上の「サイトの設定」をクリックします。<br />
+ <img src="/img/m/11295/rs22_750x530.jpg" width="750" height="530" alt="rs22"/></p>
+
+<p>・「セキュリティ」タブをクリックすると以下の画面が表示されるので、「新しいロールの割り当て」をクリックします。<br />
+ <img src="/img/m/11300/rs23_750x530.jpg" width="750" height="530" alt="rs23"/></p>
+
+<p>
+・以下のような画面が表示されるので、「グループ名またはユーザー名」の項目に、自分のユーザー名を入力して、「システムユーザー」及び「システム管理者」の権限を割り当てます。「OK」ボタンをクリックすると以降は自分のユーザー権限でレポートマネージャーを利用できるようになります。<br />
+ <img src="/img/m/11305/rs24_745x540.jpg" width="745" height="540" alt="rs24"/></p>
+
+<p><strong>3 Reporting Services の活用</strong></p>
+
+<p>ここまで設定できると、レポートサーバーは問題なく動作しており、リポートビルダー 3.0 （ <a
+href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=d3173a87-7c0d-40cc-a408-3d1a43ae4e33">
+ダウンロード</a>）等を利用してレポートの作成ができるようになります。活用については、Microsoft の <a
+href="http://www.microsoft.com/japan/sqlserver/2008/self-learning/default.mspx">
+SQL Server 2008 自習書シリーズ</a>と <a
+href="http://www.microsoft.com/japan/sqlserver/2008/r2/self-learning/default.mspx">
+SQL Server 2008 R2
+自習書シリーズ</a>にやさしく書かれているのでそちらをみてください。自習書を試す環境では、Express
+エディションは除外されていますが、「SQL Server 2008 Reporting Services 入門」、「SQL
+Server 2008 Reporting Services 応用」、「SQL Server 2008 Report Builder
+2.0 実践」、「セルフ サービス レポーティング」については、Express エディションでも問題なく試すことができます。</p>

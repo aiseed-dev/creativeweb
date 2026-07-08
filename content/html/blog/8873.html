@@ -1,0 +1,137 @@
+<p>Amazon EC2 の4月1日からの<a href="http://aws.typepad.com/aws_japan/2014/03/aws-price-reduction-42-ec2-s3-rds-elasticache-and-elastic-mapreduce.html">値下げが発表</a>されたら、Microsoft Azure の仮想マシン（VM）の方も基本タイプが新たにできて実質値下げになる予定である。それで比較表を修正した。Amazon は東京リージョン、Azure は東日本リージョンの基本で計算している。Azure の西日本リージョンだと東日本リージョンより約10％安くなる。</p>
+<table border="0" cellspacing="0" cellpadding="0" class="table" style="width: 640px;">
+<tbody>
+<tr>
+<td>サーバー種別</td>
+<td colspan="2" align="center">Windows Server</td>
+<td colspan="2" align="center">Linux</td>
+</tr>
+<tr>
+<td>短期・長期</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+<td>
+<p align="center">短期（円/時間）</p>
+</td>
+<td>
+<p align="center">長期(円/月）</p>
+</td>
+</tr>
+<tr>
+<td>EC2 t1.Micro</td>
+<td>
+<p align="right">($0.039)\4.10</p>
+</td>
+<td>
+<p align="right">\2,326</p>
+</td>
+<td>
+<p align="right">($0.031)\3.26</p>
+</td>
+<td>
+<p align="right">\1,624</p>
+</td>
+</tr>
+<tr>
+<td>Azure VM XS 基本</td>
+<td>
+<p align="right">\1.84</p>
+</td>
+<td>
+<p align="right">\1,366</p>
+</td>
+<td>
+<p align="right">\1.84</p>
+</td>
+<td>
+<p align="right">\1,366</p>
+</td>
+</tr>
+<tr>
+<td>EC2 m1.Small</td>
+<td>
+<p align="right">($0.093)\9.77</p>
+</td>
+<td>
+<p align="right">\4,747</p>
+</td>
+<td>
+<p align="right">($0.061)\6.41</p>
+</td>
+<td>
+<p align="right">\2,509</p>
+</td>
+</tr>
+<tr>
+<td>Azure VM S 基本</td>
+<td>
+<p align="right">\9.69</p>
+</td>
+<td>
+<p align="right">\7,209</p>
+</td>
+<td>
+<p align="right">\7.04</p>
+</td>
+<td>
+<p align="right">\5,236</p>
+</td>
+</tr>
+<tr>
+<td>EC2 m3.medium</td>
+<td>
+<p align="right">($0.161)\16.91</p>
+</td>
+<td>
+<p align="right">\8,528</p>
+</td>
+<td>
+<p align="right">($0.111)\11.66</p>
+</td>
+<td>
+<p align="right">\4,857</p>
+</td>
+</tr>
+<tr>
+<td>Azure VM M 基本</td>
+<td>
+<p align="right">\19.38</p>
+</td>
+<td>
+<p align="right">\14,419</p>
+</td>
+<td>
+<p align="right">\14.08</p>
+</td>
+<td>
+<p align="right">\10,473</p>
+</td>
+</tr>
+<tr>
+<td>EC2 c3.large</td>
+<td>
+<p align="right">($0.241)\25.31</p>
+</td>
+<td>
+<p align="right">\13,146</p>
+</td>
+<td>
+<p align="right">($0.138)\14.49</p>
+</td>
+<td>
+<p align="right">\7,551</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>※1ドル=105円とした。EC2の長期は重度使用リザーブドインスタンスを利用の場合。 <br />EC2 ではEBSが必要になるのでt1.Microとm1.Smallには30GB、m3.mediumとc3.largeには60GBを追加。 <br />価格は税抜きで、日本に住んでいる場合はこれに消費税が加算される。</p>
+<p>この表をみると、Azureの価格の方が明らかに安価なのは XS だ。初心者が最初に使うサーバーの価格を抑えて Azure の利用者を増やしたいという Microsoft の意図ははっきりしている。自分が使っているレベルでは、Azure の長期割引が月額51,000円以上でないと利用できないのが相当痛いと思っている。Azure VM M の長期割引がきかないのであれば、EC2 c3.large のリザーブドインスタンスを使った方が有利だと思う。Amazon のリザーブドインスタンスは、新たに購入しないと値下げが適用されないという結構厳しい条件はあるが、ソフト面で Amazon の方が成熟しているということもあるので Amazon がシェアトップであるという理由は理解できる。</p>
+<p>送信データ転送等の料金については、以下のとおりで Azure の方が若干安価である。</p>
+<p>Azure ¥19.38/GB  Amazon EC2 ($0.201)¥21.11/GB</p>
+<p>ストレージ料金についても、Azure の BLOB の方が EC2 の EBS より以下のとおり安価である上にプロビジョンした容量ではなく実際に使っている分しか請求されないのでが Azure の方が相当に有利である。ただし、Amazon がS3 の価格を大幅に値下げし($0.033/GB)\3.47/GB なので、運用次第という面はある。</p>
+<p>Azure BLOB/ディスク¥5.1/GB  Amazon EC2 EBS Standard ($0.12/GB)¥12.6/GB</p>
+<p>こういうことからすると確かにリソースを大量に消費する大企業だと Azure は有利なようだ。</p>

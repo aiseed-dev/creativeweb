@@ -1,0 +1,52 @@
+<p>前回のブログでは、次世代統計利用システムで都道府県・市区町村コード情報が LOD（Linked Open Data）で提供されるようになったので、実際に使ってみてその使い方をメモした。今回は、その LOD を使って、実際に自治体コード表（地方公共団体コード表）を作ってみた。（公開している場所 <a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a>）</p>
+<p>自治体コード表をLODを使って作ってみて感じたことは、LODはプログラマーにとっては確かに便利だと思う。でも、現在の政府統計窓口では、市町村コード表や廃置分合等情報がダウンロードできるようになっている。それを使ってプログラムする場合とLODを使ってプログラムをする場合の差はあまりないと思う。結局は、LODを使ってもデータの内容を把握しないとプログラムはつくれない。オープンデータの５つ星がいわれているが、自分の経験からいえば、星が０と１の間はものすごく大きいが、星1つと星5つの差はそれと比べるとかなり小さく、星5つというよりは星1.5だというのが正直な感想である。</p>
+<p>以下は具体的にどうしたかをメモしておく。まず、自治体コード表を作るため、前回作成した埼玉県の市町村一覧を選択するクエリーを変更して、SELECT に「ふりがな表記」と「自治体コードの6桁目であるチェックディジットコード」を追加し、FILTERに「特別区」及び「政令指定都市の区」を追加して表示されるようにした。変更後のクエリーは以下のとおりである。</p>
+<pre class="prettyprint">SELECT ?s ?name ?kana ?cd WHERE { 
+  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{
+      ?o dcterms:isPartOf sac:C11000-19700401.
+    }UNION{
+      ?o dcterms:isPartOf ?district.
+      ?district dcterms:isPartOf sac:C11000-19700401.
+    }}
+    ?o sacs:administrativeClass ?ad.
+    ?o rdfs:label ?name.
+    ?o rdfs:label ?kana.
+    ?o sacs:checkDigit ?cd.
+  }
+  FILTER( lang(?name) = "ja")<br />  FILTER( lang(?kana) = "ja-hrkt")
+  FILTER(?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity ||
+   ?ad = sacs:SpecialCity || ?ad = sacs:SpecialWard || ?ad = sacs:Ward ||
+   ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village)
+}</pre>
+<p>そのクエリーをベースにして、JavaScript を使ってWebブラウザーで自治体コードが表示されるようにしてみた。期限付きの都道府県コードは、CXX000-19700401で調べた範囲ではすべての都道府県が大丈夫のようだ。沖縄県の場合は1970年4月1日現在では琉球政府の時代で日本復帰は1972年5月15日であるが、C47000-19700401 となっていた。なお、沖縄県にある市町村の方の期限付き標準地域コードは1972年5月15日以降の分しかない。</p>
+<p>このクエリーを処理する JavaScript のルーティンを書くことはそれほど難しいことはない。注意する点は、ブラウザーでの処理には、クロスドメインの制限があるということである。そのため、使うプロトコルは JSONP になるので、データとして jsonp/callback を送信する必要がある。また、その値がコールバックルーティンの名前なので、jQuery の場合であれば jsonpCallback にその名前を設定してやる必要がある。</p>
+<p>なお、ソートは本来はクエリー側ですべきで、ORDER BY ?s をクエリーの最後につけてやればコード順のソートが出来るはずなのだが、理由はよくわからないが動作させられなかったので、JavaScript 側の方でソートをしている。</p>
+<pre class="prettyprint">function makeTable(sacQuery){
+  $.ajax({  <br />        url: <a href="http://statdb.nstac.go.jp/lod/sparql">http://statdb.nstac.go.jp/lod/sparql?</a>,<br />        data: {<br />            query: sacQuery,<br />            output: "json",<br />            jsonp: "sacsac"<br />        },  <br />        jsonpCallback: 'sacsac',<br />        dataType: "jsonp"  <br />    })<br />    .done(function (data) {  <br />        var mn = data.results.bindings;<br />        mn.sort(function (a, b) {  <br />            if (a.s.value &lt; b.s.value)<br />                return -1  <br />            else<br />                return 1;  <br />        });
+<br />        var html = "&lt;table class=\"sactable\"&gt;";  <br />        html += "&lt;tr&gt;&lt;th&gt;団体コード&lt;/th&gt;&lt;th&gt;団体名&lt;/th&gt;&lt;th&gt;ふりがな&lt;/th&gt;&lt;/tr&gt;";<br />        for (var n = 0; n &lt; mn.length; n++) {  <br />            html += "&lt;tr&gt;&lt;td&gt;" + mn[n].s.value.substring(mn[n].s.value.length - 5) + mn[n].cd.value + "&lt;/td&gt;&lt;td&gt;" +<br />              mn[n].name.value + "&lt;/td&gt;&lt;td&gt;" + mn[n].kana.value + "&lt;/td&gt;&lt;/tr&gt;";<br />        }  <br />        html += "&lt;/table&gt;";<br />        return html;<br />    });  <br />} </pre>
+<p>これで動作させてみると、下の図のように政令指定都市の区が二重になった。なぜか調べると、政令指定都市の区は dcterms:isPartOf で複数の期限付きの政令指定都市のコードを持つ場合があるということのためのようだ。</p>
+<p><a href="/img/m/40830/WindowsLiveWriter_LinkedOpenData_EE0E_image_2.png"><img width="287" height="387" src="/img/m/40835/WindowsLiveWriter_LinkedOpenData_EE0E_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>それで、期限付きの政令指定都市コードのうち現在の政令指定都市コードを選択してやらないといけないということで、ここでは、少し処理を簡単にするため、廃止年月日のない政令指定都市コードを選択することにした。</p>
+<p>SPARQL 1.1 だと、dcterms:valid 値がないレコードを取得するののは NOT EXISTS を使えば簡単に記述できるが、NOT EXISTS は動作しなかった。それで、以下のように SPARQL 1.0 で記述してみると動作した。</p>
+<pre class="prettyprint">SELECT ?s ?name ?kana ?cd WHERE { 
+  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{
+      ?o dcterms:isPartOf sac:C11000-19700401.
+    }UNION{
+      ?o dcterms:isPartOf ?district.
+      ?district dcterms:isPartOf sac:C11000-19700401.
+      OPTIONAL {?district dcterms:valid ?valid.}
+    }}
+    ?o sacs:administrativeClass ?ad.
+    ?o rdfs:label ?name.<br />    ?o rdfs:label ?kana.
+    ?o sacs:checkDigit ?cd.<br />  }<br />  FILTER( lang(?name) = "ja")<br />  FILTER( lang(?kana) = "ja-hrkt")
+  FILTER(?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity ||
+   ?ad = sacs:SpecialCity || ?ad = sacs:SpecialWard || ?ad = sacs:Ward ||
+   ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village)<br />  FILTER (!BOUND(?valid))<br />}</pre>
+<p>次世代統計利用システムの都道府県・市区町村コード情報は、SPARQL 1.0 で動作しているように思われる。これから使うシステムなので、NOT EXISTS や MINUS が使える SPARQL 1.1 で動作させて欲しいと思う。</p>
+<p>今回作った Webページは、統計メモ帳の以下にアドレスに公開しておきます。</p>
+<p><a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a></p>
+<p>もう少し手間をかければ、e-stat の「標準地域コードを探す」というページに近いものが作れると思っている。しかし、レスポンスや次世代統計利用システムのサーバー側の負荷を考えると、SPARQL を直接使うのはどうかなと思っていて、自分のサーバーで、データのキャッシュ等をして負荷の軽減をすべきだと思っている。それで、次はサーバー側での SPARQL の処理を試してみようと思っている。C#には、dotNetRDF というオープンスースの RDF 関連のライブラリーもあるので、そのライブラリーも試してみたいと思っている。</p>

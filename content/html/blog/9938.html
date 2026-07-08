@@ -1,0 +1,91 @@
+<p>短時間で大量のアクセスがあったこともあって、クラウドはどれを選択したらいいのかを調べていたら、Gihyou.jp の記事「<a href="http://gihyo.jp/admin/serial/01/comparison_cloud/0006">クラウド，良いとこ・悪いとこ（第6回）</a>」では、「AWSとAzureではunixbenchでは5倍，さくらとでは10倍の価格性能比があります」という結論になっていたので、本当にそうなのか調べてみました。</p>
+<p>テストしたタイプは以下のとおりで、性能がよく似ていると思われるものを選択しました。OS については、すべて Windows Server 2012-R2 です。</p>
+<ul>
+<li>さくらのクラウド：2コア, メモリ4GB, SSDプラン 100GB、石狩</li>
+<li>Amazon EC2: c3.large (2vCPU, 3.75GBメモリ), GP (SSD) 100GB、東京リージョン</li>
+<li>Azure 仮想マシン: 標準 A2 (2コア, 3.5GBメモリ) 、東日本リージョン</li>
+</ul>
+<p>コスト（月あたり・円）　データ転送量は80GBで計算</p>
+<table border="0" cellspacing="0" cellpadding="2" class="table">
+<tbody>
+<tr>
+<td width="138" valign="top"> </td>
+<td width="86" align="center" valign="top">
+<div align="center">CPU</div>
+</td>
+<td width="85" align="center" valign="top">
+<div align="center">ディスク</div>
+</td>
+<td width="94" align="center" valign="top">
+<div align="center">データ転送</div>
+</td>
+<td width="76" align="center" valign="top">
+<div align="center">計</div>
+</td>
+<td width="197" align="center" valign="top">
+<div align="center">ディスク単価（GBあたり）</div>
+</td>
+</tr>
+<tr>
+<td width="138" valign="top">さくらのクラウド</td>
+<td width="86" valign="top">
+<div align="right">5,500</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">3,500</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">0</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">9,000</div>
+</td>
+<td width="197" valign="top">     20円、SSD 35円</td>
+</tr>
+<tr>
+<td width="138" valign="top">Amazon EC2</td>
+<td width="86" align="right" valign="top">
+<div align="right">12,110</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">1,260</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">1,688</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">15,058</div>
+</td>
+<td width="197" valign="top">     8.4円、SSD 12.6円</td>
+</tr>
+<tr>
+<td width="138" valign="top">Azure 仮想マシン</td>
+<td width="86" align="right" valign="top">
+<div align="right">16,089</div>
+</td>
+<td width="85" align="right" valign="top">
+<div align="right">0</div>
+</td>
+<td width="94" align="right" valign="top">
+<div align="right">1,454</div>
+</td>
+<td width="76" align="right" valign="top">
+<div align="right">17,543</div>
+</td>
+<td width="197" valign="top">     5.1円、SSD 未対応</td>
+</tr>
+</tbody>
+</table>
+<p>※Amazon EC2 の CPU の価格は、1年間の重度使用リザーブドインスタンスを使うとして計算しています。普通のインスタンスを利用するとCPUだけで17,470円となり、Azure より高額になります。また、ドル建てなので1$=105円で計算しています。</p>
+<h4>CrystalMark でのテストの結果</h4>
+<p>CrystalMark でテストをした結果は以下のとおりです。GDI以下は画面性能で関係がないので無視してください。</p>
+<p>さくらのクラウド</p>
+<p><a href="/img/m/45061/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_2.png"><img width="534" height="484" src="/img/m/45066/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>Amazon EC2</p>
+<p><a href="/img/m/45071/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_6.png"><img width="534" height="484" src="/img/m/45076/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> </p>
+<p>Azure 仮想マシン</p>
+<p><a href="/img/m/45081/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_4.png"><img width="534" height="484" src="/img/m/45086/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb_1.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>結論として「さくらのクラウド」がCPUについての価格性能比では一番いいというのは間違いないようです。でも、Gihyou.jp の記事のように価格性能比が10倍というのではなく2～3倍程度だと思います。Gihyou.jp の記事が必ずしも間違いというわけでなく、AWS が最近 EC2 を m1, c1 の旧世代から m3, c3 の新世代に交代させたこと、ディスクに SSD を使えるようになったこと、価格も大幅に引き下げたことなどが大きく影響していると思います。クラウドも厳しい競争の世界だと本当に思います。</p>
+<p>さくらのクラウドはCPUの価格性能比がいいこと、AWS は API が成熟していることや関連サービスが充実していること、Azure はディスクやデータ転送の価格が比較的安く、標準タイプだとロードバランサー等の機能が追加費用なしで使えること、月額使用料が5万1千円を超えると長期契約で割引が受けられることなどで企業にとってはコストパフォーマンスがいいし、東京と大阪でバックアップができるという特徴があります。結局、変化の速い世界なので特徴も時間によって変化するし、用途によっても適当なサービスが違ってくるので、時々見直しをしながら使っていけばいいと思います。</p>
+<p>最後に、Azure 仮想マシンでは標準ではなく基本タイプがあるのでそちらが価格性能比がいいのではないかという意見があると思うのですが、A2 の基本タイプでテストすると、下の図のように標準の7割ぐらいの性能しか出なかったのです。自分にはそうなる原因がよく分からないので、標準にしておきました。</p>
+<p><a href="/img/m/45091/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_8.png"><img width="534" height="484" src="/img/m/45096/WindowsLiveWriter_vsAmazonvsMicrosoftAzure_188F_image_thumb_3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>

@@ -1,0 +1,241 @@
+<div class="panel-body">
+  <img src="/img/manga/tumblr-6/tumblr-manga-6.png" alt="Tumblrでポートフォリオを作ろう（サイトの最終的な仕上げ（独自ドメイン設定、Googleアナリティクス、問い合わせフォーム等））（６） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　Tumblrの記事を無限スクロールさせる
+</h4>
+ <div class="col-md-12">
+<p>
+Tumblrは1ページに15記事しか表示できない仕様になっています。<br>
+1度にたくさん記事を表示させたい場合はJSでカスタマイズするしかありません。<br>
+<br>
+無限スクロール（エンドレススクロール）は下記のように<br>
+jQueryプラグインを導入することによって<br>
+Tumblrで実装可能になります。
+<br><br>
+無限スクロールのメリットはユーザーが記事をスクロールすることによって滞在時間が長くなることです。
+ブログ記事や画像の多い写真サイト、ポートフォリオには最適な見せ方です。
+<br><br>
+jQueryプラグインの「infinite scroll」を使った無限スクロールを作成します。
+</p>
+
+<b>infinite scroll配布サイト</b><br>
+<a href="http://www.infinite-scroll.com/infinite-scroll-jquery-plugin/" target="_blank">http://www.infinite-scroll.com/infinite-scroll-jquery-plugin/</a>
+<hr>
+<blockquote>
+<h4>（１）無限スクロールのオンとオフを管理画面から設定できるテーマオプションを追加します。</h4>
+     </blockquote>
+
+
+<img src="/img/manga/tumblr-6/tumblr-manga-6_01.png" alt="Tumblr （１）無限スクロールのオンとオフを管理画面から設定できるテーマオプション" class="img-responsive">
+<br><br>
+<b>▼テーマオプションコード参考（head内に記載します）</b>
+<pre>&lt;!-- Endless scrolling --&gt;
+&lt;meta name="if:Endless scrolling" content="1"&gt;
+</pre>
+
+<hr>
+<blockquote>
+<h4>（２）HTML,jQueryコードの追加、カスタマイズ</h4>
+     </blockquote>
+<img src="/img/manga/tumblr-6/tumblr-manga-6_02.png" alt="（２）HTML,jQueryコードの追加、カスタマイズ" class="img-responsive">
+<br><br>
+<hr>
+<b>▼HTMLコード参考（{block:Posts}内にinfinitescrollで読み込む範囲をdivタグで囲みます）</b>
+<pre>{block:Posts}
+&lt;div id="contents"&gt;
+&lt;article class="post {TagsAsClasses} {PostType} col-md-4 scrEvent "&gt;
+‥中略‥
+&lt;/article&gt;
+&lt;/div&gt;
+{/block:Posts}
+
+&lt;!-- インデックスページのページャ --&gt;
+
+{block:IndexPage}
+{block:Pagination}
+&lt;nav class="text-center load{block:IfEndlessScroll} hide{/block:IfEndlessScroll}"&gt;
+&lt;ul class="pagination"&gt;
+&lt;li&gt;&lt;a href="{PreviousPage}" rel="prev"&gt;←&lt;/a&gt;{/block:PreviousPage}&lt;/li&gt;
+{block:JumpPagination length="10"}
+&lt;li&gt;
+{block:CurrentPage}&lt;span class="current_page"&gt;{PageNumber}&lt;/span&gt;{/block:CurrentPage}
+{block:JumpPage}&lt;a class="jump_page" href="{URL}"&gt;{PageNumber}&lt;/a&gt;{/block:JumpPage}
+&lt;/li&gt;
+{/block:JumpPagination}
+&lt;li&gt;{block:NextPage}&lt;a id="next" href="{NextPage}" rel="next" &gt;→&lt;/a&gt;{/block:NextPage}&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;
+{/block:Pagination}
+{/block:IndexPage}
+
+</pre>
+
+<br><br>
+<b>▼JSコード参考（body内の下部に記載します）</b>
+<pre>{block:IfEndlessScroll}
+
+&lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/jquery.infinitescroll.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+
+$(function(){
+$('#contents').infinitescroll({
+loading: { finishedMsg: 'No more pages to load.',
+img: ‘loadding.gif’ } ,
+navSelector : "ul.pagination",
+nextSelector : "a#next",
+itemSelector : "#contents"
+});
+});
+&lt;/script&gt;
+
+{/block:IfEndlessScroll}
+</pre>
+<br><br>
+     <p><code>{block:IfEndlessScroll}{/block:IfEndlessScroll}</code><br>
+の独自タグは無限スクロールOFF時に余分なJSを読み込ませないようにしています。
+</p>
+<hr>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　独自ドメイン設定
+</h4>
+
+<img src="/img/manga/tumblr-6/tumblr-manga-6_04.png" alt="Tumblr 2.　独自ドメイン設定" class="img-responsive">
+<br><br>
+<p>Tumblrには独自ドメインを設定が可能です。
+そのままのTumblrドメインでも問題ない場合はこの操作は不要です。
+</p>
+<blockquote>
+<h5 class="lead text-warning"><i class="fa fa-cog"></i>Tumblr側の操作</h5>
+（１）独自ドメインを追加したいブログをクリックします。<br>
+<br>
+（２）Tumblr URLの「独自ドメインを使用する」をONにします。
+<br><br>
+フォームに独自ドメインを入力します。
+<br><br>
+「OK」が出たら「保存」します。<br><br>
+<small>(※ドメインを再構成したら、変更が反映されるまで最大で72時間かかる場合があります。)</small>
+     </blockquote>
+
+<hr>
+<b>▼参考サイト</b>
+<p>Tumblr　独自ドメインを設定する（公式）</p>
+<a href="https://www.tumblr.com/docs/ja/blog_management" target="_blank">https://www.tumblr.com/docs/ja/blog_management</a>
+<hr>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.　Tumblrでお問い合わせフォームを実装する
+</h4>
+<p>
+Tumblrにはメールフォームの機能がありません。<br>
+テーマによっては外部サービスの<a href="https://disqus.com/" target="_blank">「DISQUS」</a>という外部サービスを利用して
+コメントフォームを記事の下に設置する方法があります。<br><br>
+
+今回はTumblrに元からある「質問」の機能を使って簡易的にお問い合わせフォームを作成しました。
+<br><br>
+メニューを作成する時に「質問」のURL(/ask)を設置すると<br>
+個別ページのタイトル（お問い合わせ）を入力するだけでフォームは作成できます。
+</p>
+
+<img src="/img/manga/tumblr-6/tumblr-manga-6_03_1.png" alt="3.　Tumblrでお問い合わせフォームを実装する" class="img-responsive"><br>
+<br>
+<p>下記のように「質問」ページがお問い合わせフォームとして設置されます。</p>
+<img src="/img/manga/tumblr-6/tumblr-manga-6_03_2.png" alt="3.　Tumblrでお問い合わせフォームを実装する" class="img-responsive"><br>
+<br>
+<br>
+<p>
+    ▼お問い合わせフォームに関しては色々な作成方法があります。</p>
+<blockquote>
+<ol>
+<li>静的HTMLページでPHPフォームを作成する</li>
+    <li>無料でレンタル可能なフォームをTumblr内でリンクを張って設置する</li>
+    </ol>
+     </blockquote>
+<p>
+設置が簡単なのはGoogleフォームです。<br>
+（機能のカスタマイズにはJavaScriptの知識は必要）
+</p>
+<b>Googleフォーム</b><br>
+<a href="https://www.google.com/intl/ja_jp/forms/about/" target="_blank">https://www.google.com/intl/ja_jp/forms/about/</a>
+
+
+<p>また、Tumblr自体にも他のソーシャルサービスのようにユーザー同士でメールを送る機能もあります。</p>
+
+<a href="https://www.tumblr.com/docs/ja/social" target="_blank">https://www.tumblr.com/docs/ja/social</a>
+<hr>
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">4.　TumblrテーマオプションにGoogleアナリティクスのフィールドを作成する
+</h4>
+<img src="/img/manga/tumblr-6/tumblr-manga-6_05.png" alt="4.　TumblrテーマオプションにGoogleアナリティクスのフィールドを作成する" class="img-responsive"><br>
+<br>
+<p>新しく作ったTumblrサイトのアクセスを計測するためにGoogleアナリティクスを追加してみましょう。</p>
+<b>▼テーマオプションコード参考（head内に記載します）</b>
+<pre>&lt;!-- GoogleAnalytics IDを登録 --&gt;
+&lt;meta name="text:Google Analytics Id" content=""&gt;
+</pre>
+
+<br><br>
+<b>▼JSコード参考（bodyの下部に記載します）</b>
+<pre>{block:IfGoogleAnalyticsID} 
+
+&lt;script&gt;
+var _gaq = _gaq || [];
+_gaq.push(['_setAccount', '{text:Google Analytics ID}']);
+_gaq.push(['_trackPageview']);
+
+(function() {
+var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+})();
+
+&lt;/script&gt;
+ {/block:IfGoogleAnalyticsID}
+</pre>
+<hr>
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko02.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>ポートフォリオだとプロフィールと作品集だけ見せることができればいいわけですし。<br>
+WordPressほど多くの機能を必要としないサイトを短期間で作成したい場合には<br>
+Tumblrは手軽にカスタマイズできるので便利だと思いました。
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>そうそう、シンプルな機能で記事を簡単に更新できるサイトが欲しい場合はTumblrはちょうどいいブログサービスです。<br>
+WebデザイナーになるのだったらCMSやサイトに導入する機能の<br>
+メリット、デメリットを判断して選択できればいいですね。<br><br>
+
+<b class="lead">長くなりましたが、最期まで記事を読んでくださった方々、毎週更新の度に漫画を見に来てくれた方々、<br>
+       ご愛読ありがとうございました！！</b>
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+
+      </div>
+</div>
+</div>

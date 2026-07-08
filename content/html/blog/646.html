@@ -1,0 +1,19 @@
+<p>自宅サーバーを Intel D510MO + Windows 7 Professional で運用していますが、どの程度の性能があるのかを確かめるため、Amazon EC2 と自宅サーバーのベンチマークをしてみました。使用したソフトウェアは、CrystalMark 2004R3です。比較のために利用した Amazon EC2 のインスタンスは、Standard の Small Instance で、使用した OS は、Windows Server 2008 SP2 です。また、自宅サーバーのスペックは、以下のとおりです。</p>
+<ul>
+<li>マザーボード（CPUを含む）：Intel マザーボード D510MO</li>
+<li>ケース：AOpen Mini-ITXケース S110 BLACK</li>
+<li>メモリー：DDR2 800 2GB</li>
+<li>HDD：2.5インチ SATA 250GB HTS545025B9A300</li>
+<li>ファン：ainex CF-60SS</li>
+<li>OS：Microsoft Windows 7 Professional 64 ビット DSP版</li>
+</ul>
+<ul>ベンチマークの結果は、以下のとおりで、ALU（四則演算）では、自宅サーバーの方が2倍早くなっていますが、HDD では半分程度の性能で、トータルではほぼ同じという結果になっています。HDD については、特に Randam Read と Randam Write が遅いという結果になりましたが、HDD に 2.5 インチの回転数 5400rpm のものを使用しているのが影響していると思われ、3.5 インチで高速な HDD を使用すれば、もう少しは早くなると思います。こうしてみると、ATOM D510 は、あまり熱と騒音に悩まされることなく、Amazon EC2 の small と同等の性能があることがわかりました。Amazon EC2 も実際に使ってみて使えるサービスだと実感できたので、これから時々触ってみようと思っています。</ul>
+<table border="0" cellspacing="0" cellpadding="2" style="border-color: #ffffff; width: 596px;">
+<tbody>
+<tr>
+<td width="296" valign="top" style="border-color: #ffffff;">自宅サーバー</td>
+<td width="298" valign="top" style="border-color: #ffffff;">Amazon EC2 Small Instance</td>
+</tr>
+</tbody>
+</table>
+<p><a href="/img/w/2010/09/image4.png"><img width="296" height="268" src="/img/w/2010/09/image_thumb4.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> <a href="/img/w/2010/09/image5.png"><img width="295" height="265" src="/img/w/2010/09/image_thumb5.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>

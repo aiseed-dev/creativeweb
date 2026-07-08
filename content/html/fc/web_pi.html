@@ -1,0 +1,99 @@
+
+<p>現時点で、Web Platform Installer（Web PI） を使用して Umbraco
+をインストールした場合、Umbraco 4.0.4.2 がインストールされます。注意しなければいけないのは、Umbraco
+4.0.4.2 はルートディレクトリにインストールする必要があるということです。 「Default Web
+Site」等の既存のウェブサイトにインストールしようとすると、サブディレクトリではエラーになって動作せず、ルートディレクトリにインストールするとウェブサイト内の既存のファイルとディレクトリはすべて削除されてしまうので注意が必要です。また、Umbraco
+をインストールした後に、同じサイトに他のウェブアプリケーションをインストールするときは、<a
+href="/wp/?p=194/">Web.config の設定</a>をする必要があります。このようなことから、Umbraco
+をインストールするときには、「新規サイト」にインストールし、そのサイトは Umbraco
+専用とした方が簡単に運用できます。「新規サイト」にインストールする場合は、事前にホスト名かIPアドレスの設定が必要になります（<a
+href="/personal-site/web-site/#hostname">ホスト名等の設定の方法</a>を参照）。</p>
+
+<p>Umbraco を Web PI によりインストールする手順は以下のとおりで、簡単にインストールすることができます。Web PI
+を使えば Umbraco
+のインストールまで1回の手順でインストールしてしまうことも可能ですが、ここでは、インストールをわかりやすくするため、Web
+プラットフォームとWeb アプリケーションに分けてインストールしています。また、SQL Server 2008 Express
+の管理のためSQL Server 2008 Management Studio
+Express（SSMS）もインストールしています。</p>
+
+<p><strong>１．Microsoft Web Platform Installer のインストール</strong></p>
+
+<p>Microsoft Web Platform Installer（Web PI） をインストールしていない場合は、 <a
+href="http://www.microsoft.com/web/downloads/platform.aspx">Microsoft
+Web Platform Installer のページ</a>からプログラムをダウンロードしインストールします。</p>
+
+<p><strong>２．Web プラットフォームのインストール</strong></p>
+
+<p>まず、IIS、ASP.NET、SQL Server 2008 Express、SSMS 等をインストールします。</p>
+
+<p>２－１．Web PI を起動すると、以下の図のような画面が立ち上がります。「Web
+サーバー」、「フレームワーク及びランタイム」、「データベース」について、「クリックして推奨される製品を含める」をクリックします。SSMSは、推奨製品に含まれないため、「データベース」の「カスタマイズをクリックします。<br />
+ <img src="/img/m/3303/web_pi01_499x370.jpg" width="499" height="370" alt="web_pi01.png"/></p>
+
+<p>２－２．SQL Server 2008 Management Studio Express
+にもチェックマークをして、「インストール」ボタンをクリックします。現時点 (2010/6/17) では、画面上は、SQL Server
+Express 2008 (Service Pack 1 適用) となっていますが、SQL Server 2008 R2
+Express がインストールされます。SSMSE についても同様に 2008 R2 がインストールされます。<br />
+ <img src="/img/m/3308/web_pi02_499x370.jpg" width="499" height="370" alt="web_pi02.png"/></p>
+
+<p>２－３．インストールするアプリケーションの一覧が表示されます。ライセンス条項に「同意する」ボタンをクリックします。<br />
+ <img src="/img/m/3313/web_pi03_498x570.jpg" width="498" height="570" alt="web_pi03.png"/></p>
+
+<p>２－４．SQL Server 認証モードについて尋ねてきます。SQL Server
+認証を使用するアプリケーションが多いので、混在モード認証を選択して、管理者（sa）のパスワードを指定します。パスワードの指定が終わったら「続行」ボタンをクリックします。なお、Web
+PI でインストールした場合は、名前付きインスタンスになり、インスタンス名が SQLExpress になります。<br />
+ <img src="/img/m/3333/web_pi04.jpg" width="500" height="520" alt="web_pi04.png"/></p>
+
+<p>２－５．インストールが開始されます。SQL Server 2008 Express と SSMS
+を合計すると、ファイル容量が300MB近くあるので、相当時間はかかりますが、インストールは自動でできます。<br />
+ <img src="/img/m/3318/web_pi04_500x343.jpg" width="500" height="343" alt="web_pi05.png"/></p>
+
+<p>２－６．インストールが完了したら、以下の画面が表示されます。<br />
+ <img src="/img/m/3328/web_pi07_500x404.jpg" width="500" height="404" alt="web_pi07.png"/></p>
+
+<p><strong>3.&nbsp;Umbraco&nbsp;のインストール</strong><br />
+ 次にumbraco をインストールします。</p>
+
+<p>３－１．Web PI を起動し、右メニューから「Web アプリケーション」を選択します。Umbraco
+のチェックボックスをオンにして、「インストール」ボタンをクリックします。<br />
+ <img src="/img/m/3352/web_pi11_499x370.jpg" width="499" height="370" alt="web_pi11"/></p>
+
+<p>３－２.Umbraco&nbsp;の他に Web Deployment Tool 1.1
+等のインストールされるコンポーネントの一覧が表示されます。ライセンス条項に同意する必要があるので、「同意する」ボタンをクリックします。<br />
+ <img src="/img/m/3357/web_pi12_500x463.jpg" width="500" height="463" alt="web_pi12"/></p>
+
+<p>３－３.ダウンロードとインストールが開始されます。<br />
+ <img src="/img/m/3362/web_pi13_500x463.jpg" width="500" height="463" alt="web_pi13"/></p>
+
+<p>
+３－４.「サイト情報の入力」画面が表示されます。ウェブサイトは、既存のサイト以外に新規サイトを選択することができます。Umbraco
+はルートディレクトリにインストールする必要があるのでアプリケーション名は空白のままにします。Default Web Site
+にインストールするのであれば、何も変更せず続行ボタンをクリックします。しかし、その場合、Default Web Site
+にインストールしていたファイル等はすべて削除されることに注意してください。<br />
+ <img src="/img/m/3367/web_pi14a_497x370.jpg" width="497" height="370" alt="web_pi14a"/></p>
+
+<p>３－４a.
+新規サイトの場合で、ホスト名でアクセスする場合は、下の図のようにサイト名、物理パス、ホスト名を入力して、「続行」ボタンをクリックします。<br />
+ <img src="/img/m/3372/web_pi14b_497x370.jpg" width="497" height="370" alt="web_pi14b"/></p>
+
+<p>３－４b.
+新規のWebサイトの場合で、IPアドレスでアクセスする場合は、下の図のように、サイト名、物理パス、IPアドレスを入力して、「続行」ボタンをクリックします。ホスト名は空白にしておきます。<br />
+ <img src="/img/m/3377/web_pi14c_497x370.jpg" width="497" height="370" alt="web_pi14c"/></p>
+
+<p>
+３－５.「アプリケーション情報の入力」画面が表示されるので、データベースに関する情報を入力してやります。データベース管理者の欄には、「ビルトインＳＱＬＳerver
+システム管理者アカウント」であるsaを入力し、データベース管理者のパスワードの欄には、２－４で指定した管理者（sa）のパスワードを入力します。Database
+Username と Database Name については、規定のままでもかまいませんが、好みにより変更もできます。Database
+Password を設定して、「続行」ボタンをクリックします。<br />
+ <img src="/img/m/3382/web_pi15_499x670.jpg" width="499" height="670" alt="web_pi15"/></p>
+
+<p>３－６.以下の画面が表示されれば、インストールは完了です。Launch your web application
+をクリックすると Umbraco のインストールが開始されます。以下のインストールのメモは、<a
+href="/fc/vista-umbraco-settings/">Umbraco のインストール</a>にあります。<br />
+ <img src="/img/m/3387/web_pi17_500x343.jpg" width="500" height="343" alt="web_pi17"/></p>
+
+<p><strong>※　ホスト名等の設定の方法について</strong></p>
+
+<p>新規サイトにインストールした場合の<a
+href="/personal-site/web-site/#hostname">ホスト名等の設定の方法</a>につては、<a
+href="/personal-site/web-site/#hostname">こちらにメモ</a>をしています。</p>

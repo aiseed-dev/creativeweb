@@ -1,0 +1,50 @@
+
+<p>設定ファイルの変更をします。</p>
+
+<h4><span class="status-body"><span
+class="entry-content">1．Web.config ファイルの変更</span></span></h4>
+
+<p style="margin-left: 40px;">
+下の太字の部分を修正してメールサーバーの設定をします。&nbsp;<br />
+ &lt;!-- This Replaces the old umbracoSmptpServer
+config--&gt;<br />
+ &lt;system.net&gt;<br />
+ &lt;mailSettings&gt;<br />
+ &lt;smtp&gt;<br />
+ &lt;network host=<span>"<strong>127.0.0.1</strong>"</span>
+userName=<span>"<strong>username</strong>"</span>
+password=<span>"<strong>password</strong>"</span> /&gt;<br />
+ &lt;/smtp&gt;<br />
+ &lt;/mailSettings&gt;<br />
+ &lt;/system.net&gt;</p>
+
+<h4>2．<span class="status-body"><span
+class="entry-content">tinyMceConfig.config
+ファイルの変更</span></span></h4>
+
+<p>Umbraco に組み込まれている HTML エディター tinyMce については、tynyMceConfig.config
+を修正することにより設定を変更することができます。自分の場合には、以下の2項目を修正しています。詳しくは tinyMce の<a
+href="http://wiki.moxiecode.com/index.php/TinyMCE:Configuration">設定のドキュメント</a>を見てください。</p>
+
+<p style="padding-left: 30px;">
+<strong>テーブルで空白セルが削除されないように変更</strong></p>
+
+<p style="padding-left: 30px;">
+デフォルトの設定だと、テーブルで空白セルが削除されてしまいます。日本語ではテーブルをよく使うので結構気になるところです。修正は、&lt;validElements&gt;内で、次の通り変更します。（
+<a
+href="http://wiki.moxiecode.com/index.php/TinyMCE:Configuration/valid_elements">
+documentation</a>）<br />
+ -th → #th<br />
+ -td → #td</p>
+
+<p style="padding-left: 30px;"><strong>先頭のスペースが削除されないように変更（FireFox
+を使用する場合のみ）</strong></p>
+
+<p style="padding-left: 30px;">FireFox
+の場合には、デフォルトの設定だと先頭のスペースが、半角スペースも全角スペースもすべて削除されてしまいます。以下の修正を行うと、半角スペースについては、削除されないようになります。（
+<a
+href="http://wiki.moxiecode.com/index.php/TinyMCE:Configuration/entity_encoding">
+documentation</a>）<br />
+ &lt;config key="entity_encoding"&gt;raw&lt;/config&gt;&nbsp;
+→<br />
+ &lt;config key="entity_encoding"&gt;named&lt;/config&gt;</p>

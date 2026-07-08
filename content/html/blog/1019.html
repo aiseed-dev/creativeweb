@@ -1,0 +1,97 @@
+<p>新しい情報を<a href="/blog/2014/02/8679">Azure の日本リージョンが開設されたので AWS と比較してみた</a>にメモしました。（2014/2/27追加）</p>
+<p>Microsoft が運営するクラウドサービスWindows Azure で仮想マシン（Virtual Machine 以下VM）の正式提供が始まりました。Azure VM では、Windows Server や Linux Server が提供され、Amazon EC2 からの移行も容易なので価格の比較をしてみました。</p>
+<table border="1" cellspacing="0" cellpadding="0" style="height: 110px; width: 519px;">
+<tbody>
+<tr>
+<td width="94" valign="top">サーバー種別</td>
+<td colspan="2">
+<p align="center">Windows Server</p>
+</td>
+<td colspan="2">
+<p align="center">Linux</p>
+</td>
+</tr>
+<tr>
+<td>短期・長期</td>
+<td>
+<p align="center">短期（/時間）</p>
+</td>
+<td>
+<p align="center">長期(/月）</p>
+</td>
+<td>
+<p align="center">短期（/時間）</p>
+</td>
+<td>
+<p align="center">長期(/月）</p>
+</td>
+</tr>
+<tr>
+<td>
+<p align="left">Azure VM XS</p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1.67</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1,246</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1.67</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1,246</span></p>
+</td>
+</tr>
+<tr>
+<td width="94" valign="top">Azure VM S</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\7.48</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\5,564</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\4.99</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\3,737</span></p>
+</td>
+</tr>
+<tr>
+<td>EC2 Micro</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.04(\4.0)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\2,327</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.027(\2.7)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\1,217</span></p>
+</td>
+</tr>
+<tr>
+<td>EC2 Small</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.12(\12.0)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\5,714</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">$0.088(\8.8)</span></p>
+</td>
+<td>
+<p align="right"><span style="font-family: 'ＭＳ 明朝';">\3,477</span></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>※1ドル=100円とした。EC2のWindows は、EBSが30GB必要になるのでその料金も含めている。</p>
+<p>この表を見ると、同じクラスだったら Amazon EC2 より Azure の CPU 性能が上なので、AWS への対抗が明確に表されています。</p>
+<p>特に大きい特徴としては、Windows Server の XS の価格が押さえられているということです。要するに、Microsoft としては、初心者が最初に使うサーバーの価格を抑えて Windows Server の利用を増やしたいという意図がはっきりしています。スタートアップ時のサーバー経費は結構負担になるものなので、低価格のレンタルサーバーでは十分でない場合の有力な選択肢となると思います。</p>
+<p>日本で Windows Azure を使う場合の欠点は、データセンターが香港にあって少し遅延があるのに対して、AWS の方はデータセンターが東京にあるということです。CDN を利用すれば、東京にエッジサーバーがあるのでかなり改善はできます。</p>
+<p>Windows Azure 仮想マシン料金 <a href="http://www.windowsazure.com/ja-jp/pricing/details/virtual-machines/" title="http://www.windowsazure.com/ja-jp/pricing/details/virtual-machines/">http://www.windowsazure.com/ja-jp/pricing/details/virtual-machines/</a><br /> Amazon EC2 料金表 <a href="http://aws.amazon.com/jp/ec2/pricing/" title="http://aws.amazon.com/jp/ec2/pricing/">http://aws.amazon.com/jp/ec2/pricing/</a></p>

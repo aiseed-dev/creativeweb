@@ -1,0 +1,251 @@
+<div class="panel-body">
+  <img src="/img/manga/tumblr-3/tumblr-manga-3.png" alt="Tumblrでポートフォリオを作ろう（indexトップページ,パーマリンク記事ページの振り分ける）（３） | マンガでなれる？Webデザイナー講座" class="img-thumbnail">
+<br><br>
+     <div class="col-md-10 col-md-offset-1">
+
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>今回のようなサンプルのポートフォリオ（シングルページ）<br><a href="http://portfolio.designlabo-mika.com/" target="_blank">http://portfolio.designlabo-mika.com/</a>の場合は
+index用とパーマリンク用でメニューのリンク内容を変えています。
+<br><br>
+トップページではメニューのリンクを押すと
+各コンテンツの位置へ移動するようにしてあります。
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+<img src="/img/manga/tumblr-3/tumblr-manga-3-01.png" alt="1.トップページのリンク" class="img-responsive">
+<br>
+<img src="/img/manga/tumblr-3/tumblr-manga-3-02.png" alt="1.トップページのリンク" class="img-responsive">
+<br>
+<p>記事ページでは制作実績一覧を並べて表示していないため<br>
+記事ページのメニューではトップページが表示されるように設定します。
+</p>
+<pre>
+▼トップページのメニューリンク
+ <code>&lt;a href="#nav2"&gt;</code>制作実績 <code>&lt;/a&gt;</code>
+
+▼記事ページのメニューリンク
+ <code>&lt;a href="/"&gt;</code>制作実績<code>&lt;/a&gt;</code>
+</pre>
+
+
+<p>このようにトップページと記事ページで見せたいコンテンツが変わる場合に<br>
+    <span class="text-danger">{block:IndexPage}</span>と<span class="text-danger">{block:PermalinkPage}</span>の独自タグが便利です。</p>
+
+<p>コーディングする順番としては下記の通りになります。
+<br><br>
+①indexページ（トップページ）<br>
+②パーマリンクページ（記事ページ）
+<br><br>
+
+カスタマイズの詳細はTumblrの公式ドキュメントでカスタマイズ方法の確認ができます。
+<a href="https://www.tumblr.com/docs/en/custom_themes" target="_blank">https://www.tumblr.com/docs/en/custom_themes</a>
+</p>
+<hr>
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">1.　固定ページ（index）を作成する
+</h4>
+ <div class="col-md-12">
+<img src="/img/manga/tumblr-3/tumblr-manga-3-03.png" alt="1.　固定ページ（index）を作成する" class="img-responsive">
+<br><br>
+
+<p>赤色のコードのように独自タグを追加する事によって<br>
+トップページに表示させたいコンテンツを表示することができます。
+</p>
+
+<pre>
+<span class="text-danger">
+{block:IndexPage}
+{block:Posts}
+{/block:Posts}
+{/block:IndexPage}
+</span>
+</pre>
+
+<p>Tumblrテーマのコードは1ページでトップページ、記事ページ全てを<br>
+１枚のテンプレートとして管理するのでどうしてもコードが長くなりがちです。
+<br><br>
+そこでわかりやすいように独自タグを入れる手前で
+コメントをつけることをお勧めします。</p>
+
+<hr>
+<p>▼下記のナビに使用しているタグですが固定ページを作成した時にメニューに表示される独自タグです。<br>
+（TumblrもWordPressのように 投稿側で固定ページ記事を作成することが可能です）
+</p>
+
+<pre>
+<span class="text-danger">
+{block:HasPages}
+{block:Pages}
+ <code>&lt;li&gt;</code>
+ <code>&lt;a href="{URL}"&gt;</code>{Label} <code>&lt;/a&gt;</code>
+ <code>&lt;/li&gt;</code>
+{/block:Pages}
+{/block:HasPages}
+</span>
+</pre>
+
+<p>
+    　他、<code>&lt;a href=“/ask”&gt;</code>＝「質問する」ページ、<code>&lt;a href=“/archive”&gt;</code>＝「アーカイブ」ページ、がメニューに表示されるようにしています。
+</p>
+
+<hr>
+<b>▼コード参考</b>
+<p data-height="268" data-theme-id="20150" data-slug-hash="wKVNPQ" data-default-tab="html" data-user="mikakurimoto" class='codepen'>See the Pen <a href='http://codepen.io/mikakurimoto/pen/wKVNPQ/'>1.固定ページ（index）を作成する</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+<script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">2.　トップページに投稿タイプごとにpost記事を出力する独自タグを入れる
+</h4>
+
+<img src="/img/manga/tumblr-3/tumblr-manga-3-04.png" alt="1.Tumblrとは？" class="img-responsive">
+<br><br>
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <colgroup>
+            <col class="col-xs-1">
+                <col class="col-xs-7">
+        </colgroup>
+        <thead>
+            <tr>
+                <th>独自タグ</th>
+                <th>コードの説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row"> <code>{block:IndexPage}{block:Posts}</code> </th>
+                <td><span class="text-danger">{block:IndexPage}{block:Posts}</span>の独自コードのみでは投稿した記事を表示させることができません。
+<br><br>
+そこで下記の「コード参考」のように各投稿内容によって<code>&lt;article&gt;</code>の中に独自タグを入力し記事が表示されるようにします。</td>
+            </tr>
+            <tr>
+                <th scope="row"> <code>{TagsAsClasses}</code> </th>
+                <td><span class="text-danger">{TagsAsClasses}</span>はタグに「blog」と入れれば<code>&lt;div class=“blog”&gt;</code>となるように
+投稿（ユーザー）側でスタイルの変更操作が可能になります。</td>
+            </tr>
+            <tr>
+                <th scope="row"> <code>{PostType}</code> </th>
+                <td><span class="text-danger">{PostType}</span>も同様に現在の投稿タイプの名前がclassに出力されます。</td>
+            </tr>
+            <tr>
+                <th scope="row"> <code>{block:ContentSource}</code> </th>
+                <td><span class="text-danger">{block:ContentSource}</span>はソースが投稿コンテンツに対し指定された場合にレンダリングされます。</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<b>▼コード参考</b>
+<p data-height="268" data-theme-id="20150" data-slug-hash="rOXPGV" data-default-tab="html" data-user="mikakurimoto" class='codepen'>See the Pen <a href='http://codepen.io/mikakurimoto/pen/rOXPGV/'>2.トップページに投稿タイプごとにpost記事を出力する独自タグを入れる</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+<script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+
+<hr>
+<p>
+<code>&lt;article&gt;</code>内にタグ{block:Tags}や投稿日付、リブログ／ライクボタン、リアクション件数も表示されるように
+    下記のコードも追加します。</p>
+
+<b>▼コード参考</b>
+<p data-height="268" data-theme-id="20150" data-slug-hash="OyKdxw" data-default-tab="html" data-user="mikakurimoto" class='codepen'>See the Pen <a href='http://codepen.io/mikakurimoto/pen/OyKdxw/'>article内 のタグ{block:Tags}や投稿日付、リブログ／ライクボタン、リアクション件数</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+<script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+<hr>
+
+
+<!--見出し説明-->
+<h4 class="alert alert-dismissible alert-info">3.　記事ページ（パーマリンクページ）を作成する
+</h4>
+
+<img src="/img/manga/tumblr-3/tumblr-manga-3-05.png" alt="3.　記事ページ（パーマリンクページ）を作成する" class="img-responsive"><br>
+<br>
+<p>indexページが完成後はindexページのコードをコピー＆ペーストして<br>
+その下へパーマリンクページを作成します。
+<br><br>
+追加するコードは下記になります。
+</p>
+
+<pre>
+<span class="text-danger">
+{block:PermalinkPage}
+{block:Posts}
+{/block:Posts}
+{/block:PermalinkPage}
+</span>
+</pre>
+
+<b>▼コード参考</b>
+<p data-height="268" data-theme-id="20150" data-slug-hash="WQVPZP" data-default-tab="html" data-user="mikakurimoto" class='codepen'>See the Pen <a href='http://codepen.io/mikakurimoto/pen/WQVPZP/'>3.記事ページ（パーマリンクページ）を作成する</a> by Mika (<a href='http://codepen.io/mikakurimoto'>@mikakurimoto</a>) on <a href='http://codepen.io'>CodePen</a>.</p>
+<script async src="//assets.codepen.io/assets/embed/ei.js"></script>
+<hr>
+
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika02.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>長くなりましたが、Tumblrではこういう形でトップページ(IndexPage)と記事ページ(PermalinkPage)の振り分けをしています。<br><br>
+            Tumblrの独自タグは<span class="text-danger">{block:IndexPage}{/block:IndexPage}</span>のようにHTMLタグの間に追加するだけなので
+公式ページの解説を読むだけである程度は<br>
+        初心者の人でもわかるとは思います。
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+
+
+<!--ヨーコ吹き出し文-->    
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/yoko03.png" alt="yoko" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>むむ〜。簡単なような複雑なような。。。<br>
+そういえば<span class="text-danger">{text:Title1 Name}</span>や<span class="text-danger">{text:Title1 Description}</span>は<br>
+Tumblrの独自タグ一覧でなかったような気がするんですけどどんな意味があるんですか？？
+</p>
+    </div>
+</div>
+      </div>
+    </div>
+<!--ミカ吹き出し文-->
+<div class="media">
+      <div class="media-left">
+          <img data-holder-rendered="true" src="/img/manga/mika01.png" alt="mika" class="media-object img-circle">
+      </div>
+      <div class="media-body">
+      <div class="popover right show" style="position:relative;">
+    <div class="arrow"></div>
+    <div class="popover-content">
+        <p>それは、私が<b class="text-primary">「テーマオプション」</b>として作った<b class="text-warning">「カスタムテキスト」</b>なので公式サイトで探しても載ってないですよ。<br>
+TumblrではデザインをHTMLやCSSを編集しなくても<br>
+管理画面で簡単に変更できるように自分自身で「カスタムテキスト」を作ることが可能です！<br><br>
+
+<b class="lead">次回から「テーマオプション」の追加方法やその他の機能をTumblrで使えるようにカスタマイズしていきます。</b>
+        </p>
+        </div>
+</div>
+      </div>
+    </div>
+    <br>
+
+      </div>
+</div>
+</div>

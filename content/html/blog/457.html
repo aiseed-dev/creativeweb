@@ -1,0 +1,9 @@
+<p>mojoPortal が 2.3.3.9 にバージョンアップしました。今回のバージョンアップの一番大きな変更点は、Artsteer で作成した html テンプレートを使って mojoPortal のスキンを作成することが容易になったことです。Artisteer の html テンプレートを使用したスキンの作成の手順の概要は以下のとおりです。Artisteer は、ウェブページのテンプレートを簡単に作成してくれる便利なソフトなので活用する機会も出てくるのではないかと思います。また、Artisteer のライセンスを持っていない場合は、「<a href="http://freetemplates.quickersite.com/r/free-website-templates.html">Download 300+ Free Web Templates</a>」のサイトからArtisteer で作成したフリーのテンプレートをダウンロードすることができるので、それを利用することができます。</p>
+<p>１．/Data/Sites/1/skins/ フォルダーに、スキンのための新規フォルダーを作成する（フォルダーの名前がスキンの名前になるので適当な名前をつけます）。なお、1 は、サイトの ID で、マルチサイトで運用している場合は、別の ID になります。</p>
+<p>２．Artisteer のテンプレートで、メニューがヘッダーの上部にある場合には、Data/Sites/skins/artisteer-greenlagoon フォルダーの中身を、下部にある場合には、/Data/skins/artisteer-swirly1 フォルダーの中身をコピーして、新しく作成したフォルダーに貼り付けます。なお、images フォルダーの中身については、コピーする必要はありません。</p>
+<p>３．Artiteer の html テンプレートは、以下のようなファイルから構成されているので、これらのファイルをすべてコピーして、新しく作成したフォルダーに上書きします。page.html ファイルは、実際には必要はありませんが、オリジナルのデザインとスキンのデザインとを比較するのに使用します。</p>
+<p><a href="/img/w/2010/03/image.png"><img width="147" height="144" src="/img/w/2010/03/image_thumb.png" alt="image" border="0" style="display: inline; border: 0px;"/></a> </p>
+<p>４．style-artisteer-overrides.css ファイルの .art-contentLayout .art-content-narrow の width を調整します。</p>
+<p>５．stylemojo.css ファイルで若干の調整が必要です。</p>
+<p>６．カラースキームにより、styleaspcalander.css, styledatacalendar.css, styleblog.css 等の機能のcssファイルの修正をおこないます。</p>
+<p>７．デザインにあわせて、jQueryUI テーマの変更をします。</p>

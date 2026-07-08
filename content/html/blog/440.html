@@ -1,0 +1,20 @@
+<p><a href="http://pp22.net/">N2 CMS のページ</a>を <a href="http://n2cms.com/">N2 CMS</a> で作成してみました。N2 CMS は、スウェーデンの Cristian Libardo 氏が開発した軽量の CMS で、レスポンスがよく、WebForm だけでなく ASP.NET MVC にも対応しています。軽くて画面から直ぐに編集できるなど優れた部分がたくさんある CMS なので、ASP.NET で CMS を利用したい場合には、Umbraco や mojoPortal と同じように検討の対象にしてください。</p>
+<p>ActiveWeb でのインストールの手順は、以下のとおりです（現在は、ExpressWeb に移転）。</p>
+<h5>１．N2 CMS のダウンロード</h5>
+<p><a href="http://www.codeplex.com/Release/ProjectReleases.aspx?ProjectName=n2">Codeplexのダウンロードのページ</a>から、WebForms Templates Starter Kit (with C#/VB.NET integration project)をダウンロードして、展開します。</p>
+<h5>２．Web ディレクトリの作成及びアップロード</h5>
+<p>ActiveWebのコントロールパネルで、Web ディレクトリを作成（作成の方法は<a href="http://www.activeweb.jp/tabid/102/Default.aspx">こちら</a>、ここでは、n2 とします）します。設定は、デフォルトのままで問題ありません。作成したディレクトリに展開したファイルをアップロードします。</p>
+<h5>３．パーミッションの設定</h5>
+<p>コントロールパネルのファイルマネージャを使用して、App_Data と upload のディレクトリに対して、Plesk IIS User と Plesk IIS WP User のユーザーに編集を許可にして、SQLite のデータベースへの書き込みできるようにするとともに、N2 CMS の管理画面から画像等のファイルをアップロードできるようにします。</p>
+<h5>４．ディレクトリにアクセス</h5>
+<p>ブラウザーでインストールしたディレクトリ/n2/にアクセスすると、以下の画面になります。installation wizard をクリックします。</p>
+<p><a href="/img/w/2010/02/image.png"><img width="583" height="272" src="/img/w/2010/02/image_thumb.png" alt="image" border="0" style="display: inline; border: 0px;"/></a><br /> 以下の図のように、インストール・ウィザードが起動されます。アドバイスのとおり step 4 のRoot node のタブをクリックします。</p>
+<p><a href="/img/w/2010/02/image1.png"><img width="576" height="218" src="/img/w/2010/02/image_thumb1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>Root Node と Start page の設定をします。</p>
+<p><a href="/img/w/2010/02/image2.png"><img width="580" height="222" src="/img/w/2010/02/image_thumb2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>step 5 でEdit をクリックすると、以下のような管理画面が起動されます。管理画面は、/n2/edit にアクセスすることで直接起動できます。</p>
+<p><a href="/img/w/2010/02/image3.png"><img width="585" height="239" src="/img/w/2010/02/image_thumb3.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<h5>５．Web.config の設定</h5>
+<p>以上のとおり、n2 cms は、Web.config を設定しなくても動作します。管理画面へは、ユーザー名:admin パスワード:changeme でログインできます。デフォルトのユーザー名とパスワードは、Web.config に記述されているので、変更をしておきます。また、データベースとして SQL Server や MySQL を使用したい場合は、Web.config の接続文字列を修正することで設定できます。</p>
+<h5>６．MVC版のインストール</h5>
+<p>以上の説明では、WebForm 版のインストールの手順になっています。実際には、<a href="http://pp22.net/">N2 CMS のページ</a>は、MVC 版を使って作成しました。MVC 版のインストールは、N2 CMS のバージョン 1.5 では、プレビュー版で、現在開発中のソースを使用した方がいいということなので、開発中のものを使用しています。詳しくは、<a href="http://pp22.net/">N2 CMS のページ</a>にメモをしたいと思っています。</p>

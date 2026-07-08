@@ -1,0 +1,37 @@
+<p><a href="http://www.microsoft.com/azure/sql.mspx">SQL Azure</a> のCTP版の提供が8月18日から開始されていましたが、SQL Azure CTP のinvitation code が送られてきたので、<a href="http://www.microsoft.com/azure/">Windows Azure</a> とSQL Azureを試しています。ストレージとして、SQL Sever のみを使っているアプリケーションの場合は容易に Windows Azure 用にに変換して公開することが可能です。</p>
+<p>SQL Azure は、SQL Server 2008 をベースにしていますが、SQL Server Management Studio（SSMS） のオブジェクト エクスプローラ等のGUIツールは、まだ利用できないということで、クエリのみが利用できるという状況です。今後のツール類の整備に期待したいと思います。</p>
+<p>マニュアルは、現状では <a href="http://www.microsoft.com/azure/trainingkit.mspx">Windows Azure Platform Training Kit（August 2009 Update）</a> を見ろということのようです。SQL Azure の使い方について少しメモ書きをしておきます。</p>
+<h5>1.SQL Azure への接続</h5>
+<p>1-1.SSMS を起動します。サーバーへの接続画面が表示されますがキャンセルボタンをクリックします。 <br />1-2.「 新しいクエリ」ボタンをクリックします。SQL Azure へ接続する場合は、常にクエリからになります。 <br /><a href="/img/w/2009/08/image8.png"><img width="342" height="132" src="/img/w/2009/08/image_thumb8.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> <br />1-3 サーバーへの接続画面が表示されるので、管理者でサーバーに接続します。 <br />サーバー名は、server_name.ctp.database.windows.net server_nameは、管理画面のServer Name: で表示されるサーバー名です。 <br />認証は、SQL Server 認証 を選択します。 <br />ログインは、管理画面のServer Admin: に表示される管理者を入力します。 <br />パスワードは、登録したパスワードを使用します。管理画面には「Reset Password」ボタンがあるのでいつでも変更ができます。 <br /><a href="/img/w/2009/08/image9.png"><img width="357" height="270" src="/img/w/2009/08/image_thumb9.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a>  <br />1-4 接続できると以下のエラーメッセージが表示されますが無視します。 <br /><a href="/img/w/2009/08/image10.png"><img width="516" height="117" src="/img/w/2009/08/image_thumb10.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> </p>
+<h5>2. データベースとユーザーの作成</h5>
+<p>SSMSで使えるのは、クエリの画面だけなので、作業はすべてコマンドベースで行います。 <br />2-1. データベースの作成 <br />CREATE DATABASE データベース名 <br />2-2. データベースの一覧の表示 <br />SELECT * FROM sys.databases <br />2-3. ユーザーの作成 <br />CREATE LOGIN ユーザー名 WITH PASSWORD=’パスワード’</p>
+<h5>3. データベースへのユーザー権限の設定</h5>
+<p>Azure SQL では、USE コマンドを使ったデータベースの移動ができません。別のデータベースにアクセスしたい場合は、接続をし直す必要があります。サーバーへの接続画面で、オプションボタンをクリックして、「接続プロパティ」タブを選択して、「データベースへの接続」の項目にユーザー権限の設定をしたいデータベースの名前を入力します。 <br /><a href="/img/w/2009/08/image11.png"><img width="347" height="408" src="/img/w/2009/08/image_thumb11.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>3-1. データベースへのログインを可能にする <br />CREATE USER ユーザー名 FOR LOGIN ユーザー名 <br />3-2. データベースに所有者権限を付与する。 <br />EXEC sp_addrolemember ‘db_owner’, ‘ユーザー名’ <br />以上で作成したユーザーで、新規データベースにログインして、作業ができるようになります。</p>
+<h5>4. データベースの移行</h5>
+<p>既存のデータベースをSQL Azure にインポートしたい場合は、SSMS でエクスポートしたいデータベースのスクリプトを作成して、それでSQL Azure にインポートします。 <br />4-1. スクリプトの作成 <br />SSMSでエクスポートしたいデータベースを選択して、右クリックをして、「タスク」の「スクリプトの生成」を選択します。 <br /><a href="/img/w/2009/08/image12.png"><img width="453" height="374" src="/img/w/2009/08/image_thumb12.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> <br />スクリプト作成ウィザードが起動されます。ウィザードにしたがって入力しますが、スクリプトオプションの設定では次の設定を変更します。 <br />データのスクリプトを作成 True （データもエクスポートしたいため） <br />UDDTs を基本データ型に変換 True （SQL Azure では、ユーザー定義型は利用できない） <br />USE DATABASE のスクリプトを作成 False （SQL Azure では、USE は利用できない） <br />拡張プロパティのスクリプトを作成 False （SQL Azure では、拡張プロパティは利用できない）</p>
+<p>4-2 スクリプトを SQL Azure 用に修正 <br />SQL Azure は、SQL Server 2008 のサブセットであるため、SQL Azure で定義されていない機能を削除していきます。作成したスクリプトファイルをSSMS に読み込んで、以下の変更を行います。</p>
+<ul>
+<ul>
+<li>スクリプトの最初にあるユーザー定義の削除 <br />/****** Object:  User [NT SERVICE]    Script Date: 08/26/2009 19:53:45 ******/ <br />CREATE USER [NT SERVICE] FOR LOGIN [NT SERVICE\MSSQL$SQLEXPRESS] <br />GO</li>
+<li>CREATE TYPE の削除</li>
+<li>ON [PRIMARY] の削除</li>
+<li>NOT FOR REPLICATON の削除</li>
+<li>WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) を <br />WITH (STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF) で置き換える</li>
+<li>XML SCHEMA COLLECTION 文の削除</li>
+<li>CREATE PRIMARY XML INDEXPress 文の削除</li>
+<li>ROWGUIDCOL の削除</li>
+<li>SET ANSI_NULLS の削除</li>
+</ul>
+</ul>
+<p>  </p>
+<p>上記以外にも定義されていない機能があるので、SQL Azure に接続して、「解析」ボタンをクリックして、結果を確認してスクリプトを修正していきます。なお、「解析」を実行してもデータベースの更新はおこなわれません。  <a href="/img/w/2009/08/image13.png"><img width="524" height="203" src="/img/w/2009/08/image_thumb13.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>4-3. SQL Azure にインポート</p>
+<p>SQL Azure に接続して、スクリプトを実行すれば、SQL Azure のデータベースにテーブル等がインポートされます。</p>
+<ol>
+<li>テーブル一覧の取得 SELECT * FROM sys.objects</li>
+<li>照合順序の変更（ALTER DATABASE は使用できないため、列単位で指定） <br />ALTER TABLE テーブル名 ALTER COLUMN 列名 列型 COLLATE Japanese_CI_AS</li>
+</ol>
+<h5>5. SQL Azure を使ったアプリケーションの作成</h5>
+<p>ローカルのSQL Server を使ってアプリケションを作成後、Web.config の接続文字列を修正する。Web.config の修正をする場合は以下の接続文字列を参考にして修正します。アプリケーションでの接続は、簡単でした。</p>
+<p>&lt;add name="AdventureWorksLT2008ConnectionString" connectionString="Initial Catalog=HoLTestDB;Data Source=REPLACE_SERVER_NAME.ctp.database.windows.net;encrypt=true;User ID=HoLTestUser;Password=REPLACE_HoLTestUser_PASSWORD;TrustServerCertificate=true;" providerName="System.Data.SqlClient" /&gt;</p>
