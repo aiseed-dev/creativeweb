@@ -122,6 +122,33 @@
 <h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
 <h1>カテゴリー: サイト制作</h1>
 <article>
+    <a class="title" href="/archive/20260710/"><h1 class="titulo-articulo">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</h1></a>
+    <small class="fecha">2026年7月10日</small>
+    <div class="texto"><p>7年ぶりのブログ更新です。このサイトは長く ASP.NET Core で動かしていましたが、このたび全ページを静的HTMLに作り直しました。その作業で一番考えさせられたのが「問い合わせフォーム」でした。サイト制作では当たり前のように付ける部品ですが、実はサイトの中で一番危ない場所です。今日はその話を書きます。</p>
+
+<h2>フォームはサイトで一番狙われる場所</h2>
+<p>WordPress サイトへの侵入経路は、本体よりもプラグインが大半を占めます。その中でも問い合わせフォームのプラグインは特別です。ほぼすべてのサイトに入っているからです。定番のフォームプラグインは数百万サイトで使われており、ひとつ脆弱性が見つかると、その数百万サイトが同時に攻撃対象になります。攻撃側から見れば、フォームは「外部の入力を受け取ってサーバーで処理する」機能そのものなので、探す価値が最も高い入口です。</p>
+
+<h2>スパム対策は「防御側だけがお金を払う」構造になりがち</h2>
+<p>フォームを置けばスパムが来ます。長年の定番だった CAPTCHA(画像認証)は、AI が実用レベルで突破できるようになりました。Google の reCAPTCHA は従量課金の Enterprise 版へ誘導が進んでいますが、これは判定(アセスメント)ごとの課金で、<strong>防御に成功した判定にも課金されます</strong>。つまり攻撃されるほど請求が増える。ボットは無料で殴り続けられるのに、防御側は殴られるたびに支払う——この構造自体がおかしいと思いませんか。</p>
+
+<h2>自動返信つきフォームは「踏み台」になる</h2>
+<p>意外に知られていない問題がもうひとつあります。メールアドレスを入力すると自動返信が飛ぶフォームは、他人のメールアドレスを大量に入力されると、迷惑メールの発信源になります(メールボム)。自分のドメインの送信評価が下がり、本来のメールまで届かなくなる。対策には送信頻度の制限や、制限に達しても攻撃側に悟らせない応答設計が必要ですが、そこまで作り込まれた問い合わせフォームはまれです。</p>
+
+<h2>放置されたフォームが一番危ない</h2>
+<p>そしてサイトは、作ったあとに放置されます。更新が止まった WordPress のフォームは、脆弱性が公表されても直されないまま公開され続けます。この「放置された WordPress に何が起きるか」は、当サイトの漫画の新シリーズ<a href="/manga/cms-risk/page1/">「WordPressの危険性編」</a>で描いていますので、あわせてどうぞ。</p>
+
+<h2>それで、どうしたか</h2>
+<p>このサイトが選んだ答えは、<strong>公開サイトから動的な処理をなくす</strong>ことでした。全ページを静的HTMLにすれば、フォームの脆弱性も、サーバーの侵入も、そもそも実行されるプログラムが無いので起きません。</p>
+<p>問い合わせは、メールで受けることにしました。フォームと違って送信者の実アドレスで届くので、本人性の確認にもなります。スパムは受信側のフィルタで防ぎます——これは送信側(フォーム)の防御よりずっと枯れた、実績のある技術です。</p>
+<p>静的サイトの配信は Cloudflare Pages の無料枠で足ります。デプロイ用には <a href="https://pypi.org/project/cf-publish/">cf-publish</a> という小さな CLI を作って PyPI に公開しました(<code>pip install cf-publish</code>)。ビルドしたフォルダを1コマンドで公開でき、失敗してもロールバックできます。このサイトも同じ方法で公開しています。</p>
+
+<h2>まとめ</h2>
+<p>問い合わせフォームは「無料の小機能」ではありません。継続的な防御・監視・スパム対策のランニングコストを伴う、サイトで一番危ない機能です。サイトを作る(作り直す)ときには、一度立ち止まって考えてみてください——そのフォーム、本当に必要ですか。メールではだめですか。</p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a> | <a href='/blog/categories/IT%E6%A5%AD%E7%95%8C/'>IT業界</a><br /></div>
+<article>
     <a class="title" href="/archive/20170111/"><h1 class="titulo-articulo">Bootstrap 4 Alpha 6 を使ってみた</h1></a>
     <small class="fecha">2017年1月11日</small>
     <div class="texto"><p>Bootstrap 4 Alpha 6 が1月6日に公開されました。今回のバージョンでかなり完成に近づいたと思うので、テスト的に使ってみました。次は、Beta になる予定で、残っている Issues の数もそれほど多くないので、基本的な所での変更はあまりないだろうと思っています。</p>
@@ -230,23 +257,7 @@
 <p>ブログの筆者が言うようにWeeblyは「なかなか素敵」です。</p>
 <p> </p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/9929/"><h1 class="titulo-articulo">短時間で大量のアクセスがあったけど、どう対応する？</h1></a>
-    <small class="fecha">2014年6月27日</small>
-    <div class="texto"><p>最近、テレビ番組のクイズの関係で自分の Webサーバーに短時間で大量のアクセスがあったので、その時の様子を参考までにメモをしておきます。アクセスについてはスマートフォンからが殆どで、テレビを見ながらスマートフォンを使っている人が多いようです。</p>
-<p>下の図がそのアクセスの状況をグラフにしたもので21時56分には、1分間で3,500PVもの処理をしていました。時間に直すと21万PVなので、月1千万PVのアクセスにも余裕で対応できそうです。</p>
-<p><a href="/img/m/44987/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_4.png"><img width="584" height="432" src="/img/m/44992/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
-<p> </p>
-<p>最近は、スマートフォーンの普及でいつどこからでもアクセスできるようになったので、テレビやSNSで話題になったことをすぐにアクセスする人が増えており、短時間にアクセスが集中する傾向が強くなっています。</p>
-<p>こういうアクセスにどう対応するかですが、今回も2分間だけのアクセスなので、あらゆる場合に対応するというのはコストからいって無理なように思います。でも、短時間で多くのアクセスが一気に来るような事態は今後増加していくと思うので、レスポンスタイムを短くするとか、時間のかかる処理を改善しておくとかいう日頃の努力が重要だと思っています。</p>
-<h4>サーバー等のスペック</h4>
-<p>サーバー: AWS m1.medium <br />サーバーOS: Windows Server 2012 <br />使用しているソフトウェア: ASP.NET MVC 4, Umbraco</p>
-<p>この時の CPU の負荷を CloudWatch で見ると最大で70%になっています。</p>
-<p><a href="/img/m/44997/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_6.png"><img width="644" height="307" src="/img/m/45002/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
-</div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a> | <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <span class="page-number">Page 1 of 20 </span>
     <a class="older-posts" href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/page/2/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
 </div>
@@ -282,6 +293,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -296,10 +311,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

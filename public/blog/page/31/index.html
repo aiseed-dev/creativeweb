@@ -121,6 +121,17 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/668/"><h1 class="titulo-articulo">ActiveWeb の ASP.NET アプリケーションでエラーが発生</h1></a>
+    <small class="fecha">2010年10月17日</small>
+    <div class="texto"><p>最近このサイトでエラーがよく発生するようになったので、customErrors mode を Off にすると、以下の図のように Validation of viewstate MAC failed というエラーが発生していました。</p>
+<p><a href="/img/w/2010/10/activeweb11.png"><img width="457" height="113" src="/img/w/2010/10/activeweb11_thumb.png" alt="activeweb11" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>このエラーは、以前に紹介した <a href="/wp/?cat=18">ExpressWeb の注意！</a>と同じで、ActiveWeb も Webファームに移行したようです。</p>
+<p>対策については、ルートディレクトリのweb.config ファイルに、&lt;machineKey&gt;タグを以下のように &lt;system.web&gt; タグ内に記述してやります。なお、&lt;machineKey&gt;タグは、<a href="http://aspnetresources.com/tools/keycreator.aspx">http://aspnetresources.com/tools/keycreator.aspx</a> で作成することができます。</p>
+<p>&lt;system.web&gt; <br />… <br />&lt;machineKey validationKey="xxxx" decryptionKey="xxxx" validation="SHA1" decryption="AES" /&gt; <br />&lt;/system.web&gt;</p>
+<p>※補足 <br /><a href="/wp/?cat=18">ExpressWeb の注意！</a>でもう一つの system.weServer セクションの handlers セクションが削除される問題についても改善できてません。日本の Windows の共用サーバーの利用者が少数なのでというあたりがあるのかなと思います。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
     <a class="title" href="/archive/665/"><h1 class="titulo-articulo">mojoPortal が 2.3.5.4 にバージョンアップ</h1></a>
     <small class="fecha">2010年10月12日</small>
     <div class="texto"><p>mojoPortal が 2.3.5.4 にバージョンアップしています。今回のバージョンアップの主な内容は、Microsoft から9月29日に公開された .NET Framework の<a href="http://www.microsoft.com/japan/technet/security/bulletin/ms10-070.mspx">セキュリティバッチ</a>に対する対応です。</p>
@@ -169,14 +180,6 @@
 <p><a href="/img/w/2010/09/image4.png"><img width="296" height="268" src="/img/w/2010/09/image_thumb4.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a> <a href="/img/w/2010/09/image5.png"><img width="295" height="265" src="/img/w/2010/09/image_thumb5.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
 </div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
-<article>
-    <a class="title" href="/archive/641/"><h1 class="titulo-articulo">Windows VPS レンタルサーバーの使い道</h1></a>
-    <small class="fecha">2010年9月16日</small>
-    <div class="texto"><p>Windows VPS で google を検索していて気がついたのですが、Windows VPS が FX（外国為替証拠金取引）ユーザーに大人気のようです。FX ユーザーは、Windows VPS で MetaTrader4 等のFX自動売買用ソフトを使って 24時間取引をしているそうです。確かに Windows VPS だとリモートデスクトップの機能を使えば、デスクトップパソコンと同じように操作することができます。それに、Linux VPS ではだめで Windows VPS でなければ動作させることができません。FX ユーザに Windows VPS が人気というのも理解できるところです。</p>
-<p>日本では、Windows サーバーのレンタルには人気がないようで、お名前ドット.com では、Windows サーバーのレンタルはしていないのですが、Windowsデスクトップといって、Winodws Server 2008 R2 のデスクトップ環境を自由にリモート操作できるサービスを提供しています。</p>
-<p>利用目的は何であれ Windows VPS が普及し価格が低下してきているのは、Windows サーバーの普及にはいいことだと思っています。</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/30/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 31 of 50 </span>
@@ -214,6 +217,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -228,10 +235,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

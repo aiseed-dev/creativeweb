@@ -121,6 +121,20 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/7390/"><h1 class="titulo-articulo">Umbraco 7 が公開されています</h1></a>
+    <small class="fecha">2013年11月30日</small>
+    <div class="texto"><p>遅くなりましたが Umbraco 7 が公開されています。下の図のように管理画面の方が一新され、レスポンスがよくなって使いやすくなっています。</p>
+<p><img width="612" height="484" src="/img/m/38573/WindowsLiveWriter_Umbraco7_1411E_image_b7fd6617-ef10-42be-8142-b7bb78802b18.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
+<p>スターターキットの方も下の図のように HTML 5 のレスポンシブルのテーマに変更されています。デフォルトが WebForm から MVC に変更されたので、スターターキットの方も MVC になっています。</p>
+<p><img width="546" height="484" src="/img/m/38578/WindowsLiveWriter_Umbraco7_1411E_image_de5074e8-6eaa-4a6c-873b-f9c6a5f6534d.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
+<p>Umbraco 7 で残念なのは、Url に ASCII コードしか使えなくなったことです。日本語名でコンテンツを作成すると日本語部分が消された Url になってしまいます。日本語名でコンテンツを作りたい場合は、対応方法としては、Document Type に Alias が umbracoUrlName のプロパティを追加して、Url を ASCII コードで入力することで対応できます。具体的には、Setting セクションで、下の図のように、Document Types の Master に新規プロパティを追加します。その時に Alias を umbracoUrlName にしておきます。</p>
+<p><img width="644" height="463" src="/img/m/38583/WindowsLiveWriter_Umbraco7_1411E_image_f26ad17c-ec73-4bf6-8db7-2761db5d7f32.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
+<p>そうすると、コンテンツのセクションで入力画面に下の図のように Url の入力項目が追加され、名前でなくここで入力された Url になります。この項目でも名前の場合と同じで日本語を入力しても Url の方では消されてしまうので、日本語名の Url は使えなくなってしまっています。</p>
+<p><img width="644" height="463" src="/img/m/38588/WindowsLiveWriter_Umbraco7_1411E_image_79dee1ac-37f5-4e12-8bcc-c2f0fa2af27e.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
+<p>Umbraco Issues の <a href="http://issues.umbraco.org/issue/U4-750">U4-750</a> で、Stephan 氏が Unicode も Url で使えるように過去のルーティンも Umbraco Core に追加する。また、IUrlSegmentProvider をオーバーライドすれば自分で好きなように名前から Url を設定できるようになるといっているので、少しソースの方を調べてみようと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/7383/"><h1 class="titulo-articulo">徳島の交通状況 Google Maps API 版をオープンソースで公開しました</h1></a>
     <small class="fecha">2013年11月17日</small>
     <div class="texto"><p>徳島県の県土防災情報システムの中で「徳島県道路通行規制情報 Google Maps API 版」として7年間稼働していたものをベースとして、オープンソースとして GitHub で公開するとともに以下のURLでホームページを公開しました。</p>
@@ -173,22 +187,7 @@
 <p><a href="/img/m/37523/WindowsLiveWriter_3ebc03f9a704_ACB4_image_2.png"><img width="471" height="484" src="/img/m/37528/WindowsLiveWriter_3ebc03f9a704_ACB4_image_thumb.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
 </div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div>
-<article>
-    <a class="title" href="/archive/4387/"><h1 class="titulo-articulo">「気象庁サイトにアクセス100倍 閲覧困難に」とスマートフォン</h1></a>
-    <small class="fecha">2013年9月5日</small>
-    <div class="texto"><p>昨日、台風17号が近づいているということで気象庁のHPにアクセスしたが、台風の進路や気象レーダーの画像が表示されなかった。9時19分に関東でも鳥島近海を震源とする震度4の地震があってＨＰへのアクセスが集中したためのようだ。原因については、朝日新聞デジタルによると</p>
-<blockquote>
-<p>気象庁によると、ふだんホームページを同時に見ているのは２千人程度だが、この日は約１００倍に膨らみ、サーバーやシステムに大きな負荷がかかったという。</p>
-</blockquote>
-<p>アクセスが集中したからということのようだが、真剣に考えないといけないのがスマートフォンの急激な増加への対応である。</p>
-<p>下の図が自分の運営しているサイトの一つの8月分の Google 「ウェブマスター ツール」のグラフである。上の図が通常のPCからの検索の表示回数と自分のサイトへのクリック数、下の図がモバイルからの検索の表示回数と自分のサイトへのクリック数である。検索の表示回数でいうと、PCからは100万回に対して、モバイルからは実に220万回と2.2倍の検索があったということになる。そのうえモバイルは何時何所ででも利用できるので時間的にもアクセスが集中しやすいという特徴がある。</p>
-<p><a href="/img/m/35470/Windows-Live-Writer_db2380df2d30_999A_image_2.png"><img width="690" height="244" src="/img/m/35475/Windows-Live-Writer_db2380df2d30_999A_image_thumb.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
-<p><a href="/img/m/35480/Windows-Live-Writer_db2380df2d30_999A_image_4.png"><img width="693" height="251" src="/img/m/35485/Windows-Live-Writer_db2380df2d30_999A_image_thumb_1.png" alt="image" border="0" style="background-image: none; padding-top: 0px; padding-left: 0px; display: inline; padding-right: 0px; border: 0px;"/></a></p>
-<p>東日本大震災の時にはスマートフォンがそれほど普及していなかったので、気象庁HPは閲覧できた。それから2年半しか経ていないがその間のスマートフォンの普及には著しいものがある。気象庁HPもそれにあわせて10倍とか100倍のアクセスに対応できるようにしないと災害時に使い物にならなくなってしまう。</p>
-<p>対応については、少し古典的にやろうとするのであれば公共機関・大学等に協力してもらってミラーサーバーをたてればいいし、今風にやるのであればパブリッククラウドを使えばいい。どちらもそれほどコストもかからずに対応できるはずである。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/15/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 16 of 50 </span>
     <a class="older-posts" href="/blog/page/17/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -225,6 +224,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -239,10 +242,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

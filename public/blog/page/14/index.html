@@ -121,6 +121,171 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/8638/"><h1 class="titulo-articulo">気象庁 XML を取得するサンプルを PHP から C# にしてみた</h1></a>
+    <small class="fecha">2014年2月21日</small>
+    <div class="texto"><p>自分は、2008年の後半から2009年の前半にかけて、Web を作成するのに、PHP を使うのか ASP.NET で C# を使うべきなのか、それとも Java を使うのか迷った時期がありました。ASP.NET MVC がリリースされ、また、CMS も Umbraco が使えるということで最終的には C# を使うということにしました。</p>
+<p>気象庁が提供する天気予報、気象警報、地震、津波情報などの気象庁 XML の取得については、PubSubHubbub の受信サーバーを用意する必要があります。自分でも受信サーバーをたてていて、最近C#で天気予報を取得するプログラムを書き始めています。気象庁の資料をみていると PHP のサンプルコードが、平成25年3月に開催された<a href="http://xml.kishou.go.jp/seminar/seminarInfo.html">気象庁XML利活用セミナー</a>の<a href="http://xml.kishou.go.jp/seminar/pdf/20130312/03.pdf">気象庁XMLを入手しよう</a>にあったので、そのサンプルコードを C# を使って書いてみました。</p>
+<p>資料のサンプルコードでシンプルな例は以下のとおりです。</p>
+<pre>&lt;?php 
+$method = $_SERVER['REQUEST_METHOD'];
+
+// subscribe (or unsubscribe) a feed from the HUB 
+if ($method == 'GET') { 
+  $hubmode = $_REQUEST['hub_mode']; 
+  $hubchallenge = $_REQUEST['hub_challenge']; 
+  if ($hubmode == 'subscribe' || $hubmode == 'unsubscribe')
+    // response a challenge code to the HUB
+    header('HTTP/1.1 200 "OK"', null, 200);
+    header('Content-Type:text/plain');
+    echo $hubchallenge;
+  }else{
+    header('HTTP/1.1 404 "Not Found"', null, 404)
+  }
+}
+
+// receive a feed from the HUB
+if ($method == 'POST') {
+  // feed Receive
+  $string = file_get_contents("php://input");
+  // feed save
+  $fp = fopen(dateDateTime.UtcNow.ToString('YmdHis') . "_atom" . ".xml", "w");
+  fwrite($fp, $string);
+  fclose($fp);
+?&gt;</pre>
+<p>これと同じものを、ASP.NET MVC の C#で書いた例です。</p>
+<pre>using System;
+using System.IO;
+using System.Web.Mvc;
+using System.Xml;
+
+namespace PuSH.Controllers
+{
+  public class SubscriberController : Controller
+  {
+    // subscribe (or unsubscribe) a feed from the HUB
+    [HttpGet]
+    public ActionResult Index()
+    {
+      string hubMode = Request.QueryString["hub.mode"];
+      string hubchallenge = Request.QueryString["hub.challenge"];
+      if (hubMode == "subscribe" || hubMode == "unsubscribe")
+        // response a challenge code to the HUB
+        return Content(Request.QueryString["hub.challenge"]);
+      else
+        return NotFound();
+    }
+
+    // receive a feed from the HUB
+    [HttpPost]
+    [ActionName("Index")]
+    public ActionResult IndexPost()
+    {
+      // feed Receive
+      var reader = new StreamReader(Request.InputStream);
+      string str = reader.ReadToEnd();
+      // feed save
+      using(var sw = new StreamWriter(DateTime.Now.ToString("yyyyMMddHHmmss) + "_atom.xml"))
+      {
+        sw.Write(str);
+      }
+      return Content("");
+    }
+  }
+}</pre>
+<p>このプログラムだとは、PHP も C#はよく似たものだと思います。C#の方が型の宣言をしないといけないのと、関数名やプロパティ名が長いので、記述量が多くなるように見えますが、型宣言に var が使えてコンパイラーが自動で型を決めてくれるし、関数名等で名前が長いのはVSが補間してくれるので、入力が特に面倒だということはありません。</p>
+<p>次に POST処理の部分を、変更したサンプルが紹介されています。コードは以下のとおりです。</p>
+<pre>// receive a feed from the HUB
+if ($method == 'POST') {
+  // feed Receive
+  $string = file_get_contents("php://input");
+  //feed Parse &amp; XML GET
+  if(FALSE === ($feed = simplexml_load_string($string)))
+  {
+    exit("feed Parse ERROR");
+  }
+  foreach($feed-&gt;entry as $entry)
+  {
+    $url = $entry-&gt;link['href'];
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+    curl_setopt($ch, CURLOPT_HEADER, 0);
+    $fp = fopen(basename($url), "w");
+    curl_setopt($ch, CURLOPT_FILE, $fp);
+    curl_exec($ch);
+    curl_close($ch);
+    fclose($fp);
+  }
+}
+?&gt;</pre>
+<p>これを単純に ASP.NET MVC の C# に変更するだけだったら面白くないので、自分が現在使っているルーチンを紹介したいと思います。</p>
+<pre>追加と変更部分のみ
+using System.ServiceModel.Syndication;
+using Nlog;
+
+    private static Logger logger = LogManager.GetCurrentClassLogger();
+
+    [HttpPost]
+    [ActionName("Index")]
+    public ActionResult IndexPost()
+    {
+      using (XmlReader xmlReader = new XmlTextReader(Request.InputStream))
+      {
+        try
+        {
+          var feed = SyndicationFeed.Load(xmlReader);
+          if (feed != null)
+          {
+            string feedtype = "e"; //定時:regular、随時:extra、地震火山:eqvol、その他:other
+            foreach (var link in feed.Links)
+            {
+              if (link.RelationshipType == "self")
+              {
+                var uris = link.Uri.Segments;
+                feedtype = uris[uris.Length - 1].Split('.')[0]; 
+              }
+            }
+            var xmlWriter = XmlWriter.Create(
+              Server.MapPath("~/App_Data/feed/") + feedtype + DateTime.UtcNow.ToString("yyyyMMddHHmmssfff") + ".xml");
+            feed.SaveAsRss20(xmlWriter);
+            xmlWriter.Close();
+                    
+            logger.Info("ID:{0} Update:{1} Type:{2}", feed.Id, feed.LastUpdatedTime, feedtype);
+            foreach (var item in feed.Items)
+            {
+              string title = item.Title.Text;
+              string name = item.Authors[0].Name;
+              string updatetime = item.LastUpdatedTime.ToString();
+              foreach (var link in item.Links)
+              {
+                logger.Info("{0} {1} Update:{2} uri:{3}", title, name, updatetime, link.Uri);
+                switch (title)
+                {
+                  case "府県週間天気予報":
+                    処理
+                    break;
+                  case "府県天気予報":
+                    処理
+                    break;
+                }
+              }
+            }
+          }
+        }
+        catch(Exception e1)
+        {
+       　　 logger.Error("Feed Error:" + e1.Message);
+        }
+      }
+      return Content("");
+    }</pre>
+<p>ログの記録には、NLog を使っています。まだプログラムを始めたばかりなので、ログを取ったり、RSSをファイルに保存したりしていますが、最終的には、ログやファイルへの保存は最低限にしていこうと思っています。ログを取ってみると、気象庁 XML は、1分間に1回処理が動いてフィードが飛んでくることがわかります。ここで最大で約1分間の遅延があること、また、たまにフィードの送信が遅延することがあるので数分間程度のタイムラグがあると思った方がいいということが分かります。</p>
+<p>実際にはプログラムができたら、気象庁への登録申請が必要になりますが、登録申請の前にきちんとテストをしておきましょう。Google のハブを使ったテストの方法は、気象庁の<a href="http://xml.kishou.go.jp/open_trial/guidance.html">電文公開の仕組み</a>のページの<a href="http://xml.kishou.go.jp/open_trial/detailinformation.pdf">情報提供に係る仕様とSubscriberの構築について</a>というPDFファイルに記載があります。</p>
+<p>この例からわかるように Web だけの話だったら、PHP はとてもいい言語だと思います。でも、PHP は Web以外で動かそうと思ったら結構大変です。Web 用のオープンソースのアプリケーションは非常に多いのですが、自分は Web 以外でもプログラムをしたかったので PHP は捨てました。C#は Web の世界でも、PHP に決して劣っているわけではありません。そして、多くのデバイスで動作することが魅力です。Android/iPhone のネイティブアプリが作れる Xamarin に期待しているので、時間ができれば Xamarin も使ってみたいと思います。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
+<article>
     <a class="title" href="/archive/8635/"><h1 class="titulo-articulo">Intel D510MO + AOpen S110 自宅サーバー ハードディスクが故障</h1></a>
     <small class="fecha">2014年2月9日</small>
     <div class="texto"><p>2010年4月から使ってきた自宅サーバーが起動しなくなった。ハードディスクの故障と思われるけど、HDDは、2.5インチ SATA 250GB HTS545025B9A300 なので、24時間稼働で4年近くも故障せずによく動いてくれたと思っている。Intel NUC D54250WYK を購入して自宅サーバーを立ち上げたばかりなので、しばらくは Intel NUC の方だけで作業しようと思っている。Intel NUC の方は今のところ快調に動作しているし、データも基本的にはそちらに移していたので故障してもあまり問題はなかったのはよかった。故障した Intel D510MO の自宅サーバーは、しばらくして時間ができたらハードディスクの交換をしてみようと思っている。</p></div>
@@ -248,47 +413,6 @@ for(var i=0;i&lt;a.length;i++)<br />{<br />  a[i].onclick=function()<br />  {<br
 <p><a href="http://ecitizen.jp/sac">http://ecitizen.jp/sac</a></p>
 <p>もう少し手間をかければ、e-stat の「標準地域コードを探す」というページに近いものが作れると思っている。しかし、レスポンスや次世代統計利用システムのサーバー側の負荷を考えると、SPARQL を直接使うのはどうかなと思っていて、自分のサーバーで、データのキャッシュ等をして負荷の軽減をすべきだと思っている。それで、次はサーバー側での SPARQL の処理を試してみようと思っている。C#には、dotNetRDF というオープンスースの RDF 関連のライブラリーもあるので、そのライブラリーも試してみたいと思っている。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
-<article>
-    <a class="title" href="/archive/8624/"><h1 class="titulo-articulo">市区町村コード情報がLODで公開されたので使ってみた</h1></a>
-    <small class="fecha">2014年1月25日</small>
-    <div class="texto"><p>次世代統計利用システムで、<a href="http://statdb.nstac.go.jp/system-info/api/api-spec/" target="_blank">都道府県・市区町村コード情報</a>が LOD（Linked Open Data）で提供されるようになったので使ってみた。使い方を少しメモしておく。</p>
-<p>まず、<a href="http://statdb.nstac.go.jp/lod/sparql" target="_blank">SPARQLエンドポイント</a>が用意されているので、そのページに行くと下の図のように画面でも検索できるようになっているので、この画面でSPARQLを試してみた。</p>
-<p><a href="/img/m/40744/WindowsLiveWriter_LOD_1422D_image_6.png"><img width="659" height="664" src="/img/m/40749/WindowsLiveWriter_LOD_1422D_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
-<p>?s ?p ?o というのは、?s（Subject 主語）、?p（Property 述語）、?o（Object 目的語）で、tuple ステートメントというようです。そのままで、Show results inline: にチェックをして、「Send Query」ボタンをクリックすると以下のように情報が表示される。</p>
-<p><a href="/img/m/40754/WindowsLiveWriter_LOD_1422D_image_8.png"><img width="631" height="649" src="/img/m/40759/WindowsLiveWriter_LOD_1422D_image_thumb_3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
-<p>次に市区町村コードから市町村名等が表示されるか試してみた。?s を埼玉県川越市の市区町村コード11201に以下のように置き換えてクエリーしてみた。なお、sac:C11201は、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;の省略形であり、Prefex が登録されているので簡単に記述可能である。sac:C11201 の代わりに、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;と入力しても同じ結果になる。</p>
-<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o . } <br />}</pre>
-<p>クエリーの結果は、プロパティとしては、rdf:type と owl:sameAs のみを持つていて、owl:sameAs プロパティの結果として期間付き標準地域コード sac:C11201-20030401 が返されるだけで、市町村名等は取得できない。ここで取得した期間付き標準地域コードのプロパティを取得する必要がある。そこでクエリーを次のように変更して実行してみた。</p>
-<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o .
-    ?o ?a ?b.
-  } <br />}</pre>
-<p>こうするとマニュアルにある期限付き標準地域コード・クラスのプリパティの一覧が表示され、その中に川越市という名前も表示される。プロパティのうち、dcterms:valid は廃止年月日のプロパティなので、現時点では値がない。その場合には、RDBのようにNULLとかが表示されるのではなく、プロパティには何も表示されない。それでは市町村名だけを表示するのはどうしたらいいかというとプロパティを以下のように市町村の日本語表記である rdfs:label@js 等に指定すればよい。</p>
-<pre class="prettyprint">SELECT ?b WHERE { <br />  GRAPH ?g { sac:C11201 owl:sameAs ?o .
-    ?o rdfs:label ?b.
-  }
-  FILTER( lang(?b) = "ja") <br />}</pre>
-<p>なお、マニュアルでは、日本語表記のプロパティは、rdfs:label@ja となっているが、そのままでは動作せずFILTER を使う必要があるようだ。</p>
-<p>次に、埼玉県川越市の市区町村コードを取得してみる。一番簡単なクエリーは以下になる。</p>
-<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p "川越市" . } <br />}</pre>
-<p>これで、?s に川越市の期間付き標準地域コードの一覧が表示されるので、一応 11201 ということがわかる。もう少し厳密に現在の川越市の市区町村コードをクエリーで得る例は以下のとおり。</p>
-<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p ?o .
-    ?s rdf:type sacs:CurrentStandardAreaCode.
-    ?o rdfs:label "川越市".
-  } <br />}</pre>
-<p>次に埼玉県の現在の市町村の一覧を取得してみる。そのコード例は以下のとおり。</p>
-<pre class="prettyprint">SELECT ?s ?name WHERE { <br />  GRAPH ?g { ?s ?p ?o .
-    ?s rdf:type sacs:CurrentStandardAreaCode.
-    {{<br />      ?o dcterms:isPartOf sac:C11000-19700401.<br />    }UNION{<br />      ?o dcterms:isPartOf ?district.<br />      ?district dcterms:isPartOf sac:C11000-19700401.<br />    }}
-    ?o sacs:administrativeClass ?ad.<br />    ?o rdfs:label ?name.
-  }
-  FILTER( lang(?name) = "ja")<br />  FILTER( ?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity || ?ad = sacs:SpecialCity ||
-    ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village )<br />}</pre>
-<p>埼玉県の1970年4月1日以降のどの日の市町村一覧とか市町村がどのように合併をしてきたか等をSPARQLを使えば取得可能である。そういう点では、LODは非常に便利である。自分の場合は、市町村の合併等を考慮して統計数字を比較したいと思っているので、都道府県・市区町村コード情報の LODを使いたいと思っている。</p>
-<p>しかし、普通の人がSPARQLを使うのは、はっきりいって難しすぎるし、少し複雑なことをしようと思えばSPARQLがどんどん複雑になってしまう。今のSPARQLだとオープンデータの専門家のおもちゃにすぎないと思う。オープンデータでLODの評価が非常に高くなっているが、それは一部の専門家の評価であって、普通の人が使えるようなソフトウェアを作らなければLODの評価は過大評価だと思う。</p>
-<p> </p>
-<p><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B00DR0DZCK&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B009KC1YM2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B002L4EXE2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B004PYDTE6&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=4764904276&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe></p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/13/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 14 of 50 </span>
@@ -326,6 +450,10 @@ for(var i=0;i&lt;a.length;i++)<br />{<br />  a[i].onclick=function()<br />  {<br
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -340,10 +468,6 @@ for(var i=0;i&lt;a.length;i++)<br />{<br />  a[i].onclick=function()<br />  {<br
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

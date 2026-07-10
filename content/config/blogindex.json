@@ -1,4 +1,4 @@
-[
+﻿[
   {
     "Name": 9,
     "Title": "Umbraco について",
@@ -2756,6 +2756,18 @@
     ],
     "RedirectUrl": null,
     "PublishDate": "2019-02-13T09:38:00",
+    "UpdateDate": null,
+    "WriterID": 0
+  },
+  {
+    "Name": 20260710,
+    "Title": "問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題",
+    "Categories": [
+      "サイト制作",
+      "IT業界"
+    ],
+    "RedirectUrl": null,
+    "PublishDate": "2026-07-10T09:00:00",
     "UpdateDate": null,
     "WriterID": 0
   }

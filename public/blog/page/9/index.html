@@ -121,6 +121,43 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/9991/"><h1 class="titulo-articulo">Visual Studio で Sass 版 Bootstrap を使う</h1></a>
+    <small class="fecha">2014年12月22日</small>
+    <div class="texto"><p>以前にもBootstrapを使おうと思って調べてことがあったのですが、Moongiftの<a href="http://www.moongift.jp/2014/01/special1-bootstrap/">記事</a>には、欠点として、Bootstrap臭があるとして以下のようなことが書いてありました。</p>
+<blockquote>
+<p>Bootstrapのデザインは我が強く、Bootstrapを使っているなとすぐに感じられてしまいます。これを嫌うデザイナーはとても多いです。個人的にもそれは致し方ないと思っていたのですが、最近<a href="http://megane84.com/blog/2013/12/25/post-2682/">【難しく考えすぎ！？】bootstrap臭のしないお洒落なレスポンシブWEBデザインの作り方 | WEBデザイナーの憂鬱</a>という記事を読み、グリッドだけ採用するというのはやはりありなのだと気付かされました。</p>
+</blockquote>
+<p>他のブログを見ても同じようなことを書いていたし、自分の場合はグリッドを使う機会はあまりないので、それじゃ使うのやめとこうかということになっていました。</p>
+<p>しかし、最近、jQuery UI を使ったり素材をいろいろなところから取ってきていると、バランスの取れないデザインになってきていたので、もう一度 Bootstrap はどうなのかを調べ直してみました。そうしたら、bootstrap.css を単に使うのではなく、Sass 版の Bootstrap である、<a href="https://github.com/twbs/bootstrap-sass">bootstrap-sass</a> を使うことでカスタマイズがすごくやりやすくなるのがわかりました。それで、bootstrap-sass の使い方を少しメモしておきます。</p>
+<p>Bootstrap 自体が、Less で開発されているのだから、それを機械でコンパイルして作った bootstrap.css を修正しようと思ったら無理があるのは当然ですよね。それから、Bootstrap は Less で開発されているのですが、Sass の方が下の方でも少し触れるのですが、機能が少し多くて少し便利なので、初めて使うのだったら Sass を使った方がいいと思います。</p>
+<p>Visual Studio は、2013 update 2 以降でSass に標準対応しており、インストールの手順は、stackoverflowの「<a href="http://stackoverflow.com/questions/20727102/how-to-use-sass-in-visual-studio-2013">How To Use SASS in Visual Studio 2013</a>」を参考にしました。</p>
+<p>1. メニューの「ツール」→「機能拡張と更新プログラム」を使って、VS2013 に Web Essentials 2013 をインストールします。Web Essentials 2013 には、Sass のコンパイラも含まれているので、これだけの作業で Sass が使えるようになります。</p>
+<p><a href="/img/m/45638/WindowsLiveWriter_BootstrapSass_F96C_image_4.png"><img width="644" height="461" src="/img/m/45643/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a> </p>
+<p>2. SASS の設定は、メニューの「ツール」→「オプション」でできますが、インストール時の設定が下の図のようになっているので、特に設定をしなくても、.scss ファイルを保存した時に自動的にコンパイルされます。</p>
+<p><a href="/img/m/45648/WindowsLiveWriter_BootstrapSass_F96C_image_6.png"><img width="644" height="376" src="/img/m/45653/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a> </p>
+<p>3. プロジェクトに Bootostrap-sass をインストールするには、NuGet を使うと便利です。</p>
+<p><a href="/img/m/45658/WindowsLiveWriter_BootstrapSass_F96C_image_10.png"><img width="644" height="431" src="/img/m/45663/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_4.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>4. Bootostrap-sass をインストールすると下の図のようにファイル構成になります。</p>
+<p><a href="/img/m/45668/WindowsLiveWriter_BootstrapSass_F96C_image_12.png"><img width="311" height="380" src="/img/m/45673/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_5.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>4. そこで、_bootstrap.scss をコピーして、例えば、bootstrap-custom.scss という名前を付けて保存します。_bootstrap.scss の内容は、下の図のようなものです。例えば、不要なコンポーネントがあれば、ダブルスラッシュでコメントアウトして保存すれば除外できます。</p>
+<p><a href="/img/m/45678/WindowsLiveWriter_BootstrapSass_F96C_image_16.png"><img width="399" height="431" src="/img/m/45683/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_7.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>5. bootstrap-custom.scss を保存すると、自動的にコンパイルされて下の図のように bootstrap-custom.css が作成されます。</p>
+<p><a href="/img/m/45688/WindowsLiveWriter_BootstrapSass_F96C_image_14.png"><img width="307" height="418" src="/img/m/45693/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_6.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>Visual Studio で、2013 update 2 が公開されたのが今年(2014年)の5月なので結構最近のことですが、それ以降は本当に簡単に Sass が使えるようになっています。</p>
+<p>次に、Web デザイナーがよく使っている Dreamweaver の場合はどうかというと、Adobe の連載記事「<a href="http://www.adobe.com/jp/jos/pinchin/howto/sass-dreamweaver-code/setup-sass.html">SassをDreamweaver＆Edge Codeではじめよう</a>」に説明があります。この記事の第１回は、Sass のいい説明になっていると思います。ただ、Dreamweaver 自体は Sass に対応していないので、Compass を直接使った方がはるかに便利だし、Windows PC の場合だと Visual Studio を使った方がずっと効率的だとは思うのですが、慣れたツールを使いたいという人は多いのでこういう使い方になるのかなと思いました。</p>
+<p>Bootstrap のカスタマイズについては、オンラインツールとして<a href="http://getbootstrap.com/customize/">本家のCustomize and download</a>やライブでカスタマイズができる <a href="http://bootstrap-live-customizer.com/">Bootstrap Live Customizer</a> がありますが、それと同じカスタマイズを、Sass では、bootstrapフォルダーにある_variables.css を編集することで行うことができます。当然のことですが、下の図を見るとオンラインツールと同じ順番に変数が並んでいるのが分かると思います。だから、Sass を使って変数を修正するのに難しいことは全然ありません。</p>
+<p><a href="/img/m/45698/WindowsLiveWriter_BootstrapSass_F96C_image_20.png"><img width="569" height="748" src="/img/m/45703/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_9.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>Sass のいいところは、上の図をみたら変数に !default が付いているところです。その場合、直接 _variables.css を編集する必要がなくて、先ほど作成した bootstrap-custom.scss で、bootstrap/variables を読み込む前に、変数を定義しておいてやると、その場合には default が定義されていると定義された変数の方が優先されます。だから、bootstrap-custom.scss を編集するだけでカスタマイズをすることが可能です。例えば文字の色を brand-danger と同じ色のしたいのであれば下の図のように @import “bootstrap/variables” の前に $text-color を定義してやればOKです。</p>
+<p><a href="/img/m/45708/WindowsLiveWriter_BootstrapSass_F96C_image_22.png"><img width="250" height="284" src="/img/m/45713/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_10.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p>こういうやり方だとカスタマイズした所がよく分かります。また、Bootstrap は、よくバージョンアップをしますが、Bootrap-sass のファイルを全く触らずにカスタマイズしているので、スムーズにバージョンアップをすることができます。</p>
+<p>変数のカスタマイズ以上のことをしようとすれば、Sass のことを勉強する必要が出てきますが、基本は CSS ファイルと同じなので慣れるのは早いと思うし、Sass のページには、英語ですがきちんとした<a href="http://sass-lang.com/documentation/file.SASS_REFERENCE.html">ドキュメント</a>もあります。自分も、もう少しカスタマイズをしたいところがあるので Sass のことをもう少し勉強しようと思っています。</p>
+<p>最後に、Visual Studio のことについてですが、Web デザインの関係では、自分が使い始めた数年前は本当にひどかったですが、現在では非常に優秀になっています。下の図のように、コードの変更をすぐに Page Inspector を使って見ることができるし、エディターは入力の補完機能が強力だし、カラーピッカーも備えています。自分のようにデザインなんかしたことがない人間でも、こういうWebデザインをする（させられる）時代になってきたので、Microsoft としては今後も力を入れていくと思います。その機能を Visual Studio Community 2013 か Express 2013 for Web であれば無償で利用できるので、WebデザインはAdobeのツールがいいとかいっていないで、どんどん使ってみたらいいと思います。</p>
+<p><a href="/img/m/45718/WindowsLiveWriter_BootstrapSass_F96C_image_24.png"><img width="644" height="390" src="/img/m/45723/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_11.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p><a href="/img/m/45728/WindowsLiveWriter_BootstrapSass_F96C_image_28.png"><img width="490" height="457" src="/img/m/45733/WindowsLiveWriter_BootstrapSass_F96C_image_thumb_13.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Web%20%E3%82%A2%E3%83%97%E3%83%AA/'>Web アプリ</a><br /></div>
+<article>
     <a class="title" href="/archive/9969/"><h1 class="titulo-articulo">統計メモ帳のサイトが月5万PVを超えました</h1></a>
     <small class="fecha">2014年12月1日</small>
     <div class="texto"><p>「<a href="http://ecitizen.jp/">統計メモ帳</a>」のサイトが、今月はページビューが前月より43%増加して、月間で5万PVを超えることができました。アクセスが増加した要因は、検索での表示回数が38%増加したことが一番大きな要因だと思っています。</p>
@@ -164,19 +201,7 @@
 <p>これまでの経験からいえば、「0から3万PV」にするのと、「3万PVから30万PV」にするのと、どちらが難しいかといえば、「0から3万PV」にすることです。Google の検索に認識してもらうのにはかなりの期間が必要です。今回もどういうわけかこの時期になって掲載順位が上がりました。Webサイトの場合は粘り強く改善していくことが重要だと思っています。</p>
 <p><a href="http://www.leeds.gov.uk/opendata/Pages/default.aspx" title="http://www.leeds.gov.uk/opendata/Pages/default.aspx"> </a></p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a> | <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
-<article>
-    <a class="title" href="/archive/9948/"><h1 class="titulo-articulo">Mashup Awards に応募してみました</h1></a>
-    <small class="fecha">2014年10月25日</small>
-    <div class="texto"><p><a href="http://ecitizen.jp/Population/">統計メモ帳</a>の「<a href="http://ecitizen.jp/Population/">人口を可視化してみました</a>」を Mashup Awards に応募してみました。昨日、Mashup Awards にオープンデータ部門があることを知って応募の作品リストをみると、オープンデータ部門の応募者が少なく、特に次世代統計利用システムのAPIを使っている作品は1点しかありませんでした。オープンデータについては、話題になることが多く、最近は各地でハッカソン等の催しが行われているので、かなり応募があるのかと思っていました。</p>
-<p>自分は、次世代統計利用システムのAPIをよく使っているので、1点だけの応募では寂しいと思って応募することにしました。このページ自体は既に作っていたものなので、応募は簡単にできました。</p>
-<p><a href="http://mashupaward.jp/works/963"><img width="551" height="484" src="/img/m/45287/WindowsLiveWriter_MashupAwards_D8A3_image_3.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
-<p>「統計メモ帳」のサイトのアクセス数は、最近やっと月3万PVを超えたところで、その大半が「人口の可視化」の部分です。</p>
-<p><a href="/img/m/45292/WindowsLiveWriter_MashupAwards_D8A3_image_5.png"><img width="644" height="417" src="/img/m/45297/WindowsLiveWriter_MashupAwards_D8A3_image_thumb_1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
-<p>このサイトをビジネス的にみたらかなり厳しいと思っています。オープンデータのデータを処理して、それをアプリに仕上げるのは、かなりの技術力と手間が必要です。「人口の可視化」の部分の制作で半月ぐらい時間をかけているし、これだけではビジネスにはならないので、どうやって収益化していくかを考えていく必要があります。これらの人件費のことを考えると採算をとるのは本当に厳しいです。応募者が少ないというのはアイデアだけでは無理で手間もかかるという所に原因があるのではと思っています。</p>
-<p>でも、趣味的にやるというのであれば、経費は全くいらないです。特に、IT関係の人であれば、自分の技術力をステップアップさせるのにいいテーマだと思います。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E8%B5%B7%E6%A5%AD/'>起業</a> | <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/8/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 9 of 50 </span>
     <a class="older-posts" href="/blog/page/10/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -213,6 +238,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -227,10 +256,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

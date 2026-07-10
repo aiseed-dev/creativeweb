@@ -121,6 +121,14 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/962/"><h1 class="titulo-articulo">Umbraco 4.10 で MVC を始めよう</h1></a>
+    <small class="fecha">2012年10月30日</small>
+    <div class="texto"><p>Umbraco 4.10.0 Beta が公開されています。4.10 の新機能のメインは、MVCがサポートされることです。Umbraco 4.9 までは、小規模な機能拡張であれば、Razor を使ってテンプレートにコードを書くことでスマートに機能拡張を行うことができました。しかし、本格的に機能拡張しようと思えば、UserControl を利用する必要がありました。Umbraco 自体が ASP.NET MVC とよく似た機能を実現させていて、なぜ Umbraco を使うのかという問いに対して、Html + CSS + Javascript でサイトを自由にデザインできるからだと答える人は非常に多いと思われます。それなのに、Html 、CSS 、Javascript が使いづらいユーザーコントロールでしか機能拡張ができないというのは非常に残念なことでした。</p>
+<p>4.10 では、MVC がサポートされたことにより Razor をテンプレートの中で自由に利用できるようになり、Patial Views も利用することもできます。MVC とのハイブリッド・アプリケーションにした場合には、@Html.Action、@Html.RendarAction を利用することができるようになったので、Umbraco の Razor から MVC 側のアクションを呼び出し、その結果を ビューに描画することも簡単にできるようになりました。なお、@Html.Action、@Html.RendarAction を使用するためには MVC 側のルーティングを設定しておく必要があります。設定については <a href="http://wiki.awoni.net/Umbraco-4-MVC-Add-Routing.ashx">Umbraco 4 MVC でのルーティングの追加</a> にメモしています。</p>
+<p>このようなことから、Umbraco では、Razor や ASP.NET MVC についての経験があれば容易に機能拡張をすることができます。また、Razor や ASP.NET MVC が初めての場合であっても、Razor や ASP.NET MVC を学ぶということは 広くソフトウェア開発で利用できる技術を学ぶということです。他の CMS のように、機能拡張をするためには、その CMS の独自部分をいろいろと学ばなければいけないというのと比較すれば、はるかに将来のために効率的な開発作業になります。WordPress 等の CMS の機能に満足していない場合には、ぜひ Umbraco を試してみてください。Umbraco のインストール・設定等については、Wiki の <a href="http://wiki.awoni.net/Umbraco-MVC.ashx">Umbraco MVC について</a> をご覧ください。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/956/"><h1 class="titulo-articulo">Umbraco と ASP.NET MVC のハイブリッド・アプリケーション</h1></a>
     <small class="fecha">2012年10月13日</small>
     <div class="texto"><p>CMS を使用していてCMS に独自の機能を追加したいと思ったり、ASP.NET MVC のアプリケーションに CMS の機能を追加したいと思ったことはありませんか。それを簡単に実現できるのが、Umbraco と ASP.NET MVC のハイブリッド・アプリケーションです。ASP.NET WebForms と ASP.NET MVC は、同じ ASP.NET の上にあるフレームワークであり、あまり知られていませんが、WebForm と MVC を一つのアプリケーションで利用することができます。すなわち、One ASP.NET なのです。</p>
@@ -173,34 +181,6 @@
 <p>自分が Umbraco を使う理由は、1番目が軽くてレスポンスがいいこと、2番目が機能拡張がやりやすいという点です。Visual Studio 上で動作させてデバックしてもスムーズに動作します。こういう点が、Umbraco が世界的には結構使われている理由だと思います。MVC がサポートされるようになれば、さらに機能拡張が容易になります。今後の Umbraco に期待したいと思っています。</p>
 <p>最後になりましたが、バックオフィスの日本語リソースファイルが追加されています。「Users」セクションに移動して変更したいユーザーの「language」を Japanese に変更するだけで、バックオフィスの表示が日本語になります。リソースファイルが対応していない部分も多くて、あまり使いやすいわけではありませんが、英語ではだめという場合にも利用できるようになると思います。今後日本語で使いやすい環境を作っていきたいと思っています。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/911/"><h1 class="titulo-articulo">Umbraco 4 と ASP.NET MVC</h1></a>
-    <small class="fecha">2012年7月2日</small>
-    <div class="texto"><p>2012年6月13日に Umbraco 5 の開発が中止することが公表されました。そこでの最大の疑問は、ASP.NET MVC への対応をどうするのかということでした。jQuery のような端末側で動作する UI フレームワークを利用したい場合には、Web Form では対応をしにくいという問題があります。</p>
-<p>Umbraco コアチームからの回答は、Umbraco 4 のフロントエンドに MVC を導入するということのようです。正式の発表ではありませんが、コアチームの一員である Shannon Deminick 氏が <a href="http://our.umbraco.org/projects/website-utilities/umbramvco">UmbraMVCo</a> というネイティブ MVC ルーティングを試せるパッケージを公表するとともに、氏のブログページ <a href="http://shazwazza.com/">Shazwazza</a> で「<a href="http://shazwazza.com/post/MVC-in-Umbraco-v4.aspx">MVC in Umbraco V4</a>」という投稿を行っています。Umbraco 5 の開発での成果を生かせば、Umbraco 4 のフロントエンドにネイティブの MVC を動作させることは、それほど時間がかからないようです。Umbraco 4 の MVC 対応に期待したいと思います。</p>
-<p>UbraMVCo を実際に使ってみました。すでに Hijacking routes を使って ASP.NET MVC で機能拡張が可能になっています。Umbraco 5 の開発中止のアナウンスを聞いたときはUmbraco がどうなるかと思った人が多かったと思います。しかし、Umbraco の将来は心配ありません。Umbraco 4 は非常にレスポンスがいい優秀なソフトです。その上で、ASP.NET MVC を使って機能拡張ができるようになるので、今後も十分に期待できます。</p>
-<p>現状では UmbraMVCo はプレビュー版なので、インストールはかなりトリッキーです。自分の場合のUmbraMVCo のインストールの手順を以下にメモしておきます。</p>
-<h5>1. WebMatrix で、「Web ギャラリーからサイトを作成する」を利用して、Umbraco をインストールする。</h5>
-<p>ギャラリーで Umbraco CMS を選択すると、現時点では Umbraco 4.7.2 がインストールされます。注意点としては、Umbraco 4.7.2 のスターターキットのMacroの一部が Umbraco 4.7.2 用に修正できていないというバグがあって、Web サイトを表示したときにエラー画面が表示されるということです。修正箇所については、<a href="/umb/webpi46/">Umbraco の5分間インストールのページ</a> を参考にしてください。</p>
-<h5>2. Visual Studio 2010 又は Visual Web Developer 2010 Express で空の ASP.NET MVC 3 アプリケーションを作成する。</h5>
-<p>もし、ASP.NET MVC 3 をインストールしていない場合は、<a href="http://www.microsoft.com/ja-jp/download/details.aspx?id=1491">ASP.NET MVC 3 RTM Tools Update</a> のページからダウンロードしてインストールしておきます。</p>
-<p>・Web サーバーについては、IIS Express を使用するように設定。</p>
-<p>・Global.asax を削除する。</p>
-<h5>3. WebMatrix で作成した Umbraco のファイルを、VS で作成した空の ASP.NET MVC 3 アプリケーションに上書きコピーする。</h5>
-<p>「デバック開始」又は「デバッグなしで開始」で開始すると、Umbraco が開始されます。ここまでの方法で、Umbraco を VS にインストールしてやると Razor のインテリセンスが効くので便利です。今回だけでなく Razor を使用する場合は、この方法を使ってみてください。</p>
-<h5>4. UmbraMVCo をインストールする。</h5>
-<p><a href="http://our.umbraco.org/projects/website-utilities/umbramvco">UmbraMVCo</a> のページからパッケージファイルをダウンロードしてインストールします。インストールが完了すると下の図のようにエラーが発生します。この画面のことを Readme.txt ではYSOD（Yellow Screen Of Death）といっています。このエラーは、Umbraco のルーティングとMVCのルーティンが競合しているため発生するようで、Web.config から umbracoRequestModule への参照を削除します。</p>
-<p><a href="/img/w/2012/07/image.png"><img width="498" height="282" src="/img/w/2012/07/image_thumb.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
-<h5>5. Razor でテンプレートを作成する。</h5>
-<p>以上で管理画面には正常にアクセスできるようになります。しかし、Web サイトの方は空白で何も表示されない状態になります。ソースを見ると以下のような内容が表示されますが、WebForm のテンプレートが無効になっているためで、MVC Razor （cshtml）で新たにテンプレートを作成する必要があります。</p>
-<p>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"&gt; <br />&lt;HTML&gt;&lt;HEAD&gt; <br />&lt;META content="text/html; charset=utf-8" http-equiv=Content-Type&gt;&lt;/HEAD&gt; <br />&lt;BODY&gt;&lt;/BODY&gt;&lt;/HTML&gt;</p>
-<p>現時点では、Razor のテンプレートについては管理ツールで作成することができません。しかし、VS 上にインストールしているので、VS で簡単に作成することができます。~/Viewsフォルダのすぐ下に、DocumentType のエイリアス名.cshtml でテンプレートを作成してやります。StarterKit の場合であれば、Homepage の方は umbHomepage.cshtml 、Textpage の方は umbTextpage.cshtml になります。</p>
-<p>Razor に関しては、Umbraco のヘルパー関数、例えば @Umbraco.Field は今のところ使えないようです。各フィールドについては、@CurrentPage.bodyText のように CurrentPage.フィールド名でアクセスできます。また、Recursive に取得したい時には、@CurrentPage._siteName のようにフィールド名の前にアンダースコアをつけます。</p>
-<h5>6. Hijacking Umbraco Route について</h5>
-<p>UmbraMVCo は、現時点では、Surface Controller をサポートしていません。Surface Controller をサポートとしようと思えば、BackOffice の修正が必要なので今回は無理だったと思います。そのかわりというのではないのですが Hijacking Umbraco Route がサポートされています。Hijacking Umbraco Route の実装は結構簡単なようです。Hijacking Umbraco Route の使用方法については、詳細は<a href="http://shazwazza.com/post/Hijacking-Umbraco-routes.aspx">Hijacking Umbraco Route</a> に説明がありますが、クラス名が変更になっています。 例えば、StarterKit の場合の Textpage に対して Hijacking Umbraco Route を行う場合には、以下のようになります。コントローラ名を Document type のエイリアス名にして作成して、RenderMvcController を承継させます。ActionResult として Index をオーバーライトすると、そのDocument type の場合には全てが Route されます。特定の テンプレートだけ Route したい場合は、Action 名を、テンプレートのエイリアス名にしてやれば動作します。</p>
-<p>    public class umbTextpageController : RenderMvcController <br />    { <br />        public override ActionResult Index(RenderModel model) <br />        { <br />            ここに処理を書く <br />            return base.Index(model); <br />        } <br />    }</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/22/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 23 of 50 </span>
@@ -238,6 +218,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -252,10 +236,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

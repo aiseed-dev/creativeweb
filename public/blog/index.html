@@ -126,6 +126,33 @@
     <a href="https://getpocket.com/edit?url=https://creativeweb.jp/blog/&amp;title=Webアプリを創る" class="btn btn-circle btn-pocket" title="pocket" target="_blank"><i class="icon-pocket"></i></a>
     <a href="https://b.hatena.ne.jp/entry/https://creativeweb.jp/blog/" class="btn btn-circle btn-hatebu" title="はてなブックマーク" target="_blank"><i class="icon-hatebu"></i></a>
 </div><article>
+    <a class="title" href="/archive/20260710/"><h1 class="titulo-articulo">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</h1></a>
+    <small class="fecha">2026年7月10日</small>
+    <div class="texto"><p>7年ぶりのブログ更新です。このサイトは長く ASP.NET Core で動かしていましたが、このたび全ページを静的HTMLに作り直しました。その作業で一番考えさせられたのが「問い合わせフォーム」でした。サイト制作では当たり前のように付ける部品ですが、実はサイトの中で一番危ない場所です。今日はその話を書きます。</p>
+
+<h2>フォームはサイトで一番狙われる場所</h2>
+<p>WordPress サイトへの侵入経路は、本体よりもプラグインが大半を占めます。その中でも問い合わせフォームのプラグインは特別です。ほぼすべてのサイトに入っているからです。定番のフォームプラグインは数百万サイトで使われており、ひとつ脆弱性が見つかると、その数百万サイトが同時に攻撃対象になります。攻撃側から見れば、フォームは「外部の入力を受け取ってサーバーで処理する」機能そのものなので、探す価値が最も高い入口です。</p>
+
+<h2>スパム対策は「防御側だけがお金を払う」構造になりがち</h2>
+<p>フォームを置けばスパムが来ます。長年の定番だった CAPTCHA(画像認証)は、AI が実用レベルで突破できるようになりました。Google の reCAPTCHA は従量課金の Enterprise 版へ誘導が進んでいますが、これは判定(アセスメント)ごとの課金で、<strong>防御に成功した判定にも課金されます</strong>。つまり攻撃されるほど請求が増える。ボットは無料で殴り続けられるのに、防御側は殴られるたびに支払う——この構造自体がおかしいと思いませんか。</p>
+
+<h2>自動返信つきフォームは「踏み台」になる</h2>
+<p>意外に知られていない問題がもうひとつあります。メールアドレスを入力すると自動返信が飛ぶフォームは、他人のメールアドレスを大量に入力されると、迷惑メールの発信源になります(メールボム)。自分のドメインの送信評価が下がり、本来のメールまで届かなくなる。対策には送信頻度の制限や、制限に達しても攻撃側に悟らせない応答設計が必要ですが、そこまで作り込まれた問い合わせフォームはまれです。</p>
+
+<h2>放置されたフォームが一番危ない</h2>
+<p>そしてサイトは、作ったあとに放置されます。更新が止まった WordPress のフォームは、脆弱性が公表されても直されないまま公開され続けます。この「放置された WordPress に何が起きるか」は、当サイトの漫画の新シリーズ<a href="/manga/cms-risk/page1/">「WordPressの危険性編」</a>で描いていますので、あわせてどうぞ。</p>
+
+<h2>それで、どうしたか</h2>
+<p>このサイトが選んだ答えは、<strong>公開サイトから動的な処理をなくす</strong>ことでした。全ページを静的HTMLにすれば、フォームの脆弱性も、サーバーの侵入も、そもそも実行されるプログラムが無いので起きません。</p>
+<p>問い合わせは、メールで受けることにしました。フォームと違って送信者の実アドレスで届くので、本人性の確認にもなります。スパムは受信側のフィルタで防ぎます——これは送信側(フォーム)の防御よりずっと枯れた、実績のある技術です。</p>
+<p>静的サイトの配信は Cloudflare Pages の無料枠で足ります。デプロイ用には <a href="https://pypi.org/project/cf-publish/">cf-publish</a> という小さな CLI を作って PyPI に公開しました(<code>pip install cf-publish</code>)。ビルドしたフォルダを1コマンドで公開でき、失敗してもロールバックできます。このサイトも同じ方法で公開しています。</p>
+
+<h2>まとめ</h2>
+<p>問い合わせフォームは「無料の小機能」ではありません。継続的な防御・監視・スパム対策のランニングコストを伴う、サイトで一番危ない機能です。サイトを作る(作り直す)ときには、一度立ち止まって考えてみてください——そのフォーム、本当に必要ですか。メールではだめですか。</p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a> | <a href='/blog/categories/IT%E6%A5%AD%E7%95%8C/'>IT業界</a><br /></div>
+<article>
     <a class="title" href="/archive/20190213/"><h1 class="titulo-articulo">Python をメインに使うようになりました</h1></a>
     <small class="fecha">2019年2月13日</small>
     <div class="texto"><p>久しぶりにブログを書きます。2年近く更新ができていませんでしたが、Web サイトをどうするかで迷っていました。Windows系を中心に書いてきたのですが、現在は、Python、PostgrSQL を中心に使うようになっています。それで、記事の内容と現在の自分のしていることがずれてしまってしまいました。もうこの Web サイトを止めようと思うこともしばしばでしたが、個人ブログなので、メモ帳代わりに気軽に書いた方がいいのではないかと思って再開することにします。本体の記事の方も修正していきたいと思っていますがぼちぼちとした修正になると思います。</p>
@@ -244,22 +271,7 @@ public IEnumerable<(int id, string 名称, string ふりがな)> GetAreaCode(int
 </ul>
 <p>自分の場合は、Google Adsense、Analytics、Search Console 等の Google のサービスを以前から使っており、また、以前のブログ「<a href="http://creativeweb.jp/archive/20161219">ボットネットの脅威を考えたら Google Cloud を使うのがベストだ</a>」に書いているように、DDoS攻撃に強いものにしていきたいので GCP を選択しました。 </p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
-<article>
-    <a class="title" href="/archive/20170202/"><h1 class="titulo-articulo">Visual Studio 2017 RC を使ってみた</h1></a>
-    <small class="fecha">2017年2月2日</small>
-    <div class="texto"><p>Visual Studio 2017 RC のアップデートがあり、「.NET CoreおよびASP.NET Core のワークロードは、もはやプレビュー版ではない。.NET Core およびASP.NET Core の Toolのいくらかのバグを修正し、使いやすさを改善した」ということなので使ってみました。</p>
-<p>.NET Core SDK の preview2 までは、プロジェクトファイルが project.json でしたが、Visual Studio 2017 では、MSBuild の .csproj 形式に変更になりました。それがどうなっているか知りたかったためです。</p>
-<p>Visual Studio 2017 で project.json 形式のプロジェクトを開こうとすると、以下のように一方向のアップグレードというメッセージがでます。</p>
-<p><img alt="アップグレードの画像" src="/img/blog/20170202/vs2017.png" /></p>
-<p>ここで、「OK」をクリックすると、.csproj 形式に変更されます。それでアップグレードは完了で、動作します。</p>
-<p>ただし、このアップグレードは、完全ではないようなので、Project.json と MSBuild の .csproj 形式の対応を調べたい場合は、<a href="http://www.hanselman.com/blog/WorkingWithMultipleNETCoreSDKsBothProjectjsonAndMsbuildcsproj.aspx">Hanselman 氏のブログ</a>にあったのですが、次の記事が参考になりました。</p>
-<p><a href="http://www.natemcmaster.com/blog/2017/01/19/project-json-to-csproj/">Project.json to MSBuild conversion guide</a></p>
-<p>Project.json と .csproj のどちらがいいのかという議論はあると思うのですが、.csproj の方もかなり簡単になっているので、.csproj でいいのかなと思います。自分の場合は、今回の変更については問題はなかったです。</p>
-<p>このサイトも、アップグレードして Visual Studio 2017 用にしました。Visual Studio 2017 の方は、バグらしきものはまだ残っていますが、Visual Studio 2015 と同じレベルで使えています。</p>
-<p>「<a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux サーバーで公開</a>」のページの方も.csproj 形式の方に更新しました。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
     <span class="page-number">Page 1 of 50 </span>
     <a class="older-posts" href="/blog/page/2/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
 </div>
@@ -295,6 +307,10 @@ public IEnumerable<(int id, string 名称, string ふりがな)> GetAreaCode(int
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -309,10 +325,6 @@ public IEnumerable<(int id, string 名称, string ふりがな)> GetAreaCode(int
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

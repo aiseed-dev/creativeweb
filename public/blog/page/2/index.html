@@ -121,6 +121,21 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/20170202/"><h1 class="titulo-articulo">Visual Studio 2017 RC を使ってみた</h1></a>
+    <small class="fecha">2017年2月2日</small>
+    <div class="texto"><p>Visual Studio 2017 RC のアップデートがあり、「.NET CoreおよびASP.NET Core のワークロードは、もはやプレビュー版ではない。.NET Core およびASP.NET Core の Toolのいくらかのバグを修正し、使いやすさを改善した」ということなので使ってみました。</p>
+<p>.NET Core SDK の preview2 までは、プロジェクトファイルが project.json でしたが、Visual Studio 2017 では、MSBuild の .csproj 形式に変更になりました。それがどうなっているか知りたかったためです。</p>
+<p>Visual Studio 2017 で project.json 形式のプロジェクトを開こうとすると、以下のように一方向のアップグレードというメッセージがでます。</p>
+<p><img alt="アップグレードの画像" src="/img/blog/20170202/vs2017.png" /></p>
+<p>ここで、「OK」をクリックすると、.csproj 形式に変更されます。それでアップグレードは完了で、動作します。</p>
+<p>ただし、このアップグレードは、完全ではないようなので、Project.json と MSBuild の .csproj 形式の対応を調べたい場合は、<a href="http://www.hanselman.com/blog/WorkingWithMultipleNETCoreSDKsBothProjectjsonAndMsbuildcsproj.aspx">Hanselman 氏のブログ</a>にあったのですが、次の記事が参考になりました。</p>
+<p><a href="http://www.natemcmaster.com/blog/2017/01/19/project-json-to-csproj/">Project.json to MSBuild conversion guide</a></p>
+<p>Project.json と .csproj のどちらがいいのかという議論はあると思うのですが、.csproj の方もかなり簡単になっているので、.csproj でいいのかなと思います。自分の場合は、今回の変更については問題はなかったです。</p>
+<p>このサイトも、アップグレードして Visual Studio 2017 用にしました。Visual Studio 2017 の方は、バグらしきものはまだ残っていますが、Visual Studio 2015 と同じレベルで使えています。</p>
+<p>「<a href="/code/aspdotnetcore-linux">ASP.NET Core アプリを Linux サーバーで公開</a>」のページの方も.csproj 形式の方に更新しました。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div>
+<article>
     <a class="title" href="/archive/20170118/"><h1 class="titulo-articulo">統計LODのバグから見える沖縄の歴史</h1></a>
     <small class="fecha">2017年1月18日</small>
     <div class="texto"><p><a href="https://data.e-stat.go.jp/lodw/">統計LOD</a>の「<a href="https://data.e-stat.go.jp/lodw/data/sac/">統計に用いる標準地域コード</a>」を使っていて面白いバグを見つけたのでメモしておきます。</p>
@@ -232,200 +247,7 @@ SELECT ?p ?o WHERE {
 <p>現在開発中の Alpha 6 では、Flexbox がデフォルトになり従来の float レイアウトはサポートされなくなります（<a href="https://github.com/twbs/bootstrap/issues/20939">v4 Alpha 6 ship list</a>）。普通に使っているブラウザーで Flexbox をサポートしていないのは IE9 だけですが、IE9 は今年（2017年）の 4月11日に Windows Vista と共にサポート切れになります。</p>
 <p>これらの件は、当初の計画とは違うものですが、開発者の負担の軽減ということでは仕方がないことだと思います。そして、Bootstrap 4 の 問題（<a href="https://github.com/twbs/bootstrap/milestone/39">Issues</a>） が順調に解消され始めています。近いうちに Alpha 6 が公開され、その次は Beta です。完成も見えてきたように思います。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/20161220/"><h1 class="titulo-articulo">ASP.NET Core でボットネット対策（その１ middlewareを使う）</h1></a>
-    <small class="fecha">2016年12月20日</small>
-    <div class="texto"><!DOCTYPE html>
-<html>
-<head>
-    <title>DDoS 攻撃への対応</title>
-</head>
-<body>
-  <p>この記事は<a href="http://qiita.com/advent-calendar/2016/asp-net">「ASP.NET Advent Calendar 2016 - Qiita」</a>の20日目になります。</p>
-  <p>昨日の<a href="https://creativeweb.jp/archive/20161219">ブログ</a>では、ボットネットからアクセスがあることを書きましたが、その中で Google Cloud Datastore は自動スケールするので役に立ちそうだということを書きました。自動スケールされると破産するのではと心配する人もいると思いますが、Google Cloud では費用制限を設定するので破産することはないし、1秒間に1万回の読み込みをしても、1時間だと $21.6 とそれほど大したことはありません。</p>
-  <p>ただし、攻撃を放置しておくと結構な料金になってしまうので、攻撃を止める方法を考えてみました。</p>
-  <p>まず、DDoS 攻撃の現状がどうなっているかについては、Googleのシンクタンク部門である Google Ideas とセキュリティ企業の Arbor Networks と協力して、DDoS攻撃の状況をリアルタイムで表示する<a href="http://www.digitalattackmap.com">Digital Attack Map</a>を公開しています。そのサイトの Understanding DDoS によると、1週間小さな組織のシステムをダウンさせる能力があるボットネットを $150 で借りられるそうです。自分の場合は、最初はこの程度でできる攻撃への対応を考えてみようと思っています。</p>
-  <h2 id="ddos">DDoS 攻撃への対応</h2>
-  <p>攻撃を止める基本は、ボットのIPアドレスを特定して、そこからのアクセスを拒否することです。IPアドレスが特定できれば、アクセスの拒否については、ファイアーウォール、リバースプロキシーでも簡単にできます。そのため、DoS攻撃の場合は、比較的簡単に防御できます。</p>
-  <p>しかし、DDoS 攻撃の場合は、大量のボットから攻撃があるので、そもそも正常なアクセスなのか攻撃なのかを区別するのが容易でないし、攻撃元を特定して遮断していく作業は容易でありません。もし、攻撃元がボットをどんどん変更して攻撃してくれば、対応は本当に困難になります。</p>
-  <p>HTTP リクエストの場合、接続する URL 以外に IPアドレス、Referer、User-Agent の情報が送られてきます。低価格で借りたボットネットであれば、これらの情報に片寄りが生じるはずなので情報をうまく解析すれば、ボットのIPアドレスは特定できるはずです。</p>
-  <p>また、Pokémon GO で有名になったコイル警備員、すなわち Google の reCAPTCHA を使うことも有効です。アクセス拒否は、もし間違って拒否をするとそのユーザーを失うことになるので、疑わしいという状況では使いたくありません。でも、コイル警備員だとユーザー側の負担は遙かに軽いので、疑わしIPアドレスに対して使う事ができます。</p>
-  <h2 id="middleware-ip">Middleware を作成して特定のIPアドレスからのアクセスを拒否する</h2>
-  <p>まず最初に、ASP.NET Core アプリケーションで、特定のIPアドレスからのアクセスを拒否するケースを考えてみます。</p>
-  <p>この場合には、HTTP Request があって、そのリクエストが MVC の処理に入るまでに処理をする必要があるため、Middleware を作成して処理する必要があります。ASP.NET Core の <a href="https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware">Middleware の Document</a> に、middleware pipelineの図（下図）がありますが、</p>
-  <p><img src="/img/blog/20161220/middleware.png" alt="middleware pipeline の画像" /></p>
-  <p>その図をみれば、どう処理をしたらいいかをイメージできると思います。標準の MVC Middleware コンポーネントの前にカスタム Middleware コンポーネントを作成して処理をすることになります。</p>
-  <p>Middleware の作成に Visual Studio を使う場合は、「ミドルウェア クラス」のテンプレートがあるのでそれを使うと便利です。それを少し変更して非同期にすると下のようなコードになります。</p>
-<pre><code>using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
-namespace MyApp
-{
-    // You may need to install the Microsoft.AspNetCore.Http.Abstractions package into your project
-    public class MyMiddleware
-    {
-        private readonly RequestDelegate _next;
-        public MyMiddleware(RequestDelegate next)
-        {
-            _next = next;
-        }
-        public async Task Invoke(HttpContext httpContext)
-        {
-            await _next(httpContext);
-        }
-    }
-    // Extension method used to add the middleware to the HTTP request pipeline.
-    public static class MyMiddlewareExtensions
-    {
-        public static IApplicationBuilder UseMyMiddleware(this IApplicationBuilder builder)
-        {
-            return builder.UseMiddleware&lt;MyMiddleware&gt;();
-        }
-    }
-}
-</code></pre>
-  <p>このコードと middleware pipeline の図を眺めていると大まかな使い方は理解できました。Invoke メソッドの、await _next(httpContext) が次のパイプラインを呼び出す処理で、その前後にコードを書くことで独自の処理を行わせることができます。</p>
-  <p>以下は、上のコードを修正して、特定のIPアドレスからのアクセスを拒否するようにしたサンプルです。</p>
-<pre><code>    public class AntiBotMiddleware
-    {
-        private readonly RequestDelegate _next;
-        //拒否するアドレスの指定
-        private readonly List&lt;string&gt; _blackIpAddress = new List&lt;string&gt; {&quot;192.168.0.1&quot;, &quot;192.168.0.2&quot;};
-        public AntiBotMiddleware(RequestDelegate next)
-        {
-            _next = next;
-        }
-        public async Task Invoke(HttpContext httpContext)
-        {
-            //IPアドレスの取得
-            string remoteIpAddress = httpContext.Connection.RemoteIpAddress.ToString();
-            if (_blackIpAddress.Contains(remoteIpAddress))
-            {
-                //403 を返す                
-                httpContext.Response.StatusCode = 403;
-                return;
-            }
-            await _next(httpContext);
-        }
-    }
-</code></pre>
-  <p>_next を呼ばなければ、次のパイプラインに行かずに返ります。それで、ブラウザーでは「サーバーエラー 403アクセスが拒否されました」と表示されるようになります。</p>
-  <p>この middleware を実行させるためには、Startup.cs の Configure メソッドに登録する必要があります。</p>
-<pre><code>        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
-        {
-            loggerFactory.AddConsole(Configuration.GetSection(&quot;Logging&quot;));
-            loggerFactory.AddDebug();
-            if (env.IsDevelopment())
-            {
-                app.UseDeveloperExceptionPage();
-                app.UseBrowserLink();
-            }
-            else
-            {
-                app.UseExceptionHandler(&quot;/Home/Error&quot;);
-            }
-            app.UseStaticFiles();
-            app.UseAntiBotMiddleware();
-            app.UseMvc(routes =&gt;
-            {
-                routes.MapRoute(
-                    name: &quot;default&quot;,
-                    template: &quot;{controller=Home}/{action=Index}/{id?}&quot;);
-            });
-        }
-</code></pre>
-  <p>ここで、注意すべきことは、登録の順番が重要になってくるということです。今回の middleware は、その性格からいって UseMVC より前に置く必要があります。そして、UseStaticFiles の前におけば、静的ファイルもアクセス拒否の対象になり、後ろに置けば静的ファイルを除いたものがアクセス拒否の対象になります。</p>
-  <p>このサンプルは、プロキシーサーバーを使っている場合はうまく動作しません。<code>httpContext.Connection.RemoteIpAddress</code> が、プロキシーサーバーのアドレスになるためです。以下は、Nginx をプロキシーサーバーに使っている場合のサンプルです。</p>
-<pre><code>        public async Task Invoke(HttpContext httpContext)
-        {
-            //IPアドレスの取得
-            string remoteIpAddress = GetRequestIP(httpContext);
-            if (_blackIpAddress.Contains(remoteIpAddress))
-            {
-                //403 を返す                
-                httpContext.Response.StatusCode = 403;
-                return;
-            }
-            await _next(httpContext);
-        }
-        private static string GetRequestIP(HttpContext httpContext)
-        {
-            string ip = GetHeaderValueAs(&quot;X-Forwarded-For&quot;, httpContext);
-            if (string.IsNullOrWhiteSpace(ip))
-                return  httpContext.Connection.RemoteIpAddress.ToString();
-            return ip;
-        }
-        private static string GetHeaderValueAs(string headerName, HttpContext httpContext)
-        {
-            StringValues values;
-            if (httpContext?.Request?.Headers?.TryGetValue(headerName, out values) ?? false)
-            {
-                return values[0];
-            }
-            return null;
-        }
-</code></pre>
-  <p>なお、このサンプルが動作するためには、Nginx側で、X-Forwarded-For の設定をしておく必要があります。</p>
-<pre><code>proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-</code></pre>
-  <h2 id="dependency-injection">Dependency Injection を使う</h2>
-  <p>上のサンプルで不便なのは、拒否するアドレスの指定を初期化で行っているところです。拒否するアドレスは画面で検索できたり変更できた方がいいですね。その場合には、Dependency Injection（DI）を使うのが自然です。DI という名前を聞くと難しそうに思うのし、解説を読んでも難しいのですが、以下のように簡単に作って試してみたら動作しました。</p>
-  <p>まず、普通に Class を作ります。（正式には、最初に Interface を作るようです）</p>
-<pre><code>public class AntiBotServise
-{
-    public List&lt;string&gt; BlackIpAddress { get; set; }
-    public AntiBotServise()
-    {
-        BlackIpAddress = new List&lt;string&gt; {&quot;192.168.0.1&quot;, &quot;192.168.0.2&quot;};
-    }
-}
-</code></pre>
-  <p>すべてのリクエストで共通に使用するので、Startup.cs の ConfigureServices で AddSingleton を使って DIサービスコンテナに登録します。</p>
-<pre><code>public void ConfigureServices(IServiceCollection services)
-{
-   services.AddSingleton&lt;AntiBotServise&gt;();
-   // Add framework services.
-   services.AddMvc();
-}
-</code></pre>
-  <p>Middleware の方で、次のように Injection します。</p>
-<pre><code>public class AntiBotMiddleware
-{
-    private readonly RequestDelegate _next;
-    private readonly AntiBotServise _antiBotServise;
-    public AntiBotMiddleware(RequestDelegate next, AntiBotServise antiBotServise)
-    {
-        _next = next;
-        _antiBotServise = antiBotServise;
-    }
-    public async Task Invoke(HttpContext httpContext)
-    {
-        //IPアドレスの取得
-        string remoteIpAddress = GetRequestIP(httpContext);
-        if (_antiBotServise.BlackIpAddress.Contains(remoteIpAddress))
-        {
-            //403 を返す
-            httpContext.Response.StatusCode = 403;
-            return;
-        }
-        await _next(httpContext);
-    }
-}
-</code></pre>
-  <p>Controller や View でも、同様に Injection できるので、画面で検索できたり変更したりできるようになります。</p>
-  <h2 id="section">補足</h2>
-  <p>長くなってきたので、middleware で eCAPTCHA を使う話は次回にします。</p>
-  <p>ASP.NET Advent Calendar では、Azure の話が多いようです。確かにエンタープライズ向けのクラウドでは Azure がベストだと思います。</p>
-  <p>しかし、DDoS の件を調べていると Google の名前がたびたび出てきます。Google は、公開用 Web サーバーが有力な収益源の一つなので、その関係のサービスは、Google の方がはるかに充実しています。また、.NET Foundation に加盟したことでもわかるように、Google Cloud Platform での .NET サポートはかなり進んできているという印象です。</p>
-
-</body>
-</html></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0/'>プログラミング</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 2 of 50 </span>
     <a class="older-posts" href="/blog/page/3/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -462,6 +284,10 @@ namespace MyApp
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -476,10 +302,6 @@ namespace MyApp
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

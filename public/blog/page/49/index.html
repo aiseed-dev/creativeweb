@@ -121,6 +121,27 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/86/"><h1 class="titulo-articulo">Windows Web App Gallery から mojoPortal をインストール</h1></a>
+    <small class="fecha">2009年5月6日</small>
+    <div class="texto"><p><a href="http://www.microsoft.com/web/gallery/mojoPortal.aspx">Windows Web App Gallery</a> から mojoPortal をインストールしてみました。Web Platform Installer は、まだベータ版であり、仮想ディレクトリに対応していないなど問題点も残っていますが、ウエブアプリケーションも普通のwindows アプリケーションと同じようにワンクリックでインストールできる時代が来ることを予感させます。</p>
+<p>１．<a href="http://www.microsoft.com/web/gallery/" target="_blank" title="Web App Gallery">Windows Web App Gallery</a> の <a href="http://www.microsoft.com/web/gallery/mojoPortal.aspx" target="_blank" title="mojoPortal">mojoPortal のページ</a>にいって、install ボタンを押す。</p>
+<div class="mceTemp"><dl id="attachment_87" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/05/mojo0.jpg"><img width="300" height="275" src="/img/w/2009/05/mojo0-300x275.jpg" alt="mojo0" class="size-medium wp-image-87"/></a></dt></dl></div>
+<p>２．Web Platform Installer 2.0 Beta が起動して、mojoPortal のインストール画面になるのでInstall ボタンを押す。なお、Web Platform Installer がインストールされていない場合は、Web Platform Installer がまずインストールされる。</p>
+<div class="mceTemp"><dl id="attachment_96" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/05/mojo1.jpg"><img width="300" height="222" src="/img/w/2009/05/mojo1-300x222.jpg" alt="Web Platform Installer 2.0 Beta" class="size-medium wp-image-96"/></a></dt></dl></div>
+<p>３．インストールの確認画面が表示されるのでI Accept ボタンを押す。mojoPortal のインストールに必要なSQL Server 等のソフトウェアがインストールされていない場合は、そのソフトウェアも表示される。</p>
+<p><a href="/img/w/2009/05/mojo2.jpg"><img width="300" height="205" src="/img/w/2009/05/mojo2-300x205.jpg" alt="mojo2" class="alignnone size-medium wp-image-89"/></a></p>
+<p>４．mojoPortal のダウンロードが開始され、その後設定画面が表示される。まず、サイトの設定画面で、Default Web Site の場合は、サイト名を入力するだけである。新規サイトも可能である。新規サイトの設定をした場合は、ホスト名を IP アドレスに変換する必要があるので、DNS サーバーか 自分のPC のhosts ファイルに登録してやる必要がある。仮想ディレクトリにはまだ対応できていないようである。</p>
+<div class="mceTemp"><dl id="attachment_90" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/05/mojo3.jpg"><img width="300" height="205" src="/img/w/2009/05/mojo3-300x205.jpg" alt="設定画面1" class="size-medium wp-image-90"/></a></dt></dl></div>
+<p>５．アプリケーション情報の入力画面が表示されるので、データベースの情報を入力する。対応しているデータベースは、SQL Server だけであるが、SQL Server Express にも対応している。同じPC のSQL Server Express を使用する場合は、Database Server のところに、.\SQLExpress と入力する。新規にデータベースを作成する場合は、sa のパスワードを入力しておけば、データベースとユーザーを自動で作成するので便利である。</p>
+<p><a href="/img/w/2009/05/mojo3-2.jpg"><img width="284" height="300" src="/img/w/2009/05/mojo3-2-284x300.jpg" alt="mojo3-2" class="alignnone size-medium wp-image-91"/></a></p>
+<p>５．インストールの完了画面が表示されるので、Launch your web application now をクリックする。</p>
+<div class="mceTemp"><dl id="attachment_94" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/05/mojo6.jpg"><img width="300" height="205" src="/img/w/2009/05/mojo6-300x205.jpg" alt="インストール完了画面" class="size-medium wp-image-94"/></a></dt></dl></div>
+<p>６．mojoPortal のインストーラーが起動し、インストールが完了する。</p>
+<div class="mceTemp"><dl id="attachment_95" class="wp-caption alignnone" style="width: 310px;"><dt class="wp-caption-dt"><a href="/img/w/2009/05/mojo7.jpg"><img width="300" height="281" src="/img/w/2009/05/mojo7-300x281.jpg" alt="mojoPrtal のインストール完了" class="size-medium wp-image-95"/></a></dt></dl></div>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/73/"><h1 class="titulo-articulo">ActiveWeb に Joomla をインストール</h1></a>
     <small class="fecha">2009年4月26日</small>
     <div class="texto"><p>ActiveWebにJoomla! 1.5 もインストールしてみました。Joomla! 1.5 のインストールについては、Joomla! Japan のインストールのページが英語のままだったので <a href="http://www.joomlaway.net/" target="_blank" title="Joomla! の道しるべ">Joomla! の道しるべ</a>の<a href="http://www.joomlaway.net/15x-install.html" target="_blank" title="チュートリアル">チュートリアル</a>を参考にしました。</p>
@@ -183,21 +204,7 @@
     <small class="fecha">2009年4月25日</small>
     <div class="texto"><p>WordPress をインストールしたので、ブログをmojoPortalからWordPressの方に移転することにしました。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
-<article>
-    <a class="title" href="/archive/25/"><h1 class="titulo-articulo">mojoPortal が 2.3.0.1にバージョンアップ</h1></a>
-    <small class="fecha">2009年4月22日</small>
-    <div class="texto"><div class="blogtext">
-<p>mojoPortal が2.3.0.1 にバージョンアップされています。新しく追加された機能の概要は次のようなものです。</p>
-<p>１　編集履歴の保存<br /> Html コンテンツやブログで、wiki のように編集の履歴が保存できるようになりました。</p>
-<p>２　Windows Live Messenger　を利用したウエブチャット</p>
-<p>３　ウェブストアでのPlugNPayへの支払ゲートウェイ</p>
-<p>４　スキン dcarter-bluedesert の追加</p>
-<p>５　ExtJS から ＹＵＩへの移行</p>
-<p>６　CKEditor　の試験的追加<br /> 3月21日にFCKEditor の次世代バージョンであるCKEditor 3.0 の Beta 2　がリリースされたため、それへの対応です。</p>
-</div></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/48/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 49 of 50 </span>
     <a class="older-posts" href="/blog/page/50/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -234,6 +241,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -248,10 +259,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

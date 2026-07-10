@@ -121,6 +121,34 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/911/"><h1 class="titulo-articulo">Umbraco 4 と ASP.NET MVC</h1></a>
+    <small class="fecha">2012年7月2日</small>
+    <div class="texto"><p>2012年6月13日に Umbraco 5 の開発が中止することが公表されました。そこでの最大の疑問は、ASP.NET MVC への対応をどうするのかということでした。jQuery のような端末側で動作する UI フレームワークを利用したい場合には、Web Form では対応をしにくいという問題があります。</p>
+<p>Umbraco コアチームからの回答は、Umbraco 4 のフロントエンドに MVC を導入するということのようです。正式の発表ではありませんが、コアチームの一員である Shannon Deminick 氏が <a href="http://our.umbraco.org/projects/website-utilities/umbramvco">UmbraMVCo</a> というネイティブ MVC ルーティングを試せるパッケージを公表するとともに、氏のブログページ <a href="http://shazwazza.com/">Shazwazza</a> で「<a href="http://shazwazza.com/post/MVC-in-Umbraco-v4.aspx">MVC in Umbraco V4</a>」という投稿を行っています。Umbraco 5 の開発での成果を生かせば、Umbraco 4 のフロントエンドにネイティブの MVC を動作させることは、それほど時間がかからないようです。Umbraco 4 の MVC 対応に期待したいと思います。</p>
+<p>UbraMVCo を実際に使ってみました。すでに Hijacking routes を使って ASP.NET MVC で機能拡張が可能になっています。Umbraco 5 の開発中止のアナウンスを聞いたときはUmbraco がどうなるかと思った人が多かったと思います。しかし、Umbraco の将来は心配ありません。Umbraco 4 は非常にレスポンスがいい優秀なソフトです。その上で、ASP.NET MVC を使って機能拡張ができるようになるので、今後も十分に期待できます。</p>
+<p>現状では UmbraMVCo はプレビュー版なので、インストールはかなりトリッキーです。自分の場合のUmbraMVCo のインストールの手順を以下にメモしておきます。</p>
+<h5>1. WebMatrix で、「Web ギャラリーからサイトを作成する」を利用して、Umbraco をインストールする。</h5>
+<p>ギャラリーで Umbraco CMS を選択すると、現時点では Umbraco 4.7.2 がインストールされます。注意点としては、Umbraco 4.7.2 のスターターキットのMacroの一部が Umbraco 4.7.2 用に修正できていないというバグがあって、Web サイトを表示したときにエラー画面が表示されるということです。修正箇所については、<a href="/umb/webpi46/">Umbraco の5分間インストールのページ</a> を参考にしてください。</p>
+<h5>2. Visual Studio 2010 又は Visual Web Developer 2010 Express で空の ASP.NET MVC 3 アプリケーションを作成する。</h5>
+<p>もし、ASP.NET MVC 3 をインストールしていない場合は、<a href="http://www.microsoft.com/ja-jp/download/details.aspx?id=1491">ASP.NET MVC 3 RTM Tools Update</a> のページからダウンロードしてインストールしておきます。</p>
+<p>・Web サーバーについては、IIS Express を使用するように設定。</p>
+<p>・Global.asax を削除する。</p>
+<h5>3. WebMatrix で作成した Umbraco のファイルを、VS で作成した空の ASP.NET MVC 3 アプリケーションに上書きコピーする。</h5>
+<p>「デバック開始」又は「デバッグなしで開始」で開始すると、Umbraco が開始されます。ここまでの方法で、Umbraco を VS にインストールしてやると Razor のインテリセンスが効くので便利です。今回だけでなく Razor を使用する場合は、この方法を使ってみてください。</p>
+<h5>4. UmbraMVCo をインストールする。</h5>
+<p><a href="http://our.umbraco.org/projects/website-utilities/umbramvco">UmbraMVCo</a> のページからパッケージファイルをダウンロードしてインストールします。インストールが完了すると下の図のようにエラーが発生します。この画面のことを Readme.txt ではYSOD（Yellow Screen Of Death）といっています。このエラーは、Umbraco のルーティングとMVCのルーティンが競合しているため発生するようで、Web.config から umbracoRequestModule への参照を削除します。</p>
+<p><a href="/img/w/2012/07/image.png"><img width="498" height="282" src="/img/w/2012/07/image_thumb.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<h5>5. Razor でテンプレートを作成する。</h5>
+<p>以上で管理画面には正常にアクセスできるようになります。しかし、Web サイトの方は空白で何も表示されない状態になります。ソースを見ると以下のような内容が表示されますが、WebForm のテンプレートが無効になっているためで、MVC Razor （cshtml）で新たにテンプレートを作成する必要があります。</p>
+<p>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"&gt; <br />&lt;HTML&gt;&lt;HEAD&gt; <br />&lt;META content="text/html; charset=utf-8" http-equiv=Content-Type&gt;&lt;/HEAD&gt; <br />&lt;BODY&gt;&lt;/BODY&gt;&lt;/HTML&gt;</p>
+<p>現時点では、Razor のテンプレートについては管理ツールで作成することができません。しかし、VS 上にインストールしているので、VS で簡単に作成することができます。~/Viewsフォルダのすぐ下に、DocumentType のエイリアス名.cshtml でテンプレートを作成してやります。StarterKit の場合であれば、Homepage の方は umbHomepage.cshtml 、Textpage の方は umbTextpage.cshtml になります。</p>
+<p>Razor に関しては、Umbraco のヘルパー関数、例えば @Umbraco.Field は今のところ使えないようです。各フィールドについては、@CurrentPage.bodyText のように CurrentPage.フィールド名でアクセスできます。また、Recursive に取得したい時には、@CurrentPage._siteName のようにフィールド名の前にアンダースコアをつけます。</p>
+<h5>6. Hijacking Umbraco Route について</h5>
+<p>UmbraMVCo は、現時点では、Surface Controller をサポートしていません。Surface Controller をサポートとしようと思えば、BackOffice の修正が必要なので今回は無理だったと思います。そのかわりというのではないのですが Hijacking Umbraco Route がサポートされています。Hijacking Umbraco Route の実装は結構簡単なようです。Hijacking Umbraco Route の使用方法については、詳細は<a href="http://shazwazza.com/post/Hijacking-Umbraco-routes.aspx">Hijacking Umbraco Route</a> に説明がありますが、クラス名が変更になっています。 例えば、StarterKit の場合の Textpage に対して Hijacking Umbraco Route を行う場合には、以下のようになります。コントローラ名を Document type のエイリアス名にして作成して、RenderMvcController を承継させます。ActionResult として Index をオーバーライトすると、そのDocument type の場合には全てが Route されます。特定の テンプレートだけ Route したい場合は、Action 名を、テンプレートのエイリアス名にしてやれば動作します。</p>
+<p>    public class umbTextpageController : RenderMvcController <br />    { <br />        public override ActionResult Index(RenderModel model) <br />        { <br />            ここに処理を書く <br />            return base.Index(model); <br />        } <br />    }</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/906/"><h1 class="titulo-articulo">Umbraco 5 の開発中止について</h1></a>
     <small class="fecha">2012年6月15日</small>
     <div class="texto"><p>6月13日に「Umbraco 5 の開発を中止する」という決定が Umbraco の Web ページに掲載（<a href="http://umbraco.com/follow-us/blog-archive/2012/6/13/v5-rip.aspx">v5 RIP</a>）されました。簡単に要約すると、Umbraco 5  の開発を中止して、今後は、Umbraco 4 をベースとして開発をおこなうということです。</p>
@@ -157,16 +185,7 @@
     <div class="texto"><p>Umbraco 5 が1月末に公開されました。これを機会に Umbraco の日本語情報を増やしたいと思って <a href="http://wiki.awoni.net">Umbraco 日本語 Wiki</a> を始めました。Umbraco についての日本語の情報を蓄積・整理して、日本のユーザで共有したいと思っていますので協力をお願いします。</p>
 <p>個人的には、Umbraco 5 を使って Web サイトを作成しながら、そのメモを Wiki の方に書いていこうと思っています。Umbraco 5 は、拡張性が非常に高いので、いろんな面で活用できると思っています。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/881/"><h1 class="titulo-articulo">「クラウド破産」と IE6</h1></a>
-    <small class="fecha">2012年2月2日</small>
-    <div class="texto"><p><a href="http://internet.watch.impress.co.jp/">Internet Watch</a> の 「<a href="http://internet.watch.impress.co.jp/docs/interview/20120125_507010.html">KDDIウェブコミュニケーションズのクラウド戦略</a>」という記事をみて気づいた点があったのでメモしました。インタビュアーの「Amazon EC2などのような従量課金サービスは」という質問に、「最初はやる方向で検討していたのですが、「クラウド破産」という言葉もあるように、使いすぎることを心配するネガティブな反応が顧客企業側で強く、やる必要があるのか疑問に思っています。」 という回答です。実際に計算してみればクラウドで破産なんかするわけないことぐらい直ぐにわかるのに、心配してネガティブになる日本の企業はどうなっているんだと思ってしまいました。Amazon EC2 の課金で管理者がコントロールしずらいのは、ユーザーからのアクセスに応じて課金される部分で、具体的に言うと、データ転送量、EBS（簡単にいえば外付け仮想ディスク）へのI/O リクエスト、ロードバランサーのテータ処理量、CloudFront（グローバルなコンテンツ配信サービス）の転送量等です。しかし、いずれも単価は安く、データ転送量で言えば、1GB で 0.201$ だから、1TB で 1万6千円ぐらいです。自分が運用しているサイトだと、1ページビューで転送量の平均が100KB程度なので、1TB の転送量があれば、約1千万ページビューのサービスが提供できます。1千万ページビューがあれば、1万6千円の経費に何の問題もないと思うのですが…。</p>
-<p>そこで KDDI Web Communication の CloudCore VPS でデータ転送量の取り扱いがどうなっているか調べてみました。よくある質問に「転送量に制限はありますか？」というのがあり、それへの回答は「データ転送量による課金はありませんが、ネットワークやサーバーに対して過大な負荷がかかるご利用の場合にはご相談させていただく場合がございます。また、緊急を要する場合、データ転送の帯域を制限させていただく場合がございます。制限をかけた場合は、サーバーのご契約者様へ連絡させていただきますのでご了承ください。」となっています。転送量が多くなると追い出されるということのようですが、どの程度の転送量まで許されるのか過大な負荷が明確になっていないというのは問題だと思います。結局のところ、AWS だと管理ができなければ過大な請求がくる場合がないとはいえないけど、CloudCore VPS だと金を請求せずにサーバーを止めてくれるということのようです。自分の感覚ならサーバーを勝手に止められるのは困るから金を払うと言うと思います。</p>
-<p>これに関連して思い浮かべたのが、IE6の問題です。このサイトでも IE6 のシェアが 7% あります。IE6からのアクセスは、土曜、日曜、祝日にアクセスが極端に少なくなるという特徴があることから、IE6を依然として使っているのは個人ではなく、企業にあると考えられます。ログをみると有名な企業からのアクセスもあります。そういう企業では、社内システムが IE6  にしか対応していないので、それ以外のブラウザーのインストールを禁止していると思われます。しかし、少し考えれば IE6 にしか対応しないレガシーにシステムがあっても、そのシステムにアクセスする場合だけ IE6 を使って、他のシステムやインターネットでは Chrome や Firefox を使えばいいと思うけど、それさえ禁止しているのでしょうか。<a href="http://www.ie6countdown.com/">The Internet Explorer 6 Countdown のページ</a>によると、日本のIE6 のシェアは5.9%で、中国、韓国に次いで世界で3番目です。一方、ヨーロッパや北米では1%程度まで減少しています。</p>
-<p>これらの点からみると、日本では「クラウド破産」というようなイメージだけで判断し、長期的な視野に立った投資ができていないという企業が多いという問題点が浮かんできます。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/23/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 24 of 50 </span>
     <a class="older-posts" href="/blog/page/25/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -203,6 +222,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -217,10 +240,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

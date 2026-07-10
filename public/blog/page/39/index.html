@@ -121,6 +121,19 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/452/"><h1 class="titulo-articulo">Umbraco 4.1 Beta 2 を使ってみました</h1></a>
+    <small class="fecha">2010年2月27日</small>
+    <div class="texto"><p><a href="http://umbraco.codeplex.com/releases/view/34775">Umbraco 4.1 Beta 2</a> が公開されたのでインストールしてみました。新機能の主要なものは以下のとおりで、今までは、信頼レベルがHigh 以上で、ルートディレクトリにインストールする必要があったため共用ホスティングサーバーでの使用にはかなりの制約があったのですが、これで解消されることになります、また、Linq to Umbraco が提供されることで、ASP.NET でのプログラム開発が容易になるので、より一段と特徴のある CMS になると思います。</p>
+<ul>
+<li>Linq to Umbraco の提供</li>
+<li>仮想ディレクトリのサポート</li>
+<li>Medium 信頼レベルのサポート</li>
+</ul>
+<p>実際に使ってみると、XML スキーマが新しくなったため、デフォルトの状態では Runway や Starter Kits のパッケージが使用できません。umbracoSettings.config で ‘UseLegacyXmlSchema’ キーを true にすると動作するようになりますが、一部バグもあるので、テスト以外の目的に使用するのは、正式版が出てからの方がいいようです。</p>
+<p>Umbraco の次期メジャーバージョンである Umbraco 5 は、ASP.NET MVC アプリケーションとして開発されており、来年の第１四半期に公開予定になっています。また、<a href="http://www.asp.net">www.asp.net</a> のサイトの<a href="http://weblogs.asp.net/scottgu/archive/2010/01/24/about-technical-debates-both-in-general-and-regarding-asp-net-web-forms-and-asp-net-mvc-in-particular.aspx">再構築に、Umbraco が使用されるということのよう</a>なので、今後も Umbraco には、注目していきたいと思っています。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/450/"><h1 class="titulo-articulo">mojoPortal が 2.3.3.6にバージョンアップ</h1></a>
     <small class="fecha">2010年2月8日</small>
     <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.6 にバージョンアップされています。今回のバージョンアップは、バグフィクスと小さな改善が主たる内容になっています。前回のバージョンアップで管理メニューが変更されていますが、メニューにアイコンがつけられる等の改善がされています。また、問い合わせフォームで BCC のメールの設定ができるようになったり、共有ファイルで既定のソート順の設定ができるようになったりしています。</p></div>
@@ -191,30 +204,6 @@
 <h5>６．CssHandler.ashx の URL を変更</h5>
 <p>CssHandler.ashx の URL は、/Data ディレクトリにあったが、それをルートディレクトリに変更し、/Data ディレクトリについては、実行権限がなくても正常に動作するように変更された。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/417/"><h1 class="titulo-articulo">mojoPortal が 2.3.3.2 にバージョンアップ</h1></a>
-    <small class="fecha">2009年12月26日</small>
-    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.2 にバージョンアップされています。今回のバージョンアップの概要は、以下のとおりです。サイト検索をしてみたら、日本でも mojoPortal で作成したサイトが公開されてきています。これからも、mojoPortal の情報を提供していきたいと思っています。</p>
-<h6>１．メタデータの追加</h6>
-<p>メタキーワード、メタディスクリプション以外のメタデータも追加できるようになりました。メタデータ記述に使う語彙の国際標準である <a href="http://ja.wikipedia.org/wiki/Dublin_Core">Dublin Core</a> もサポートしており、設定は以下の手順でおこないます。 <br />(1) 「管理メニュー」の「サイトの設定」を開いて、Meta Content profile の設定をおこないます。Dublin Core を使用する場合は、<a href="http://dublincore.org/documents/dcq-html/">http://dublincore.org/documents/dcq-html/</a> と入力します。 <br /><a href="/img/w/2009/12/image4.png"><img width="587" height="53" src="/img/w/2009/12/image_thumb4.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a>  <br />(2) メタデータの設定をしたいページに移動し、「ページの設定を編集」をクリックして、ページの設定画面を表示し、「メタ設定」タブを選択します。設定画面で「Add Meta Link」ボタンと「Add Meta Element」ボタンが追加されています。それらのボタンをクリックすると以下の図ようにメタデータの入力画面が表示されます。 <br /><a href="/img/w/2009/12/image5.png"><img width="589" height="447" src="/img/w/2009/12/image_thumb5.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
-<h6>２．ページコメント</h6>
-<p>コメントに <a href="http://intensedebate.com/">IntenseDebate</a> と <a href="http://disqus.com/overview/">Disqus</a> が利用できるようになりました。<a href="http://intensedebate.com/">IntenseDebate</a> のページを見ると多言語化が進められており、日本語もメニューで選択ができるようになっていました。WordPress のモジュールも日本語化されていて、<a href="http://intensedebate.com/">IntenseDebate</a> を日本でも使える環境が整ってきたという気がします。日本語化のボランティアをされている方には感謝いたします。</p>
-<h6>３．Google 翻訳</h6>
-<p>Google 翻訳ウィゼットをサイトに設置できるようになりました。設定については、他の機能と同じように「ページの編集」をクリックして、以下の図のように機能で「Google Translate」を選択します。すべてのページに設定したい場合は、使用しているスキンのlayout.master ファイルに以下のコードを記述します。 <br />&lt;portal:GoogleTranslatePanel id="gt1" runat="server" CssClass="gtranslate" /&gt; <br /><a href="/img/w/2009/12/image6.png"><img width="580" height="160" src="/img/w/2009/12/image_thumb6.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
-<h6>４．IFrame の改善</h6>
-<p>html で記述していたのを、わかりやすいように項目の入力に変更されています。</p>
-<h6>５．お問い合わせフォームの改善</h6>
-<p>複数のアドレスや複数の問い合わせ先をユーザーが選択できるように設定することができるようになりました。複数のアドレスを選択できるようにするためには、お問い合わせフォームの設定で、メールアドレスの欄に、以下のように|で区切ってメールアドレスを複数入力します。 <br />sales@yourdomain.com|support@yourdomain.com|billing@yourdomain.com <br />また、メールアドレスを表示したくない場合は、Alias の欄にも、以下のように|で区切って複数入力します。 <br />Sales Department|Technical Suport|Billing</p>
-<h6>６．フォーラムの改善</h6>
-<p>ユーザーにメールの通知がしやすくなる等の改善がなされています。</p>
-<h6>７．共有ファイルの改善</h6>
-<p>共有ファイルに説明の項目が追加されています。</p>
-<h6>８．CSS の再構成</h6>
-<p>CSS ファイルの記述が項目別に整理されています。また、GridView については、YUI からフリーの GridView テーマに変更になっているので、カスタムスキンを使用している場合は、style.config の修正が必要になります。</p>
-<h6>９．その他</h6>
-<p>Azure 用のバイナリファイルもアップロードされています。mojoPortal もとうとう Windows Azure に対応したのかと思うとともに、Azure は、仮想ディレクトリの設定ができないと思うので、普通のインストールではサイトをmojoPortal が独占してしまうようにしかできないため、個人ユーザーではコスト的に利用するのは無理だと思ってしまいます。</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/38/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 39 of 50 </span>
@@ -252,6 +241,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -266,10 +259,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

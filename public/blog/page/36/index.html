@@ -121,6 +121,14 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/525/"><h1 class="titulo-articulo">PowerPivot for Excel 2010 を使ってみました</h1></a>
+    <small class="fecha">2010年5月29日</small>
+    <div class="texto"><p>Excel 2010 のピボットテーブル、ピボットグラフの機能は優れものだし、<a href="http://www.microsoft.com/japan/sqlserver/2008/r2/technology/self-learning.mspx">SQL Server 2008 R2 自習書</a>に 「PowerPivot for Excel 2010 によるセルフ サービス分析」があったので、<a href="http://www.microsoft.com/downloads/details.aspx?FamilyId=e081c894-e4ab-42df-8c87-4b99c1f3c49b&amp;displaylang=ja">PowerPivot for Excel 2010</a> を使ってみました。</p>
+<p>PowerPivot for Excel 2010 の正式名は、Microsoft SQL Server 2008 R2 – PowerPivot for Microsoft Excel 2010 であり、SQL Server のソフトの一部のようですが、SQL Server をインストールする必要はなく、Oracle や Acccess にも対応しています。稼働条件としては、Excel 2010 及び Office 2010 共有機能が必要で、Excel 2010 のアドインソフトです。</p>
+<p>どういう場合にPowerPivot for Excel 2010 が使えるのかを考えてみると、100万件を超えるデータを Excel だけで扱いたい場合ということになると思います。そういう作業を日頃している人は、極めて少数の人だと思うのでメモを作るのはやめました。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div>
+<article>
     <a class="title" href="/archive/522/"><h1 class="titulo-articulo">Microsoft が自宅サーバの構築ガイドの公開を始めています</h1></a>
     <small class="fecha">2010年5月27日</small>
     <div class="texto"><p>少し驚いたのですが Microsoft みずから<a href="http://technet.microsoft.com/ja-jp/iis/">Internet Information Services (IIS) TechCenter</a> において自宅サーバーの構築ガイドの公開を始めています。もちろん自宅サーバー構築ガイドという名称ではなく、「<a href="http://technet.microsoft.com/ja-jp/iis/ff625168.aspx">インターネット Web サーバー構築ガイドライン</a>」なのですが、内容からいえば、自宅サーバー構築のガイドラインになっています。</p>
@@ -153,22 +161,6 @@
 <p>また、PowerPivot for Excel 2010 を使って Excel で大量データの分析ができることや Reporting Services を使って Shape ファイル、Bing Maps、SQL Server に格納された Spatial データで、マッピングを簡単に作成することができるので、今後これらの機能を使っていこうと思っています。</p>
 <p>ただし、若干のバグはまだ残っているようで、自分のマシンでは、Express から Express with Advanced Services へのアップグレードがエラーになってできない状況です。また、Express with Advanced Services のインストールの際に SQL Server Management Studio Express がインストールできないというエラーが発生しましたが、 既存のインストールに機能の追加で再度インストールしてみると問題なくインストールすることができました。</p>
 <p>インストールのメモも作成しました。 <br /><a href="/personal-site/2008-r2">Express</a> <br /><a href="/sql-server/ssas">Express with Advanced Services</a></p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div>
-<article>
-    <a class="title" href="/archive/502/"><h1 class="titulo-articulo">Microsoft SQL Server 2008 R2 Express Edition が公開されています</h1></a>
-    <small class="fecha">2010年4月24日</small>
-    <div class="texto"><p>Microsoft SQL Server 2008 R2 Express Edition の RTM 版（RTM は、開発が完了して製造工程に入った段階のこと）が公開されています。Express Edition には4つのエディションがあり、2008 Express とほぼ同じ構成となっています。日本語版のダウンロードのページは現在整備中のようで、現時点では、Express 及び Express with Advanced Services がダウンロード可能になっています。※日本語版のダウンロードのページが整備されました。（2010/5/12 追記）</p>
-<ul>
-<li>Express ： SQL Server のデーターベースエンジンのみをインストールするのに使います。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=8b3695d9-415e-41f0-a079-25ab0412424b">ダウンロードページ</a>）</li>
-<li>Express with Management Tools ： Express に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=967225eb-207b-4950-91df-eeb5f35a80ee">ダウンロードページ</a>）</li>
-<li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services の機能及び管理ツール SSMSE が付属しています。（ <a href="http://www.microsoft.com/downloads/details.aspx?familyid=E08766CE-FC9D-448F-9E98-FE84AD61F135&amp;displaylang=ja">ダウンロードページ</a>）</li>
-<li>Express with Management Studio Express ： 管理ツール SSMSE のみをインストールするのに使います。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=56ad557c-03e6-4369-9c1d-e81b33d8026b">ダウンロードページ</a>）</li>
-</ul>
-<p>SQL Server 以外では、日常使っているVisual Studio と Office が以下のようにバージョンアップされる予定で、β版ではどちらも動作が軽快になっているので、公開を楽しみにしています。また、軽量の CMS である <a href="http://n2cms.com/">N2CMS</a> も 2.0 の rc 版が公開されているので本格的に使ってみようと思っています。</p>
-<p>Visual Studio 2010 Express ：4月28日に公開予定</p>
-<p>Microsoft Office 2010 ：企業向けのボリュームライセンスが5月1日から発売</p>
-<p>N2CMS 2.0 rc ：公開中 （<a href="http://n2cms.codeplex.com/releases/">ダウンロードページ</a>）</p></div>
 </article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/35/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
@@ -207,6 +199,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -221,10 +217,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

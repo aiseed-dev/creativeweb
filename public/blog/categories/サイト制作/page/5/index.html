@@ -122,6 +122,19 @@
 <h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
 <h1>カテゴリー: サイト制作</h1>
 <article>
+    <a class="title" href="/archive/901/"><h1 class="titulo-articulo">Umbraco 5.2 Beta を使ってみた</h1></a>
+    <small class="fecha">2012年6月10日</small>
+    <div class="texto"><p>Umbraco 5.2 Beta が6月7日に公開されたので、特に問題となっているパフォーマンスを中心に <a href="http://www.webpagetest.org">Web Page Performance Test</a> を使ってテストしてみました。</p>
+<p>結論からいうと、Umbraco 4 は優秀な CMS であり、Umbraco 5 が Umbraco 4 に追いつくにはもう少し時間がかかりそうだということです。Umbraco 5.1 と比較すると  Umbraco 5.2 はファーストビューの時間が改善されてはいますが依然として約10秒かかり、そのうえアプリケーションプールのメモリが300MB以上も必要です。一方、Umbraco 4 は、ファーストビューが2秒で、メモリーも30MB程度です。アプリケーションプールのメモリの使用量が多いとリサイクルされることが多くなるので、特に共用サーバーを使用している場合には体感速度には相当な差が出ることになります。</p>
+<p>こういう結果から判断すると、現時点で Umbraco 5 の利用を勧めることができるのは、ASP.NET MVC の開発者がメモリーに余裕のある Web サーバーを利用する場合です。それ以外の場合は Umbraco 4 を利用した方がいいと思います。Umbraco 5 は、カスタマイズの容易さということでは優れたものがあります。今後の改善に期待したいと思います。</p>
+<p><strong>Umbraco 5.2</strong> <br /><a href="/img/w/2012/06/image1.png"><img width="551" height="355" src="/img/w/2012/06/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p><strong>Umbraco 5.0 <br /></strong><a href="/img/w/2012/06/image2.png"><img width="555" height="358" src="/img/w/2012/06/image_thumb2.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p><strong>Umbraco 4.7</strong> <br /><a href="/img/w/2012/06/image3.png"><img width="558" height="374" src="/img/w/2012/06/image_thumb3.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+<p><strong>mojoPortal</strong> <br /><a href="/img/w/2012/06/image4.png"><img width="559" height="362" src="/img/w/2012/06/image_thumb4.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/885/"><h1 class="titulo-articulo">Umbraco 日本語 Wiki を公開しました</h1></a>
     <small class="fecha">2012年2月12日</small>
     <div class="texto"><p>Umbraco 5 が1月末に公開されました。これを機会に Umbraco の日本語情報を増やしたいと思って <a href="http://wiki.awoni.net">Umbraco 日本語 Wiki</a> を始めました。Umbraco についての日本語の情報を蓄積・整理して、日本のユーザで共有したいと思っていますので協力をお願いします。</p>
@@ -165,14 +178,6 @@
 <p>ホームページ・ビルダー 15 に付属している「フルCSSプロフェッショナルテンプレート」のうちの1つを使用して、Umbraco で CMS 化したサイトが、こちら<a href="http://home2.pp22.net/">http://home2.pp22.net/</a> です。メニューについては、XSLT のマクロを利用して自動で表示できるようにし、アクティブなメニューについては、背景色を明るくしています。また、URL Rewrite を利用して、<a href="http://home2.pp22.net/itemlist.html">http://home2.pp22.net/itemlist.html</a> とアクセスしてきた場合には、<a href="http://home2.pp22.net/itemlist/">http://home2.pp22.net/itemlist/</a> に Redirect するようにしています。勿論、Redirect でなく Rewrite にすれば、.html の拡張子のついた URL のままでも運用することもできます。</p>
 <p>この程度までであれば、1日もあれば作業はできてしまいます。あと、「お問い合わせフォーム」や「商品紹介」等のパッケージを作っておけば、静的 Web ページを比較的簡単に CMS 化できそうです。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/810/"><h1 class="titulo-articulo">Umbraco と ASP.NET MVC</h1></a>
-    <small class="fecha">2011年5月31日</small>
-    <div class="texto"><p>Umbraco の次期バージョンである Umbraco 5 では、全面的にソースが書き換えられて ASP.NET MVC 3 ベースになるということもあって、最近は ASP.NET MVC 3 を使って Web ページを作成していました。実際に使ってみて ASP.NET MVC もかなり使いやすくなっていることを実感しています。この日曜日から久しぶりに Umbraco のことを調べていると <a href="http://jupiter.umbraco.org/">Umbraco v5 Wiki</a> というページが公開されているのに気がついて、Umbraco 5 の公開が近づいてきたと実感できるようになりました。</p>
-<p>安定版が出るまでには少し時間が必要だと思うので、ASP.NET MVC で作成したアプリケーションを Umbraco 4.7 に組み込むいい方法がないか探していると、<a href="http://our.umbraco.org/projects/developer-tools/mvcbridge">MvcBridge</a> という Razor MVC PartialViews を Umbraco に組み込むことができるパッケージを見つけました。最近公開されたばかりだが一度試してみようと思っています。</p>
-<p>話が変わるのですが、最近、Umbraco に関する初めての本である 「Umbraco User’s Guide」 が発売されました。早速、Amazon で注文しました。後で気がついたのですが、発行元の <a href="http://www.wrox.com/WileyCDA/WroxTitle/Umbraco-User-s-Guide.productCd-1118108086.html">Wrox</a> だと PDF の E-Book も売っていました。それだとダウンロードして直ぐに見ることができました。Umbraco のマニュアルに関しては、Umbraco.tv がいいと思うのですが自分の英語力だと説明についていけないので、本も貴重だなと思っています。</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/page/4/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 5 of 20 </span>
@@ -210,6 +215,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -224,10 +233,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

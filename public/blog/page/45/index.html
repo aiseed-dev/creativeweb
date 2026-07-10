@@ -121,6 +121,13 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/286/"><h1 class="titulo-articulo">Windows 7 に Umbraco と mojoPortal をインストール</h1></a>
+    <small class="fecha">2009年8月19日</small>
+    <div class="texto"><p>Technet で Windows 7 日本語版が８月１２日から提供されていたので、PC に Windows 7 をインストールして、Umbraco と mojoPortal がインストールできるかどうか試してみました。プログラムをダウンロードしてインストールしたのでは、<a href="/wp/?p=251">Windows 7 RC の時と同じ</a>で「System.Security.Policy.PolicyException: 必要なアクセス許可を取得できません。」というエラーが発生してインストールできませんでした。しかし、Microsoft <a href="http://blogs.technet.com/port25j/archive/2009/03/19/web-platform-installer-2-0-beta.aspx">Web Platform Installer</a> を使ってインストールするとインストールすることができました。 <br />Umbraco をMicrosoft <a href="http://blogs.technet.com/port25j/archive/2009/03/19/web-platform-installer-2-0-beta.aspx">Web Platform Installer</a>を使用してインストールする場合は、ルートディレクトリにインストールする必要があることから、「’Umbraco’ application name:」は空白のままにしておきます。警告が出ますがそのまま続行するとインストールできました。ただし、wwwroot にあったすべてのファイルは削除されてしまうことに注意してください。Microsoft <a href="http://blogs.technet.com/port25j/archive/2009/03/19/web-platform-installer-2-0-beta.aspx">Web Platform Installer</a> を使えば、Umbraco は、５分もあればインストールできてしまいます。 <br /><a href="/img/w/2009/08/image7.png"><img width="566" height="391" src="/img/w/2009/08/image_thumb7.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a> | <a href='/blog/categories/Windows/'>Windows</a><br /></div>
+<article>
     <a class="title" href="/archive/279/"><h1 class="titulo-articulo">Windows Azure を使ってみる</h1></a>
     <small class="fecha">2009年8月7日</small>
     <div class="texto"><p>Microsoft 社が提供するクラウドサービス Windows Azure の概要と価格が7月14日に公表されたので実際にWindows Azure CTPを使用してみました。Microsoft の<a href="https://www.microsoft.com/azure/">Azure のページ</a>から申し込むと３日後にinvitation code が送られてきて使用できるようになりました。Visual Studio に<a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=8d75d4f7-77a4-4adf-bce8-1b10608574bb&amp;displaylang=en">Windows Azure Tools for Microsoft Visual Studio</a>を導入すれば、ストレージに関する部分を除いてはスムーズに移行することができました。<br /> SQL Azure については、今春に仕様変更をした関係で、近くCTP版が使用できるようになるようです。SQL Azure は、SQL Server 2008 をベースにしており互換性が高く、既存のSQL Server ベースのアプリケーションをAzure上に容易に展開できるようなので、SQL Azure のCTP版が公開されたら本格的に使ってみようと思っています。</p>
@@ -208,15 +215,7 @@
     <small class="fecha">2009年7月15日</small>
     <div class="texto"><p>Artisteer 2 は、ウェブページのテンプレートを簡単に作成してくれる便利なソフトです。<a href="/">このホームページのトップ</a>についても、Artisteer 2 で作成しました。Artisteer を使っていて問題となるのが Internet Explore 6 への対応についてです。トップページも、<a href="http://umbraco.org/">Umbraco</a> とActiveWebでの設定がマッチしていないため、Javascript の動作がうまく動作せず、その関係でIE6では、正常な表示ができていません。IE6の問題については、Artisteer 側の問題かといえば、必ずしもそうではなく、IE6用のCSSの作成に苦労していることはよくわかります。最近、Google Maps が動作しないという問題も発生しました。Artisteerのフォーラムの<a href="http://www.artisteer.com/?post_id=110931&amp;p=forum_post&amp;forum_id=20">記事</a>をみて、Style.ie6.css の一番最初にあるimg{….}の３行をコメントアウトしました。IE6への対応で一番の解決方法は、IE6のことを考慮しなくてもいいような時代が来ることのようですね。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/251/"><h1 class="titulo-articulo">Windows 7 RC で Umbraco と mojoPortal のインストールに失敗</h1></a>
-    <small class="fecha">2009年7月10日</small>
-    <div class="texto"><p>Windows 7 RC で Umbraco と mojoPortal をインストールしてみましたが、両方ともインストールに失敗してしまいました。原因は、どちらもIISのアクセス許可の関係でした。RC版なので原因を追及するのはやめました。<br /> Windows 7 は、評判がいいようですが、料金を払ってバージョンアップをするだけの魅力があるかどうかは疑問です。Vistaのようにダウングレードしたいという気にならないだけよくなったかな。<br /> <a href="/img/w/2009/07/image5.png"><img width="593" height="554" src="/img/w/2009/07/image_thumb5.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
-<p><a href="/img/w/2009/07/image6.png"><img width="598" height="558" src="/img/w/2009/07/image_thumb6.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
-</div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Windows/'>Windows</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/44/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 45 of 50 </span>
     <a class="older-posts" href="/blog/page/46/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -253,6 +252,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -267,10 +270,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

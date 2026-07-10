@@ -122,6 +122,14 @@
 <h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
 <h1>カテゴリー: サイト制作</h1>
 <article>
+    <a class="title" href="/archive/987/"><h1 class="titulo-articulo">国内CMS市場シェアについて</h1></a>
+    <small class="fecha">2012年12月6日</small>
+    <div class="texto"><p>前回、国内のCMSのシェアの資料はないと書きましたが、アイ・ティ・アールが出荷金額のシェアを公開していました（<a href="http://www.itr.co.jp/company_outline/press_release/120626PR/index.html">ITR Market View：コンテンツ管理市場2012</a>）。それによると、国内WCM（Web content management）市場の2011年度の出荷金額は32億円で前年度比14.3％増の高い伸びを示しているとのことです。会社別のシェアでは、シックス・アパート（MovableType）12.4%、ミックスネットワーク（SITE PUBLIS）11.9%、オートノミー（TeamSite）11.0%、I-ON Comunications（国内販売元：アシスト NOREN）7.9%、パナソニックソリューションテクノロジー（DBPS）5.0% の順となっているそうです。</p>
+<p>日本では、まだまだ Movable Type には根強い需要があるようで小差で1位をキープしており、9月には新バージョンの5.2が公開されています。ミックスネットワーク社以下は、1本が数百万円台する商用のCMSです。売り上げの本数で言えば、1社で100本にもならないので、購入しているのは大企業ということになると思います。</p>
+<p>この調査は出荷金額の調査なので、OSSのCMSは対象外になってしまいます。前回と合わせると、日本では、商用の数百万するような CMS を導入するだけの金がない会社の場合に、かなりの改造が必要なWebページを作成したいときに、Web会社がかなり無理をして受注してきて WordPress や Movable Type で無理矢理に改造しているという姿が浮かんできます。こういうことも、日本のWeb業界は残業の多い会社が珍しくないという一つの原因になっているのではないでしょうか。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/983/"><h1 class="titulo-articulo">CMS の日本でのシェアは WordPress が一人勝ちになっている件</h1></a>
     <small class="fecha">2012年11月18日</small>
     <div class="texto"><p>CMS のシェアについて調べてました。<a href="http://w3techs.com/technologies/overview/content_management/all">W3Techs</a> によると、世界のシェアは、2012年11月現在で WordPress 54.8%、Joomla 8.8%、Drupal 7.1% の順であす。日本のシェアについてのデータは、見あたらなかったので、シェアとしては正確ではないかもしれませんが傾向はわかるので Google トレンドで見てみることにしました。以下が、すべての国と日本の2004年からの人気度の推移です。</p>
@@ -167,19 +175,6 @@
 <p>そういうことなので、現行バージョンである Umbraco 4.9 でも、ハイブリッド・アプリケーションを作成することができます。詳しくは、<a href="http://wiki.awoni.net/One-ASP-NET.ashx">One ASP.NET</a> にメモをしました。Umbraco の場合にうれしいのは、Umbraco API を利用すれば、MVC 側から Umbraco のデータが利用可能だし、Umbraco 側からも MVC のビューを表示できるということです。</p>
 <p>Umbraco 4.10 では、Umraco 自身が MVC への対応機能を持つようになります。その後も、Umbraco 4.11 では、Child Action Macrosや Partial view macros の導入、Umbraco 6.0 では、New Public API の導入が予定されています。CMS を機能拡張をしたい場合には、本当にうれしい機能です。今後、これらの情報は、Wiki の <a href="http://wiki.awoni.net/Umbraco-MVC.ashx">Umbraco MVC について</a> の方に記載していきたいと思っています。誰でも編集することができますので、Umbraco に興味がある人は、協力をお願いします。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/952/"><h1 class="titulo-articulo">Umbraco 4.9.0 が公開されています</h1></a>
-    <small class="fecha">2012年9月14日</small>
-    <div class="texto"><p>Umbraco 4.9.0 が公開され、CodePlex の <a href="http://umbraco.codeplex.com/releases/view/94118">Umbraco のダウンロードのページ</a>からダウンロードできます。バージョンアップのメインは、メディアの編集画面の強化です。今回のバージョンアップは、Umbraco 5 が開発中止になって２回目ですが、エンドユーザーが利用する編集画面の改善は本当に久しぶりのことで、Umbraco 5 の開発でアーキテクチャー中心になっていたUmbraco が昔の姿を取り戻しつつあると感じました。</p>
-<p>バージョンアップの具体的な内容では、まず、メディアの画面で、画像やファイルのアップロードで、下の図のようにドラッグ&amp;ドロップでファイルを操作できるようになりました。HTML 5 の機能を使っているそうで、WordPress や Picasa とほぼ同じ操作で画像をアップロードできるようになっています。</p>
-<p><a href="/img/w/2012/09/image6.png"><img width="456" height="375" src="/img/w/2012/09/image_thumb6.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border: 0px;"/></a></p>
-<p>次に、リッチテキストエディターの編集画面に、メディアボタンが追加されました。メディアボタンをクリックすると、下の図のようなダイアログが表示されますが、Yutube や Flicker のように oEmbed に対応していれば、映像や画像の Url を入力するだけで、コンテンツに挿入することができるので便利です。Picasa も oEmbed に対応しているとなっていたのでテストしてみましたが、Preview に Not Supported と表示されてだめなようです。もちろん Picasa の場合には、メディアボタンを使わずにイメージボタンを使えばいいので問題ないです。</p>
-<p><a href="/img/w/2012/09/image7.png"><img width="311" height="223" src="/img/w/2012/09/image_thumb7.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border: 0px;"/></a></p>
-<p>メディアボタンは、4.9をアップグレードでインストールした場合には、Rich Text Editor の datatype の設定でメディアボタンをオンにして、umbracoSettings.config で TidyEditorContent を false に設定する必要があります。Rich Text Editor の datatype の設定については、<a href="/umb/css-settings/">Umbraco で Web サイトを制作 その２</a>に少し詳しくメモをしてありますので参考にしてください。なお、クリーンインストールした場合にも、Rich Text Editor の datatype の設定画面では、編集画面の幅やスタイルシートの関連づけができます。その設定をしていない場合は、<a href="/umb/css-settings/">Umbraco で Web サイトを制作 その２</a>を参考にしてHTML編集画面を自分の好みの設定にするようにしてください。</p>
-<p>メディア関係の操作をテストしていて、すぐに気がついたのは、日本語リソースファイルを修正しないといけないということでした。できればこの週末に修正をしたいと思っています。</p>
-<p>次回のバージョンアップである Umbraco 4.10 以降、MVC のサポートや New Public API のリリースが予定されています。Umbraco をベースとしてシステムを開発する場合に役立つ機能が整備されることになるので、今後の Umbraco については期待したいと思っています。</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/page/2/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 3 of 20 </span>
@@ -217,6 +212,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -231,10 +230,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

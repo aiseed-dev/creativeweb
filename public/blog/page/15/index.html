@@ -121,6 +121,47 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/8624/"><h1 class="titulo-articulo">市区町村コード情報がLODで公開されたので使ってみた</h1></a>
+    <small class="fecha">2014年1月25日</small>
+    <div class="texto"><p>次世代統計利用システムで、<a href="http://statdb.nstac.go.jp/system-info/api/api-spec/" target="_blank">都道府県・市区町村コード情報</a>が LOD（Linked Open Data）で提供されるようになったので使ってみた。使い方を少しメモしておく。</p>
+<p>まず、<a href="http://statdb.nstac.go.jp/lod/sparql" target="_blank">SPARQLエンドポイント</a>が用意されているので、そのページに行くと下の図のように画面でも検索できるようになっているので、この画面でSPARQLを試してみた。</p>
+<p><a href="/img/m/40744/WindowsLiveWriter_LOD_1422D_image_6.png"><img width="659" height="664" src="/img/m/40749/WindowsLiveWriter_LOD_1422D_image_thumb_2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>?s ?p ?o というのは、?s（Subject 主語）、?p（Property 述語）、?o（Object 目的語）で、tuple ステートメントというようです。そのままで、Show results inline: にチェックをして、「Send Query」ボタンをクリックすると以下のように情報が表示される。</p>
+<p><a href="/img/m/40754/WindowsLiveWriter_LOD_1422D_image_8.png"><img width="631" height="649" src="/img/m/40759/WindowsLiveWriter_LOD_1422D_image_thumb_3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>次に市区町村コードから市町村名等が表示されるか試してみた。?s を埼玉県川越市の市区町村コード11201に以下のように置き換えてクエリーしてみた。なお、sac:C11201は、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;の省略形であり、Prefex が登録されているので簡単に記述可能である。sac:C11201 の代わりに、&lt;http://statdb.nstac.go.jp/lod/sac/C11201&gt;と入力しても同じ結果になる。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o . } <br />}</pre>
+<p>クエリーの結果は、プロパティとしては、rdf:type と owl:sameAs のみを持つていて、owl:sameAs プロパティの結果として期間付き標準地域コード sac:C11201-20030401 が返されるだけで、市町村名等は取得できない。ここで取得した期間付き標準地域コードのプロパティを取得する必要がある。そこでクエリーを次のように変更して実行してみた。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { sac:C11201 ?p ?o .
+    ?o ?a ?b.
+  } <br />}</pre>
+<p>こうするとマニュアルにある期限付き標準地域コード・クラスのプリパティの一覧が表示され、その中に川越市という名前も表示される。プロパティのうち、dcterms:valid は廃止年月日のプロパティなので、現時点では値がない。その場合には、RDBのようにNULLとかが表示されるのではなく、プロパティには何も表示されない。それでは市町村名だけを表示するのはどうしたらいいかというとプロパティを以下のように市町村の日本語表記である rdfs:label@js 等に指定すればよい。</p>
+<pre class="prettyprint">SELECT ?b WHERE { <br />  GRAPH ?g { sac:C11201 owl:sameAs ?o .
+    ?o rdfs:label ?b.
+  }
+  FILTER( lang(?b) = "ja") <br />}</pre>
+<p>なお、マニュアルでは、日本語表記のプロパティは、rdfs:label@ja となっているが、そのままでは動作せずFILTER を使う必要があるようだ。</p>
+<p>次に、埼玉県川越市の市区町村コードを取得してみる。一番簡単なクエリーは以下になる。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p "川越市" . } <br />}</pre>
+<p>これで、?s に川越市の期間付き標準地域コードの一覧が表示されるので、一応 11201 ということがわかる。もう少し厳密に現在の川越市の市区町村コードをクエリーで得る例は以下のとおり。</p>
+<pre class="prettyprint">SELECT * WHERE { <br />  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    ?o rdfs:label "川越市".
+  } <br />}</pre>
+<p>次に埼玉県の現在の市町村の一覧を取得してみる。そのコード例は以下のとおり。</p>
+<pre class="prettyprint">SELECT ?s ?name WHERE { <br />  GRAPH ?g { ?s ?p ?o .
+    ?s rdf:type sacs:CurrentStandardAreaCode.
+    {{<br />      ?o dcterms:isPartOf sac:C11000-19700401.<br />    }UNION{<br />      ?o dcterms:isPartOf ?district.<br />      ?district dcterms:isPartOf sac:C11000-19700401.<br />    }}
+    ?o sacs:administrativeClass ?ad.<br />    ?o rdfs:label ?name.
+  }
+  FILTER( lang(?name) = "ja")<br />  FILTER( ?ad = sacs:DesignatedCity || ?ad = sacs:CoreCity || ?ad = sacs:SpecialCity ||
+    ?ad = sacs:City || ?ad = sacs:Town || ?ad = sacs:Village )<br />}</pre>
+<p>埼玉県の1970年4月1日以降のどの日の市町村一覧とか市町村がどのように合併をしてきたか等をSPARQLを使えば取得可能である。そういう点では、LODは非常に便利である。自分の場合は、市町村の合併等を考慮して統計数字を比較したいと思っているので、都道府県・市区町村コード情報の LODを使いたいと思っている。</p>
+<p>しかし、普通の人がSPARQLを使うのは、はっきりいって難しすぎるし、少し複雑なことをしようと思えばSPARQLがどんどん複雑になってしまう。今のSPARQLだとオープンデータの専門家のおもちゃにすぎないと思う。オープンデータでLODの評価が非常に高くなっているが、それは一部の専門家の評価であって、普通の人が使えるようなソフトウェアを作らなければLODの評価は過大評価だと思う。</p>
+<p> </p>
+<p><iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B00DR0DZCK&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B009KC1YM2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B002L4EXE2&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=B004PYDTE6&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe> <iframe src="http://rcm-fe.amazon-adsystem.com/e/cm?t=awoni-22&amp;o=9&amp;p=8&amp;l=as1&amp;asins=4764904276&amp;ref=tf_til&amp;fc1=000000&amp;IS2=1&amp;lt1=_blank&amp;m=amazon&amp;lc1=0000FF&amp;bc1=000000&amp;bg1=FFFFFF&amp;f=ifr" style="width: 120px; height: 240px;" marginwidth="0" marginheight="0" frameborder="0" scrolling="no"></iframe></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%87%E3%83%BC%E3%82%BF/'>オープンデータ</a><br /></div>
+<article>
     <a class="title" href="/archive/8618/"><h1 class="titulo-articulo">独立の前に会社での下積みは本当に必要なのか</h1></a>
     <small class="fecha">2014年1月23日</small>
     <div class="texto"><p>家入一真氏の都知事選への出馬表明をみていて思ったことは、それは家入氏が引きこもりから起業したということである。日本では、「会社をすぐにやめて独立しようとすることは、いかがなものか？」という意見が多いようだ。独立する前に会社に数年間在籍して、社会のいろんなルールや仕事の基本的なやり方を知ることが必要だという意見だ。家入氏を見ていると、分野にもよると思うけど、そろそろそういう考え方を改めた方がいい時期になっているように思う。</p>
@@ -182,21 +223,7 @@
 <p><img width="545" height="927" src="/img/m/38685/WindowsLiveWriter_PISA_C978_image_ff0911db-cd6e-488d-9ac1-2383c440272b.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
 </div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/'>その他</a><br /></div>
-<article>
-    <a class="title" href="/archive/7390/"><h1 class="titulo-articulo">Umbraco 7 が公開されています</h1></a>
-    <small class="fecha">2013年11月30日</small>
-    <div class="texto"><p>遅くなりましたが Umbraco 7 が公開されています。下の図のように管理画面の方が一新され、レスポンスがよくなって使いやすくなっています。</p>
-<p><img width="612" height="484" src="/img/m/38573/WindowsLiveWriter_Umbraco7_1411E_image_b7fd6617-ef10-42be-8142-b7bb78802b18.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
-<p>スターターキットの方も下の図のように HTML 5 のレスポンシブルのテーマに変更されています。デフォルトが WebForm から MVC に変更されたので、スターターキットの方も MVC になっています。</p>
-<p><img width="546" height="484" src="/img/m/38578/WindowsLiveWriter_Umbraco7_1411E_image_de5074e8-6eaa-4a6c-873b-f9c6a5f6534d.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
-<p>Umbraco 7 で残念なのは、Url に ASCII コードしか使えなくなったことです。日本語名でコンテンツを作成すると日本語部分が消された Url になってしまいます。日本語名でコンテンツを作りたい場合は、対応方法としては、Document Type に Alias が umbracoUrlName のプロパティを追加して、Url を ASCII コードで入力することで対応できます。具体的には、Setting セクションで、下の図のように、Document Types の Master に新規プロパティを追加します。その時に Alias を umbracoUrlName にしておきます。</p>
-<p><img width="644" height="463" src="/img/m/38583/WindowsLiveWriter_Umbraco7_1411E_image_f26ad17c-ec73-4bf6-8db7-2761db5d7f32.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
-<p>そうすると、コンテンツのセクションで入力画面に下の図のように Url の入力項目が追加され、名前でなくここで入力された Url になります。この項目でも名前の場合と同じで日本語を入力しても Url の方では消されてしまうので、日本語名の Url は使えなくなってしまっています。</p>
-<p><img width="644" height="463" src="/img/m/38588/WindowsLiveWriter_Umbraco7_1411E_image_79dee1ac-37f5-4e12-8bcc-c2f0fa2af27e.png" alt="image" border="0" style="display: inline; border: 0px;"/></p>
-<p>Umbraco Issues の <a href="http://issues.umbraco.org/issue/U4-750">U4-750</a> で、Stephan 氏が Unicode も Url で使えるように過去のルーティンも Umbraco Core に追加する。また、IUrlSegmentProvider をオーバーライドすれば自分で好きなように名前から Url を設定できるようになるといっているので、少しソースの方を調べてみようと思っています。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%81%9D%E3%81%AE%E4%BB%96/'>その他</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/14/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 15 of 50 </span>
     <a class="older-posts" href="/blog/page/16/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -233,6 +260,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -247,10 +278,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

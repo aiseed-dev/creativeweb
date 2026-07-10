@@ -121,6 +121,22 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/502/"><h1 class="titulo-articulo">Microsoft SQL Server 2008 R2 Express Edition が公開されています</h1></a>
+    <small class="fecha">2010年4月24日</small>
+    <div class="texto"><p>Microsoft SQL Server 2008 R2 Express Edition の RTM 版（RTM は、開発が完了して製造工程に入った段階のこと）が公開されています。Express Edition には4つのエディションがあり、2008 Express とほぼ同じ構成となっています。日本語版のダウンロードのページは現在整備中のようで、現時点では、Express 及び Express with Advanced Services がダウンロード可能になっています。※日本語版のダウンロードのページが整備されました。（2010/5/12 追記）</p>
+<ul>
+<li>Express ： SQL Server のデーターベースエンジンのみをインストールするのに使います。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=8b3695d9-415e-41f0-a079-25ab0412424b">ダウンロードページ</a>）</li>
+<li>Express with Management Tools ： Express に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=967225eb-207b-4950-91df-eeb5f35a80ee">ダウンロードページ</a>）</li>
+<li>Express with Advanced Services ： Express に、フルテキスト検索、Reporting Services の機能及び管理ツール SSMSE が付属しています。（ <a href="http://www.microsoft.com/downloads/details.aspx?familyid=E08766CE-FC9D-448F-9E98-FE84AD61F135&amp;displaylang=ja">ダウンロードページ</a>）</li>
+<li>Express with Management Studio Express ： 管理ツール SSMSE のみをインストールするのに使います。（ <a href="http://www.microsoft.com/downloads/details.aspx?displaylang=ja&amp;FamilyID=56ad557c-03e6-4369-9c1d-e81b33d8026b">ダウンロードページ</a>）</li>
+</ul>
+<p>SQL Server 以外では、日常使っているVisual Studio と Office が以下のようにバージョンアップされる予定で、β版ではどちらも動作が軽快になっているので、公開を楽しみにしています。また、軽量の CMS である <a href="http://n2cms.com/">N2CMS</a> も 2.0 の rc 版が公開されているので本格的に使ってみようと思っています。</p>
+<p>Visual Studio 2010 Express ：4月28日に公開予定</p>
+<p>Microsoft Office 2010 ：企業向けのボリュームライセンスが5月1日から発売</p>
+<p>N2CMS 2.0 rc ：公開中 （<a href="http://n2cms.codeplex.com/releases/">ダウンロードページ</a>）</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div>
+<article>
     <a class="title" href="/archive/500/"><h1 class="titulo-articulo">mojoPortal が 2.3.4.2 にバージョンアップ</h1></a>
     <small class="fecha">2010年4月19日</small>
     <div class="texto"><p><a href="/cp/">mojoPortal</a> が 2.3.4.2 にバージョンアップしました。今回のバージョンアップは、バグフィックスが主な内容です。また、このリリースから、開発ツールは、Visual Studio 2010 になりました。自分でも、Visual Web Developer 2010 Express Edition を使ってみて 2008 よりも動きが軽くなったと感じていたので、早速に開発ツールがバージョンアップされたというのもよくわかります。</p></div>
@@ -177,50 +193,7 @@
 <h5>４．スキンの変更</h5>
 <p>フォーラムの改善によりスキンが変更されています。最近のスキンの変更については、mojoPortal のフォーラムの<a href="http://www.mojoportal.com/Forums/Thread.aspx?pageid=5&amp;mid=34&amp;ItemID=4&amp;thread=5160">Important Skin Changes</a> に記載されているので参考にしてください。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/479/"><h1 class="titulo-articulo">SQL Server 2008 R2 CTP Express Edition を使ってみました</h1></a>
-    <small class="fecha">2010年3月21日</small>
-    <div class="texto"><p>2008 R2 CTP Express Edition には、以下の4つのエディションがあります。4つのエディションは、2008 Express とほぼ同じですが、Express エディションを Express Base と呼ぶように変更されています。確かに Express エディションというのは紛らわしい表現なので、Express Base と呼ぶ方がわかりやすいです。</p>
-<ul>
-<li>Express Base ： SQL Server のデーターベースエンジンのみをインストールするのに使います。</li>
-<li>Express with Tools ： Express Base に管理ツール SQL Server 2008 R2 Management Studio Express ( SSMSE ) が付属したものです。</li>
-<li>Express with Advanced Services ： フルテキスト検索、Reporting Services の機能が追加でき、管理ツール SSMSE が付属しています。</li>
-<li>Tools only ： 管理ツール SSMSE のみをインストールするのに使います。</li>
-</ul>
-<p>インストールの方法やデーターベースの基本的なところは、2008 Express と変更はないようで、Express Base では、ダウンロードのファイルサイズが若干減少しており、mojoPortal や Umbraco も問題なく動作しました。一方、Express with Advanced Services では、ダウンロードのファイルサイズが 556MB から 747MB に増加しており、Reporting Services 等の機能が強化されていると思われます。</p>
-<p>SQL Server 2008 R2 の特徴といえば、Reporting Services （SSRS） を利用して、空間データの表示をしたり、データバーやインジケーター、スパークラインを活用してグラフィカルでリッチなレポートを作成したりできるようになったことです。そこで、Windows 7 に SSRS をインストールしてみることにしたのですが、そこで思い切りはまってしまいました。Express with Advanced Services のインストールは完了したのですが、ブラウザーでレポートサーバー ( http://localhost/ReportServer_SQLEXPRESS ) に接続すると、下の図1のように「ユーザーXX\XXXX には、この操作をおこなうのに必要な権限が与えられていません。」というエラーになり、レポートマネージャー ( http://localhost/Reports_SQLEXPRESS ) に接続すると下の図2のようにヘッダー部分しか表示されませんでした。わかってみれば簡単なのですが、この3日ほどウェブで解決方法を探しまわっていました。</p>
-<p>図1</p>
-<h3>Reporting Services エラー</h3>
-<hr />
-<ul>
-<li>ユーザー ‘pro\admin’ には、この操作を行うのに必要な権限が与えられていません。 (rsAccessDenied) <a href="http://go.microsoft.com/fwlink/?LinkId=20476&amp;EvtSrc=Microsoft.ReportingServices.Diagnostics.Utilities.ErrorStrings&amp;EvtID=rsAccessDenied&amp;ProdName=Microsoft%20SQL%20Server%20Reporting%20Services&amp;ProdVer=10.50.1352.12">オンライン ヘルプを表示</a></li>
-</ul>
-<p>図2</p>
-<p><a href="/img/w/2010/03/image2.png"><img width="569" height="75" src="/img/w/2010/03/image_thumb2.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
-<p>エラーになっていた原因は、レポートマネージャーに接続するときに、ログイン画面が表示されるのですが、初回はビルトインの管理者である Administrator でログインする必要があるということでした。普通であれば、Administrators グループのユーザーで大丈夫なのですが、それではだめで Administrator でないとだめということでした。 Administrator でレポートマネージャーでログインして、「フォルダー設定」を選択して「セキュリティ」の「新しいロールの割り当て」でユーザーを登録すれば、そのユーザーでログインできるようになります。</p>
-<p>他のWindows でも少しテストしてみたら、以下のようになりました。</p>
-<ul>
-<li>Windows XP Pro の場合 ： Administrators グループのユーザーであればログインを求められることなく動作</li>
-<li>Windows Server 2008 + 2008 R2 CTP (Express エディションではありません) の場合 ： ブラウザーを「管理者として実行」で起動（「スタート」-「プログラム」メニューでブラウザーのプログラムを選択した後、右クリックして、「管理者として実行」を選択）すれば、ログインを求められることなく動作。</li>
-</ul>
-<ul>レポート ビルダー 3.0 CTP も使ってみましたが、 ローカルであれば、Express with Advanced Services との組み合わせでも正常に動作しています。ただし、通常使っているユーザーを 「新しいロールの割り当て」 で、コンテンツ マネージャーとして登録しておく必要があります（レポート ビルダーを「管理者として実行」という方法もありますが）。</ul>
-<ul>
-<ul>SSRS の活用方法については、Microsoft の SQL Server のページに「</ul>
-</ul>
-<p><a href="http://www.microsoft.com/japan/sqlserver/2008/r2/self-learning/default.mspx">SQL Server 2008 R2 自習書</a></p>
-<ul>
-<ul>」、「</ul>
-</ul>
-<p><a href="http://www.microsoft.com/japan/sqlserver/2008/self-learning/default.mspx">SQL Server 2008 自習書</a></p>
-<ul>」が公開されていて、わかりやすい解説がなされています。自習書を試す環境には、Express エディションは除外されていますが、かなりのケースで動作するので、ぜひ活用してください。下の図が、自習書を参考に作成したマップです。</ul>
-<p><a href="/img/w/2010/03/image3.png"><img width="561" height="505" src="/img/w/2010/03/image_thumb3.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
-<p>ダウンロード先</p>
-<p><a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=C772467D-E45B-43E1-9208-2C7B663D7AD1&amp;displaylang=ja">SQL Server 2008 R2 CTP 11 月版  Express Edition</a></p>
-<p><a href="http://www.microsoft.com/downloads/details.aspx?FamilyID=f78b6b1e-8ccb-407a-bc3e-7955d60e1a6c&amp;DisplayLang=ja">SQL Server 2008 R2 CTP 11 月版　レポートビルダー 3.0</a></p>
-<p>Express with Advanced Services のインストールの手順については、<a href="/sql-server/ssrs">SQL Server 2008 Express の Reporting Services をインストール</a>にメモをしました。（2010/3/28 追記）</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/36/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 37 of 50 </span>
     <a class="older-posts" href="/blog/page/38/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -257,6 +230,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -271,10 +248,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

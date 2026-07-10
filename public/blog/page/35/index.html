@@ -121,6 +121,14 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/538/"><h1 class="titulo-articulo">Umbraco 4.1 RC が動作しました</h1></a>
+    <small class="fecha">2010年6月21日</small>
+    <div class="texto"><p><a href="/wp/?p=533">前回のブログ</a>で<a href="http://umbraco.org/">Umbraco</a> 4.1 RC が動作しないということを書きましたが、Umbraco のフォーラムのトピック 「<a href="http://our.umbraco.org/forum/core/41-feedback/9897-All-trees-empty">all trees empty</a>」 に、その解決法が投稿されたので、やっと動作させることができました。</p>
+<p>動作しなかった原因は、Windows の機能を使ってダウンロードしたファイルを解凍すると、解凍の処理が管理者権限でない権限で動作するため、ファイルの一部が解凍されないままになるためということです。そのため、別の解凍ソフトを使用するといいということでした。</p>
+<p>現在もバグフィックスがさかんに行われているので、最新のナイトリービルド（.NET 4.0 用のビルド）を<a href="http://nightly.umbraco.org/umbraco%204.1/4.1">http://nightly.umbraco.org/umbraco%204.1/4.1</a> からダウンロードして、7-Zip で解凍すると、動作させることができました。仮想ディレクトリにインストールした場合も動作させることができたので、これから本格的に Umbraco を試してみようと思っています。なお、Runway を新規インストールしようとするとエラーになるというのは、まだ解消していません。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/533/"><h1 class="titulo-articulo">Umbraco 4.1 RC が公開されています</h1></a>
     <small class="fecha">2010年6月16日</small>
     <div class="texto"><p><a href="http://umbraco.org/">Umbraco</a> 4.1 RC が<a href="http://umbraco.codeplex.com/releases/view/42419">公開</a>されています。Umbraco は、自分では気に入っているCMSで、このホームページの主要な部分は Umbraco で作成しています。Umbraco 4.1 では、仮想ディレクトリや 信頼レベル Midium に対応しホスティングサーバーへのインストールが容易になることや処理速度が改善され、LINQ 2 Umbraco 等の機能が追加されるということで期待していました。</p>
@@ -160,15 +168,7 @@
 <p><a href="/img/w/2010/06/image.png"><img width="574" height="427" src="/img/w/2010/06/image_thumb.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
 </div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/525/"><h1 class="titulo-articulo">PowerPivot for Excel 2010 を使ってみました</h1></a>
-    <small class="fecha">2010年5月29日</small>
-    <div class="texto"><p>Excel 2010 のピボットテーブル、ピボットグラフの機能は優れものだし、<a href="http://www.microsoft.com/japan/sqlserver/2008/r2/technology/self-learning.mspx">SQL Server 2008 R2 自習書</a>に 「PowerPivot for Excel 2010 によるセルフ サービス分析」があったので、<a href="http://www.microsoft.com/downloads/details.aspx?FamilyId=e081c894-e4ab-42df-8c87-4b99c1f3c49b&amp;displaylang=ja">PowerPivot for Excel 2010</a> を使ってみました。</p>
-<p>PowerPivot for Excel 2010 の正式名は、Microsoft SQL Server 2008 R2 – PowerPivot for Microsoft Excel 2010 であり、SQL Server のソフトの一部のようですが、SQL Server をインストールする必要はなく、Oracle や Acccess にも対応しています。稼働条件としては、Excel 2010 及び Office 2010 共有機能が必要で、Excel 2010 のアドインソフトです。</p>
-<p>どういう場合にPowerPivot for Excel 2010 が使えるのかを考えてみると、100万件を超えるデータを Excel だけで扱いたい場合ということになると思います。そういう作業を日頃している人は、極めて少数の人だと思うのでメモを作るのはやめました。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9/'>データベース</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/34/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 35 of 50 </span>
     <a class="older-posts" href="/blog/page/36/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -205,6 +205,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -219,10 +223,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

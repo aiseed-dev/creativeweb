@@ -122,6 +122,22 @@
 <h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
 <h1>カテゴリー: サイト制作</h1>
 <article>
+    <a class="title" href="/archive/9929/"><h1 class="titulo-articulo">短時間で大量のアクセスがあったけど、どう対応する？</h1></a>
+    <small class="fecha">2014年6月27日</small>
+    <div class="texto"><p>最近、テレビ番組のクイズの関係で自分の Webサーバーに短時間で大量のアクセスがあったので、その時の様子を参考までにメモをしておきます。アクセスについてはスマートフォンからが殆どで、テレビを見ながらスマートフォンを使っている人が多いようです。</p>
+<p>下の図がそのアクセスの状況をグラフにしたもので21時56分には、1分間で3,500PVもの処理をしていました。時間に直すと21万PVなので、月1千万PVのアクセスにも余裕で対応できそうです。</p>
+<p><a href="/img/m/44987/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_4.png"><img width="584" height="432" src="/img/m/44992/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_1.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<p> </p>
+<p>最近は、スマートフォーンの普及でいつどこからでもアクセスできるようになったので、テレビやSNSで話題になったことをすぐにアクセスする人が増えており、短時間にアクセスが集中する傾向が強くなっています。</p>
+<p>こういうアクセスにどう対応するかですが、今回も2分間だけのアクセスなので、あらゆる場合に対応するというのはコストからいって無理なように思います。でも、短時間で多くのアクセスが一気に来るような事態は今後増加していくと思うので、レスポンスタイムを短くするとか、時間のかかる処理を改善しておくとかいう日頃の努力が重要だと思っています。</p>
+<h4>サーバー等のスペック</h4>
+<p>サーバー: AWS m1.medium <br />サーバーOS: Windows Server 2012 <br />使用しているソフトウェア: ASP.NET MVC 4, Umbraco</p>
+<p>この時の CPU の負荷を CloudWatch で見ると最大で70%になっています。</p>
+<p><a href="/img/m/44997/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_6.png"><img width="644" height="307" src="/img/m/45002/WindowsLiveWriter_29a80bb7f7b6_ADC2_image_thumb_2.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+</div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a> | <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/8893/"><h1 class="titulo-articulo">Umbraco 7.1 を使ってみた</h1></a>
     <small class="fecha">2014年4月17日</small>
     <div class="texto"><p>Umbraco 7.1.1 が公開されています。Umbraco 7 で動作するパッケージも増えてきたし、Umbraco 7.1の公開でシステムの方も安定してきたように思います。そのためか、Google トレンド（下の図）をみると、最近Umbracoは人気度が伸びています。</p>
@@ -179,14 +195,6 @@
 <p>Umbraco 7 では、Project Belle でバックオフィスのユーザーインターフェースが改善される予定です。最近は開発者向けの機能の改善が多かったのですが、やっと次のメジャー・バージョンアップでは多くのユーザーに関係する部分が改善されるということなので期待しておきたいと思っています。 </p>
 <p>Umbraco 6 のダウンロードについては、<a href="http://umbraco.codeplex.com/releases/view/101178">Codoplex のダウンロードのページ</a>でダウンロードできます。Nuget を使って Install-Package UmbracoCms でインストールすることもできます。また、Web Platform Installer (Web PI) を使ってもインストールすることもできますが、Web PI の場合は登録されるまでにしばらく時間がかかります。Umbraco 4 とは、99%の互換性があるというこですが、1％の非互換部分があるので稼働している Umbraco 4 のサイトを Umbraco 6 にアップグレードする場合はテストをしてからにするようにしてください。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/987/"><h1 class="titulo-articulo">国内CMS市場シェアについて</h1></a>
-    <small class="fecha">2012年12月6日</small>
-    <div class="texto"><p>前回、国内のCMSのシェアの資料はないと書きましたが、アイ・ティ・アールが出荷金額のシェアを公開していました（<a href="http://www.itr.co.jp/company_outline/press_release/120626PR/index.html">ITR Market View：コンテンツ管理市場2012</a>）。それによると、国内WCM（Web content management）市場の2011年度の出荷金額は32億円で前年度比14.3％増の高い伸びを示しているとのことです。会社別のシェアでは、シックス・アパート（MovableType）12.4%、ミックスネットワーク（SITE PUBLIS）11.9%、オートノミー（TeamSite）11.0%、I-ON Comunications（国内販売元：アシスト NOREN）7.9%、パナソニックソリューションテクノロジー（DBPS）5.0% の順となっているそうです。</p>
-<p>日本では、まだまだ Movable Type には根強い需要があるようで小差で1位をキープしており、9月には新バージョンの5.2が公開されています。ミックスネットワーク社以下は、1本が数百万円台する商用のCMSです。売り上げの本数で言えば、1社で100本にもならないので、購入しているのは大企業ということになると思います。</p>
-<p>この調査は出荷金額の調査なので、OSSのCMSは対象外になってしまいます。前回と合わせると、日本では、商用の数百万するような CMS を導入するだけの金がない会社の場合に、かなりの改造が必要なWebページを作成したいときに、Web会社がかなり無理をして受注してきて WordPress や Movable Type で無理矢理に改造しているという姿が浮かんできます。こういうことも、日本のWeb業界は残業の多い会社が珍しくないという一つの原因になっているのではないでしょうか。</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 2 of 20 </span>
@@ -224,6 +232,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -238,10 +250,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

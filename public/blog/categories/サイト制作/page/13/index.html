@@ -122,6 +122,37 @@
 <h4><a href="/blog/">Webアプリを創る 😊クリエイティブWeb</a></h4>
 <h1>カテゴリー: サイト制作</h1>
 <article>
+    <a class="title" href="/archive/431/"><h1 class="titulo-articulo">mojoPortal が 2.3.3.4 にバージョンアップ</h1></a>
+    <small class="fecha">2010年1月17日</small>
+    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.4 にバージョンアップされています。今回のバージョンアップの概要は、以下のとおりです。</p>
+<h5>１．ファイルマネージャー</h5>
+<p>新しいファイルマネージャーが追加されています。下の図のようにきれいな画面になり、フォルダーやファイルの移動が簡単にできるようになりました。<a href="http://qtfile.codeplex.com/">QtFile</a> というファイルブラウザーを利用して作られているということです。旧のファイルマネージャーも残されており、容量の大きいファイルや複数ファイルのアップロードは、旧のファイルマネージャーを利用します。</p>
+<p>2.3.3.4 にアップグレードする場合、ファイルマネージャーが必要な CSS を反映させるため style.config ファイル（/Data/Sites/{SiteID}/skins/以下にあるスキンフォルダ内のもの）に、以下の行を追加する必要があります。なお、スキンのカスタマイズをしていなければ、/Data/Sites/{SiteID}/skins/以下にあるスキンフォルダを /Data/skins フォルダーの新のスキンフォルダのファイルで置き換えることで対応できます。 <br />&lt;file cssvpath="/Data/style/qtfile/default.css" imagebasevpath="/Data/style/qtfile/"&gt;none&lt;/file&gt;</p>
+<p><br /><a href="/img/w/2010/01/image.png"><img width="586" height="397" src="/img/w/2010/01/image_thumb.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<p>管理メニューも下図のように変更されていて、ヘッダー部分から下部に移動されています。メニューに「ファイルマネージャー」という項目が表示され、管理者でなくても、権限のあるユーザであれば、ファイルマネージャーを使用することができるようになりました。なお、ファイルマネージャーで、ファイルのアップロードや削除ができるかどうか等については、サイトの設定の「セキュリティ」の「Permissions」で、ロール毎に設定することができます。 <br /><a href="/img/w/2010/01/image1.png"><img width="590" height="370" src="/img/w/2010/01/image_thumb1.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a></p>
+<h5>２．共有ファイルの改善</h5>
+<ul>
+<li>ファイルのダウンロード数をカウントできるようになった。</li>
+<li>検索で共有ファイルのファイル名も検索できるようになった。</li>
+<li>ファイルの説明の項目が追加され、検索の対象にできるようになった。
+<ul>日本語のファイル名のファイルをダウンロードする場合に、IEだとにダウンロードでき、FireFox だとURLエンコードされたファイル名になってしまいます。時間ができたら、詳しく調べてみようと思います。</ul>
+</li>
+</ul>
+<h5>３．ブログの改善</h5>
+<ul>
+<li>設定に「Is Published?」という項目が追加され、下書きにしたい場合に、開始日を将来の日付にする以外に、「Is Published?」のチェックをオフにすることでできるようになった。</li>
+<li>「Save/Preview」ボタンが追加され、プレビューができるようになった。</li>
+<li>「日付／時刻」の表示形式が設定できるようになった。</li>
+</ul>
+<h5>４．Simple List/Links</h5>
+<p>「リンク」機能に、ページングの機能を追加し、説明のみの表示もできるようになったので、名称が「Simple List/Links」機能に変更された。</p>
+<h5>５．OpenID と RPX の設定を分離</h5>
+<p>ログインに <a href="http://www.openid.ne.jp/">Open ID</a> と <a href="https://rpxnow.com/">RPX service</a> の双方を利用したい場合には、双方を利用できるように設定が分離された。</p>
+<h5>６．CssHandler.ashx の URL を変更</h5>
+<p>CssHandler.ashx の URL は、/Data ディレクトリにあったが、それをルートディレクトリに変更し、/Data ディレクトリについては、実行権限がなくても正常に動作するように変更された。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/417/"><h1 class="titulo-articulo">mojoPortal が 2.3.3.2 にバージョンアップ</h1></a>
     <small class="fecha">2009年12月26日</small>
     <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.2 にバージョンアップされています。今回のバージョンアップの概要は、以下のとおりです。サイト検索をしてみたら、日本でも mojoPortal で作成したサイトが公開されてきています。これからも、mojoPortal の情報を提供していきたいと思っています。</p>
@@ -162,17 +193,6 @@
     <small class="fecha">2009年11月26日</small>
     <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.0 にバージョンアップされています。今回のバージョンアップは、主としてバグフィックスです。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/387/"><h1 class="titulo-articulo">mojoPortal が 2.3.2.9 にバージョンアップ</h1></a>
-    <small class="fecha">2009年11月15日</small>
-    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.2.9 にバージョンアップされています。今回のバージョンアップは、主としてニュースレターの改善がなされています。バージョンアップの概要は、以下のとおりです。</p>
-<ul>
-<li>ニュースレターの改善 <br />サイトへの登録なしで、ニュースレターを購読できるようになり、ニュースレターについてもデフォルト以外のものを選択することができるようになった。また、過去のニュースレターを設定で表示できるようになった。</li>
-<li>エディターのアップデート <br />TinyMCE 3.2.7、FCKeditor 2.6.5、CKeditor 3.0.1 にアップグレード</li>
-<li>SEO の改善 <br />rel="canonical"（属性）を各ページに設定できるようにして、検索エンジンに正規化されたサイトのURLが認識できるよう改善された。</li>
-</ul></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/page/12/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 13 of 20 </span>
@@ -210,6 +230,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -224,10 +248,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

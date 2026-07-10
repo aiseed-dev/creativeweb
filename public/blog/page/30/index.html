@@ -121,6 +121,16 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/705/"><h1 class="titulo-articulo">Yahoo! の検索エンジンの Google 移行が進行</h1></a>
+    <small class="fecha">2010年11月20日</small>
+    <div class="texto"><p>Yahoo! JAPANが検索サービスに Google の検索エンジンを採用すると7月27日に発表（<a href="http://pr.yahoo.co.jp/release/2010/0727a.html">Yahoo のプレスリリース</a>）して、もうすぐ4ヶ月になります。自宅サーバーでこの5月に立ち上げたサイトは、Yahoo の検索エンジン YST では、上位には全くといっていいほど引っかからない状態なのですが、11月17日から Yahoo! からのアクセスが急増しました。このサイトの Google Analytics のトラフィックを見ると、Yahoo の検索エンジンの移行状況が一目でわかっておもしろかったので紹介しておきます。</p>
+<p><a href="/img/w/2010/11/image1.png"><img width="683" height="247" src="/img/w/2010/11/image_thumb1.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border: 0px;"/></a></p>
+<p>図を見ると、8月までは、Yahoo からの接続はほぼ 0 です。9月からテストを開始したということでアクセスが少し発生し、11月17日からアクセス数が急増し対象範囲を広げたのだろうということがよくわかります。Yahoo からのセッション数の google に対する比率は、9月10月の平均では 8.8% ですが 11月17日～19日の3日間では 37% に増加しています。この数字は、Yahoo! の検索エンジンが Google に移行している割合にかなり近いのではなかろうかと思っています。</p>
+<p>Yahoo! Japan が検索エンジンに Google を採用することについて、楽天が独占禁止法に違反するとして公正取引委員会に訴えていますが、検索エンジンの精度から見れば Yahoo! Japan としては、やむを得ない選択だったと思っています。そうはいいながらも、日本の企業も独自の検索エンジンを開発してほしいという気持ちはあります。</p>
+<p>追伸（11/25）<br /> Yahoo! からのアクセスが 11/24 からまた増加していましたが、本日午後からは、Google とほぼ同程度のアクセスになっています。Yahoo! の検索エンジンの Google への移行が<span style="color: #ff0000;">ほぼ完了</span>したものと思われます。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
     <a class="title" href="/archive/697/"><h1 class="titulo-articulo">Windows 自宅サーバーを運用して 1年が過ぎました。</h1></a>
     <small class="fecha">2010年11月19日</small>
     <div class="texto"><p>Atom + Windows 7 professional で自宅サーバーの運用を初めて 1 年が経過しました。現在のマシンは ATOM D510（詳細のスペックは、<a href="/wp/?p=646">過去のブログ</a>に記載）ですが、夏場は設置している部屋が夕方に猛烈に暑くなるので熱暴走とかしないかと心配していました。涼しくなってからは発熱は少なくファンレスでも大丈夫な感じになっています。この1 年間でサーバーがダウンしていたのは約6時間ぐらいで、停電によってマシンが1回停止しました。UPS（無停電電源装置）は 1万円ぐらいで購入できるので安全のため設置したほうがいいようです。パフォーマンスはどうかというと、Google ウェブマスターツールの「サイトのパフォーマンス」では以下の図のような状況で、読み込み時間が 3 秒以内となっており、通常の使用では十分な状況だと思っています。サイトへのアクセス状況については、5月にやっと 100 ビジット／日を超えましたが、現在は、約 400 ビジット／日まで増加させることができています。</p>
@@ -204,17 +214,6 @@
 <p><a href="http://www.kokatsu.jp/blog/ipv4/">IPv4アドレス枯渇対応タスクフォース</a></p>
 <p>最後に、株式会社インテックシステム研究所が、ブログパーツ「IPv4枯渇時計」を作成しているので参考に貼っておきます。<br /> <br /> （2010/12/4 追加） IANA の在庫は、実質2になっており早ければ年内にも枯渇する可能性があります。IPv4枯渇時計でも X-day が3月3日とどんどん近くなってきています。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
-<article>
-    <a class="title" href="/archive/668/"><h1 class="titulo-articulo">ActiveWeb の ASP.NET アプリケーションでエラーが発生</h1></a>
-    <small class="fecha">2010年10月17日</small>
-    <div class="texto"><p>最近このサイトでエラーがよく発生するようになったので、customErrors mode を Off にすると、以下の図のように Validation of viewstate MAC failed というエラーが発生していました。</p>
-<p><a href="/img/w/2010/10/activeweb11.png"><img width="457" height="113" src="/img/w/2010/10/activeweb11_thumb.png" alt="activeweb11" border="0" style="display: inline; border: 0px;"/></a></p>
-<p>このエラーは、以前に紹介した <a href="/wp/?cat=18">ExpressWeb の注意！</a>と同じで、ActiveWeb も Webファームに移行したようです。</p>
-<p>対策については、ルートディレクトリのweb.config ファイルに、&lt;machineKey&gt;タグを以下のように &lt;system.web&gt; タグ内に記述してやります。なお、&lt;machineKey&gt;タグは、<a href="http://aspnetresources.com/tools/keycreator.aspx">http://aspnetresources.com/tools/keycreator.aspx</a> で作成することができます。</p>
-<p>&lt;system.web&gt; <br />… <br />&lt;machineKey validationKey="xxxx" decryptionKey="xxxx" validation="SHA1" decryption="AES" /&gt; <br />&lt;/system.web&gt;</p>
-<p>※補足 <br /><a href="/wp/?cat=18">ExpressWeb の注意！</a>でもう一つの system.weServer セクションの handlers セクションが削除される問題についても改善できてません。日本の Windows の共用サーバーの利用者が少数なのでというあたりがあるのかなと思います。</p></div>
-</article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/29/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 30 of 50 </span>
@@ -252,6 +251,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -266,10 +269,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

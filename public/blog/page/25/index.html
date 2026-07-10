@@ -121,6 +121,15 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/881/"><h1 class="titulo-articulo">「クラウド破産」と IE6</h1></a>
+    <small class="fecha">2012年2月2日</small>
+    <div class="texto"><p><a href="http://internet.watch.impress.co.jp/">Internet Watch</a> の 「<a href="http://internet.watch.impress.co.jp/docs/interview/20120125_507010.html">KDDIウェブコミュニケーションズのクラウド戦略</a>」という記事をみて気づいた点があったのでメモしました。インタビュアーの「Amazon EC2などのような従量課金サービスは」という質問に、「最初はやる方向で検討していたのですが、「クラウド破産」という言葉もあるように、使いすぎることを心配するネガティブな反応が顧客企業側で強く、やる必要があるのか疑問に思っています。」 という回答です。実際に計算してみればクラウドで破産なんかするわけないことぐらい直ぐにわかるのに、心配してネガティブになる日本の企業はどうなっているんだと思ってしまいました。Amazon EC2 の課金で管理者がコントロールしずらいのは、ユーザーからのアクセスに応じて課金される部分で、具体的に言うと、データ転送量、EBS（簡単にいえば外付け仮想ディスク）へのI/O リクエスト、ロードバランサーのテータ処理量、CloudFront（グローバルなコンテンツ配信サービス）の転送量等です。しかし、いずれも単価は安く、データ転送量で言えば、1GB で 0.201$ だから、1TB で 1万6千円ぐらいです。自分が運用しているサイトだと、1ページビューで転送量の平均が100KB程度なので、1TB の転送量があれば、約1千万ページビューのサービスが提供できます。1千万ページビューがあれば、1万6千円の経費に何の問題もないと思うのですが…。</p>
+<p>そこで KDDI Web Communication の CloudCore VPS でデータ転送量の取り扱いがどうなっているか調べてみました。よくある質問に「転送量に制限はありますか？」というのがあり、それへの回答は「データ転送量による課金はありませんが、ネットワークやサーバーに対して過大な負荷がかかるご利用の場合にはご相談させていただく場合がございます。また、緊急を要する場合、データ転送の帯域を制限させていただく場合がございます。制限をかけた場合は、サーバーのご契約者様へ連絡させていただきますのでご了承ください。」となっています。転送量が多くなると追い出されるということのようですが、どの程度の転送量まで許されるのか過大な負荷が明確になっていないというのは問題だと思います。結局のところ、AWS だと管理ができなければ過大な請求がくる場合がないとはいえないけど、CloudCore VPS だと金を請求せずにサーバーを止めてくれるということのようです。自分の感覚ならサーバーを勝手に止められるのは困るから金を払うと言うと思います。</p>
+<p>これに関連して思い浮かべたのが、IE6の問題です。このサイトでも IE6 のシェアが 7% あります。IE6からのアクセスは、土曜、日曜、祝日にアクセスが極端に少なくなるという特徴があることから、IE6を依然として使っているのは個人ではなく、企業にあると考えられます。ログをみると有名な企業からのアクセスもあります。そういう企業では、社内システムが IE6  にしか対応していないので、それ以外のブラウザーのインストールを禁止していると思われます。しかし、少し考えれば IE6 にしか対応しないレガシーにシステムがあっても、そのシステムにアクセスする場合だけ IE6 を使って、他のシステムやインターネットでは Chrome や Firefox を使えばいいと思うけど、それさえ禁止しているのでしょうか。<a href="http://www.ie6countdown.com/">The Internet Explorer 6 Countdown のページ</a>によると、日本のIE6 のシェアは5.9%で、中国、韓国に次いで世界で3番目です。一方、ヨーロッパや北米では1%程度まで減少しています。</p>
+<p>これらの点からみると、日本では「クラウド破産」というようなイメージだけで判断し、長期的な視野に立った投資ができていないという企業が多いという問題点が浮かんできます。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
     <a class="title" href="/archive/868/"><h1 class="titulo-articulo">Umbrco 5 RC1 を使ってみる</h1></a>
     <small class="fecha">2012年1月5日</small>
     <div class="texto"><p>Umbraco 5 RC1 が12月22日に公開されたので、使ってみました。使い勝手は、Umbraco 4.7 とほぼ同じになっており、RC1になったということが実感できます。Umbraco 5 は、ASP.NET MVC を採用してプログラムコードを一から作り直していますが、もともとASP.NET のアプリケーションではあるけれど、HTMLを自由に扱うことができるCMSだったので、ASP.NET MVC との相性はいいと思います。マクロは、Razor を使った Partial View と ASP.NET MVC の機能をフルに活用できる Child Action の2種類に変更されていますが、個人的にはかなり使いやすくなったと感じています。マクロについては、後日Web ページ本体の方にメモをしたいと思っています。</p>
@@ -164,16 +173,7 @@
 <p>なぜかというと、技術者としては、英語というものは嫌でも使わざるを得ない状況になっていると思っています。技術的なことで行き詰まったときには、原文のマニュアルを読んだり、英語で検索して解決方法を探してこないとどうしようもない状況です。それであれば、翻訳に手間をかけるのもどうかなと思っています。</p>
 <p>現時点では、英語から日本語へ機械翻訳した文章は読めたものではありません。しかし、翻訳のための時間やコストを削減しようと思えば機械翻訳というのは避けられないと思っています。時々、フランス語やスペイン語を機械翻訳で英語にして読んでいますが、機械翻訳も案外使い物になるレベルになっているように思います。Microsoft には、翻訳の手間を省いた分を、日本語の機械翻訳の精度向上のために使ってほしいと思います。まあ、Microsoft にいうより、日本人自ら、カタカナばかりになってきた日本語をどうするのか、効率化をどうやって図っていくのか、欧米語とは相違点の多い日本語の機械翻訳をどう改善していくのかを考えていかないといけないのではないかと思っています。</p></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Windows/'>Windows</a><br /></div>
-<article>
-    <a class="title" href="/archive/835/"><h1 class="titulo-articulo">Google Page Speed Service は WebPagetest で効果を測定</h1></a>
-    <small class="fecha">2011年7月30日</small>
-    <div class="texto"><p>Googleで、Web ページの読み込みを自動的に高速化できるオンラインサービスである <a href="http://code.google.com/intl/ja/speed/pss/">Page Speed Service</a> が利用できるようになっています。Page Speed Service を利用すると、どの程度高速化できるかについては、<a href="/wp/archives/812">以前</a>に紹介した <a href="http://www.webpagetest.org/compare">WebPagetest</a> を利用して測定することができるようになっています。</p>
-<p>このサイトを使ってテストすると、以下の図のようになりました。このサイトでは、Google Page Speed を使って既に高速化を行っているので、効果はないという結果になっています。このサイトも高速化によってかなり早くなったので、高速化の処理をしていなければ、Page Speed Service を利用するとかなりの効果はあると思われます。</p>
-<p><a href="/img/w/2011/07/image5.png"><img width="586" height="402" src="/img/w/2011/07/image_thumb5.png" alt="image" border="0" style="background-image: none; padding-left: 0px; padding-right: 0px; display: inline; padding-top: 0px; border-width: 0px;"/></a></p>
-<p>Page Speed Service は、現時点では限定サービスで無料ですが、将来的には有料になるが競争力のある価格にするそうです。Amazon の CloudFront と同じようにキャッシュサーバを世界に設置して、それぞれの場所で、Web ページをキャッシュし、Amazon にはない自動的に高速化してくれる機能をつけて、それが安価であれば、使ってみたいサービスになると思います。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Windows/'>Windows</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/24/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 25 of 50 </span>
     <a class="older-posts" href="/blog/page/26/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -210,6 +210,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -224,10 +228,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

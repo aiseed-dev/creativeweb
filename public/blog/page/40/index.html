@@ -121,6 +121,30 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/417/"><h1 class="titulo-articulo">mojoPortal が 2.3.3.2 にバージョンアップ</h1></a>
+    <small class="fecha">2009年12月26日</small>
+    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.2 にバージョンアップされています。今回のバージョンアップの概要は、以下のとおりです。サイト検索をしてみたら、日本でも mojoPortal で作成したサイトが公開されてきています。これからも、mojoPortal の情報を提供していきたいと思っています。</p>
+<h6>１．メタデータの追加</h6>
+<p>メタキーワード、メタディスクリプション以外のメタデータも追加できるようになりました。メタデータ記述に使う語彙の国際標準である <a href="http://ja.wikipedia.org/wiki/Dublin_Core">Dublin Core</a> もサポートしており、設定は以下の手順でおこないます。 <br />(1) 「管理メニュー」の「サイトの設定」を開いて、Meta Content profile の設定をおこないます。Dublin Core を使用する場合は、<a href="http://dublincore.org/documents/dcq-html/">http://dublincore.org/documents/dcq-html/</a> と入力します。 <br /><a href="/img/w/2009/12/image4.png"><img width="587" height="53" src="/img/w/2009/12/image_thumb4.png" alt="image" border="0" style="display: inline; border-width: 0px;"/></a>  <br />(2) メタデータの設定をしたいページに移動し、「ページの設定を編集」をクリックして、ページの設定画面を表示し、「メタ設定」タブを選択します。設定画面で「Add Meta Link」ボタンと「Add Meta Element」ボタンが追加されています。それらのボタンをクリックすると以下の図ようにメタデータの入力画面が表示されます。 <br /><a href="/img/w/2009/12/image5.png"><img width="589" height="447" src="/img/w/2009/12/image_thumb5.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<h6>２．ページコメント</h6>
+<p>コメントに <a href="http://intensedebate.com/">IntenseDebate</a> と <a href="http://disqus.com/overview/">Disqus</a> が利用できるようになりました。<a href="http://intensedebate.com/">IntenseDebate</a> のページを見ると多言語化が進められており、日本語もメニューで選択ができるようになっていました。WordPress のモジュールも日本語化されていて、<a href="http://intensedebate.com/">IntenseDebate</a> を日本でも使える環境が整ってきたという気がします。日本語化のボランティアをされている方には感謝いたします。</p>
+<h6>３．Google 翻訳</h6>
+<p>Google 翻訳ウィゼットをサイトに設置できるようになりました。設定については、他の機能と同じように「ページの編集」をクリックして、以下の図のように機能で「Google Translate」を選択します。すべてのページに設定したい場合は、使用しているスキンのlayout.master ファイルに以下のコードを記述します。 <br />&lt;portal:GoogleTranslatePanel id="gt1" runat="server" CssClass="gtranslate" /&gt; <br /><a href="/img/w/2009/12/image6.png"><img width="580" height="160" src="/img/w/2009/12/image_thumb6.png" alt="image" border="0" style="display: inline; border: 0px;"/></a></p>
+<h6>４．IFrame の改善</h6>
+<p>html で記述していたのを、わかりやすいように項目の入力に変更されています。</p>
+<h6>５．お問い合わせフォームの改善</h6>
+<p>複数のアドレスや複数の問い合わせ先をユーザーが選択できるように設定することができるようになりました。複数のアドレスを選択できるようにするためには、お問い合わせフォームの設定で、メールアドレスの欄に、以下のように|で区切ってメールアドレスを複数入力します。 <br />sales@yourdomain.com|support@yourdomain.com|billing@yourdomain.com <br />また、メールアドレスを表示したくない場合は、Alias の欄にも、以下のように|で区切って複数入力します。 <br />Sales Department|Technical Suport|Billing</p>
+<h6>６．フォーラムの改善</h6>
+<p>ユーザーにメールの通知がしやすくなる等の改善がなされています。</p>
+<h6>７．共有ファイルの改善</h6>
+<p>共有ファイルに説明の項目が追加されています。</p>
+<h6>８．CSS の再構成</h6>
+<p>CSS ファイルの記述が項目別に整理されています。また、GridView については、YUI からフリーの GridView テーマに変更になっているので、カスタムスキンを使用している場合は、style.config の修正が必要になります。</p>
+<h6>９．その他</h6>
+<p>Azure 用のバイナリファイルもアップロードされています。mojoPortal もとうとう Windows Azure に対応したのかと思うとともに、Azure は、仮想ディレクトリの設定ができないと思うので、普通のインストールではサイトをmojoPortal が独占してしまうようにしかできないため、個人ユーザーではコスト的に利用するのは無理だと思ってしまいます。</p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
+<article>
     <a class="title" href="/archive/405/"><h1 class="titulo-articulo">Graffiti CMS がオープンソースになりました</h1></a>
     <small class="fecha">2009年12月14日</small>
     <div class="texto"><p><a href="http://graffiticms.com/">Graffiti CMS</a> がオープンソースになって、<a href="http://graffiticms.codeplex.com/">CodePlexに登録</a>されました。<a href="http://graffiticms.com/">Graffiti CMS</a> を開発したのは<a href="http://telligent.com/">Talligent</a>という会社で、Telligent Enterprise、Telligent Community というCMSも開発している会社です。Telligent Enterprise、Telligent Community は、元は Commnity Server という名前で、無償利用できるバージョンもあってよく使われていました。開発元のTalligent は、Telligent Enterprise、Telligent Community に開発のリソースを集中したいということで、<a href="http://graffiticms.com/">Graffiti CMS</a> をオープンソースにしたようです。<a href="http://graffiticms.com/">Graffiti CMS</a> は、Community Server 無償版の後継といえなくもないので、時間ができたら使ってみようかと思っています。 <br />最後に余談ですが、以前のブログで取り上げた Orchard ですが、予想通り <a href="http://www.codeplex.org/">CodePlex foundation</a> の<a href="http://www.orchardproject.net/">プロジェクト</a>になりました。ちなみに、<a href="http://www.codeplex.org/">CodePlex foundation</a> のもう一つのプロジェクトは、<a href="http://ajax.codeplex.com/">ASP.NET AJAX Library</a> です。</p></div>
@@ -148,17 +172,6 @@
     <a class="title" href="/archive/389/"><h1 class="titulo-articulo">mojoPortal が 2.3.3.0 にバージョンアップ</h1></a>
     <small class="fecha">2009年11月26日</small>
     <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.3.0 にバージョンアップされています。今回のバージョンアップは、主としてバグフィックスです。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/387/"><h1 class="titulo-articulo">mojoPortal が 2.3.2.9 にバージョンアップ</h1></a>
-    <small class="fecha">2009年11月15日</small>
-    <div class="texto"><p><a href="http://www.mojoportal.com/">mojoPortal</a> が 2.3.2.9 にバージョンアップされています。今回のバージョンアップは、主としてニュースレターの改善がなされています。バージョンアップの概要は、以下のとおりです。</p>
-<ul>
-<li>ニュースレターの改善 <br />サイトへの登録なしで、ニュースレターを購読できるようになり、ニュースレターについてもデフォルト以外のものを選択することができるようになった。また、過去のニュースレターを設定で表示できるようになった。</li>
-<li>エディターのアップデート <br />TinyMCE 3.2.7、FCKeditor 2.6.5、CKeditor 3.0.1 にアップグレード</li>
-<li>SEO の改善 <br />rel="canonical"（属性）を各ページに設定できるようにして、検索エンジンに正規化されたサイトのURLが認識できるよう改善された。</li>
-</ul></div>
 </article>
 <div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/39/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
@@ -197,6 +210,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -211,10 +228,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>

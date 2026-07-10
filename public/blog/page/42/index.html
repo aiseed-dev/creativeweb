@@ -121,6 +121,16 @@
             <div class="main">
 <h4>Webアプリを創る</h4>
 <article>
+    <a class="title" href="/archive/368/"><h1 class="titulo-articulo">Google App Engine で WAN 側 IP アドレスを取得</h1></a>
+    <small class="fecha">2009年11月3日</small>
+    <div class="texto"><p>最近、Google App Engine で少し遊んでいました。Google App Engine は、1日に CPU 時間が 6.5 CPU時間、発信及び受信のの帯域がそれぞれ1GBまで無料です。また、保存データについては1GB まで無料で使用することができます。CPU 時間は、実際に使っている時間を細かく計算するので、個人や中小企業の普通のホームページであれば無料分で十分対応できると思います。それから 日本の低価格のウェブホスティングではほとんど利用できないか厳しい制限のある Cron ジョブの実行も可能です。開発言語に Python か Java を使う必要があり、データーの保存を Google のデータベースである Datastore にする必要があるというのには慣れないので苦労しますが、ここまでの実行環境が無料で手に入るのは他ではなかなかない思います。</p>
+<p>そこで、前回に書いた外部IP アドレスを表示するプログラムの Python 版を作ってみました。なぜだかよくわからないのですが、最初の print 命令は無視されてしまうので、print ” を追加したら動作するようになりました。十分すぎるぐらい余裕があるので、アドレスも公開しておきます。</p>
+<p>import os <br />print ” <br />print os.environ['REMOTE_ADDR']</p>
+<p>IPアドレスの取得 <br /><a href="http://webpage-utils.appspot.com/ip" title="http://webpage-utils.appspot.com/ip">http://webpage-utils.appspot.com/ip</a></p>
+<p>環境変数情報 <br /><a href="http://webpage-utils.appspot.com/info" title="http://webpage-utils.appspot.com/info">http://webpage-utils.appspot.com/info</a></p></div>
+</article>
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%BB%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC/'>クラウド・サーバー</a><br /></div>
+<article>
     <a class="title" href="/archive/362/"><h1 class="titulo-articulo">PowerShell スクリプトで VALUE-DOMAIN の DDNS を更新</h1></a>
     <small class="fecha">2009年10月25日</small>
     <div class="texto"><p>Windows PowerShell スクリプトで、VALUE-DOMAIN のダイナミックDNSを更新するスクリプトを作成してみました。VALUE-DOMAIN のIPアドレス検出CGIは結構重いようなので、VALUE-DOMAINに迷惑をかけないように、外部IP アドレスを表示する PHP のプログラムも紹介しておきます。別に公開サーバーがあれば、外部IPアドレスの表示は簡単にできます。なお、VALUE-DOMAIN のDDNS の設定については、<a href="/personal-site/dynamic-dns">ダイナミック DNSの設定</a>にメモをしています。</p>
@@ -164,16 +174,7 @@
 <li>ユーザビリティの向上</li>
 </ol></div>
 </article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div>
-<article>
-    <a class="title" href="/archive/348/"><h1 class="titulo-articulo">Windows 7/Vista で自宅サーバー</h1></a>
-    <small class="fecha">2009年10月2日</small>
-    <div class="texto"><p>自宅サーバーに Windows の Internet Information Service（IIS） を使用すべきではないという意見が多いと思うのですが、それは、Windows XP までの話であって、Windows 7/Vista に付属する IIS7 は、セキュリティ面が強化され、管理機能も充実してきています。実際に触ってみれば、あまりにも違うということが実感できると思います。Windows 7/Vista に付属の IIS7 は、開発用だということで機能制限があるため、性能面では Apache と比較すると大きく劣りますが、個人や小規模な会社のウェブページであれば十分な能力を持っています。</p>
-<p>共用サーバーであれば、数十から数百の利用者で共用していますから、それと比較すれば、１台を専用できるわけだから、能力は十分です。特に、共用サーバーでは禁止されている負荷が重い処理をしなければいけないような場合に最適です。どれだけ利用があるかわからない立ち上げの時期に、専用サーバーの費用は、負担が重すぎます。</p>
-<p>Windows 7/Vista を使用するメリットとしては、日頃から使い慣れているPCを利用するので新たに覚えなければいけないことが、Linux を使用する場合と比較すると遙かに少なくなります。また、イントラネットでは、広く使われている ASP.NET を使うことができます。</p>
-<p>Windows + IIS で自宅サーバーを構築した事例を紹介するホームページや書物は少ないので、その方法を紹介するページ <a href="/personal-site">Windows 7/Vista で自宅サーバー</a>を作成しました。</p></div>
-</article>
-<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/Windows/'>Windows</a><br /></div><div class="pagination" role="pagination">
+<div class="postfooter box-inner"><span>Categories:</span> <a href='/blog/categories/%E3%82%B5%E3%82%A4%E3%83%88%E5%88%B6%E4%BD%9C/'>サイト制作</a><br /></div><div class="pagination" role="pagination">
     <a class="newer-posts" href="/blog/page/41/"><i class="fa fa-chevron-circle-left"></i> 前ページ</a>
     <span class="page-number">Page 42 of 50 </span>
     <a class="older-posts" href="/blog/page/43/">次ページ <i class="fa fa-chevron-circle-right"></i></a>
@@ -210,6 +211,10 @@
                         <div class="content">
                             <ul class="recentPosts" id="recentPosts">
                                 <li>
+                                    <div class="time"><time datetime="2026-07-10T09:00:00">2026年7月10日</time></div>
+                                    <a href="/archive/20260710/">問い合わせフォームは「無料の小機能」ではない — CMSのフォームが抱える構造的な問題</a>
+                                </li>
+                                <li>
                                     <div class="time"><time datetime="2019-02-13T09:38:00">2019年2月13日</time></div>
                                     <a href="/archive/20190213/">Python をメインに使うようになりました</a>
                                 </li>
@@ -224,10 +229,6 @@
                                 <li>
                                     <div class="time"><time datetime="2017-02-12T17:38:00">2017年2月12日</time></div>
                                     <a href="/archive/20170212/">AWS vs Azure vs GCP</a>
-                                </li>
-                                <li>
-                                    <div class="time"><time datetime="2017-02-02T22:46:00">2017年2月2日</time></div>
-                                    <a href="/archive/20170202/">Visual Studio 2017 RC を使ってみた</a>
                                 </li>
                             </ul>
                         </div>
